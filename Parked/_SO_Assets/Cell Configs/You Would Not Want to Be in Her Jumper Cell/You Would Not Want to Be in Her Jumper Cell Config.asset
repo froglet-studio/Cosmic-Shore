@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Would Not Want to Be in Her Jumper Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Would Not Want to Be in Her Jumper
+  Description: She has got a wine shop, and she sits in it, and she knits. And she never looks at you. And if she puts a rose in her hat, everybody stops talking, because it means that there is a spy. And her husband said, will you remember all of them. And she said, it is in here. It is all in stitches, and nobody can read it but me. And it is a list. And there was a marquis and he ran over a little boy in his carriage, and he threw a coin out. And he is in it. And once a big barrel fell off a cart outside and it broke, and everybody got down in the road and they drank it out of the cracks, and it made their mouths all red. And then they pulled the prison down. And after that there was a big frame with a blade in it, and she got a chair at the front. And they brought them in carts, and it went bang, and they all counted. And they never missed one. They were still knitting. And there was a man who should have been in it and another man got in the cart for him, because he looked just like him, and he loved the wife. And he said that it was the best thing that he had ever done. And that day there was an empty chair.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8821a80554994ea18a21e94baf0766ea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0ce4380399d92b189011e035e0a35e7, type: 3}
+  Sky: {fileID: 2100000, guid: c9712bf9390067d2f9e29ce52e0817b0, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 947db145caade1f2c0b937239b41821f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3d4b53dbd0c51b1fa3abb4d905caa2b1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 31812200
+    RestlessExitVolume: 31809000
+    FrenzyEnterVolume: 31858600
+    FrenzyExitVolume: 31849000

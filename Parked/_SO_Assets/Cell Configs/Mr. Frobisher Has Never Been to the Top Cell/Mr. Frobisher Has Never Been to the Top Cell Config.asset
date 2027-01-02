@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Mr. Frobisher Has Never Been to the Top Cell Config
+  m_EditorClassIdentifier:
+  CellName: Mr. Frobisher Has Never Been to the Top
+  Description: The core is a kiss. She did it on a paper handkerchief, to take some of it off. Mr. Frobisher is the lift man. It is a gold tower with a groove that goes round and round, and somebody turns the bottom, and up it goes. He calls the floors. First floor, Tuesday, shopping, a letter for the bank. Second floor, somebody's wedding. He has got a cap. He has never seen any of it, he is down at the bottom with the handle, he only knows how far up she wants. And every year there was a little bit less to go up. He did not mention it. It was called Cherry something, they stopped making it, she had been to every shop. And one night there was none of it left. It was only the cup. He put on his coat. He thought that it would be the bin. And the bottom gave a turn. It gave another one. It went up to floors that he had never called in his life, and he held on to his cap, and there was a light and he came out at the top. There was a mirror. There was a room, and a lamp, and somebody with grey hair, in the good ear rings, who was looking straight at him. And he did not know what to call it. He said, top floor. Everything.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 30a31bad27aa058126099ed399aabf0e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2a98054e342541adbabf89c119d8b8af, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f681fd1755e2bb11f32fc81ff3988d38, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cba110917fb5a7f7f9b798ff87e03db8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 131559200
+    RestlessExitVolume: 131556000
+    FrenzyEnterVolume: 131621600
+    FrenzyExitVolume: 131612000

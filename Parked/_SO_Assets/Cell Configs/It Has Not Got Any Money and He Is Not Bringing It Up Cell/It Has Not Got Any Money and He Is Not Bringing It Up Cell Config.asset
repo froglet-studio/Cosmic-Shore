@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Not Got Any Money and He Is Not Bringing It Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Not Got Any Money and He Is Not Bringing It Up
+  Description: A polar bear stood up at an ice cream van, with its arms on the counter, and the core's the big scoop. He's parked at the end of the road at Churchill, where there's eleven people and it's minus thirty. He bought it off the internet. He'd not looked at a map. And nobody's come. He's played the tune, he's played it every day since August. And something's come. And he's said, what can I get you, before he's turned round. And it's leaned in. And the van's gone down on the one side. And he's done it a ninety-nine, and it's had that, and it's had his glove. It's looked at the picture on the side with all of the different ones. And it's put its nose on every one. That's the first sale. He's rung his mum.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: a9354e6d13b960714b930b13403d34b3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fac899c594e8f6df79e7a9f6c9f9b5db, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c7e39631752aa86a07450ff17f686446, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7100
+    RestlessExit: 6900
+    FrenzyEnter: 14800
+    FrenzyExit: 14200
+    RestlessEnterVolume: 108823200
+    RestlessExitVolume: 108820000
+    FrenzyEnterVolume: 108871600
+    FrenzyExitVolume: 108862000

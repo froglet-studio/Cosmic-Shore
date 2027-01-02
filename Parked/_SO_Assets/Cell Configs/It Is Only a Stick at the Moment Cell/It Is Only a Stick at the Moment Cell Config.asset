@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only a Stick at the Moment Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only a Stick at the Moment
+  Description: A line of new trees right across a whole country, to stop the sand from coming any further. Each one goes in a half moon with a little wall on the low side, so that if it ever rains the water has got to stop and think about it. There are eleven countries doing it and they are going to meet in the middle. You do not get to sit under it. That is for whoever comes along later. A goat ate the first four hundred. So now there is a boy whose whole job is the goat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8485853acf6aef04b27b6183fa200a7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de4302e3d6c85ee689f38423376fd699, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 29069a23a8e6494f44fdf46381d7ab34, type: 3}
+  Sky: {fileID: 2100000, guid: 9204108c40e3a980520418066601df7a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6b597ec3459cc9df147512965db50f93, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 339edf74b17efa4ff03a991206f0015a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12000
+    RestlessExit: 11800
+    FrenzyEnter: 21500
+    FrenzyExit: 20900
+    RestlessEnterVolume: 56501200
+    RestlessExitVolume: 56498000
+    FrenzyEnterVolume: 56547600
+    FrenzyExitVolume: 56538000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Leaned in Something Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Leaned in Something
+  Description: The core is his elbow. There is something on it. It is cold, and it has gone through to the skin, and he does not dare to look. It might be butter. It might be the green stuff. He is between a bishop and a lady with a fan, and he is telling her all about canals. His arm has gone in behind the flowers and it is going to stay there. He is having his fish with the wrong hand. It has gone on to the cloth now, and it has gone on to the bishop. All the way down the table there is somebody who has just put an elbow in it, and has gone quiet, and has started on canals. By the cheese there will be one arm between two. It is the green stuff.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8c72b6f488ccbd3b4da3559a9493195f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d380962abed5baf262560dc08f0686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a0857e971459c23d93ce6fc580fff421, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 33feb74dcbf2d18825ee0ad4ba24ba12, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 23300
+    FrenzyExit: 22700
+    RestlessEnterVolume: 85187200
+    RestlessExitVolume: 85184000
+    FrenzyEnterVolume: 85244600
+    FrenzyExitVolume: 85235000

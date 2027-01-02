@@ -148,7 +148,7 @@ SHOTS = {
     "legs": eye(at(-900, -330, 660), at(-100, -260, 200), 104),
     "above": eye(at(-560, 900, 380), at(160, 0, 0), 104),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Plumage", "cytoplasm": ("Burr", "even"), "sky": "Tissue"}
+PARTS = {"nucleus": "Sphinx", "membrane": "Plumage", "cytoplasm": ("Catflap", "even"), "sky": "Doyoumind"}
 FLORA = [
     {"species": "Teasel", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Barley", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.35},

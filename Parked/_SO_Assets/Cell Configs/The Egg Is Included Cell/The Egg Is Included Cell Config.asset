@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Egg Is Included Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Egg Is Included
+  Description: The core is the picture in the window. It is a very sweet little nest, it is moss, it has had one careful owner. It faces south. Everybody who comes in wants that one. And Felicity says that they have got such good taste, and that there has been a lot of interest. She is a cuckoo. She has got a hundred and thirty on the books. She has got mud ones, and she has got a ball with a hole in the side, and there is one that is only two sticks, and she says that it is a project. She has never built one in her life. She says that she would not know where to start. And the Warblers have been round eleven this morning, they are only small, they have got a little bag each. And they have said that they will take it. He has done the forms. And his wife said, sorry, only, there are four eggs in it, and one of them is not like the others. It is as big as she is. And Felicity did not look up. She said, oh, that. That is included. It is in with the fittings. She said, if they could just see their way to keeping it warm. Everybody has had one. There is one in every nest in the shop. And she has asked them, for the forms, do they like cooking.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 603ca8854ce2cd5f9c9e2950bb442356, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3f4c7a9f56fc339d0ffce23943c1287b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 52d6f03c0e2ac07e8b3944168f307761, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 21300
+    FrenzyExit: 20700
+    RestlessEnterVolume: 177057200
+    RestlessExitVolume: 177054000
+    FrenzyEnterVolume: 177111600
+    FrenzyExitVolume: 177102000

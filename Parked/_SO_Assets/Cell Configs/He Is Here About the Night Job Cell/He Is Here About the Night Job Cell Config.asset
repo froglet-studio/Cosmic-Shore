@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Here About the Night Job Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Here About the Night Job
+  Description: Do sit down, Mr Reynard. The core is the fox. He has come about the night job. He has got a bow tie on, and he has combed his whiskers, and he has brought a letter from his last place, which was also a hen house. It is a very short letter. It has a hole in it. There are seven hens on the panel. The one in the middle has the glasses. She has asked him what he would say was his greatest weakness, and there has been a long pause. He is looking at the ceiling. He has said that sometimes he cares too much. The hen on the end has written that down. He is good with locks. He does not mind the hours. He would not need a lunch break as such. They have all agreed that he was much the best of the ones they have seen today, and the weasel did not even bring a pen. They have just the one more question. It is about the feather. It is on his tie.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ae401285ee58a2bdc1af189a1d214e07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 435b69e1b4b33d1940e86cbc6fa2167c, type: 3}
+  Sky: {fileID: 2100000, guid: d4ca32718edf1e6bcda87bbff253c2c4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a62c24cecd86804740c06bd4600e0090, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 839edebeebf2bde960d9eeba115b157a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 18400
+    FrenzyExit: 17800
+    RestlessEnterVolume: 39756200
+    RestlessExitVolume: 39753000
+    FrenzyEnterVolume: 39811600
+    FrenzyExitVolume: 39802000

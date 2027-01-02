@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Only Breathed Out Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Only Breathed Out
+  Description: The core is one of them. The council has done it. It is the law now, if you have a cave and you sleep in it, and the man was very pleasant, and he looked at the size of the place, and he looked at who it was, and he went back to the van and he got the big box. There are a hundred. He has put them everywhere, and he tested every one, he said, you will not want to be without that. And that night the dragon said good night, and he breathed out. It took them until four. You have to get up on a chair, and flap at it with a tea towel, until it stops, and then you get to the next one, and by then you are puffed. And that sets off the first one. His name is Lysander. He has tried breathing in. There is a mouse who lives behind the hoard, he is called Mervyn, he has a ladder and he does the batteries, he is a saint. He has taken them all out, all hundred. He has got them in a pile. It was lovely. You could hear the drip. And they had just dropped off, and one of them went. Just the once. It says that it has got no battery. They do not know which one. They have been sitting up in the dark with their eyes wide open since Thursday.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 72c09090b78c67776fb39fa6b0b89801, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fd6cccf7ac0b1e7baaaac21a2dd464e6, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8228207de181bb1b5cf775238c9ccefd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 681459ea46f5285fceb85593ad8d3a1e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 21800
+    FrenzyExit: 21200
+    RestlessEnterVolume: 157619200
+    RestlessExitVolume: 157616000
+    FrenzyEnterVolume: 157674600
+    FrenzyExitVolume: 157665000

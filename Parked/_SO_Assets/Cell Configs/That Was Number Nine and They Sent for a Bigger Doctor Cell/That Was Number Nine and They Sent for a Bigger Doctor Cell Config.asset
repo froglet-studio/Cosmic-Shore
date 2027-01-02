@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Was Number Nine and They Sent for a Bigger Doctor Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Was Number Nine and They Sent for a Bigger Doctor
+  Description: She said that she had been in the field, and a rabbit had jumped up, and she had run after it, and she could not stop thinking about it. And a bit after that she was poorly. And they got the doctor. And it was a rabbit. And he had never seen that before. And there was another one the next day. And he wrote to everybody he could think of. And he had got nine of them, all in jars, in a row. And the king sent somebody to look. And he went in, and there was another one while he was taking his coat off. And he was ever so excited, and he wrote a book. And so they had her up to London, and they put her in a nice room, and everybody came. And you could not get rabbit stew anywhere, nobody would touch it. And they sat there, and they watched her. And nothing happened. And then they found somebody on the back stairs, and he had got a rabbit under his coat, a small one. And she said, it is for my supper. And a man said that he would have to have a look, with a knife. And she said, all right, all right. And then they were all in the papers, the doctors, and there was a picture, and they had got very big wigs on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 96e37cb52d605cf170f1652f6e77d13e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c0c03fe030b9bd354960fd84e14c1c3f, type: 3}
+  Sky: {fileID: 2100000, guid: 15cf69873c6e677aa62a41da84e71d96, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1600d0fb69afe87992b2c1a121bd2764, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6042c63ad140e6e298ec282509e85833, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 45132200
+    RestlessExitVolume: 45129000
+    FrenzyEnterVolume: 45178600
+    FrenzyExitVolume: 45169000

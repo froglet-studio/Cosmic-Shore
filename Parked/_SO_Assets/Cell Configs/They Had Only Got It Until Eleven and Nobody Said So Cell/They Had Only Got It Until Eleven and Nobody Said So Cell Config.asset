@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Only Got It Until Eleven and Nobody Said So Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Only Got It Until Eleven and Nobody Said So
+  Description: There was a fruit, and it had a crown on already, and everybody went mad about it. And a king had his picture painted being given one. And you could not get them. They came on a ship, and most of them went bad, and if you grew one you had to have a man, and he had a hot house, and he had to sleep in there. And one of them cost as much as a coach. So there was a shop. And you could hire it. And you had it for the evening, and you put it in the middle of the table with some other fruit under it, that did not matter. And everybody came in, and they said, oh. And nobody said, is it real. And you looked at it all through the soup, and you looked at it all through the fish. And the next night it went to somebody else, and they had some of the same people. And they thought, I have seen that before. And they did not say so. And there were ladies who took it for a walk, under their arm. And there was one with a guard. And in the end it had been to all of them, and it was leaning a bit, and there was a smell. And somebody who was really rich bought it, and they ate it. And then there were steam ships, and there was one on every barrow, and it was a penny a slice. And they had already put them on all the gate posts. They are still up there. And people think that they are something to do with pine cones.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: eca64b87540676b1022fe5b03dfb3501, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b90d361b9cebe52e7f4194376dccb206, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 31738200
+    RestlessExitVolume: 31735000
+    FrenzyEnterVolume: 31784600
+    FrenzyExitVolume: 31775000

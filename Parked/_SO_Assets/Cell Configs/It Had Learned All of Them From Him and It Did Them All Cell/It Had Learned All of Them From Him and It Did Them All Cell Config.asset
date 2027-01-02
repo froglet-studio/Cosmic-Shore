@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Learned All of Them From Him and It Did Them All Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Learned All of Them From Him and It Did Them All
+  Description: He had been the president, and before that he had been a soldier, and he had been cross for most of it. And he had bought a parrot, and it was for his wife. And she had died, and so it was only him and the parrot. And it used to sit there and listen to him while he read the paper. And it lived a very long time, they do. And then he was old, and he was in bed. And then there was the funeral. And they had come from everywhere, and there were three thousand, and they were all in black, and they were all up the drive and they were in the garden. And there was a minister, and he was on the porch, and he had got a very soft voice. And it was the quiet bit. And everybody had got their heads down. And then somebody said a word. And they all thought, who said that. And it was quite a bad one. And it said another one, and it was worse. And it was coming from the cage. And it had got started. And it did all the ones about the bank, and it did the ones about the senate, and it did the one for when you shut your finger in a drawer. And there were people there who had been in the navy and they had not heard some of them. And the minister looked at his book. And somebody had to pick up the cage and walk all the way out with it, past everybody, and it was still going. And there was an old soldier at the back, and he was crying, and he said, that is him, that is him to the life.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 44ac45c3b2baf06ac6fe693fd1ed896e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8a489f98a51473a9e658a10ca58607d2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 31341200
+    RestlessExitVolume: 31338000
+    FrenzyEnterVolume: 31388600
+    FrenzyExitVolume: 31379000

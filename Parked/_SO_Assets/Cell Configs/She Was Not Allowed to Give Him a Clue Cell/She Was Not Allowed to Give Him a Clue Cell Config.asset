@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Was Not Allowed to Give Him a Clue Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Was Not Allowed to Give Him a Clue
+  Description: Her dad had made it up before he died. There were three boxes and there was a picture of her in one, and whoever got the right one could marry her. And one was gold, and one was silver, and one was only lead. And if you got it wrong you had to go home straight away, and you could never ask anybody else, not ever. So there were not very many who stayed. And a prince came with a big sword, and he read what it said on them, and he thought about it out loud. And he said, they would not put her in a lead one, it would be rude. So he had the gold one, and it went click. And there was a skull in it. And there was a note in its eye. And it said, all that glisters. And she said, draw the curtains. And another one came, and he was even slower, and he said, I am not going to pick what everybody picks. So he had the silver one. And there was a picture in it, and it was of a man with a silly face on, winking. And he said, is that all I get. And then there was one that she liked. And she said, do not do it yet, stop for a month or two. And he said, I cannot, it is like being on the rack. And she had them play some music. And the words in the song all went with lead. And bread. And head. And she said that she had not noticed. And he put his hand on the plain one. And she looked at the floor. And the key was very small and he dropped it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7cb950d3d842a86a876b7f89355e6f85, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 74e25ae882c4f4ff7753180b921c33a8, type: 3}
+  Sky: {fileID: 2100000, guid: 96df0cf645a53a9c1a1e20d8c8494d96, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 64e008ad2c440e785805f4447f2814f9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1b78a8dbc8510b64f2bc2f58ea448c0b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 79404200
+    RestlessExitVolume: 79401000
+    FrenzyEnterVolume: 79450600
+    FrenzyExitVolume: 79441000

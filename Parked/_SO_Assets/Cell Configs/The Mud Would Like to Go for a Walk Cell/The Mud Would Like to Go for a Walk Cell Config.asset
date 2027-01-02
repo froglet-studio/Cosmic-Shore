@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Mud Would Like to Go for a Walk Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Mud Would Like to Go for a Walk
+  Description: The core is mud. It has never been anywhere. It is very old, and it is very comfortable, and it did not know that there was anywhere else to go until people started to come in and tread on it. They come from somewhere. They talk about it. There is a thing out there called a stile. So it has been saving up. There is a place near the way in called the Porridge, and you go into it up to your knees, and when you come out of it you have only got the one boot. Everybody laughs. It takes one boot at a time, and it is always very gentle, and it washes it, and it stands it up on the ledge. It has got nine hundred. It has never yet got two the same. It has had a practice, and there is the mark of it on the front, and it was so pleased that it did not dry for a week. And there is a lady here now with a lamp, and she has seen all of them, and she has looked at the mud for a long time. She has sat down on her bag, and she has taken her other one off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13e400d2e20473763a318171b41801b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 55185312d35cd46aad23347ff2bb96e7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 461014886a78dddd1d31ffb39539544b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0841e3e36f3fdd28a58a97e534503a85, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 18500
+    FrenzyExit: 17900
+    RestlessEnterVolume: 84174200
+    RestlessExitVolume: 84171000
+    FrenzyEnterVolume: 84228600
+    FrenzyExitVolume: 84219000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Read It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Read It
+  Description: The core is the book. It is nine hundred pages. They meet in the cave because it is quiet, and because of Brenda's husband. There are eleven of them, and they have all got a copy, and they are all holding it up in front of their faces, and nobody has read it. Each of them thinks that it is only them. It was Geoffrey who chose it. He has not read it either. He thought that one of them would tell him what it was about. So they have had the cake, and they have done the weather, and they have talked for a long time about the cover, which has got a boat on it. Sheila said that she thought it was really about loss. They all said yes, very quickly. Then a man called Colin said that he did like the part with the horse. It has gone extremely quiet. You can hear the drips. They are all trying to remember if there is a horse. There is not a horse. Colin has been reading a different book. He read all of it, and he thought that it was marvellous.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: aa044287baa8470e6d1d1e0d80767a47, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 092d951af7cbd439a968a92eb269f2a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3668dac9ded7bb4768f60ae1d8fe0f1e, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 11688c4abc0ccbb64995cd72df96e3d3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e7e2303bd2d03c32b89ca0f8dac4f43b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 23200
+    FrenzyExit: 22600
+    RestlessEnterVolume: 127528200
+    RestlessExitVolume: 127525000
+    FrenzyEnterVolume: 127588600
+    FrenzyExitVolume: 127579000

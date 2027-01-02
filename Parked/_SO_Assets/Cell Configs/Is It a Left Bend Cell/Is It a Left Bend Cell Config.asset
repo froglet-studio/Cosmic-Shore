@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Is It a Left Bend Cell Config
+  m_EditorClassIdentifier:
+  CellName: Is It a Left Bend
+  Description: Everybody goes round the bend in the end, and this is what is there. It is another bend. There is a nice cafe on it. They wave when you go by, and they wave the next time, and after that they put out a chair for you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 03c46dd319430fb8831cabde28c59e06, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 24386a29b1d15575c443b73b789662c0, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 87f9cc0a69f5cd59069d40f721d43d3d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0b899b180ed2f97154cfb06101d85a63, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 18900
+    FrenzyExit: 18300
+    RestlessEnterVolume: 82310200
+    RestlessExitVolume: 82307000
+    FrenzyEnterVolume: 82357600
+    FrenzyExitVolume: 82348000

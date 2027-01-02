@@ -21,5 +21,17 @@ namespace CosmicShore.Gameplay
 
         /// <summary>See <see cref="BuildsBeforeTheHost"/>: only the boot world, and only while nothing listens.</summary>
         internal static bool BuildsBeforeHost(bool bootWorld, bool networkListening) => bootWorld && !networkListening;
+
+        const float BootSettleSeconds = 0.75f;
+
+        /// <summary>
+        /// Whether the deferred build waits <see cref="BootSettleSeconds"/> after the local player is ready. The beat is
+        /// for a menu that is still BOOTING: the Relay host, the presence lobby and the audio banks are coming up beside
+        /// the spawn. A loading screen that holds the gate, a build that starts before any host, and a return from a game
+        /// (its session already runs, and the splash is opaque) have nothing for it to wait on. On a return it was
+        /// 0.65-0.75 s of loading screen with nothing running (load reports of 30 Dec 2026).
+        /// </summary>
+        internal static bool WaitsForBootToSettle(bool loadGateHolding, bool buildsBeforeHost, bool coveredMenuReturn) =>
+            !loadGateHolding && !buildsBeforeHost && !coveredMenuReturn;
     }
 }

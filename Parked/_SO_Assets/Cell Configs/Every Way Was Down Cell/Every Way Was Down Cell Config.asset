@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Every Way Was Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: Every Way Was Down
+  Description: The core is the signpost. It has arrows all the way round, and every arrow says the same thing, but they were done by different people, so the spelling is not the same. You come up here from wherever you were, and you are quite sure that it was up. Then you turn round to look at where you came from, and that goes down as well. The postman has a letter for the top floor. It has been here since the spring. It has met itself twice. It was very polite about it, and it gave itself a letter. There are lamps, and somebody comes and does the lamps, and nobody knows which way they come. If you put a ball down it does not know what to do.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b8a56a20bbf3a3d09c2cff8de48f5495, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 30a31bad27aa058126099ed399aabf0e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c49a6314372335e30c2ec304e93cdc03, type: 3}
+  Sky: {fileID: 2100000, guid: 75e4d6dee28b0b1229536b589fc9b515, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 277593d4c11498b769f0e49b05c26815, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0bd71d60453685f6a37d3c1a4ae48d15, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 48636200
+    RestlessExitVolume: 48633000
+    FrenzyEnterVolume: 48691600
+    FrenzyExitVolume: 48682000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said That They Could Not Get Him Out There Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said That They Could Not Get Him Out There
+  Description: It had rained all summer, and there was not any corn. And there was a bishop, and he had got lots, and he had got it in a barn. And they came and asked him. And they kept on coming. So he said, all right, you all go in the barn and I will see to it. And they went in. And he locked the door. And I am not going to say what he did then. But he said that it was the mice that he could hear. And in the morning there was a picture of him on the wall, and something had eaten his face out of it. And a man came running, and he said that there was not any corn left. And then another man came running, and he said, look out of the window. And it was all moving. It was coming down the hill, and it was grey, and it went right back to the sky. So he got in a boat. And he had got a tower, and it was in the middle of the river, and it was stone, and it had got one little window. And he went in and he shut everything. And his cat had come. And it was screaming. And he looked out. And you could see all of their little noses. They were swimming. And there was not a gap.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8681770b34bc253edb61b259d7886401, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 715c37dda904dcd7d49c728596489181, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d67daf34d5ec43cd5817ca4866bf2448, type: 3}
+  Sky: {fileID: 2100000, guid: 65be894ebbbdbb2879a2ddb6417931c1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a0a30b0ea91eefca58853a7f8612bd01, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 25470daec08a167e075dfc14c1812322, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 11400
+    FrenzyExit: 10800
+    RestlessEnterVolume: 32968200
+    RestlessExitVolume: 32965000
+    FrenzyEnterVolume: 33015600
+    FrenzyExitVolume: 33006000

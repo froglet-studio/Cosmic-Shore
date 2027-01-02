@@ -164,7 +164,7 @@ SHOTS = {
     "window": view(2, 150, -230, 640, 130, 60, 680, 84),
     "rocks": view(4, 330, -250, 760, -100, 90, 640, 80),
 }
-PARTS = {"nucleus": "Cactus", "membrane": "Strata", "cytoplasm": ("Drought", "streams"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Cactus", "membrane": "Deeptime", "cytoplasm": ("Drought", "streams"), "sky": "Onlybit"}
 FLORA = [
     {"species": "Ocotillo", "element": "Time", "count": 8, "cap": 12, "sites": W.LEDGE, "scale": 1.0},
     {"species": "Coral", "element": "Time", "count": 10, "cap": 14, "sites": W.CLIMB, "scale": 1.3},

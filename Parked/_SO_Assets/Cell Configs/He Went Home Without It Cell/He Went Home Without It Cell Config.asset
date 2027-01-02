@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Went Home Without It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Went Home Without It
+  Description: There was a hall and it was the best one, and they sang in it every night. And something lived in the bog, and it could hear them. And it had not been asked. And it came in and it ate thirty of them, and it did it for twelve years, and so they all went and slept in the shed. And somebody came over the sea in a boat to help, and he said, I will not use a sword because it has not got one. He said that was only fair. So he lay down and he pretended to be asleep. And the door had got iron on, and it only touched it and it fell in. And it ate one man all up, even his feet. And then it put its hand out for the next one. And he got hold of it. That was all he did! He held its hand and he did not let go. And it had never met anybody who held on. It wanted to go home. And they broke all of the benches, and the whole hall was shaking and people were outside in the cold listening. And its arm came off. And it went home without it, back to the bog. And they hung it up under the roof, and everybody came to look at the nails. And the next night its mum came. And there is only one of the book. And it was in a fire, and somebody threw it out of the window, and all of the edges are brown and they come off. So there are words that are gone. There was nobody who held on to those.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1baec7624dcfd53e785d6f62f8117f30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dc7bbce16791094349bc850ea79503b3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 852eb81444dda67e766613bc21c57644, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a3d3c737fea26df63053924316228b48, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 016adbfe99802b85ff4a11077b14b6e1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 38998200
+    RestlessExitVolume: 38995000
+    FrenzyEnterVolume: 39044600
+    FrenzyExitVolume: 39035000

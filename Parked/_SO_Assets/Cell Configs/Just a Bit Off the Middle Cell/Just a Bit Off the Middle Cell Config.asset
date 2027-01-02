@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Just a Bit Off the Middle Cell Config
+  m_EditorClassIdentifier:
+  CellName: Just a Bit Off the Middle
+  Description: There's a sausage dog has his hair done. He's a long haired one. He goes in on a Thursday at the same time as her, there's a lady does the dogs next door. And they put him on the table and there isn't enough table. So they've had to get another table. And she starts at his ears, and she's washing him, and she's talking to him. And by the time she's got to the far end the front's dry. And then she's got the dryer out and it all goes backwards. And his ears are stood out like an aeroplane. And he likes it. He's got his eyes shut. And she said, are you going anywhere nice? And he's thought about it. And he comes out and he's twice the size, he's like a draught excluder. And he meets her outside, and she's had hers done. And they've neither of them said anything. They're waiting for the other one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d06588ef25566d88c61b013748ccffd6, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ecf929dfd6fcc779ed2bda1346ecbb8f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b6f9e3e233e5d8765d72b41448da063c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 22700
+    FrenzyExit: 22100
+    RestlessEnterVolume: 35696200
+    RestlessExitVolume: 35693000
+    FrenzyEnterVolume: 35745600
+    FrenzyExitVolume: 35736000

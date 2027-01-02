@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Built It to Upset Everybody Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Built It to Upset Everybody
+  Description: A garden that a sad duke made in a wood, with a giant tearing another giant in half, a dragon and two lions, an elephant with a castle, a stone face with a table in its mouth, and a house that was built leaning over. Fly in at the mouth.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2acd199c0e05ec079ccc8f80ff1121b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9ed87cf51d3d9851dcc899a6cb0fde90, type: 3}
+  Sky: {fileID: 2100000, guid: 1ac03e7f0a1b4d1939ecde1292af612a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5607807d304695ba1f9448818de943d6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d93836934863949cef1f833f051895d3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13100
+    RestlessExit: 12900
+    FrenzyEnter: 22600
+    FrenzyExit: 22000
+    RestlessEnterVolume: 73919200
+    RestlessExitVolume: 73916000
+    FrenzyEnterVolume: 73966600
+    FrenzyExitVolume: 73957000

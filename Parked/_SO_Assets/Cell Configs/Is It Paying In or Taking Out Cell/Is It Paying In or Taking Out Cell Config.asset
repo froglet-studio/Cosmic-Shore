@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Is It Paying In or Taking Out Cell Config
+  m_EditorClassIdentifier:
+  CellName: Is It Paying In or Taking Out
+  Description: The core is the door of the safe. You could not get that open with a cannon. And there is a pirate called Captain Rusk, and he had come to rob it. He had been burying his for years, and it is a very bad system. He could never remember which island. He had dug up a dog. So he had heard that there was a cave with a bank in it, and he thought that he would have some of that. He sharpened his cutlass. And he came in at the door, and there was a queue. It goes round twice. There was a rope. And he was a pirate, but he had been brought up properly, so he got on the end of it. He stood there for an hour and a quarter, behind a lady with a goat. It was nice and cool. Somebody lent him a pen. And he got up to the front, and it was Miss Lovell, she had got a cardigan on, and she did not look up. She said, is it paying in or taking out? And he opened his mouth. He could feel them all looking at the back of his neck. And he said, paying in. He had only got nine pence on him. She wrote it down for him in a little book, and it has got his name on the front, she did it in her best hand. He has never had anything with his name on. He goes in every Friday. It has gone up to eleven and four. He has bought her a parrot.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 06a3704c41c27f9ca887f555c38757ad, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed65fe447e5787153c44bc8b8399350d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebf15daf0b9f7717694aae6813599b25, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ea61fdae92127d96ce5fd550bc04e9b9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4c35638cde743a735e5b4a2fd9ea9d13, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 194213200
+    RestlessExitVolume: 194210000
+    FrenzyEnterVolume: 194277600
+    FrenzyExitVolume: 194268000

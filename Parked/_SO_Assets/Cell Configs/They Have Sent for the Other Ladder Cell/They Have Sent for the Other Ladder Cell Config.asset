@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Sent for the Other Ladder Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Sent for the Other Ladder
+  Description: There are eleven ladders. They are tied one on top of another, all the way up, and the last one is too short. The core is the ball. It is copper, and it wants painting gold, and it is a good deal bigger than it looks from the churchyard. There is a time box in it from 1887. The cock on the top has stuck pointing at the brewery, and the vicar would like that seen to first. The steeplejack is called Winifred. She has got one arm round the ball, and she has got the brush in her teeth. The jackdaws have moved her sandwiches. They have not eaten them. They have just moved them to the other side. She can see four counties, and her own washing, and it has started to rain on it. Everybody that she knows is down there with their mouth open.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18cc1c4a367ec22f20de7b658d77233d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dec13d7ad9282a82ada5f0d08a536cf3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1318c6c1a58ed1928cdb746e86558a91, type: 3}
+  Sky: {fileID: 2100000, guid: 15cf69873c6e677aa62a41da84e71d96, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5c6dd340cff3c238b6b42f88c8cac7a4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f8bda3d023b1118141b460cecb35461e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 17900
+    FrenzyExit: 17300
+    RestlessEnterVolume: 47580200
+    RestlessExitVolume: 47577000
+    FrenzyEnterVolume: 47633600
+    FrenzyExitVolume: 47624000

@@ -16,6 +16,9 @@ namespace CosmicShore.Core
         /// <summary>The passage lasts this many membrane radii, so it is over well inside the wall.</summary>
         public const float Length = 0.4f;
 
+        /// <summary>Below this the sky's shader does not draw a thing at all.</summary>
+        const float Drawn = 0.001f;
+
         /// <summary>One thing the sky draws: how bright it is, and the numbers that say where and how it is laid.</summary>
         readonly struct Feature
         {
@@ -29,8 +32,11 @@ namespace CosmicShore.Core
                 _directions = System.Array.ConvertAll(directions, Shader.PropertyToID);
             }
 
+            /// <summary>Both skies lay this the same way. A thing only one of them draws is never alike: the passage is
+            /// drawn with one sky's compiled variant at a time, and the other's scenery is not in it.</summary>
             public bool LaidAlike(Material a, Material b)
             {
+                if (_numbers.Length > 0 && (a.GetFloat(Strength) < Drawn) != (b.GetFloat(Strength) < Drawn)) return false;
                 foreach (int id in _numbers)
                     if (!Mathf.Approximately(a.GetFloat(id), b.GetFloat(id))) return false;
                 foreach (int id in _directions)
@@ -59,6 +65,20 @@ namespace CosmicShore.Core
             new("_HaloStrength", new[] { "_HaloCount", "_HaloSize", "_HaloWidth" }, "_HaloDirection"),
             new("_TrunkStrength", new[] { "_TrunkCount", "_TrunkWidth", "_TrunkSeed" }),
             new("_RockStrength", new[] { "_RockCount", "_RockOpen", "_RockSeed" }, "_RockDirection"),
+            new("_TownStrength", new[] { "_TownCount", "_TownRise", "_TownHeight", "_TownRoof", "_TownLit", "_TownSeed" }),
+            new("_CanvasStrength", new[] { "_CanvasCount", "_CanvasReach" }, "_CanvasDirection"),
+            new("_DrapeStrength", new[] { "_DrapeCount", "_DrapeOpen" }, "_DrapeDirection"),
+            new("_ShelfStrength", new[] { "_ShelfCount", "_ShelfRise", "_ShelfTop", "_ShelfJars", "_ShelfSeed" }),
+            new("_ArchStrength", new[] { "_ArchCount", "_ArchRise", "_ArchTiers", "_ArchHeight", "_ArchMirror" }),
+            new("_SeaStrength", new[] { "_SeaHeight", "_SeaRise", "_SeaScale", "_SeaGlint" }, "_SeaDirection"),
+            new("_CloudStrength", new[] { "_CloudHeight", "_CloudRise", "_CloudScale", "_CloudGlow" }, "_CloudDirection"),
+            new("_WheelStrength", new[] { "_WheelCount", "_WheelSize", "_WheelFace", "_WheelSeed" }, "_WheelDirection"),
+            new("_PageStrength", new[] { "_PageHeight", "_PageKind", "_PageCount", "_PageTall", "_PageWarm", "_PageSeed" }),
+            new("_StandStrength", new[] { "_StandHeight", "_StandKind", "_StandCount", "_StandTall", "_StandFar", "_StandEven", "_StandFull", "_StandGlow", "_StandWarm", "_StandGround", "_StandLamps", "_StandSeed" }, "_StandDirection"),
+            new("_PipeStrength", new[] { "_PipeRings", "_PipeStaves", "_PipeBond", "_PipeTwist", "_PipeRibs", "_PipeRough", "_PipeSeams", "_PipeLong", "_PipeWarm", "_PipeWater" }, "_PipeDirection"),
+            new("_PaneStrength", new[] { "_PaneCount", "_PaneRise", "_PaneHeight", "_PaneWidth", "_PaneTall", "_PaneTiers", "_PaneShape", "_PaneBars", "_PanePaper", "_PaneCloth", "_PaneRoof" }),
+            new("_GlobeStrength", new[] { "_GlobeSize", "_GlobeBands", "_GlobeStone", "_GlobeWarm", "_GlobeRing", "_GlobeCrown" }, "_GlobeDirection"),
+            new("_GrassStrength", new[] { "_GrassCount", "_GrassRise", "_GrassHeight", "_GrassLean", "_GrassBloom", "_GrassSeed" }),
             // A glow with next to no shape, and what the dust takes away: mixed whatever else changes.
             new("_AmbientStrength", System.Array.Empty<string>()),
             new("_DustStrength", System.Array.Empty<string>()),
@@ -84,6 +104,7 @@ namespace CosmicShore.Core
         {
             var near = arrival < 0.5f ? from : to;
             if (into.shader != near.shader) into.shader = near.shader;
+            // The keywords come with them: they say which scenery this sky's variant holds.
             into.CopyPropertiesFromMaterial(near);
             // A scene may author some other kind of sky: it changes half way, with nothing to dim.
             if (from.shader != to.shader) return;

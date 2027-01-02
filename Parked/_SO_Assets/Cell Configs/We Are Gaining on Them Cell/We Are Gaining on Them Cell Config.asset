@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: We Are Gaining on Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: We Are Gaining on Them
+  Description: And stroke. And stroke. And there is one of them who is a holly and he is catching everybody behind. And it is a long boat, it is ever so long, it was the longest one in the shop. And there is a dragon at the front, he has got his mouth open, he has got his eyes painted in, that is so that he can see. And he can see. He can see a tail. It is just there. It is a lovely tail, it is green, it has got a bit of a flick on it, and he has never wanted anything so much. And they go faster. And it goes faster. And the drum is going like mad. And somebody at the back says, I think that there is somebody behind us. And they all have a look, and there is, there is a great big face. And they say, row. And so now the front half is after it and the back half is running away, and they are ever such a good team. And there is a duck in the middle who has worked it out, and he has told them, and nobody speaks duck. And somebody has eaten the sandwiches. Fly in along the paddles, in time, and stroke, right round the light, and do not whatever you do let him catch it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 836e838bf7878e8e7e29b55b7541a765, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 37f92eb19d33d6270e6d0c259c40bdb9, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6b13b76ebab9c0283991586b711009cc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dcea23241490cf78507085f1e1c64d0b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 8000
+    FrenzyExit: 7400
+    RestlessEnterVolume: 15999200
+    RestlessExitVolume: 15996000
+    FrenzyEnterVolume: 16046600
+    FrenzyExitVolume: 16037000

@@ -212,7 +212,7 @@ SHOTS = {
     "foot": by(5, 260, -230, -40, 0.4),
     "load": by(3, 250, 200, 40, 1.1),
 }
-PARTS = {"nucleus": "Traffic", "membrane": "Clockwork", "cytoplasm": ("Bolt", "streams"), "sky": "Smoke"}
+PARTS = {"nucleus": "Traffic", "membrane": "Highbridge", "cytoplasm": ("Bolt", "streams"), "sky": "Downtown"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Clover", "element": "Mass", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.5},

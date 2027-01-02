@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Took a Thousand Years to Make One Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Took a Thousand Years to Make One
+  Description: They cut the bog up with a long spade and it comes out like cake. Then they stand the pieces up in little castles, thousands of them, and go home, and the wind does the rest.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1d96bf7ea8a3cc744f61e587caf049b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2914894f70a9e197cd3dce005c6c07d2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 23c6ed093e9afd74a901d1191ba14a3c, type: 3}
+  Sky: {fileID: 2100000, guid: 570e33a5c74a5bef00cb06bce8a5ea4b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e62769dc4853ae7fa784228c46f051eb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7742cf8bd63d8e979fbe2068eaa0e252, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11200
+    RestlessExit: 11000
+    FrenzyEnter: 20700
+    FrenzyExit: 20100
+    RestlessEnterVolume: 84240200
+    RestlessExitVolume: 84237000
+    FrenzyEnterVolume: 84287600
+    FrenzyExitVolume: 84278000

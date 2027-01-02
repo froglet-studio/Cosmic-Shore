@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were All Behind Him and He Did Not Want to Be Rude Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were All Behind Him and He Did Not Want to Be Rude
+  Description: He was a teacher, and he had a very big hat, and he had a little donkey. And they were all going somewhere, and his pupils were going to walk behind him. And he got on it. And he got on it backwards. And they all looked at each other. And one of them said, you are on the wrong way round. And he said, no I am not. And he said, if I sit the other way then I have got my back to you, and that is rude. And if you all go in front then you have got your backs to me, and that is ruder. And so this is the only way that you can do it. And they thought about it. And they could not find anything wrong with it. And he said, and anyway it is the donkey that is the wrong way round. And he had another one once, and he was trying to teach it not to eat. And it was going very well, and it was nearly there. And then it died. And there was one time that he lost it, and he was running about, and he was saying, thank goodness, thank goodness. And they said, why. And he said, well, I was not on it, or I would be lost as well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5bad7a374339172558016591cd5256d6, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 39010340abaa77706250dc8960777d70, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 048d1185c0a34642a0d1d224ac243d98, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f82cb518b635b24ee43a2b7e5c525d3c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 29156200
+    RestlessExitVolume: 29153000
+    FrenzyEnterVolume: 29202600
+    FrenzyExitVolume: 29193000

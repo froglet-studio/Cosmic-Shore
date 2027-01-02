@@ -214,7 +214,7 @@ SHOTS = {
     "broken": by(4, 760, 380, 1.2, 690),
     "jar": by(2, 640, 370, 2.0, 660),
 }
-PARTS = {"nucleus": "Cone", "membrane": "Bicycles", "cytoplasm": ("Drop", "streams"), "sky": "Beacon"}
+PARTS = {"nucleus": "Potterswheel", "membrane": "Bicycles", "cytoplasm": ("Drop", "streams"), "sky": "Fourthattempt"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Ivy", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},

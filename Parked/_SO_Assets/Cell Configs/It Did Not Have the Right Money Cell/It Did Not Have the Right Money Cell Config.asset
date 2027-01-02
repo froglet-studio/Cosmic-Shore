@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Did Not Have the Right Money Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Did Not Have the Right Money
+  Description: It was five in the morning on the Sydney Harbour Bridge, and there's a wallaby. It's come from the golf club, they think. And it's got on the bridge and it's going over it, and there's eight lanes, and it's in lane eight. And it's keeping to it. And there's a police car's come up behind with the lights on. And it's looked round, and it's put a bit on. And there's two policemen in it and one of them's on the radio. He's said, we are following a wallaby. And they've said, say again. And it's gone right over the water with all the lights on, and the sun's just coming up, and there's the opera house. And it's come off at the other end and it's gone down by the music school. And they caught up with it and it was fine. And they've got the photograph from the camera. It's doing twenty in a forty. It's looking straight at you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 86eab7269b1da05a31084fd577237c9f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 95035776b2376b5ceba397ff86d4fbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 740643517ccdee5e46289bbe7fd9c758, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d80fb680d647ad7514befd4c39ad47ac, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 68bd20663edd9b675444f4dbed572c25, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 17300
+    FrenzyExit: 16700
+    RestlessEnterVolume: 41845200
+    RestlessExitVolume: 41842000
+    FrenzyEnterVolume: 41894600
+    FrenzyExitVolume: 41885000

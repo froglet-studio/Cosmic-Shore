@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Two Hours, It Says, Quite Clearly Cell Config
+  m_EditorClassIdentifier:
+  CellName: Two Hours, It Says, Quite Clearly
+  Description: The tide has been clamped. It said two hours on the sign and it had been in since ten past nine. There is a big yellow boot on the front wave and a ticket stuck on it. It is trying to look as though it is not the sea. The man is writing down its number, which is very long.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8271fa71e80c04ba250c7ef6dcdf24d9, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0696e11d7a5487c91851b15eb6a9640b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 249d21352a29afe04125fe3ba659baca, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11600
+    RestlessExit: 11400
+    FrenzyEnter: 21100
+    FrenzyExit: 20500
+    RestlessEnterVolume: 86071200
+    RestlessExitVolume: 86068000
+    FrenzyEnterVolume: 86118600
+    FrenzyExitVolume: 86109000

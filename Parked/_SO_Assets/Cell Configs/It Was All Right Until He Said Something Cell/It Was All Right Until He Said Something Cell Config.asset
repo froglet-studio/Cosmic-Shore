@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was All Right Until He Said Something Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was All Right Until He Said Something
+  Description: He was a donkey and he carried things. And he had never been frightening in his life. And one day he was going along by a wood, and there was a lion's skin, and somebody had put it out to dry on a bush, and gone in for his lunch. And he had a look round. And he put his head up the neck, and he wriggled, and it went on. And it was a bit long in the arms. And he went down to the river and he had a look at himself. And he said, oh. And he walked into the village. And everybody went in, all at once, and all the doors shut. And there was a dinner on a table and there was nobody at it. So he had that. And the cows went over the fence. And two dogs who used to bite him got up on a roof. And he went round and round the square with his chin up. And he thought, I should have done this years ago. And he was so happy, and it was such a nice day, that he had to say something. And he put his head back, and he shut his eyes, and he did it. And it was not a roar. It was ee, and then it was aw. And a window opened. And then another one. And somebody said, hang on. And there was a fox sitting on the wall, and he had been there the whole time. And he said, I might have been scared as well, if you had kept your mouth shut. And an old man came out with a stick. And he looked at the two long ears sticking up out of the top. And he said, there you are.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 017b29560637ae49fb5237cad82128e9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 34a49f1071c1c8d8151e7506b7b3c9dd, type: 3}
+  Sky: {fileID: 2100000, guid: b63b9c5a4537a7f782b76eda57a1bf91, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9de6551908d6ef83df9fc9bc4e5fea79, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0f240705a34b57dbd1bc395bbf36fce7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 51167200
+    RestlessExitVolume: 51164000
+    FrenzyEnterVolume: 51214600
+    FrenzyExitVolume: 51205000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said His Name Was John Johnson Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said His Name Was John Johnson
+  Description: It is a cellar and it was under where the king was going to sit. And they rented it. They just rented it, like a garage. And they put in thirty-six barrels, and they put sticks on the top so it looked like firewood. And he was the one who had to stay with it because he knew about explosions. And he had got a watch so that he would know when, and he had got big boots on and a hat. And somebody sent a letter. It said, do not go to work on Tuesday. And that was meant to be nice, it was only meant for one person, but he showed it to everybody. So they went down with a lamp and they looked. And they went away, and then they came back and they looked again. And he had got the matches in his pocket. And he said, my name is John Johnson. And we do a bonfire and there is one of him on the top with my dad's old trousers on. And I had a sparkler and I wrote my name, but it was gone before I got to the end.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3409331f533c6a523087353e85df43fe, type: 3}
+  Sky: {fileID: 2100000, guid: 386f0b31224988a25262d670cb478091, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 896594c4134baffe455c374c82e6001b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cd092c978a4dee9bc52ea886e00c81f0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 11000
+    FrenzyExit: 10400
+    RestlessEnterVolume: 102800200
+    RestlessExitVolume: 102797000
+    FrenzyEnterVolume: 102846600
+    FrenzyExitVolume: 102837000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Postman Went Over the Roofs Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Postman Went Over the Roofs
+  Description: There was a fort, and everybody forgot who it belonged to. So nobody was in charge of it, so people moved in, and they built a house, and then somebody built one against it so as to save a wall. In the end there were three hundred, all holding each other up, and thirty-three thousand people, and it was about as big as three football pitches. There was no architect. There was hardly a street. At the bottom it was so dark that the lights were on all day, and it always rained, even when it was not raining, because of the pipes, so you took an umbrella to go indoors. There was a dentist, and another dentist. There was a noodle factory. You could go from one end to the other and never touch the ground. So the postman did not bother with the ground. He went up, and he went over the tops, from roof to roof, with the bag, past the washing and the chickens and somebody's homework, and he knew where everybody was. And about every ten minutes a jumbo jet went over with its wheels down, so low that people said that it took the washing. They pulled it all down, and it is a park. The core is everybody's front room. There was no outside, so they had a lot of inside.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2acd199c0e05ec079ccc8f80ff1121b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bcdae24fea30f0b1637bcaefd959ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e2de6b479e2e817b244293fd4170bd5b, type: 3}
+  Sky: {fileID: 2100000, guid: 22fd3f0764e3061238b8d9da412ef5e7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 84d2a1433a8d90c5c1c3a575fb1cfc25, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3b0903344896da87adde420a1521236a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 16900
+    FrenzyExit: 16300
+    RestlessEnterVolume: 96924200
+    RestlessExitVolume: 96921000
+    FrenzyEnterVolume: 97020600
+    FrenzyExitVolume: 97011000

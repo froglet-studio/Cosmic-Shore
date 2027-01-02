@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Been Awake Since November Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Been Awake Since November
+  Description: The core is his eye. He is only having a look. You are meant to be asleep from the first of November, that is the whole point of being a bear, and Barnaby has been lying there with his eyes shut and he has never been so wide awake in his life. But he cannot get up. If he gets up then he is up, and if he is up then his sister Mildred will have them all for Christmas, with the cubs, and there are nine of them, and they do a play. So he has got a torch and a book under the blanket, and a jar of something. He breathes in very loudly now and then. He does a snore. It is quite a good one, he has been working on it. And it is awfully nice, as a matter of fact. It is the best three weeks of his year. And he had got to the end of a chapter and he thought that he would just see if it was snowing, and he put his head out. There are a hundred bears in this cave. They have all got a blanket with a light on under it. And every single one of the lights went out. It went very quiet. There was somebody breathing in very loudly. So he did a snore, to be polite, and he got back down. And there was one light that had been a bit slow, it was right across on the other side, and he did know that blanket. He gave it to her. It was Mildred.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fb401a51cc2c504611af228f2b9ff490, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 518d98bd24977d15d85d49edd31644f2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14300
+    RestlessExit: 14100
+    FrenzyEnter: 27600
+    FrenzyExit: 27000
+    RestlessEnterVolume: 126198200
+    RestlessExitVolume: 126195000
+    FrenzyEnterVolume: 126250600
+    FrenzyExitVolume: 126241000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Did Not Even Look Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Did Not Even Look Up
+  Description: He is up there with the sheep, and it is every day, and nothing happens. And there is not anybody to talk to. And so he shouted wolf! And they all came. They ran up the hill, with forks and with spades and one of them had still got his dinner. And there was not one. And he laughed, and I think that it was just nice to see everybody. And he did it again and they came again. And then there was one. And he shouted, and he shouted, and they said there he goes. And it did not even have to hurry. And you know what they say, do not tell fibs. But my auntie is a nurse and she says that it is not about the boy. There is a machine, and it goes beep if you are poorly, and it goes beep if you scratch your nose. And it does it hundreds of times every day. And after a bit you cannot hear it. You really cannot, your ears take it out. And one of them was a real one. So they do not tell off the machine. They had to work out how to make it only shout when it means it. And birds do it on purpose! There is one that does the hawk noise, and everybody drops their worm, and he has it. And he knows how many times. He does a different bird's shout, when they stop believing his.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0fc5ad6fdfb9e8b0b3083ee9b5f959a0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 481610b85a74310749c2a18c5bd3a5cb, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 124cafb70c3c89919a0d391252dece52, type: 3}
+  Sky: {fileID: 2100000, guid: b30254f7b46a5c00eb1255f25886bf14, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d10567a6007e61ca040ee5f80aa9b7f3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0c039aaada0edc439057e820338e5355, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 11400
+    FrenzyExit: 10800
+    RestlessEnterVolume: 44909200
+    RestlessExitVolume: 44906000
+    FrenzyEnterVolume: 44955600
+    FrenzyExitVolume: 44946000

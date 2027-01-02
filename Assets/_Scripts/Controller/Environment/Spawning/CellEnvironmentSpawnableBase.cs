@@ -203,6 +203,9 @@ namespace CosmicShore.Gameplay
             var lays = ThinsOnlyToBudget
                 ? PrismLayDecimation.ApplyWithinBudget(_cachedLays)
                 : PrismLayDecimation.Apply(_cachedLays);
+            // The cell's scenery paint, when the cell building this names one (PrismLayLook; the cached and baked
+            // lays carry none, so they are stamped here, on the copy handed to the builder).
+            lays = PrismLayLook.In(lays, PrismLayLook.Current);
 
             // DECLARED VOLUME, not the container's 1D default. Every authored world that keeps
             // this base lay puts its whole structure (shells, plates, ribs, burrs - tens of

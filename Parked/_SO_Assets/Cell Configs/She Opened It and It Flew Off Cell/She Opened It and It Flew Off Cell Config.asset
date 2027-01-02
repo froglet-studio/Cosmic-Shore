@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Opened It and It Flew Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Opened It and It Flew Off
+  Description: The core is the wrong umbrella. Everybody stops here. It is the only dry bit in eleven miles, and there is a good roof, and somebody a long time ago put some hooks in. So you come in and you hang it up, and you have your sandwich. And the bats hang up there as well. They are the same size. They are black, mostly, they are folded, they drip. And Cecily had finished her egg and cress, and she reached up behind her without looking, the way that you do, and she took one, and she went and got the bus. It was coming down like stair rods. She stood at the stop, and she pressed the little button. It did not go up the first time. She pressed it again. She said to the driver that it had looked at her. He said, single, or return. And her own one is still here, it has got a duck's head for a handle. It is hanging up in the third row. They have been very nice to it. They thought that he was a heavy sleeper. At half past eight they all go out, and somebody gives him a nudge, and he does not come, and they have started to bring him something back. There is a little pile of moths under him. One of them has asked him to be godfather.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6368926158370dbbfb82f0305cb2698d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f6387f95d138aa58cf94bfd4566a81b5, type: 3}
+  Sky: {fileID: 2100000, guid: 33e5dfff4094fd51ff6a6a22ac36fd6b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 67c6704620c0f06b942f95e8d44e429a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bf4d1a8e85f8945d2f01b26b8ce0d558, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 24800
+    FrenzyExit: 24200
+    RestlessEnterVolume: 137292200
+    RestlessExitVolume: 137289000
+    FrenzyEnterVolume: 137346600
+    FrenzyExitVolume: 137337000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only the One Goal Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only the One Goal
+  Description: The core is a wheel with teeth on it. There is a long bit of wood that sits on the teeth, and when you swing it round it goes over them, one at a time, very fast, and they can hear you in the next town. It is a rattle. They used to take them to the football. It had not been round since 1961. It was in a loft, with the lamp shades. There is a wood worm lives in it, he is called Mr. Lathbury, and he has been through most of it, but he has never had any of the wheel. He was brought up not to. He does not know what it is for. He thinks that it is a clock, and that it is taking its time. And then on the Saturday somebody got it down. It was a very small girl, in a big hat. She said, what is it, and her grand dad said, you had better not, not indoors. So they took it to the match. It is the under nines. Her brother is in goal. It was eleven nil by half past ten. It was twelve. It was raining, and there were four people there and one of them was the dog. Mr. Lathbury had put his scarf on, it was the draught. And there was a boy at the back called Colin, who is only in it because they were one short, and it hit him. It hit him on the knee, and it went in. Well. She swung it. She swung it right round over her head and she did not stop till she fell over. He has found out what it is for. He says that they must have won the cup.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 01b3f5533f9cc24fbfb7fc47f870c9f3, type: 3}
+  Sky: {fileID: 2100000, guid: 659c53e132cfeb830cbff004b31438a3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9f2d8da935bdd59160cb0a0126982fbf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7135182ac1091704b093620cdd7bce2f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 18600
+    FrenzyExit: 18000
+    RestlessEnterVolume: 134591200
+    RestlessExitVolume: 134588000
+    FrenzyEnterVolume: 134644600
+    FrenzyExitVolume: 134635000

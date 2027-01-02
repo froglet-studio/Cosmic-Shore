@@ -60,6 +60,17 @@ namespace CosmicShore.Tests
             Assert.IsFalse(ArcadeGameConfigureModal.OneTeamHoldsStart(mode, new[] { Domains.Jade }));
         }
 
+        [Test]
+        public void EveryPilotForThemselves_HoldsStartWhileTwoShareAColour()
+        {
+            Assert.IsTrue(ArcadeGameConfigureModal.SharedColourHoldsStart(GameModes.Hotseat,
+                new[] { Domains.Jade, Domains.Jade, Domains.Ruby }));
+            Assert.IsFalse(ArcadeGameConfigureModal.SharedColourHoldsStart(GameModes.Hotseat,
+                new[] { Domains.Jade, Domains.Ruby, Domains.Gold }));
+            Assert.IsFalse(ArcadeGameConfigureModal.SharedColourHoldsStart(GameModes.BroodRush,
+                new[] { Domains.Jade, Domains.Jade }), "a team game keeps its teams");
+        }
+
         static readonly string[] Rosters =
         {
             "Assets/_SO_Assets/Games/GameLists/ArcadeGames.asset",

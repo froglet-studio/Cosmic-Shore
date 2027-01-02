@@ -167,7 +167,7 @@ SHOTS = {
     "bow": by(SHOTS_OUT[2], 330, 160, 900, 930, 86),
     "front": by(FINGERS[15], -260, 230, 960, 800, 94),
 }
-PARTS = {"nucleus": "Storm", "membrane": "Constellation", "cytoplasm": ("Splinter", "streams"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Countdown", "membrane": "Planets", "cytoplasm": ("Stargazing", "streams"), "sky": "Asagreed"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.7},
     {"species": "AirPlant", "element": "Space", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.7},

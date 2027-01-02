@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Says Exti Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Says Exti
+  Description: The core is the arrow. It took eighty of them, and it is pointing the right way, they are very proud of the arrow. People get lost down there. They come in after a dog, or a ball, and the lamp goes out, and then they sit down on a stone and have a cry. And the glow worms can see them. They are all up on the roof, there are thousands, and they have always thought that it was a pity. So they had a meeting. They said, we could do them a word. And there is one of them, Orla, that had once been in a station. She said that it was a short one, it was four, and she told them all where to go. But you have got to do it upside down, with your tail alight, and you can not see it from where you are. And the T would not wait for the I. It has said EXTI since the spring. They have not got any idea. And on the Thursday there was a man down there in the dark, he had been there since the Tuesday, he had eaten his pencil. And he heard a sort of a rustle, and he looked up, and it lit up, all over the roof, as big as a barn, EXTI, EXTI, EXTI. And he laughed. He laughed until he had to hold on to a rock. And that is how they found him. They could hear him laughing in the car park.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1e5fd82292a9a171e7b2a4aae539f27c, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cbd025be1a8c93abc29ae68a0a7095b1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 91d1b4dec8b7e3a1185fe4b925084b40, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 154624200
+    RestlessExitVolume: 154621000
+    FrenzyEnterVolume: 154678600
+    FrenzyExitVolume: 154669000

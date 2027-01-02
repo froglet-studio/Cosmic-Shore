@@ -1,0 +1,26 @@
+{
+  "id": "2026-12-28-an-ai-seat-can-now-set-the-rhino-s-throt-8981e9",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-28T20:13:08+00:00",
+  "area": "the Rhino rework (rw-rhino-ubcxqh): the set-and-hold throttle",
+  "summary": "An AI seat can now set the Rhino's throttle: it writes the replicated throttle channel (InputStatus.Throttle, the one the phone slider writes) and the hull follows at the person's 0.8 a second. An AI that writes none, and a person's hull on autopilot, still fly full throttle exactly as before. No top speed, climb, bleed, gore, horn or Rush number changed, and the vessel names no mode. Bullrush's hunters are the only user. RHINO_REWORK.md section 8 order 6 is marked part done.",
+  "why": "Pinned at 1400 u/s in a 680 u heap, no AI Rhino met a rival after the opening (0 gores after second 30 in three traced matches); Yash chose this way out on 2026-12-28. Headless check, Headlong I2 seed 1, shipped AI: 8 of 40 gates and the same gate times before and after (the unchanged build flown twice gave both results seen).",
+  "branch": "claude/ai-bullrush-hunter-1228",
+  "lane": "rhino",
+  "commit": "71f22c71d",
+  "paths": [
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/RHINO_REWORK.md",
+    "Assets/_Scripts/Controller/Vessel/RhinoVesselTransformer.cs",
+    "Assets/_Scripts/Tests/Editor/RhinoThrottleTests.cs"
+  ],
+  "loop": {
+    "vessels": [
+      "Rhino"
+    ],
+    "elements": [
+      "Charge"
+    ],
+    "step": "3"
+  }
+}

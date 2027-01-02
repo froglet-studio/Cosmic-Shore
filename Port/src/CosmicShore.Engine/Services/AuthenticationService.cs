@@ -65,6 +65,8 @@ namespace CosmicShore.Engine.Services
         System.Threading.Tasks.Task LinkWithAppleGameCenterAsync(string signature, string teamPlayerId, string publicKeyURL, string salt, ulong timestamp, LinkOptions options = null);
         System.Threading.Tasks.Task SignInWithGooglePlayGamesAsync(string authCode, SignInOptions options = null);
         System.Threading.Tasks.Task LinkWithGooglePlayGamesAsync(string authCode, LinkOptions options = null);
+        System.Threading.Tasks.Task SignInWithGoogleAsync(string idToken, SignInOptions options = null) => System.Threading.Tasks.Task.FromException(new AuthenticationException(AuthenticationErrorCodes.InvalidParameters, "no Google accounts in the local engine"));
+        System.Threading.Tasks.Task LinkWithGoogleAsync(string idToken, LinkOptions options = null) => System.Threading.Tasks.Task.FromException(new AuthenticationException(AuthenticationErrorCodes.InvalidParameters, "no Google accounts in the local engine"));
     }
 
     public class SignInOptions { public bool CreateAccount { get; set; } = true; }
@@ -78,6 +80,11 @@ namespace CosmicShore.Engine.Services
         public string Id { get; set; } = string.Empty;
         public string SteamId { get; set; } = string.Empty;
         public string GetSteamId() => SteamId;
+        public string GetGoogleId()
+        {
+            foreach (var i in Identities) if (i?.TypeId == "google.com") return i.UserId;
+            return null;
+        }
 
         /// <summary>Original contract: the account's username-password sign-in name, or null when it has none.</summary>
         public string Username { get; set; }

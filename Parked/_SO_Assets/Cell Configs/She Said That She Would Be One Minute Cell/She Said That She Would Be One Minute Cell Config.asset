@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Said That She Would Be One Minute Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Said That She Would Be One Minute
+  Description: The core is the big stone. It is the one in the middle, and all of the rest of it leans on that. And a lady said, could you just put your finger there, and he did, he is like that. And she said that she would only be a minute, she was going to get a prop. That was in the summer. People have been very good. They come down with his tea, and they hold the cup. He has got a chair, and he can not reach it. He has had three birthdays. He got married, she is from the next cave, she had come to see what he was doing. And on Thursday he sneezed. You put both hands up. You do not think about it. And he stood there with his eyes shut, and he waited. And it stayed where it was. It did not even creak. So he had a look round, to see if anybody had seen. And he put his finger back. He has not said a word about it to anybody. Only there is a lady coming down the path, and she has got a very long prop, and she says that she is ever so sorry.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 860c4e8745fc685a68d2258db9ddfa1c, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e9d667149913c463f8d35d2144deabc8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1f21eacb1455afa7e58e490be4e73726, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 20300
+    FrenzyExit: 19700
+    RestlessEnterVolume: 383592200
+    RestlessExitVolume: 383589000
+    FrenzyEnterVolume: 383646600
+    FrenzyExitVolume: 383637000

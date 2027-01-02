@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Got as Far as You Are Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Got as Far as You Are
+  Description: The core is the big wheel. It goes round once an hour. It is lovely and warm up here, out of the wind, and nobody else ever comes, and Mr Tull winds it up on a Tuesday and Mrs Lal brings a cake. They have got a table and two chairs and a pot with a cosy on. And they talk about everything. They talk about the bus, and her sister's knee. But it strikes every quarter, and when it strikes you cannot hear anything, not your own cup. You just have to stop, with your mouth open, and look at each other till it has done. He has been trying to say something since April. He has worked it out. It takes eleven seconds, if he does not say um. And every Tuesday he gets a good run at it, and he puts his cup down, and he says, Nita, I have been thinking, and what I think is that you are, and then the little wheel goes click, and the hammer goes up. She has heard that much twenty-six times. She has had it worked out since May. She is just waiting for it to stop.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1767c245f64e765a927dd8bd0f467cf0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 72c09090b78c67776fb39fa6b0b89801, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8357130e7b65505e215fc160a88005ac, type: 3}
+  Sky: {fileID: 2100000, guid: 833b09933f60568971dd73218f7d4db8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e0d6f133ad335f5c5f5d3c417354dad4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ff630ece97138cd6b3caa3af1423332e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 20700
+    FrenzyExit: 20100
+    RestlessEnterVolume: 99264200
+    RestlessExitVolume: 99261000
+    FrenzyEnterVolume: 99320600
+    FrenzyExitVolume: 99311000

@@ -136,6 +136,9 @@ namespace CosmicShore.Gameplay
 
         void OnCollisionChanged(IRoundStats stats)
         {
+            // Not on the network: the setter already holds the count and there is no peer to sync.
+            if (!IsSpawned) return;
+
             if (IsServer)
             {
                 // Server already has the correct local value from the setter -

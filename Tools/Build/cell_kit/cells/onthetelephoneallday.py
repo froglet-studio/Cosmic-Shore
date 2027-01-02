@@ -185,7 +185,7 @@ SHOTS = {
     "door": eye([620, 160, 1000], [260, 0, 420], 96),
     "below": eye([420, -960, -520], [0, 0, 0], 108),
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Tendrils", "cytoplasm": ("Krill", "even"), "sky": "Trench"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Highdive", "cytoplasm": ("Krill", "even"), "sky": "Lunchbreak"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

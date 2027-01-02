@@ -1,0 +1,222 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Sky Pagodas
+  m_Shader: {fileID: 4800000, guid: a8f4e2b6c9d1357024681acf3b5d7e90, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _SKY_SLOT_13
+  - _SKY_STAND_0
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _AmbientStrength: 0.05
+    - _AndromedaBrightness: 0
+    - _AndromedaSize: 0.4
+    - _ArchCount: 16
+    - _ArchHeight: -0.2
+    - _ArchMirror: 0
+    - _ArchRise: 0.6
+    - _ArchStrength: 0
+    - _ArchTiers: 1
+    - _AtmosphereFalloff: 8
+    - _AtmosphereHeight: 0.698
+    - _AtmosphereStrength: 0
+    - _CanvasCount: 28
+    - _CanvasReach: 1.3
+    - _CanvasStrength: 0
+    - _CellEdgeSharpness: 18.95
+    - _CellOverlayScale: 12.1
+    - _CellOverlayStrength: 0
+    - _CloudGlow: 0.35
+    - _CloudHeight: -0.25
+    - _CloudRise: 0.3
+    - _CloudScale: 3
+    - _CloudStrength: 0
+    - _CoreBrightness: 0
+    - _CoreHaloSize: 0.303
+    - _CoreSize: 0.029
+    - _CurrentLines: 14
+    - _CurrentScale: 1.2
+    - _CurrentStrength: 0
+    - _CurrentWidth: 0.003
+    - _CurtainHeight: 0.05
+    - _CurtainScale: 3
+    - _CurtainStrength: 0
+    - _DrapeCount: 7
+    - _DrapeOpen: 0.9
+    - _DrapeStrength: 0
+    - _DriftSpeed: 0.1
+    - _DustScale: 4.99
+    - _DustStrength: 0.945
+    - _GalacticBrightness: 0
+    - _GalacticNoiseScale: 13.4
+    - _GalacticNoiseStrength: 0.876
+    - _GalacticWidth: 0.047
+    - _GlobeBands: 17
+    - _GlobeCrown: 0
+    - _GlobeRing: 0
+    - _GlobeSize: 0.45
+    - _GlobeStone: 0
+    - _GlobeStrength: 0
+    - _GlobeWarm: 0.12
+    - _GrassBloom: 0
+    - _GrassCount: 46
+    - _GrassHeight: -0.5
+    - _GrassLean: 1.2
+    - _GrassRise: 1
+    - _GrassSeed: 1
+    - _GrassStrength: 0
+    - _HaloCount: 1
+    - _HaloSize: 0.4
+    - _HaloStrength: 0
+    - _HaloWidth: 0.004
+    - _NebulaScale: 2.5
+    - _NebulaStrength: 0
+    - _PageCount: 14
+    - _PageHeight: 0
+    - _PageKind: 0
+    - _PageSeed: 3
+    - _PageStrength: 0
+    - _PageTall: 1.6
+    - _PageWarm: 1
+    - _PaneBars: 2
+    - _PaneCloth: 0
+    - _PaneCount: 8
+    - _PaneHeight: -0.25
+    - _PanePaper: 1
+    - _PaneRise: 1
+    - _PaneRoof: 1
+    - _PaneShape: 0
+    - _PaneStrength: 0
+    - _PaneTall: 0.8
+    - _PaneTiers: 1
+    - _PaneWidth: 0.5
+    - _PipeBond: 0
+    - _PipeLong: 7
+    - _PipeRibs: 0
+    - _PipeRings: 2.5
+    - _PipeRough: 0.4
+    - _PipeSeams: 1
+    - _PipeStaves: 16
+    - _PipeStrength: 0
+    - _PipeTwist: 0
+    - _PipeWarm: 0
+    - _PipeWater: 1
+    - _RidgeHeight: -0.1
+    - _RidgeMirror: 0
+    - _RidgeRise: 0.12
+    - _RidgeScale: 3
+    - _RidgeStrength: 0
+    - _RockCount: 1
+    - _RockOpen: 0.6
+    - _RockSeed: 1
+    - _RockStrength: 0
+    - _SeaGlint: 0.6
+    - _SeaHeight: -0.1
+    - _SeaRise: 0
+    - _SeaScale: 3
+    - _SeaStrength: 0
+    - _ShaftFalloff: 2
+    - _ShaftScale: 6
+    - _ShaftStrength: 0
+    - _ShelfCount: 168
+    - _ShelfJars: 0
+    - _ShelfRise: 0.2
+    - _ShelfSeed: 1
+    - _ShelfStrength: 0
+    - _ShelfTop: 1.1
+    - _SisterCount: 5
+    - _SisterSeed: 0
+    - _SisterSize: 0.2
+    - _SisterStrength: 0
+    - _SisterVeins: 4.5
+    - _StandCount: 7
+    - _StandEven: 0
+    - _StandFar: 1
+    - _StandFull: 0.5
+    - _StandGlow: 1
+    - _StandGround: 1
+    - _StandHeight: -0.06
+    - _StandKind: 13
+    - _StandLamps: 0.7
+    - _StandSeed: 3
+    - _StandStrength: 1
+    - _StandTall: 0.62
+    - _StandWarm: 0.6
+    - _StarBaseProb: 0.06
+    - _StarBrightness: 1.1
+    - _StarConcentration: 2
+    - _StarDensity: 67.3
+    - _StarGalacticBoost: 0.089
+    - _TownCount: 26
+    - _TownHeight: -0.1
+    - _TownLit: 0.35
+    - _TownRise: 0.2
+    - _TownRoof: 1
+    - _TownSeed: 1
+    - _TownStrength: 0
+    - _TrunkCount: 12
+    - _TrunkSeed: 1
+    - _TrunkStrength: 0
+    - _TrunkWidth: 0.8
+    - _TwinkleSpeed: 1.06
+    - _WheelCount: 9
+    - _WheelFace: 0
+    - _WheelSeed: 1
+    - _WheelSize: 0.8
+    - _WheelStrength: 0
+    m_Colors:
+    - _AmbientColor: {r: 0.03, g: 0.025, b: 0.08, a: 1}
+    - _AndromedaDirection: {r: -0.5, g: 0.35, b: 0.8, a: 0}
+    - _AndromedaDiskColor: {r: 0.78616345, g: 0.62676924, b: 0.16563806, a: 1}
+    - _AndromedaNucleusColor: {r: 0.78616345, g: 0.4853058, b: 0.2892487, a: 1}
+    - _AtmosphereColor: {r: 0, g: 0.02679205, b: 1, a: 1}
+    - _CanvasDirection: {r: 0, g: 1, b: 0, a: 0}
+    - _CellOverlayColor: {r: 0, g: 0.050716996, b: 0.70440245, a: 1}
+    - _CloudDirection: {r: -0.6, g: 0.3, b: 0.7, a: 0}
+    - _CoreColor: {r: 0.9811321, g: 0.76181436, b: 0.39800632, a: 1}
+    - _CoreDirection: {r: 1, g: -0.1, b: 0.3, a: 0}
+    - _CoreHaloColor: {r: 0.754717, g: 0.53432167, b: 0.32514533, a: 1}
+    - _DeepColor: {r: 0.008, g: 0.005, b: 0.035, a: 1}
+    - _DrapeDirection: {r: -0.6, g: 0, b: 0.7, a: 0}
+    - _GalacticColor: {r: 0.3773585, g: 0.26409683, b: 0.11510615, a: 1}
+    - _GalacticEmission: {r: 0.4, g: 0.48, b: 0.72, a: 1}
+    - _GalacticNormal: {r: 0.1, g: 1, b: 0.15, a: 0}
+    - _GlobeDirection: {r: -0.6, g: 0.15, b: 0.7, a: 0}
+    - _GlobeLight: {r: 0.6, g: 0.4, b: -0.4, a: 0}
+    - _GlobePole: {r: 0.35, g: 0.9, b: 0.25, a: 0}
+    - _HaloDirection: {r: 0.4, g: 0.5, b: 0.75, a: 0}
+    - _NebulaColor1: {r: 0.023529422, g: 0.027056675, b: 0.5176471, a: 1}
+    - _NebulaColor2: {r: 0.04, g: 0.25, b: 0.55, a: 1}
+    - _NebulaColor3: {r: 0.2126609, g: 0.078431375, b: 0.5019608, a: 1}
+    - _PipeDirection: {r: -0.6, g: 0.1, b: 0.7, a: 0}
+    - _RockDirection: {r: -0.6, g: 0.35, b: 0.7, a: 0}
+    - _SeaDirection: {r: -0.6, g: 0, b: 0.7, a: 0}
+    - _ShaftDirection: {r: 0.2, g: 1, b: 0.1, a: 0}
+    - _SisterDirection: {r: 0.6, g: 0.3, b: 0.7, a: 0}
+    - _StandDirection: {r: -0.5, g: 0, b: 0.85, a: 0}
+    - _StarColorCool: {r: 1, g: 0.7014107, b: 0.5370987, a: 1}
+    - _StarColorHot: {r: 0.82665706, g: 0.88082502, b: 1, a: 1}
+    - _StarColorWarm: {r: 1, g: 0.8962439, b: 0.6651851, a: 1}
+    - _StarColorWhite: {r: 1, g: 0.9776916, b: 0.9452769, a: 1}
+    - _WheelDirection: {r: -0.6, g: 0.1, b: 0.7, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

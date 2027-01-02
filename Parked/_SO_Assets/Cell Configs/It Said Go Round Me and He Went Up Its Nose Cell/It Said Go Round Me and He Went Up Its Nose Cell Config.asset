@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Said Go Round Me and He Went Up Its Nose Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Said Go Round Me and He Went Up Its Nose
+  Description: He was going along on his horse in the night, and there had been a battle there, but it was a long time ago, and it was all bones and helmets with grass coming up through them. And in the middle there was a hill. And the moon came out. And the hill was breathing. And it had got a helmet on with feathers, and it had got eyes and they were shut. It was a head. It was only a head, there was not any more of it. So he tickled it up the nose with his spear. And it sneezed, and all the owls came out of its eyebrows, and his horse sat down. And it said, go away. And it blew, and he went backwards over two fields. And he was cross, and he came back and he hit it on the cheek with his glove, and it rolled over. And there was a sword under it. It had been lying on it the whole time. And it said, well, that is that, it was my brother who did this. He was very small and he had a very long beard. And I was the tall one. And he said, take it, it is for him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d9fad907af1e3ab435b4c0be85a5e106, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8a1eddc4dcb342742fce43358ba5bd3d, type: 3}
+  Sky: {fileID: 2100000, guid: 52ddbaf11cf381568ef25cc960d47cc9, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a664177369100e1ef53f6f347c39bc15, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b16e6fa082fd7bb04e51d848c67ba773, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 57486200
+    RestlessExitVolume: 57483000
+    FrenzyEnterVolume: 57532600
+    FrenzyExitVolume: 57523000

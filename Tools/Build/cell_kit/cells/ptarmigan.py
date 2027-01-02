@@ -17,7 +17,7 @@ SEED = 1326
 NAME = "It Is Half Way Through Getting Changed"
 DESCRIPTION = "In the summer it is the colour of a rock, and in the winter it is the colour of snow, and you can walk right past it either way. The difficult part is October. It takes about five weeks to change, a bit at a time, and it does it by how long the days are, because that has always worked. So it's exactly half white now, and the snow hasn't come. It is sitting very still. It has feathers on its feet, underneath as well, like slippers. It can't see what is wrong. It's doing everything right."
 SUBJECT = "A rock ptarmigan in October, half moulted from brown summer plumage to white winter plumage."
-PARTS = {"nucleus": "Bud", "membrane": "Roots", "cytoplasm": ("Snowflake", "even"), "sky": "Frost"}
+PARTS = {"nucleus": "Snowglobe", "membrane": "Fourseasons", "cytoplasm": ("Advent", "even"), "sky": "Didntfeelathing"}
 ORIGIN = {
     "maker": "living ptarmigans on a hill where it snows",
     "today": "a creature whose coat goes by the calendar",

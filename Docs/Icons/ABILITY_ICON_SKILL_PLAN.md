@@ -232,7 +232,9 @@ is unbound - the rockets are the meter. The Sparrow is done. **The Grizzly
 (2026-10-27)**: its four placeholders (Smash, Zap, Cannon, Boost) replaced by four kit icons drawn from its new model (`specs/grizzly.py`,
 `Docs/Icons/sheets/grizzly.png`): Dig In (the real hull side-on in its `dig` take, the anchor sunk into a ground plate),
 Weapon Systems (a three-chamber drum), Charged Cannon (a shell leaving its blast), Rush (the hull leaning into two
-exhaust bars). Single white sprites: `GrizzlyHUDView` is in flight on `grizzly-v3` (jtgjones), so tinted parts wait. Next: the
+exhaust bars). Single white sprites: `GrizzlyHUDView` is in flight on `grizzly-v3` (jtgjones), so tinted parts wait.
+**The Grizzly's Space 5 card (2026-12-31, Yash)**: Safe Detonation's shield became Wide Pop (a far blast, two fronts,
+the hull beyond them) when the upgrade itself changed; one candidate shipped, no owner review yet. Next: the
 eleven placeholders. **The Rhino's Charge card** (2026-10-28, three option rounds, Garrett picked F): the KATANA that
 follows the real sword (`specs/rhino.py`, `Docs/Icons/sheets/rhino_energize.png`). Round 1 (a lozenge in the domain
 colour) and round 2 (a straight sword) drew "make it look more sword like and not team colored. when lit make it the
@@ -418,6 +420,25 @@ of the orbit, its kick and wake; Armoured Wake rims the wake), Catch Orbit (attr
 the orbit; Accretion pulls a rival prism in), Timed Slingshot (the orbit, the 90-degree window lit while in it, the
 Stoat off the tangent; Foresight's dashed rival path). Omni: Fulmen, a zigzag bolt from an omni crystal. The Time
 card's window colour is the domain, not the lime. Sheets: `Docs/Icons/sheets/stoat_{ripple,launch,orbit,sling,omni}.png`.
+
+**The Stoat's Charge card (2026-12-27, Yash: "fix the Charge card icon"):** the card still drew the ripple, retired on
+2026-12-10 when Charge became the Neck Bite. It now draws the bite: the Stoat (domain, side-on) lunging left to right
+onto the neck of its prey (danger) inside the lock ring (white, four arcs, bright while a prey is locked); Big Game
+(Charge 5) puts a school in the ring. Parts only: the files, guids, prefab and `StoatHUDView` fields keep the ripple's
+names. Sheet: `Docs/Icons/sheets/stoat_bite.png`. Picked by the session, not reviewed by a person and not seen on the
+HUD.
+
+**The Stoat's Mass, Space and Time cards and its omni picture (2026-12-28, Yash: "Redraw them"):** they still drew the
+orbit-only kit (Heavy Launch, the hole pair and its orbit, the 90-degree window, Fulmen). Now: **Heavy Hole** (rival
+prisms spiralling into the black hole, and the stone of your domain it leaves; Neutron Star shells the stone),
+**Catch Orbit** (the reticle until a hole is placed, then the hole swinging the Stoat round its half circle; Accretion: a
+rival prism at the hole, half the rival's, half yours), **Timed Slingshot** (the Stoat thrown off its hole, one bar
+while the throw is fresh; on the swing it rides a short arc; Chain links a second ring) and **Lookout** (the omni
+crystal and a ring on a prey, a new sprite `Core/Stoat_Lookout.png`; `Stoat_Fulmen.png` stays because the Meerkat's
+omni card binds it). The part files and view fields keep their old names; `StoatHUDView.RefreshParts` paints them by
+the new rules (a C# change), and `StoatHUDVariant.prefab` points its omni card at the new sprite. Sheets:
+`Docs/Icons/sheets/stoat_{bite,hole,orbit,sling,omni}.png`. Picked by the session, not reviewed by a person and not
+seen on the HUD.
 
 **The Shrike (2026-11-07, the roster pass; picks made by the session on Garrett's go-ahead to choose):** the four
 glyphs drew a generic chevron; every card now draws the real hull from above (`Shrike.fbx`) in parts

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Could Not See a Thing and He Always Knew Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Could Not See a Thing and He Always Knew
+  Description: He was only little, and his mum had given him to a blind man, to show him where the kerbs were. And the blind man had a bag, and it had got a padlock on it, and he counted everything. And he had a jug of wine, and he never let go of the handle. So the boy got a straw, and it was a long one, and he drank it from over there. And then the blind man put his hand over the top. So the boy made a little hole in the bottom, and he put some wax in it. And when they were by the fire he said that he was cold, and he got in between his knees. And the wax went soft. And it came out, just a thin little bit, and it went right in his mouth. And the blind man said, where does it go. And he felt all round it. And he found the hole. And he did not say anything about it. And the next night the boy got in there again, and he had got his eyes shut, and he was looking up. And the blind man lifted the jug up in both hands. And he let go of it. And he washed his face for him after that, with the wine. And he said, what do you think of that, it made you poorly and now it is making you better.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 42bbd212958efb65347413dc921aa089, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9eacfe1dab7c3eb87a4ea16a976a907c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 386f0b31224988a25262d670cb478091, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9615d59359b0ad8ac023ab633a29b5ad, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d57d83a550321ddb685a7d8ef11c7859, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 51007200
+    RestlessExitVolume: 51004000
+    FrenzyEnterVolume: 51053600
+    FrenzyExitVolume: 51044000

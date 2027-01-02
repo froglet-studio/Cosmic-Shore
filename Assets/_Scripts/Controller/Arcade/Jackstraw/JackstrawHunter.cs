@@ -35,6 +35,10 @@ namespace CosmicShore.Gameplay
     /// so on each silence it rolls the rung's chance to break off to the nearest live crystal in a clearing.</item>
     /// </list>
     ///
+    /// <para><b>Bullrush also sets the throttle</b> (<see cref="JackstrawSettingsSO.aiGovernsThrottle"/>, off for the
+    /// Thresher and the Swordfish): the Rhino's speed is a set-and-hold throttle, and a hunter flat out at 1400 u/s never
+    /// meets a rival in a 680 u heap (BULLRUSH.md, "Why the AI stops goring").</para>
+    ///
     /// <para><b>Difficulty is the seat's AI level, never the intensity</b> (<c>AIDifficulty.cs</c>).</para>
     /// </summary>
     public sealed class JackstrawHunter
@@ -114,7 +118,12 @@ namespace CosmicShore.Gameplay
         public void Disarm()
         {
             for (int i = 0; i < _hunters.Count; i++)
+            {
                 if (_hunters[i].Autopilot) _hunters[i].Autopilot.ClearExternalTargetProvider();
+                // Hand the throttle back too: unset, the hull flies as it does with no hunter.
+                if (_settings != null && _settings.aiGovernsThrottle && _hunters[i].Status?.InputStatus is { } input)
+                    input.Throttle = RhinoThrottleMath.AIThrottleUnset;
+            }
             _hunters.Clear();
         }
 
@@ -127,6 +136,9 @@ namespace CosmicShore.Gameplay
                 var h = _hunters[i];
                 var self = h.Player?.Vessel?.Transform;
                 if (!self || !h.Autopilot || !h.Autopilot.AutoPilotEnabled) continue;
+
+                // From the plan as it stood a frame ago: every branch below ends the hunter's tick with a new one.
+                if (_settings.aiGovernsThrottle) GovernThrottle(h, self);
 
                 bool silenced = VesselSilence.IsSilenced(h.Status);
                 if (silenced && !h.WasSilenced)
@@ -165,6 +177,19 @@ namespace CosmicShore.Gameplay
                 }
                 h.Steer = RunPoint(h, self);
             }
+        }
+
+        /// <summary>Bullrush (<see cref="JackstrawSettingsSO.aiGovernsThrottle"/>): the throttle a pilot would set, on
+        /// the channel a pilot's throttle is published on. Slow to turn, run out, refuel or wait; open on a charge once the
+        /// nose is on the run point, so the hunter arrives faster than a prey that is turning.</summary>
+        void GovernThrottle(Hunter h, Transform self)
+        {
+            var input = h.Status?.InputStatus;
+            if (input == null) return;
+            bool charging = !h.RunningOut && !h.Refuelling && h.Rival?.Vessel?.Transform;
+            Vector3 to = h.Steer - self.position;
+            float off = to.sqrMagnitude > 1e-4f ? Vector3.Angle(self.forward, to) : 180f;
+            input.Throttle = RhinoThrottleMath.AISet(_settings.ThrottleFor(charging, off));
         }
 
         void Retarget(Hunter h, Transform self, float now)

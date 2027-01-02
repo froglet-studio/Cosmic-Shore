@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Are Three Places Laid Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Are Three Places Laid
+  Description: The core is under the cover. It is one of those big silver ones, with a knob on. There is water all the way here. It takes four hours. Nobody has ever been to the end of it, it is on the map with a question mark. And there are two of them, Kath and Dennis, and they had a mile of string, and they came round the last bend, and there was a light. And they came up, and it was air. They took their masks off. It was quite warm. And there is a table, and it has got a cloth on it, with a crease down the middle, and there are three chairs. There are three of everything. There is bread. It is steaming, whatever is under there, you can see it coming out round the edge. Dennis said, who else did you tell. Kath had not told anybody. She had not told her mother. And they stood there, dripping, and they did not like to sit down. And then it all went a bit choppy by the steps, and somebody came up with a tray, and said, oh good, you found it, do mind the wet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: 195b42d1112ecd37cf22d56a221f0299, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c98d0b9aa903f076d0fd72a96eafd46e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: eebf98a6bd90ea3bdf2525119f28df40, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 18700
+    FrenzyExit: 18100
+    RestlessEnterVolume: 119667200
+    RestlessExitVolume: 119664000
+    FrenzyEnterVolume: 119726600
+    FrenzyExitVolume: 119717000

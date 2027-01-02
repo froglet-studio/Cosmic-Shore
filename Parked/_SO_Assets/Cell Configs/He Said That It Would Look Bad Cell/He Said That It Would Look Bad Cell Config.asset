@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said That It Would Look Bad Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said That It Would Look Bad
+  Description: They were going home over the mountains, and the king was at the front, and he had put his best man at the back. And there was a narrow bit. And his friend went up a hill to look, and he came down and he said, there are a hundred thousand of them and they are all shiny. And there were twenty thousand of us. And he said, you have got that horn. If you blow it then the king will hear and he will come back. And he said, what would people say. And his friend said, blow it. And he said no. And his friend said, you are being stupid, there is brave and there is stupid. And he said no. And so they had a fight, and it went on all day. And then there were sixty. And he said, I think I will blow it now. And his friend said, now it would look bad. And there was a priest and he said, stop arguing. So he blew it. And he blew it that hard that something went in his head. And thirty miles off the king put his cup down, and he said, that is his horn. And somebody said, no it is not, he is only after a rabbit. And he blew it again. And they came, they came as fast as they could, and they blew all of theirs so that he would know. And he heard them. He was sat under a tree, and there was nobody else to tell. And he had put the horn down next to him, and it had got a crack in it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1baec7624dcfd53e785d6f62f8117f30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b178ae3d250967cb65a63dcd0f4901c6, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e031ba841825c7e06aeefed37978b48c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 47a1aedc0d71334ecedff2888cf75513, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 56840200
+    RestlessExitVolume: 56837000
+    FrenzyEnterVolume: 56887600
+    FrenzyExitVolume: 56878000

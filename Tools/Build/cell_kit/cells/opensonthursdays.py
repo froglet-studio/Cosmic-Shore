@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -271,6 +272,7 @@ def build(w):
     crossing(w)
     sea(w)
     core(w)
+    air.fill(w, "boat", "road", (W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]), SHOTS, SEED, second="car")
     land.first(w, "people", "ship", "sail", "donkey", "load", "rail", "plank", "boat", "sea", "core")
     room.open_starts(w)
 
@@ -303,7 +305,7 @@ SHOTS = {
     "through": look(W.unit(road(0, GATE) - Y * 0.75) * 600, road(0, GATE) * 580, 98, road(0, GATE)),
     "cross": look(road(1, 0.45) * 760, road(1, 0.0) * 510, 104, road(1, 0.2)),
 }
-PARTS = {"nucleus": "Flotilla", "membrane": "Netting", "cytoplasm": ("Puddle", "layers"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Flotilla", "membrane": "Greatwave", "cytoplasm": ("Puddle", "layers"), "sky": "Leaningonit"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

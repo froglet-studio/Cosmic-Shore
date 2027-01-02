@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has to Be Lit by Twenty to Six Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has to Be Lit by Twenty to Six
+  Description: It goes out every night, or near enough, and somebody has to get it going again. There are iron doors all the way round it, and trucks of coal on a little railway, and sixty people with shovels and red faces and no eyebrows. It is only orange on this side so far. A man with a long pole is raking out yesterday's ash, and that is where the stars come from. Fly round along the railway and look in at the doors, but not for long.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6631aee3afa0efd792d4f49912b7da5e, type: 3}
+  Sky: {fileID: 2100000, guid: 92be167d921e651d49801c47576785f7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0aa5b2dda3c540f2015cd67bccb74f2d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a2ec5b9280440678c2361ea51c1d1b82, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11800
+    RestlessExit: 11600
+    FrenzyEnter: 21300
+    FrenzyExit: 20700
+    RestlessEnterVolume: 71033200
+    RestlessExitVolume: 71030000
+    FrenzyEnterVolume: 71079600
+    FrenzyExitVolume: 71070000

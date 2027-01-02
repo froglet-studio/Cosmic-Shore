@@ -208,6 +208,29 @@ namespace CosmicShore.Gameplay
             }
         }
 
+        /// <summary>Every how-many kegs one holds a crystal, as shipped (<c>kegCrystalEvery</c> on the controller): every
+        /// second keg, four of a lap's eight. A crystal fills a Grizzly's whole Energy tank, four Rushes, so one in every
+        /// keg would make Rush free; every second keg is the nearest whole step to the design lab's "one Rush a keg".</summary>
+        public const int CrystalEvery = 2;
+
+        /// <summary>How near (u) a Grizzly's skimmer brings a crystal in: Grizzly.prefab's DummySkimmer, a 0.5 sphere at
+        /// scale 60. Read from the prefab for the tests' margin; the vessel's own number, never set from here.</summary>
+        public const float CrystalReach = 30f;
+
+        /// <summary>The KEG CRYSTALS (2026-12-31): where the cell's crystals sit, the heart of every
+        /// <paramref name="every"/>-th keg of the lap, counted so that keg <c>every - 1</c> is the first (Thresher
+        /// Time's nests count the same way). The heart is the middle core cube. <b>The keg does not lock it:</b> a hull
+        /// takes a crystal its skimmer reaches (a Grizzly's is 30 u, <see cref="CrystalReach"/>), so the pilot who
+        /// comes to the keg to plant a bomb in it or to ram it takes the crystal there, opened or not. What keeps it a
+        /// reward for the keg line is where the keg stands, off the racing line (GrizzlyTimeKegsTests). Zero or less:
+        /// no keg holds one, and the cell keeps its own.</summary>
+        public static void CrystalKegs(IReadOnlyList<Keg> kegs, int every, List<Vector3> into)
+        {
+            into.Clear();
+            if (kegs == null || every <= 0) return;
+            for (int k = every - 1; k < kegs.Count; k += every) into.Add(kegs[k].Centre);
+        }
+
         /// <summary>The direction across the exit lane, in the plane of the keg's exit and the corner's inside.</summary>
         public static Vector3 Lateral(in Keg keg)
         {

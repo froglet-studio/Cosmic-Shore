@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Went on the Bus and He Got Them All Out of the Pub Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Went on the Bus and He Got Them All Out of the Pub
+  Description: It is a bus and there is a very big dog on it. And he was a sailor, he was on a Norwegian ship, and there was a war on. And he had a tin hat, and he stood on the front by the gun. And he knew what time they had to be back. And so he went to the bus stop, by himself, and he got on, and he went upstairs, and he had got a bus pass on his collar. And he got off at the pub. And he went in, and he found them all, and he made them come home. And if they were having a fight he stood up, and he put his paws on their shoulders, and he was bigger than they were. And he pulled one out of the sea. And when he died there were eight hundred children, they shut the schools. And there is a statue in Montrose, and he is looking at Norway.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c4d55b8d15dccb6d9040bbe9c75a58f1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cc5225ed090faa560795d69773fb5712, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3b1673ba1d3617280dd11cb51888a490, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 34277200
+    RestlessExitVolume: 34274000
+    FrenzyEnterVolume: 34323600
+    FrenzyExitVolume: 34314000

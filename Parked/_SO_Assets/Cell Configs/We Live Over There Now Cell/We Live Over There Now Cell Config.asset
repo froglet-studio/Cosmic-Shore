@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: We Live Over There Now Cell Config
+  m_EditorClassIdentifier:
+  CellName: We Live Over There Now
+  Description: Round felt houses on a great plain, being taken down and moved to where the grass is. The walls are wooden lattice that folds up like a gate, the roof is a wheel with poles stuck in it, and it takes an hour. One is up with smoke coming out, one is only its bones, and one is on a camel, going away with the door on top.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: abf437049bf75bfc5e8998b3886b98ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b92cbd7741e2bcbb7af9bfe5353b43c8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3a210ca29e4ae754e5024f75464dfd8b, type: 3}
+  Sky: {fileID: 2100000, guid: 4b6aa61999442f0af12d23f6bb1cc700, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 11049f354d89bcefbf6bcc3d4fd39380, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f4108cd5adaf9f7105da21b45e105d0d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 19300
+    FrenzyExit: 18700
+    RestlessEnterVolume: 53185200
+    RestlessExitVolume: 53182000
+    FrenzyEnterVolume: 53232600
+    FrenzyExitVolume: 53223000

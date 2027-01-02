@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Swallows the Soprano in Act Two Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Swallows the Soprano in Act Two
+  Description: It is on the lake, and seven thousand people are sitting on the shore with blankets. The scenery is a head. It is as high as a block of flats and its eyes open. When he is cross it goes under the water up to the nose. The hands come up out of the lake, and one of them is holding a balloon. The chorus have to come on by boat, and they have all got wetsuits on under their frocks. The orchestra is indoors, in the dry. Fly in over the front rows, round his ears, and mind his teeth.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 86c24c2cc3b835220e16c25802b687a7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26b758daf9fdeb37a08af735f9dc91af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 713b75620abd60f8041dbf1b39b2a270, type: 3}
+  Sky: {fileID: 2100000, guid: 492d47a36874dd05d7eb5fe9e9f172e2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d54d21e5d2d6311dc875dc1ffbbea5cc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 637da6e2d030c026e7a7b660e261a687, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 19700
+    FrenzyExit: 19100
+    RestlessEnterVolume: 73645200
+    RestlessExitVolume: 73642000
+    FrenzyEnterVolume: 73692600
+    FrenzyExitVolume: 73683000

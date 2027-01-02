@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Put the Bread In and It Has Been a Very Long Time Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Put the Bread In and It Has Been a Very Long Time
+  Description: There was a baker, and he had a shop on the corner. And he had got a stamp, and it had his name on it, so that nobody could say it was theirs. And he made round ones, and he cut the top in eight, like a cake, and he tied some string round, so that you could carry it home on your finger. And there was a donkey, and it went round and round and turned the mill, and it had a cloth on its eyes so that it would not get giddy. And it was a nice morning. And he put eighty one of them in the oven, and he shut the iron door. And there was a bang. And everybody came out in the road and looked up. And there was a big tree, up over the hill, and it was made of smoke, and it was getting taller. And little stones came down, and they were quite light, and people put pillows on their heads and tied them on. And he looked at the oven. And he looked at the hill. And he went. And it was dark. And then it was one thousand seven hundred and eighty three years. And some men were digging, and they had got little brushes, and they found an iron door. And one of them opened it. And they were all there. And they had gone black, but they were all right, you could see where the string was. And one of them picked one up. And it had got the name on. And he looked round, and it was only for a second, in case there was somebody to pay.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c79fc0b328a4f9f3b93f2b6a2f980612, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0c2b79b7d789d929a2b80031a9b2d89e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5556f3a2a26a71aa77fe27f6f2da5c49, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 18952200
+    RestlessExitVolume: 18949000
+    FrenzyEnterVolume: 18999600
+    FrenzyExitVolume: 18990000

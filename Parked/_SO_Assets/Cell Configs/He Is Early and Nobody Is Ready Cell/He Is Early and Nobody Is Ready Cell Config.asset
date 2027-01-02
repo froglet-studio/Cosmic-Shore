@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Early and Nobody Is Ready Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Early and Nobody Is Ready
+  Description: The core is him. He comes at half past seven for a shave, and this is the back of the mirror. There is a man in here who does him. He has done him for forty years. He does the chin, and he does the yawn, and he does it all the other way round, and he has never been thanked, because nobody has ever noticed. This morning he had just sat down. He has got a cup of tea in the wrong hand. The dog in here does the dog. He gets barked at, and he has to bark back at exactly the same time, and he does not mean any of it. They get the evenings off. And if you come down for a glass of water when it is quite dark, and you go by without looking, there is only a chair there, and somebody's slippers.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d380962abed5baf262560dc08f0686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 7b0c044b78a3e79c68b11b9e7ae4fbf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3134ec7836089d420769bc8f3452a936, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2093f8924260434a31a54485d4646c8c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 24900
+    FrenzyExit: 24300
+    RestlessEnterVolume: 55255200
+    RestlessExitVolume: 55252000
+    FrenzyEnterVolume: 55309600
+    FrenzyExitVolume: 55300000

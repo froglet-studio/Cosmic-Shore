@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Taken Off Fifteen Million Years Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Taken Off Fifteen Million Years
+  Description: The core is Derek. He is an ammonite. He is a hundred and ninety million, and he has put a hundred and seventy five. They all do that. Miss Pocock has the cards up on the walls, and she started it when the quarry shut. You would not believe how shy they are. They have been lying next to the same person since there were dinosaurs, and nobody has ever introduced them, and they have not liked to say anything. So there is a form. It says, what do you like, and he has put, the sea. They have all put the sea. It says, what do you not like, and he has put, mud, and then he has gone on about the mud for two pages. And she has found him somebody. She is a trilobite. She is a good deal older than him, and she has put that she does not mind if he does not. He asked what she looked like. And Miss Pocock said, well, you know a woodlouse, and he said, oh. But he has come. He has had himself polished. They have been sitting there for ten minutes, with the candle, and neither of them can think of a single thing. And Miss Pocock has gone and stood behind the filing. And then he says, do you remember when it was warm. And she puts down her menu, and she says, oh, I do. That was at half past seven. They have been asked twice now if they would like the lights on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6d13b6d4b211be749de1ad75a66c334f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3118f8282d8ccaea87a3c648bec92b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2d5a34bdb23894b8b73268daf4f11ad3, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a91d3d00cf82d9d617c0bbcabc5c22bb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f81dc1fae52eca86b858784ab5292f92, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13100
+    RestlessExit: 12900
+    FrenzyEnter: 24400
+    FrenzyExit: 23800
+    RestlessEnterVolume: 196839200
+    RestlessExitVolume: 196836000
+    FrenzyEnterVolume: 196902600
+    FrenzyExitVolume: 196893000

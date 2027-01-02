@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was a Gate, As It Happens Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was a Gate, As It Happens
+  Description: There's a fence round the lucerne that's eight feet high. They'd put it up specially. They'd asked in the shop what would keep a kudu out, and the man had looked at them for a while, and sold them that one. And it comes down in the evening and it stands at the bottom of it, and looks up. It doesn't take a run. It isn't going to make a thing of it. It weighs as much as three people and a piano stool, and it folds its front legs up under its chin, and it lays its horns down along its back so they won't catch, and it's on the other side, eating. It's got white stripes, as if somebody'd let the paint run. And they've come out with a torch, and they've counted, and there's nine. There were only eight on the outside.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f1f259c4a77610bb9da6a275cd0851a6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2dec1a6ec3a595398e1c465643df781b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: af8b35ff196914fd61c01bdfe2de82e1, type: 3}
+  Sky: {fileID: 2100000, guid: 0539080443c023f309d3cd241eec0fd2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 729a53f9e2a71c623b7cdb1c05437d6a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5c2ac6920756f4380b3e55210209fc18, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 21679200
+    RestlessExitVolume: 21676000
+    FrenzyEnterVolume: 21729600
+    FrenzyExitVolume: 21720000

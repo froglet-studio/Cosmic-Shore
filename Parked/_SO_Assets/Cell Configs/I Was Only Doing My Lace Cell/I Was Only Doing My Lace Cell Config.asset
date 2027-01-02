@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Was Only Doing My Lace Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Was Only Doing My Lace
+  Description: You have to put your head in. That is what everybody tells you. You put your head in and you hold on to your knees and somebody shouts. And the light had not heard any of that, it was not playing. It had stopped by the side of the path. It was just doing its lace. And there was a sort of a thudding. And it got louder, and somebody went wheeee. And here he is. He has not done this since he was a sapling. He weighs eleven tons. He has gone very high, everybody says so, he has left a boot behind. He has not thought about the other side, and there is a pond. Fly in under his arms, over the light and between his hands, up past his chin, he would wave but look, and out over his back through all the leaves that have not caught up, and down and along with the little ones, up, and over, and up, and over. Do not stop to do anything.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f6d380cbfd92ccab0ee90ab03598bdde, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d06588ef25566d88c61b013748ccffd6, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 94599a8b666c6fe03d9c74be4d83dc12, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2f486e58352e18ad87fcb4c2d59f3b72, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f4a637981bfe22cbcbab64af2d8017bd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 17942200
+    RestlessExitVolume: 17939000
+    FrenzyEnterVolume: 17989600
+    FrenzyExitVolume: 17980000

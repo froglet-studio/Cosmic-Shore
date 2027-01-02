@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Is a Very Good Listener, He Says Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Is a Very Good Listener, He Says
+  Description: The core is his heart, and he has got five of them, and it is in all of them. Colin has met somebody. It was in the spring. He was coming round a bend, and there she was, in the dark, and he said, oh, I beg your pardon. And she did not say a word. She had a lovely shape. And he has gone back every night. He tells her about his day. He has told her that he does not care for clay. She never interrupts, and she never laughs at him, and when he moves up a bit then she moves up a bit as well. He thinks that it is very like a sign. So he has got a ring. It took him from March until August, it goes right round the middle. And he went down on what he thinks is his knee, and he said it. And she did not say yes, and she did not say no. He waited all night. And he put out his nose, ever so gently, to see if she was crying. And he felt it. He felt it at both ends. He sat there for a good while. He is eleven yards long, you do not always know. And then there was a sort of a cough, and it came through the wall. And somebody said, I thought that it was a lovely thing to say. She said that she had only been going to ask him to keep it down, in March, and then she had wanted to know what happened.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 25d05e5f108e788aaaecf43e04ec43d2, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9808289b51cede9739b735e20659027a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 45df1ab1cb174a0b9cb9da84932870bd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 15400
+    RestlessExit: 15200
+    FrenzyEnter: 27100
+    FrenzyExit: 26500
+    RestlessEnterVolume: 139891200
+    RestlessExitVolume: 139888000
+    FrenzyEnterVolume: 139944600
+    FrenzyExitVolume: 139935000

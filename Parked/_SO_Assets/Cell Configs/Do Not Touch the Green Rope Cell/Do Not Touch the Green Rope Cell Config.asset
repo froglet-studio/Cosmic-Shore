@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Touch the Green Rope Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Touch the Green Rope
+  Description: There are ninety one ropes up here, and Mr Bolt knows every one of them. The core is the moon. It is made of floor boards, and it has been painted on the front, and it is for the third act. There are four sorts of cloud. There is a sea that goes round when you turn a handle. There is a wood, and there is the inside of a palace, and they all hang here in rows and wait to be wanted. The rope with the white tag is for the snow. The one next to it is for the thunder. The green one does not go to anything that is on the plan. It was here when the theatre was built. It goes up into the roof, and it is a little bit warm, and now and then it is pulled from the other end. A long way down there are two very small people in a circle of light, and one of them has just said, but how will I know that it is you? Mr Bolt is eating a pear. He has seen the green rope move.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 80801857493933d0ed9a122efbd17eb1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e55551f3c5d72db47fedb9aacf38259b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e5cbe66a895b30285da19e0e43aa1dc6, type: 3}
+  Sky: {fileID: 2100000, guid: bc715962fd4fff56eade53ead082d617, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ce68c7a1faf03c3847e4c8f4a6014cca, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a03919bcbd2d46051e89053d8153ecd1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 22300
+    FrenzyExit: 21700
+    RestlessEnterVolume: 48065200
+    RestlessExitVolume: 48062000
+    FrenzyEnterVolume: 48118600
+    FrenzyExitVolume: 48109000

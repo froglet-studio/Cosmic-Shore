@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Took a Thermometer With Him and It Was Their Holiday Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Took a Thermometer With Him and It Was Their Holiday
+  Description: It is a waterfall and there is a man in it, he is getting wet. And he had just got married, and they had gone to the mountains, and there was a very big waterfall. And he had thought that if the water fell a long way and stopped then it would have to get warm. And he had a thermometer, it was as long as he was. And his friend was going for a walk, and he met him on the road, and he had the thermometer in his hand, and she was in the cart coming up behind. And he said that they should come and measure it. And they could not, it was all spray, it just blew away. And he had a brewery at home. And he did it with a paddle in a bucket instead and some weights going down, and it did get warm, a tiny bit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 345e3b8ee3fb3f101d621060c19f2edd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ce0238c5c912278b2a5003dfcc12c29e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8ff950a25d50e5dc3c24384936bc6481, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 38505200
+    RestlessExitVolume: 38502000
+    FrenzyEnterVolume: 38552600
+    FrenzyExitVolume: 38543000

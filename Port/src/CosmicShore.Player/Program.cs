@@ -143,6 +143,8 @@ namespace CosmicShore.Player
                         break;
                     }
                     case "--view-model" when i + 1 < args.Length: ModelViewer.Path = args[++i]; break;
+                    case "--export-hulls" when i + 1 < args.Length: HullExport.Dir = System.IO.Path.GetFullPath(args[++i]); break;
+                    case "--hulls" when i + 1 < args.Length: HullExport.Only = args[++i]; break;
                     case "--film-camera" when i + 1 < args.Length:
                         if (!FilmCamera.Set(args[++i])) Console.WriteLine($"[player] --film-camera expects follow, side, orbit, wide, front, rise, arena or game, with optional :key=value,..., got '{args[i]}'");
                         break;
@@ -254,6 +256,12 @@ namespace CosmicShore.Player
                     // Training is headless: a window would only cap the tick rate at vsync.
                     int result = RunHeadless(scene, frames < 0 ? int.MaxValue : frames, quiet, width, height, script, reportRender, dumps, train);
                     return train.Recycle ? TrainingWorkers.RecycleExitCode : result;
+                }
+                if (HullExport.Dir != null)
+                {
+                    using var content = new PlayerBoot { NoScene = true, Headless = true };
+                    content.Start(null);
+                    return HullExport.Run();
                 }
                 var control = ControlServer.StartIfRequested(controlPort, script);
                 if (headless)

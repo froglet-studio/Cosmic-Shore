@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Been to Work With One Side Done Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Been to Work With One Side Done
+  Description: Looking straight down on a cat asleep in the bathroom sink, right round the core, and it's the plughole. It's got a bed. It was forty pounds. It's got its name on it. But it's got in there, and it fits. It fits exactly, that's what's annoying, it's like it came with it. And he's come in to have a shave. And he's done one side, before it got in. He only went to answer the phone. And he's looked at it, and it's looked at him, with the one eye. And he's thought about the taps. He's had his hand on the cold one. And it's just put its foot out, very slowly, and put it on his hand.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ac02dd275b1259a9ad37fddc9d6d79a9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e238115de393543f394bf57670682de4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 5a5d2f10a29ac90c19409f52147bb2fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 595197f955d33a19d75142b05e803643, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 64ba0ed02690bb94c31a7c08cf74d1fd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 19700
+    FrenzyExit: 19100
+    RestlessEnterVolume: 28691200
+    RestlessExitVolume: 28688000
+    FrenzyEnterVolume: 28739600
+    FrenzyExitVolume: 28730000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Used to Give Him Piggybacks Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Used to Give Him Piggybacks
+  Description: There was a man digging a hole and he was singing. And he kept throwing things out of it, and they were heads. They were only the bone bits. And the prince was going past and he picked one up. And he said, whose is this one. And the man said, oh, that one was the king's jester, he once poured a whole bottle of wine on my head. And the prince knew him. He used to ride on his back, when he was little, a thousand times. And he looked at him and he said, where are your jokes now. And he sort of wanted him to do one. And it still had teeth, so it was smiling. And before that there was a ghost on the top of the castle, and it was his dad, and he walked up and down when it was twelve o'clock, and he had got his armour on. And he only wanted somebody to do something about it. And the prince thought about it for the whole of the rest of it. It is four hours. And I was allowed to stay up. And everybody ends up lying down, and then they get up and they bow.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: dfebb76e595543f95c47d5dee022024f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: ecbc37def528ff5cfa1135133eab301c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bd52aebb167660889384ec4629813e84, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 517c6bda5cdef37020aa4829d793c244, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 66560200
+    RestlessExitVolume: 66557000
+    FrenzyEnterVolume: 66607600
+    FrenzyExitVolume: 66598000

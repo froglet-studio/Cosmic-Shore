@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Seven of Them Like the Blue Cell Config
+  m_EditorClassIdentifier:
+  CellName: Seven of Them Like the Blue
+  Description: The core is the blue one. It is a very good hat. Seven of them like it. Celestine is a hydra, and it is her sister's wedding, it is tomorrow, and she has got nine heads and she thought that they would all go in the same. It would look more like a set. She has been in here since the shop opened. The one on the end likes a feather. The one next to that says that a feather makes her look like their mother. Two of them have not been speaking since Easter, and they will not have what the other one is having. And Miss Orpheline has had a hundred and forty hats down, and put a hundred and forty hats back, and she has said to every one of them that it takes years off her. She has said it nine times, to the same lady. She is very good. She has got as far as seven. And the eighth one will do as she is told. It is only the one in the middle now. She has not said a word all day. They have all been talking over the top of her, and they do, they have done it since they were small. And Miss Orpheline has bent down, and she said, and what about you, madam. And it went ever so quiet. And she said that she would sooner have a scarf.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d78b68567262c4a611ad650dffd74770, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 1ac03e7f0a1b4d1939ecde1292af612a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5c45f5daf7ea00010de864374a400f3d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 51c8dcf2abbd22828b4ee62349f17825, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 23800
+    FrenzyExit: 23200
+    RestlessEnterVolume: 198991200
+    RestlessExitVolume: 198988000
+    FrenzyEnterVolume: 199054600
+    FrenzyExitVolume: 199045000

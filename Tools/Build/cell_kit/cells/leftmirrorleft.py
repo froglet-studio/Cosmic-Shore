@@ -136,7 +136,7 @@ SHOTS = {
     "through the door": eye([-700, 260, -860], [330, -30, -280], 104),
     "stripes": eye([420, 420, -40], [1060, 0, 60], 110),
 }
-PARTS = {"nucleus": "Kusudama", "membrane": "Zellige", "cytoplasm": ("Filament", "streams"), "sky": "Frost"}
+PARTS = {"nucleus": "Television", "membrane": "Paperdolls", "cytoplasm": ("Filament", "streams"), "sky": "Shehasbeenreadysincesix"}
 FLORA = [
     {"species": "Hibiscus", "element": "Space", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Mistletoe", "element": "Time", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

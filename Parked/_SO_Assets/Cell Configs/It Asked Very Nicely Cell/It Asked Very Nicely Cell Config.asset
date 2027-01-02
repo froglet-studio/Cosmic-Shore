@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Asked Very Nicely Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Asked Very Nicely
+  Description: It hasn't rained since the winter. The creek's a row of stones. There's a tap on a post by the water tank, and it drips, and one evening there's somebody at it, all the way round the tank, twice, with its mouth held up. It's nine feet long. It isn't doing anything. It's having a drop, and then it's waiting for the next one, with its eyes open because it hasn't got any other way of having them. So what do you do. You've come out to fill the kettle. She went round the back of the tank with a rake and turned it on a bit from there, with the end of the rake. And it had a good long drink, you could see it going down, all the way down, it took ages to get there. Then it undid itself. It comes on Thursdays.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 43f820414e88dfb07016dfc59bb6d92b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d5e808f08b24cd31c213a74ed6e585f9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1d7db463603da29e4b44e140de23698e, type: 3}
+  Sky: {fileID: 2100000, guid: a072df74c26bd560596a0f72edbc9f9d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cc27630ceba24aba03dbaddcbcc7db5a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3d3cf6c334996a260620a4f2e3b2d39d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13200
+    RestlessExit: 13000
+    FrenzyEnter: 24500
+    FrenzyExit: 23900
+    RestlessEnterVolume: 36018200
+    RestlessExitVolume: 36015000
+    FrenzyEnterVolume: 36070600
+    FrenzyExitVolume: 36061000

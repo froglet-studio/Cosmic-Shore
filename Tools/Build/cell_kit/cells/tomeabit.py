@@ -228,7 +228,7 @@ SHOTS = {
     "top": eye(at(-560, 860, 420), at(60, 660, -40), 104),
     "ride": eye(at(-930, -260, 480), at(60, -330, 60), 108),
 }
-PARTS = {"nucleus": "Toolbox", "membrane": "Bicycles", "cytoplasm": ("Spoon", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Stonehead", "membrane": "Throughtheeye", "cytoplasm": ("Spoon", "streams"), "sky": "Wishingwells"}
 FLORA = [
     {"species": "Hibiscus", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Banksia", "element": "Charge", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

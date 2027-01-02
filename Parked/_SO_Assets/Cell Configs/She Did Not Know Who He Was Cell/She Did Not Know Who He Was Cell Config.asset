@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Did Not Know Who He Was Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Did Not Know Who He Was
+  Description: He was a king but he was hiding. And it was all wet there, it was all reeds and mud, and he came to a house and there was a lady. And she did not know. She just thought that he was a man. And she said, you can stop here but you have to watch the cakes. And they were on the flat stone by the fire. And he said yes. And he sat down and he was mending his bow, and he was thinking about all the boats that were coming, with the dragons on the front, and what was he going to do. And there was a smell. And she came in and she shouted at him. She said, you are happy enough to eat them but you can not be bothered to turn them over. And he said, sorry. And he did not say that he was the king. He could have said. And then he went and he won it all back. And that is hundreds and hundreds of years ago and the only thing that anybody knows is the cakes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3c2bf664d4ce8be337d5132d8dde97f6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 78b5718b02e477eddf0b166bef139d48, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d658ed154efb2102f5e895189951b671, type: 3}
+  Sky: {fileID: 2100000, guid: c476947d9f6a02603b8cb26a3843845e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e054141ed732db4220e75b8f40510490, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2b5fd715edb9d8fcc610878c2a0ed2cf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 36928200
+    RestlessExitVolume: 36925000
+    FrenzyEnterVolume: 36975600
+    FrenzyExitVolume: 36966000

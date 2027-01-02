@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Has Been Good, Have They Not Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Has Been Good, Have They Not
+  Description: The nice one comes on the sixth of December, and he has got a big hat and a stick and a book with your name in it, and he brings nuts and oranges. But the night before that it is the other one. You can hear him first. He has got bells on, great big cow bells, on his belt, and some chains. And he has got horns, and he is all over fur, and one of his feet is a foot and the other one is not. And his tongue comes right down to here. And he has got a bundle of sticks. And he has got a basket on his back, and there is room in it. And everybody comes out to look at him, and there is not just one, there are a hundred, and they run down the street, and they have got fire. And all of the big boys pretend that they do not mind. And the grown ups give them a drink. And he comes right up close, and he looks at you, and he smells of goat. And you think of all of the things that you have done, all at once, very fast. And there was the biscuit. But nobody saw that. And he goes on to the next one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7c97428940c1fe49b8d0cfc01e9bc283, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 99ae0b7cfab12a71019c8d0e61041acf, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 53188e7d6354196ac0471add4f5b2bdf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d99495245fdeb0496be1bfe38ec63ac1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 12000
+    FrenzyExit: 11400
+    RestlessEnterVolume: 89222200
+    RestlessExitVolume: 89219000
+    FrenzyEnterVolume: 89268600
+    FrenzyExitVolume: 89259000

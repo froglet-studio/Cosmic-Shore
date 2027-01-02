@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Never Mind, It Is Rather Nice Cell Config
+  m_EditorClassIdentifier:
+  CellName: Never Mind, It Is Rather Nice
+  Description: The core is Doris, who is an octopus, and who does eight islands at a time. Every bottle that was ever thrown off a beach comes down here in the end, and they are three hundred years behind. She puts them up in the big wall of pigeonholes. Most of them only say help. Somebody has written help, and then on the back, never mind, it is rather nice. There is a crab with a rubber stamp, who stamps everything that keeps still, and has stamped Doris. One came down last week that was addressed to the office. It says that they are doing very well, and that somebody was thinking of them. It has been up on the wall over the kettle ever since, and it is the only one in the place that nobody has sorted.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3548fcf9a647be75ee84a66b18c85c1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90a63a222deab3bdab0298c78598f563, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f570277faa64bb510fce5e30f94720a9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fa1a2d58be6f03398db31119619935cb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14300
+    RestlessExit: 14100
+    FrenzyEnter: 26400
+    FrenzyExit: 25800
+    RestlessEnterVolume: 61375200
+    RestlessExitVolume: 61372000
+    FrenzyEnterVolume: 61430600
+    FrenzyExitVolume: 61421000

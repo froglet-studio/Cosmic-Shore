@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Bed Had Been Screwed to the Floor Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Bed Had Been Screwed to the Floor
+  Description: She had heard a whistle in the night. And her sister had heard one, just before, and then her sister was dead, and the last thing that she said was that it was the band, and it had got spots on it. And nobody knew what she meant. There were some gipsies in the garden and they had spotted scarves. So she went to see a man about it, on the first train, and he looked at her glove, and he said, you came in a cart. And he went and had a look at the room. And there was a bed, and it would not move, because it was screwed down. And there was a rope for the bell. And he pulled it, and it did not ring anything. It was only on a hook. And over the hook there was a little hole, and it did not go outside, it went into the next room. And that was her stepdad's. And he had a safe in there, and a saucer of milk on the top. And he had not got a cat. He had a cheetah, but it was not that sort of a saucer. So they sat up all night in the dark, him and his friend, and they did not talk. And there was a bit of light in the hole. And something went like a kettle. And he jumped up and he hit the rope with his stick, and he hit it, and he said, do you see it. And it went back up. And it went back up in a very bad temper. And then there was a scream next door. And they went in, and he was sitting in his chair, looking at the ceiling. And he had got a new hat on, a yellow one, with spots. And then it moved.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6663b7421c4ae50a20c09ef1bb4eb98d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8c57c80238a8867f71e3e39c86c82a12, type: 3}
+  Sky: {fileID: 2100000, guid: 16f17e6695e3e536b927054edea68f44, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d6facf6cae4f99e6b94ca9a267d5fd55, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 99203dc9a18bce58932ec6129d4ee003, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 93089200
+    RestlessExitVolume: 93086000
+    FrenzyEnterVolume: 93136600
+    FrenzyExitVolume: 93127000

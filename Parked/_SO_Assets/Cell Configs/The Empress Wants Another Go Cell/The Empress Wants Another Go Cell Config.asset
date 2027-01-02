@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Empress Wants Another Go Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Empress Wants Another Go
+  Description: There are not any hills here. It is flat for a thousand miles. So they have built two, out of whole trees, as high as the palace, with a stair up the back and a slope down the front, and thrown water down it until it froze like a window. You sit on a block of ice with some straw on it, or on somebody's knee. It is over before you have finished shouting. And then there you are at the foot of the other one, so you may as well. The Empress is sixty and has been down nineteen times. The ambassador is at the top and would like it to be known that he has a bad back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: dace5b5492dc5981a4eef7ff5677c7df, type: 3}
+  Sky: {fileID: 2100000, guid: 3c64a58b41f5788004f8380d8d4cfc59, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 80d073b35e1ea0a84af2f7a0888a3aa4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4f00df1f3d26170bedb6e25144ca6e81, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11800
+    RestlessExit: 11600
+    FrenzyEnter: 21300
+    FrenzyExit: 20700
+    RestlessEnterVolume: 73202200
+    RestlessExitVolume: 73199000
+    FrenzyEnterVolume: 73249600
+    FrenzyExitVolume: 73240000

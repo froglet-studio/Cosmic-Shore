@@ -276,7 +276,11 @@ namespace CosmicShore.Gameplay
         /// LateUpdate would otherwise stop running with the hold still raised. Re-enabling needs
         /// no counterpart - LateUpdate re-derives the hold from live state every frame.
         /// </summary>
-        void OnDisable() => SetSpeedTunnelHold(false);
+        void OnDisable()
+        {
+            SetSpeedTunnelHold(false);
+            HiddenWorldCrop.Apply(_cam, false);   // same reason: nothing would restore the narrowed view
+        }
 
         void LateUpdate()
         {

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Said She Missed the Hills Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Said She Missed the Hills
+  Description: The queen came from somewhere green, and she did not say anything, but he noticed. So he built her a hill. It is made of brick, seven floors of it, each one a bit smaller, and there is lead on every floor and earth on the lead and big trees in the earth, with their roots hanging down through somebody's ceiling. It has not rained since she got here. So there are people inside, going round and round on the handle of a great long screw, and the water goes up from the river and comes down again over every step. She says it is very nice. She says the hills were bigger. Fly up from floor to floor under the hanging leaves, through the arches where it is cool, and over the top to see how flat it is
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2acd199c0e05ec079ccc8f80ff1121b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2914894f70a9e197cd3dce005c6c07d2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7bbacdfd1614975e8a0e25019b29cf12, type: 3}
+  Sky: {fileID: 2100000, guid: 39010340abaa77706250dc8960777d70, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ec0cf8e601df8411f0974c86ad4977d1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ce9ab033a473d781981b0c3a0cda46fe, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12400
+    RestlessExit: 12200
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 68910200
+    RestlessExitVolume: 68907000
+    FrenzyEnterVolume: 68957600
+    FrenzyExitVolume: 68948000

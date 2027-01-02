@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Counted Ten Tails and He Can Only Remember Nine Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Counted Ten Tails and He Can Only Remember Nine
+  Description: He is the only fox in this field. He has always been told so. And he came round the corner, it was early, there was a mist, and there was a tail. It was going along by itself in the grass. It was a very good one. It was red, and it was thick, and it had a white end on it, and it was waving. And he said, morning. And it went on waving. And there was another one behind it. And he sat down. He thought, it is a hunt. He thought, no, it is a wedding, they have all come, and nobody has told me. And there were nine. They were going round in a ring, very smart, all leaning the same way, and there was not a fox on any of them. And he had a good look. And then he had a terrible thought. And he looked round behind him, very slowly. And it was there. Oh, it was there. He put it round his feet and he held on to it. And he sat there for a long time in the wet. And the wind came, and they all went over, and they all came up again, and it was lovely, there was a sort of a hush in it. And he put his up. He could not help it. He put his right up in the air and he let it go, this way and that way. And if you had come by on the road you would have counted ten. Fly along inside the ring, from the red to the white and on to the next one, round the light and out over the top, and count them, and do not count him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0ce9991944d9ff534c90f290d85f4291, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ba987633527c79d133cd5d49a98508a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: c1a5f01f15cae69ccdf453bea9191a34, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: efe9e44c106f2651c5a5f2ff37dda127, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 96f263e23533a2d1ef2511531f87a341, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 9592200
+    RestlessExitVolume: 9589000
+    FrenzyEnterVolume: 9639600
+    FrenzyExitVolume: 9630000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Sat on It for So Long Already Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Sat on It for So Long Already
+  Description: All of the other ones had come out, and they said, peep, isn't it big. And they meant the world. And there was one left. And an old duck came to visit, and she said, let me see that one. That is a turkey, I had that happen to me, you leave it. And she said, I have sat on it for so long, I might as well do a bit more. And it came out and it was grey and it was enormous. And she said, well, it is not a turkey, because look, it can swim. And she said it is my own one, and if you look at it properly it is quite nice. She did say that! People leave that bit out. It was everybody else. The hens bit it and the lady kicked it, and even its brothers. And it went and it lived with a cat and a hen, and they said, can you lay eggs? Can you purr? Then you had better not have opinions. And it got frozen in the ice. And then it was spring, and there were some white ones, and it thought, they will kill me, and it put its head down. And it saw itself. And we had some on the canal and they were grey, and people said ah. Nobody was horrible. And they are only grey so that their dad knows that they are not another man coming for his river. And he goes on being nice to them until they are white. And then he chases them off. So it is the other way round really.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 97f305b57e6d1d984b376d71d7e439d8, type: 3}
+  Sky: {fileID: 2100000, guid: bb1e267862f9dfdf7d721cff5387d9a9, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 623bc98ba2991e7f0e233848fe80568c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3279fd597890716832ec060a21f3c25b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 41182200
+    RestlessExitVolume: 41179000
+    FrenzyEnterVolume: 41228600
+    FrenzyExitVolume: 41219000

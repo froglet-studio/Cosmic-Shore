@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Asked Him If They Can Come Past Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Asked Him If They Can Come Past
+  Description: There's a swan on a river in Cambridge, and he doesn't like rowing. He'll have a duck go past, he'll have a dog. But he sees a boat and he's up on his feet and he's coming down the water like a jet. And there's eight great big lads in it, they're six foot four. And there's a little girl at the end with a megaphone, and she's saying, keep going, he's all noise. And he isn't. He's had a lad's hat off. And there's people rowing the wrong way. There's one jumped in. And they put a sign up, and they wrote him letters, and in the end they've got him a van and moved him sixty miles. And it's gone lovely and quiet. And he'd left a son. And they've all come round the bend, they're going like the clappers, and there he is. He's only little. He's stood up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 15a47eb6dd2ba43dae43968024fa54c5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: abc8ceb869d906ceabb28bee53fbb4aa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 89ed12aa82e9db89c1c47db77076c3f1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 18500
+    FrenzyExit: 17900
+    RestlessEnterVolume: 46676200
+    RestlessExitVolume: 46673000
+    FrenzyEnterVolume: 46727600
+    FrenzyExitVolume: 46718000

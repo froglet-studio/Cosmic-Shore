@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Got As Far As the Bakery Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Got As Far As the Bakery
+  Description: The core is Mrs Nunn. There are nine of them, and they sit out on the porch after dinner, and they knit, and they rock. It is a good floor, but it does go down a bit. So each time that they rock they go forward by about an inch. They went off the porch in June. They have been down the steps, and round by the chapel, and a policeman held up the bus. They have got as far as the bakery. None of them has looked up. They are on a hard bit. The wool goes all the way back up the road to the basket, and the cat has come along with it. People have asked if anybody ought to say. It is down hill from there, and then it is the sea. Mrs Nunn did say on Thursday that she thought it had got a bit fresher.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 284652f49943df4532c191c968d0f55a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 66a340bb0d838f5e7532ebfdc906e2e2, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4c394a9b27032e569719ecb6f580a6dd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f7cba6804a0750768e934151314b7b2b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 24400
+    FrenzyExit: 23800
+    RestlessEnterVolume: 295860200
+    RestlessExitVolume: 295857000
+    FrenzyEnterVolume: 295911600
+    FrenzyExitVolume: 295902000

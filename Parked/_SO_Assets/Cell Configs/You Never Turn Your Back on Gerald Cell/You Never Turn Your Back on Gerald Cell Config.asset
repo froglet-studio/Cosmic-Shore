@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Never Turn Your Back on Gerald Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Never Turn Your Back on Gerald
+  Description: There are seven of them and they are all called something. That is Duchess. That one is Mr Tibbs. And you have got to look at them, that is what she says, you look at them right in the eye and you think about something very boring. And she has got a chair. Nobody knows why it is a chair. It is because a lion can only think about one thing, and a chair has got four legs, and it looks at the chair, and it thinks, now, which one of those. And by the time that it has got that sorted out you have done the hoop. And they are lovely really. They do not want to eat her, she is a tree. They want to sharpen their claws on her. It is worse. They look at her the way that you would look at a sofa. And up they go, one, two, on the drums, and there is the drum roll, and Duchess goes through the fire as if there was somebody on the other side that she wanted a word with. And everybody claps. And she takes off her hat. And she bows. And she counts them. And there are six. Fly in through the hoop, right round the light, past the drums, and look where Gerald is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc40fc7676ed85ecc74df9cbc5d0b9a1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6d31d6cfd23d1e36571ee87f8dc7e785, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 290498112f4210c75b0f800fc1e8465a, type: 3}
+  Sky: {fileID: 2100000, guid: c6c881fe592709ac127aecda9c63ffd0, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a7fab9f6aad8987f83e74562ad496c06, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: faacabd82ada84120c9882886d8f61b9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 7775200
+    RestlessExitVolume: 7772000
+    FrenzyEnterVolume: 7823600
+    FrenzyExitVolume: 7814000

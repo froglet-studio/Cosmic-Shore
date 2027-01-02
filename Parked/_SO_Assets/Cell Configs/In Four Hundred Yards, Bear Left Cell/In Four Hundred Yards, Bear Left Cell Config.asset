@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: In Four Hundred Yards, Bear Left Cell Config
+  m_EditorClassIdentifier:
+  CellName: In Four Hundred Yards, Bear Left
+  Description: The core is the arrow. There were some people in there with one of those boxes that tells you the way, and they dropped it, and they went home without it. It has not run down. It has had nobody to tell. So it does the bats. It does the drips. It says to turn round where possible. And there is a bear lives there, on the corner, he has a rug down and a bit of a library, and he had only just got settled. And it said, in four hundred yards, bear left. Well. He thought that was a bit much. But he is not one to make trouble, and he put his things in a case, and he went. He got as far as the second bend, and it said, turn round where possible. So he came back. He had just got his slippers on. He has been doing that since March. And then Bjarne came down on a string, looking for his hat, and he found him sat on the case in the dark with his head in his paws. He listened to it for a bit. He said, I do not think that it means you. The bear said, it says it every time. So Bjarne has had it open, with a tooth pick, and he has changed it. And now it says, in four hundred yards, bear right. It says that he is quite right. He has it on all day. He has never been so sure of himself.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b8a56a20bbf3a3d09c2cff8de48f5495, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c0bef8ed254640277a0e732fce6e409f, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ee2ec27bcb3168564c81b1b8fb58ae11, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2b2402b0e23b2e3aa3a3bb52effc3a3d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 19200
+    FrenzyExit: 18600
+    RestlessEnterVolume: 146788200
+    RestlessExitVolume: 146785000
+    FrenzyEnterVolume: 146847600
+    FrenzyExitVolume: 146838000

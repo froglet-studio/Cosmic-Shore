@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Mind Your Knees in the Tunnel, Please Cell Config
+  m_EditorClassIdentifier:
+  CellName: Mind Your Knees in the Tunnel, Please
+  Description: It took him eleven years, and it goes round the vegetables. The engine is the size of a dog and it burns real coal, which he puts in with a teaspoon. Everybody sits on top with their feet out at the sides and their knees up round their ears, and nobody is allowed to laugh, because it is a railway. It stops at the shed. It has a signal, a bridge over the marrows and a tunnel through the compost that you have to lie down for. There is a timetable. His wife has the red flag and the only whistle, and has used it twice.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 515effd02a56093265b89f72df19089f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 68b4a198ecc08c47c6c84b0888e90b36, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c7c834e883f7a986196a0e7ca560828b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 10acf559b8c56d0c88b6be15057aca77, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11900
+    RestlessExit: 11700
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 88001200
+    RestlessExitVolume: 87998000
+    FrenzyEnterVolume: 88047600
+    FrenzyExitVolume: 88038000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was an Elephant and She Had a Blue Ribbon On Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was an Elephant and She Had a Blue Ribbon On
+  Description: He could get out of anything. He could get out of handcuffs, and he could get out of a milk can, and he could get out of a box in a river. And people had seen that. So he thought that he would do something else. And he got an elephant, and she was called Jennie. And it was the biggest stage in the world, and there were five thousand people, and a band. And she came on, and she had a blue ribbon round her neck, and she had an alarm clock on her back leg, tied on like a wrist watch, so that she would know when it was dinner time. And he gave her some sugar. And there was a big box on wheels. And she walked up the plank, and she went in it, and they shut the doors. And twelve men turned it round, and it was hard work. And he said, watch. And they opened it at the front, and they opened it at the back. And you could see right through. And there was only the curtain. And everybody held their breath. And there was a gun went off. And nobody knew. And the people at the side said, I did not see, and the people in the middle said, neither did we. And somebody said that it went in quite quickly for twelve men and it came out quite slowly. And there was a man who wrote it down in his notebook, and the page is missing. And he did it for nineteen weeks. And every night there was a smell of elephant, and they all looked at each other. And somewhere at the back an alarm clock went off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f5844f5fd584362e29b4b04ee38b1f8d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b5ecbf1770b2397751da9d08f73e837b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 49838200
+    RestlessExitVolume: 49835000
+    FrenzyEnterVolume: 49885600
+    FrenzyExitVolume: 49876000

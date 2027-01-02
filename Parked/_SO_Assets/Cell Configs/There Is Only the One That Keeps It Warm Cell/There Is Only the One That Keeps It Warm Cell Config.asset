@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Only the One That Keeps It Warm Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Only the One That Keeps It Warm
+  Description: An otter pup asleep in a teapot, wrapped right round the core, with its chin on the rim and the lid off. It came up from the river at the weekend, in the wet, by itself. And they put it by the stove in a box, with a blanket, and it got out of the box. And they've looked everywhere. It's been round every pot in the kitchen. It's been in the jug, and it's been in the big pan. And it's found the one with the cosy on. And she's gone to make a cup of tea. And she's took the lid off, and it's opened one eye. And she's put the lid down very quietly. They've had to have water. That was five weeks since. It won't fit any more, not really. It goes in as far as the back legs. And they've still not had a cup of tea.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: c89e16ceb59d277d50e4e943205c615e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0690d7f4923a797c06dafb8fc8aacee9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c0ad0ef81ec97ddc688be1bf6a7c1548, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 16900
+    FrenzyExit: 16300
+    RestlessEnterVolume: 82099200
+    RestlessExitVolume: 82096000
+    FrenzyEnterVolume: 82147600
+    FrenzyExitVolume: 82138000

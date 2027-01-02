@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Cut Round All of Them and They Had to Put It Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Cut Round All of Them and They Had to Put It Back
+  Description: There was a man, and he did maps. And he had a shop, and it was near the theatre. And there was a lady who looked after the king's children, and there were a great many of them, and they did not know where anywhere was. And they were bored. And one of them was going to be the king, and he said that Spain was next to Norway. And the man had a think. And he got a map of Europe, and he glued it on a board, and it was a good board, it was mahogany. And he got a very thin saw, and he went round Portugal. And it came out. And he went round Spain. And he did all of them, and he did the sea in big bits. And he put them in a box, and he shook it. And he said, there you are. That is what it is like at the moment. And they got it out on the carpet. And they had never been so quiet. And they had Italy, that was easy. And somebody had put Russia in upside down. And there was an argument about Poland, and they had not got the right piece, and they gave it a bang with a shoe. And it was dark, and they would not go to bed. And there was a hole. And everybody got up, and they looked under the chair, and they looked in the box, and they shook the dog. And it was France. And it was in his pocket. It was the big one, and he had had it all the time, so that he could be the one to put it in. And they say that he did that when he was the king as well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b8a56a20bbf3a3d09c2cff8de48f5495, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b2cf36fa7bb417f2b8467e11812be85a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c1bc56f6ee10ee2dec07c50019560390, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 28915200
+    RestlessExitVolume: 28912000
+    FrenzyEnterVolume: 28962600
+    FrenzyExitVolume: 28953000

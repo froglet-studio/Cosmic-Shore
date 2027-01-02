@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was Room for the Horses as Well Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was Room for the Horses as Well
+  Description: It was a lovely day when they went. And she had said, we will not want coats. And there was a queen, and there were a hundred of them, all with hats, and you know what a hat is like. And there was one drop. And somebody said, there is a tree. And they thought, well, it will do for her. And she went in, and she said, there is a bit of room here. And ten of them went in. And she said, breathe in. And it went on like that. And the tree did not say anything, it only went round a bit more. It has got a twist in it from having a look who that was. And they had all of the people in. And there were the horses standing out there, in the wet, with their ears down, not complaining. And the tree said, oh go on then. And there were a hundred. And it rained until the Thursday. And somebody had a nut in their pocket, and they all had a bit. And when it stopped they all came out, and they counted the hats, and there was one over. And it is still raining in there, a bit, off the leaves. Fly in through the side, between the ropes, right round the light, and move up, there is a horse.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7f4886c23fc84694670f130176ec629f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 3f4a6380d9d7f34ab212eb1aa754bb67, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7e2637cb2217739e90d69b6ea1998e9e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cde46e9edd445647e8af0ab436a0585e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7100
+    RestlessExit: 6900
+    FrenzyEnter: 11600
+    FrenzyExit: 11000
+    RestlessEnterVolume: 15531200
+    RestlessExitVolume: 15528000
+    FrenzyEnterVolume: 15577600
+    FrenzyExitVolume: 15568000

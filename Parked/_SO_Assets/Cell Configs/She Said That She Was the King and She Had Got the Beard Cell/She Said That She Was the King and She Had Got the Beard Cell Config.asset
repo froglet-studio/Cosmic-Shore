@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Said That She Was the King and She Had Got the Beard Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Said That She Was the King and She Had Got the Beard
+  Description: Her husband had died, and there was a little boy, and he was going to be the king, but he was only two. So she said, I will mind it for him. And she did that for a bit. And she was good at it. And then she thought, well, I am doing it anyway. So she got the hat, and she got the kilt, and she got the beard. And it was a proper one, it was long and it was plaited, and it had got a strap that went behind her ears. And nobody said anything. And she built the biggest pointed stones that there had ever been, and she put gold on the top of them, and one of them is still up. And she did not have a war. She sent five boats a very long way instead, to where the nice smells come from. And they came back, and they had got monkeys running up the ropes. And they had got thirty one trees, and the trees had still got their roots on, and they were in baskets, and nobody had ever moved a tree. And she had them planted outside her front door. And it was twenty years. And when that little boy got his go he was quite old, and he had her face chiselled off everything. And he missed a few.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b4d69fb58a7ed89769a1acf8f2bd0f8b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fea6abb572e06455240c0fb9c855872, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e8f2706cc7440103fa280515248de50d, type: 3}
+  Sky: {fileID: 2100000, guid: 19a4784be3da92fa2b5e7c4a34d20536, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c76c1624711d845c44b2cf3cc4b85afc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fa3b9108a32ec361bf04c9ce14f3f66b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 51758200
+    RestlessExitVolume: 51755000
+    FrenzyEnterVolume: 51804600
+    FrenzyExitVolume: 51795000

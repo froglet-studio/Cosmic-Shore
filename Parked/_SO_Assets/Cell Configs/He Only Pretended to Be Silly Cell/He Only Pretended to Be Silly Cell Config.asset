@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Pretended to Be Silly Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Pretended to Be Silly
+  Description: They had a thing in the square with a blade in it and it went up and down all day. And there were ladies who came to watch with their knitting. And if you were posh you could not get out of the gate, they looked in everything. They looked in the turnips. And there was a very old lady with a cart full of cabbages, and she said, I would not come too close, my grandson has got the plague. And they all jumped back, and they said, go on then, go. And there was a duchess under the cabbages, and two children. And the old lady was not a lady. And nobody knew who it was. And he left them a bit of paper every time, and there was a flower on it, one of those small red ones that shut when it is going to rain. And in London there was a lord who only talked about his cuffs. And he was so tall, and he had an eyeglass, and he yawned, and everybody thought that he was the stupidest man in England. And his wife thought so. She was so ashamed. And she said, I wish that you were more like him, the one with the flower. And he said, who, me. And he bowed. And when she had gone he got down on the ground, and he kissed the steps where she had been standing. And it was on his ring. It had been on his ring the whole time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2e3901ed32d3e4159c784d2c39d1fcd5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d18b8cc1bbef2519ca4d3ce68de0ff69, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7a7905552eccb9596db0e6f0e8fb8c8c, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d393256bb33c3f3e25ca4c775ffe7961, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d7ffe6c65db1eb0d52f21a6f9c7056f8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 18277200
+    RestlessExitVolume: 18274000
+    FrenzyEnterVolume: 18323600
+    FrenzyExitVolume: 18314000

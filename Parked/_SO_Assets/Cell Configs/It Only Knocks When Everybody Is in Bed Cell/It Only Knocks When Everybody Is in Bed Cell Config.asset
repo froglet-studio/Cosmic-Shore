@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Only Knocks When Everybody Is in Bed Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Only Knocks When Everybody Is in Bed
+  Description: It goes knock. Then it waits until you have nearly gone to sleep, and it goes knock knock. The core is the tank. It has been up here since they built the house, and it holds the water for all the baths. Nobody ever comes. It has got a copper ball on a long arm, and pipes that go down through the floor to every room, and it can hear everything. It has heard four babies, and a piano, and somebody crying about a hamster. It has never once been told that it is doing a good job. So at ten past three, when the house is quiet, it knocks. It only wants to say good night. The rocking horse nods. The dress on the stand gives a little bow. Down in the back bedroom a small boy puts his hand out of the bed into the cold, and knocks twice on the pipe. The bat has seen the tank go quite pink.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9635ede1769a48e7b5eb030cd7036288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9406a77679509d39345fd740f7776096, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e7d6c6b32bdbb56962177d3d8b412477, type: 3}
+  Sky: {fileID: 2100000, guid: 453f5a194975ed99a0ca2bb51d2d7bcc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 648f4d77f9b1ced97737336748f3c570, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e4b1c10cb35329fff14ae835df698a8a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 19200
+    FrenzyExit: 18600
+    RestlessEnterVolume: 80554200
+    RestlessExitVolume: 80551000
+    FrenzyEnterVolume: 80609600
+    FrenzyExitVolume: 80600000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One Corner Has Let Go Cell Config
+  m_EditorClassIdentifier:
+  CellName: One Corner Has Let Go
+  Description: The core is the lump of blue stuff. It has been on this wall since 1991. It has held up a tiger, and a racing car, and four lads with hair, and a map of the moon. It has got some of everybody on it, and a hair, and a bit of the paint. And at ten to three it thinks, no. There is a small noise. It is like a kiss. One corner has let go. He is lying on his back in the dark with both eyes open and he knows just what is going to happen. There is a long time when nothing does. Then there is the next corner, and it comes away from the top, very slowly, with a sort of sigh, and it bends down over him like a nurse. It has got him. He is under the map of the moon. All round the room the rest of them have heard it, and they have begun to think about it as well. He could get up. He is quite warm. It smells of 1991 under there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b24c9921a76b95103738ad29d50c9033, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c68cc94b5f29ca3ea2d0078d058220a9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 858f5a00b72dc64b65fd13af8cb33882, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 21800
+    FrenzyExit: 21200
+    RestlessEnterVolume: 71972200
+    RestlessExitVolume: 71969000
+    FrenzyEnterVolume: 72024600
+    FrenzyExitVolume: 72015000

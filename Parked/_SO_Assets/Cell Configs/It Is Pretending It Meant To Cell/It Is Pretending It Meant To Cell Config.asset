@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Pretending It Meant To Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Pretending It Meant To
+  Description: It's a big owl, with the ears. And it's been after a little one, or two big ones have been after it, and they've had it down. And it's landed in the lake. And you'd think, well, that's that. And there's a man on the bank with a camera. And it's sat there a minute with its feathers all spread out. And then it's put its arms out. It's gone, push. And it's come forward a bit. And it's gone, push. It's swimming. It's doing the breaststroke, with its head up, like a lady who doesn't want to get her hair wet. And it's come right in to the beach and it's walked up it. It's dripping. It looks like somebody's coat. And it's looked at the man. And he's said he won't tell anybody. And he's put it in the news.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2960728fa2ae232fcb74926efbc31c66, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: cf49ba6ceb0157632dd2c8447ad34188, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: bed7abec5aa1b7c3ca3dffde0ee2bc35, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a8e00d7561b70510bbc87b3024b7181b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0719787e12c1d350c57131c44e63395d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 16700
+    FrenzyExit: 16100
+    RestlessEnterVolume: 49649200
+    RestlessExitVolume: 49646000
+    FrenzyEnterVolume: 49697600
+    FrenzyExitVolume: 49688000

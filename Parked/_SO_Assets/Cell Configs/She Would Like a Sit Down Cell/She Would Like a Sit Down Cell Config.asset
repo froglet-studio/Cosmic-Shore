@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Would Like a Sit Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Would Like a Sit Down
+  Description: The core is the barrel, and it goes round, and it does the tune. There is only the one. It goes plink, plink, plonk, and it is meant to be plink, there is a pin bent. It has done that since eighteen hundred and two. They live in a cave with it. They have got so that they chew to it. And there is a lady on the top, on the one leg, with her arms up, and she goes round as well. She has got a very nice face. And it was a boy called Wilf who said it. He said, does she want to sit down. And nobody had ever thought. It only goes when the lid is up, you see. And the lid is as big as a field. So they got ropes on it. They got everybody, they had the baker and the band, and they all leaned back, and they said, now. And it came down ever so slowly, and it got darker, and it got darker, and there was a click. Well, you never heard such a quiet. You could hear people's hats. And up in the dark there was a sort of a creak, and then there was a very long breath. She had sat down. It was two hundred years, she had her shoe off. And they stood there. And you would think that they would have cheered. But there was somebody who was humming. It was the baker. And then it was all of them, very low, plink, plink, and they all did the plonk. And she laughed. So it is a Sunday, now, for half an hour. She says that she does not mind it at all, if you can stop.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6498411d2c2d53d57ff2a6859df8498b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 017837c41e1bab2610ed07ef669a3144, type: 3}
+  Sky: {fileID: 2100000, guid: e13523de815331c012243dfaf0f3bb75, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8a222c01e45996f0eccfd52f3c3aff73, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9e39f741e5fcca4efeb2432ccb01851b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 22800
+    FrenzyExit: 22200
+    RestlessEnterVolume: 120895200
+    RestlessExitVolume: 120892000
+    FrenzyEnterVolume: 120948600
+    FrenzyExitVolume: 120939000

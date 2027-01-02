@@ -76,6 +76,13 @@ namespace CosmicShore.Editor.SpawnCodex
                 var list = cso.FindProperty("CellConfigs");
                 for (int i = 0; list != null && i < list.arraySize; i++)
                     if (list.GetArrayElementAtIndex(i).objectReferenceValue is CellConfigDataSO c) m.Configs.Add(c);
+                // A freestyle scene's Cell names a catalog instead of listing configs (Cell.ConfigList.cs).
+                var catalog = cso.FindProperty("cellCatalog")?.objectReferenceValue as CellCatalogSO;
+                for (int i = 0; catalog && i < catalog.Count; i++)
+                {
+                    var listed = catalog.ConfigAt(i);
+                    if (listed) m.Configs.Add(listed);
+                }
                 m.ChoiceOption = cso.FindProperty("cellTypeChoiceOptions")?.enumValueIndex ?? 0;
                 m.NucleusScale = cso.FindProperty("nucleusScaleMultiplier")?.floatValue ?? 1f;
             }

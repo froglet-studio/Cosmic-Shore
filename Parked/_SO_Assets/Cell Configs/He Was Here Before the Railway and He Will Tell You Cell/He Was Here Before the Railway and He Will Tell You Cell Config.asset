@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Here Before the Railway and He Will Tell You Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Here Before the Railway and He Will Tell You
+  Description: A badger looking out of a railway bank, with the core in the hole and a train stopped on the top. The track went down an inch. So a man's come and had a look, and there's a hole. And he's shone a torch in it, and it goes back forty yards. There's bedrooms. And you can't move them, it's the law. So there's no trains till March. It's a bus. And there's people stood at the station with their bags, and they're furious, and they've all been told why, and they've all gone, aah. And the badger's come out at ten past nine and it's looked up. And it's thinking, that's better. You can hear yourself think.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3c7081c85a42953c7fdf1ff84f605fc6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c85a20478945a95b735df65d0497267e, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a0e0b3ff45cebc7006a35c39b642e61a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: eb4822da21f76632d5bae49be5a62755, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 15500
+    FrenzyExit: 14900
+    RestlessEnterVolume: 47527200
+    RestlessExitVolume: 47524000
+    FrenzyEnterVolume: 47576600
+    FrenzyExitVolume: 47567000

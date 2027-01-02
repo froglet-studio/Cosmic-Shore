@@ -1,9 +1,9 @@
 """The `ai` branch: one home for the vessel AI that belongs to no person - `python3 Tools/Compute/ai_branch.py`.
 
-    status            how far `ai` is behind bleeding-edge, and which AI files changed on Ys-bleeding-edge since the
+    status            how far `ai` is behind bleeding-edge, and which AI files changed on Ys-work since the
                       last sync
     sync [--push]     bring both in: merge bleeding-edge into `ai`, then replay ONLY the AI paths (AI_PATHS) that
-                      changed on Ys-bleeding-edge since the last sync. Without --push it builds the commits and prints
+                      changed on Ys-work since the last sync. Without --push it builds the commits and prints
                       them; with --push it moves origin/ai (fast-forward only)
     --self-test       a scratch repo: the AI change comes over, the non-AI change does not, a second sync is a no-op,
                       a conflicting AI edit is refused
@@ -11,7 +11,7 @@
 Why: until 2026-10-28 every AI job and the hourly AI learning sweep read and wrote `Ys-bleeding-edge`, Yash's own
 integration branch, which also carries his unpromoted features (the Meerkat, the Vessel Studio, shaders). `ai` holds
 only bleeding-edge plus AI work, so Froglet Compute and anyone else can depend on it (Shombith, 2026-10-28). While
-the sweep still pushes to Ys-bleeding-edge, this sync is the bridge; once the sweep pushes to `ai`, the Ys half of
+the sweep still pushes to Yash's branch (`Ys-work` since 2026-12-26), this sync is the bridge; once the sweep pushes to `ai`, the Ys half of
 the sync finds nothing to replay.
 
 How: plumbing only (`merge-tree --write-tree`, `commit-tree`, `update-ref`), so no working tree, index or config of
@@ -37,11 +37,11 @@ import compute_lib as L  # noqa: E402
 
 AI_BRANCH = "ai"
 BASE = "bleeding-edge"
-SOURCE = "Ys-bleeding-edge"
+SOURCE = "Ys-work"  # Yash's branch; Ys-bleeding-edge until 2026-12-26
 TRAILER = "AI-Sync-Ys:"
 
 # What counts as AI work. Taken from the ownership table in Docs/AI_SYSTEM/BRANCH_WORKFLOW.md and the AI tools and
-# assets measured on bleeding-edge (2026-10-28). Only these paths are replayed from Ys-bleeding-edge; extend it here.
+# assets measured on bleeding-edge (2026-10-28). Only these paths are replayed from Ys-work; extend it here.
 AI_PATHS = [
     "Assets/_Scripts/Controller/AI/",
     "Assets/_Scripts/Utility/AITraining/",

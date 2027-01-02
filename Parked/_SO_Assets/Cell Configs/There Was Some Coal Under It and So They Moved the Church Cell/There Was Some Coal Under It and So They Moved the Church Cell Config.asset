@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was Some Coal Under It and So They Moved the Church Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was Some Coal Under It and So They Moved the Church
+  Description: It is a church and it is on a train. And it is not a little one, it is a great big one, it is ten thousand tons, and it has got all its windows in. And there was a town and there was coal under it. And they knocked down all of the town, and there was only the church left standing there by itself. And somebody said, you can not knock down that, it is too beautiful. And so they took off its tower, and they put a big iron belt round it so that it did not burst, and they put it on wheels, and there were fifty-three little trucks under it. And they pushed it. And it went for half a mile, round a bend. And it went as fast as the end of a clock hand. And there was a man who only looked at whether it was cracking. And it took a month. And it had never been so far. And the candles did not go out, well they were not lit, but if they had been. And it is the heaviest thing that ever went on rails, it is in the book. And there is a lake now where the town was. And the church looks at it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 72c09090b78c67776fb39fa6b0b89801, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4b2e1025089d22492d204fa724e6aa8c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 66837fb2daee2f7ec25c4f871d3ead15, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 71384200
+    RestlessExitVolume: 71381000
+    FrenzyEnterVolume: 71431600
+    FrenzyExitVolume: 71422000

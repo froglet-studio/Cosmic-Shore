@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Not Hit Any Orange Since 1911 Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Not Hit Any Orange Since 1911
+  Description: The core is a lump of blue. There is a lot of blue. You can hardly put a pick in without hitting it, and that is why there is so much sky. The green is nearer to the top, and you can get it with a spade. The violet is slow, and it comes out in splinters, and it gets in your sandwiches. But the orange ran out in 1911, very nearly. They have what was in the bins. They have been ever so careful with it. There is a man who goes round in September with a very small brush. The miners come up all one colour, and their wives can tell which level it was. This morning there was a tap on the far wall, and a bit fell off, and a boy put his lamp up to the hole. He has not said anything yet. He has only got one side of him orange.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e4a1d20502f165ffbdf3293ac0e68bd9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e2ee0dd884506ef0d13d2cb8c0d6cc63, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 05d18eed4141915c2841c6a658d4f787, type: 3}
+  Sky: {fileID: 2100000, guid: 10eea222e9b81c92fb6c5f076c80ec21, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8cf0710973999d0088d5d77ecf66c257, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c6cf964ff90bb8c56a8aa5c02913b1aa, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 23500
+    FrenzyExit: 22900
+    RestlessEnterVolume: 170456200
+    RestlessExitVolume: 170453000
+    FrenzyEnterVolume: 170518600
+    FrenzyExitVolume: 170509000

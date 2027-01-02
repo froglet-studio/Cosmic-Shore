@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Thought That It Was the Sky Clearing Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Thought That It Was the Sky Clearing Up
+  Description: Their ship had got squashed, and there were twenty two of them left on a beach, living under two boats. So six went to get somebody. It was eight hundred miles, and the boat was as long as three beds. The carpenter had made a lid for it, out of sledges and a bit of old tent, and he had filled in the holes with a seal and somebody's oil paints. They had to lie on the stones, inside, and the sleeping bags had gone all bald. And one of them had to find out where they were. He had to look at the sun, and there was only a sun four times. Two people had to hold on to him while he did it, and then he had to do the sums, and the book was so wet that the pages came off like cabbage. And if he was wrong by a bit then they would miss it, and after that there is nothing at all until you get to Africa. And one night the boss was steering, and he saw a white line, along the top of the dark. He said, it is all right, boys, it is clearing up. And then he looked at it. It was not the sky. It was the top of a wave. It took them all the way up it, and all the way down it, and they were still there, and they got the cups and they started baling. They got there. He went back for all the others, and he counted them from a long way off, and there were twenty two.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d3079c83aaf464c8da4a7e4e995e60eb, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4fa4f7b18afab420c8818128a839d279, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 747a557d5a742f6c360b99ad8593a35f, type: 3}
+  Sky: {fileID: 2100000, guid: 659c53e132cfeb830cbff004b31438a3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ced36b1fd7d427b22003e5417f0dcd44, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1cc4708f8fdf8a3bf0ce6854177faf82, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 41197200
+    RestlessExitVolume: 41194000
+    FrenzyEnterVolume: 41243600
+    FrenzyExitVolume: 41234000

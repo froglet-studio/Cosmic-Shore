@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Said That His Chin Was Like a Beak Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Said That His Chin Was Like a Beak
+  Description: They all stood in a row, all of the ones who wanted to marry her. And she went along the row. And one was too fat, and she said, he is a barrel. And one was too tall and one was too red. And there was one at the end and he was a king, and he was very nice really, and his chin was a bit crooked. And she laughed so much that she had to sit down. She said, he has got a chin like a thrush has got a beak. And everybody called him that afterwards. And her father was so cross that he said, you can have the next one who comes to the door. And it was a man with a fiddle and he had not got any shoes on. So off she went. And they went through a wood and it was lovely, and she said, whose is this. And he said, it is that king's. And it was the same with the field, and it was the same with the town. And she said, oh. And the house was so small that she thought it was for the pig. And she could not light the fire and she could not spin. So he got her some pots to sell, and she sat on the corner of the market with them all round her. And she was doing quite well. And a soldier came round the corner on a horse, and he was drunk, and he went straight through the middle. And there was not one left. And that was him. And the fiddle was him. And he told her at the wedding. And he said, and I am sorry about the pots. And his chin is still like that. She does not think that it is so bad, when you see it from the side.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4ebfc692248235b131f3fbffba5ff5fd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 07fb15012143c5fd987c032b922aea61, type: 3}
+  Sky: {fileID: 2100000, guid: 5a09aaa87577ed8e5a8a2c687049990a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 421e3db1559ebfb4e98f5727371d78d7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9f366879a614709ce738bb0624e44056, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 48888200
+    RestlessExitVolume: 48885000
+    FrenzyEnterVolume: 48934600
+    FrenzyExitVolume: 48925000

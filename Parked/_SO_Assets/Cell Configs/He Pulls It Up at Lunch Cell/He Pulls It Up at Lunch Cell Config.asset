@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Pulls It Up at Lunch Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Pulls It Up at Lunch
+  Description: It is the biggest army that anybody ever put together. It has got ladders, and it has got a tower on wheels, and it has come eight hundred miles. The core is the elephant. He was brought to knock on the door. They had just got into their lines when a man called Wat put his head over the wall and said that he was sorry, but he always pulls it up at lunch. He said that he would be back at two. He hung out the card. Nobody knew what to say. The general looked at his book, and it is not in there. So they have all sat down. They have got sandwiches. Somebody has lent the elephant a napkin, and he has tucked it in. He is hoping that there will be some left over. There was a hole in the wall round the back the whole time, but it said Tradesmen, and nobody liked to. On the first day they were very angry about it. Now they all look forward to it. Wat has started to bring down a cake.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3c2bf664d4ce8be337d5132d8dde97f6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c02ca24b48bd9056b3d14ff4d13ea1f0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 25e5938288ef0c1fbcd3c0d2a57cc246, type: 3}
+  Sky: {fileID: 2100000, guid: 65be894ebbbdbb2879a2ddb6417931c1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c32d62fa681be8145cac6129047fb904, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 29880b145e430b80b70f662ade6aad28, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 19800
+    FrenzyExit: 19200
+    RestlessEnterVolume: 59218200
+    RestlessExitVolume: 59215000
+    FrenzyEnterVolume: 59274600
+    FrenzyExitVolume: 59265000

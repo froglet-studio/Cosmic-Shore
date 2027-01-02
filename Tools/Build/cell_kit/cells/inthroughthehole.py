@@ -175,7 +175,7 @@ SHOTS = {
     "in front": eye([0, 0, -1160], [0, 0, 0], 112),
     "side": eye([1010, 220, -480], [0, 0, 60], 110),
 }
-PARTS = {"nucleus": "Kusudama", "membrane": "Constellation", "cytoplasm": ("Dust", "streams"), "sky": "Dawn"}
+PARTS = {"nucleus": "Halfwayin", "membrane": "Prisonbreak", "cytoplasm": ("Dust", "streams"), "sky": "Halfwayisfar"}
 FLORA = [
     {"species": "BubbleCoral", "element": "Charge", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Maidenhair", "element": "Space", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

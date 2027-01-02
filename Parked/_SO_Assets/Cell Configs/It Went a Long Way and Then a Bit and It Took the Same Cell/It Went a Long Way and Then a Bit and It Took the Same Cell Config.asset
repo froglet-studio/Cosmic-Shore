@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Went a Long Way and Then a Bit and It Took the Same Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Went a Long Way and Then a Bit and It Took the Same
+  Description: It is a lamp and it is swinging, somebody has just lit it. And he was in the cathedral, and he was meant to be saying his prayers, and he was nineteen. And it was going backwards and forwards on a very long rope. And it went a long way to start with, and then not so far. And he thought that it was taking the same time. And there were not any clocks that did little bits. So he put his finger on his wrist and he counted it on that. And it was, it was the same. And he went home and he hung up all sorts of things on strings. And it was only how long the string was. And the doctors had it, it was a little one, for counting how you were. And somebody else did the clock. And it might not have been that lamp.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7b9c5d1b142920356c9c45da0f79bf62, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3b278460915e5cf99525c45f9c7502df, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 11100
+    FrenzyExit: 10500
+    RestlessEnterVolume: 49039200
+    RestlessExitVolume: 49036000
+    FrenzyEnterVolume: 49085600
+    FrenzyExitVolume: 49076000

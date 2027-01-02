@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Mostly to Make You Feel Bad About It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Mostly to Make You Feel Bad About It
+  Description: There's a park in France, with a big show in it, there's knights, there's a boat. And they've got six rooks on the staff. And it's not that it's dirty, they've got people. But you see a rook come down off the roof and walk up to a chip paper, and pick it up, and walk it to the box and post it. And it's looked at you. There's a little drawer and it gives it a bit of food for every one. Well, you'd not drop anything after that, would you. You'd put it in your pocket. And there's one of them, he's called Boubou, and they've had words with him. Because he worked out that nobody'd said how big. So he's been tearing them in half. He's got a crisp packet and he's had five peanuts off it. And they've had a meeting. And the thing is, he's not broken any rules.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1ad677136c2b248e5d8effe0fc8c651f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 352f1cee2de9a59a6a0fd705736ec4dd, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6e1175ab7a6f98c1a9795e816b8a2e53, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 71f00fa966ee350d3a2cecd82bfac1c5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7100
+    RestlessExit: 6900
+    FrenzyEnter: 17500
+    FrenzyExit: 16900
+    RestlessEnterVolume: 69993200
+    RestlessExitVolume: 69990000
+    FrenzyEnterVolume: 70042600
+    FrenzyExitVolume: 70033000

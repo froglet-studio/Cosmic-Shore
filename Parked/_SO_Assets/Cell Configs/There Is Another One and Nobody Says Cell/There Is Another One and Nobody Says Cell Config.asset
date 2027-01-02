@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Another One and Nobody Says Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Another One and Nobody Says
+  Description: One of them has got his hands on his ears. One of them has got his hands on his mouth, and one of them has got them on his eyes. And you have to do it for a photo, and I am always ears. And they are on a stable! It is a very grand one, with gold on, and it is for a horse. They used to keep a monkey in with the horses, because it kept them well, and nobody knows if it did. So when they built the best stable that there ever was, they put monkeys on it. And it goes all the way round and it is one monkey's whole life. She is a baby, and her mum looks a long way off to see how it will turn out. And then she is little and she gets the three hands. And then she is big, and she sits by herself, and then somebody is sad and another one is patting his back. And there is one looking at the sea. And at the end she is going to have a baby. And nobody has ever got a photo of those. And the joke is that in Japanese the word for do not sounds like the word for monkey. So it is do not look monkey, and do not listen monkey. That is all that it was, it was a joke that somebody made for a horse. And there is a fourth one, sometimes, and he is do not do it. And he has got his arms folded and he looks as if he has.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 02c6e521461acd15da2247839ae0587f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: bceae102af8374d547b31a0c8951283f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5e4aff006c67cb4b9912ebc832dc9f1b, type: 3}
+  Sky: {fileID: 2100000, guid: c4507e62f788c8f0f285c1fc5fd11d4d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3170013536feb1d5df25ca55a8e2edcd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6b9baef747065bb4938d329e644158ca, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 37215200
+    RestlessExitVolume: 37212000
+    FrenzyEnterVolume: 37261600
+    FrenzyExitVolume: 37252000

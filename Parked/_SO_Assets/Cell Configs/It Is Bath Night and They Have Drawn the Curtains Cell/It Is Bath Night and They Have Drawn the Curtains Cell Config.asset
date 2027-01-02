@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Bath Night and They Have Drawn the Curtains Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Bath Night and They Have Drawn the Curtains
+  Description: The core is his ball. He lost it in here two summers ago, and he has looked everywhere, except in here. It is very homely. It is eleven inches deep and it goes all the way down to the floor, and there are sparrows on every landing, and they have got a post box. Nobody has to go out. He goes out, for them. But tonight there was a noise up the stairs, and it was the taps. He knew what that was. They all did. He went under the table and put his paws over his nose, and everybody in here put their lamps down low and stopped talking. The sparrows are holding on to their hats. The dormouse has got the rubber ring on, and has had it on since Sunday. You can hear somebody calling him. She has got a biscuit. She is saying it in a lovely voice, she is saying, who is a good boy. And he knows that it is him. That is the awful part. He can not help it. It has started at the very end of his tail, only a bit, bump, bump, on the lino, and they are all in here in the dark, going, do not, do not, do not.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5cc3332fecb44ee1540e8a0b64e07ca8, type: 3}
+  Sky: {fileID: 2100000, guid: 2d6f607e0052ae43256dc01543f3defe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0dad13f5a4e0b167564550f308f88885, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2f4ed3e3734085d861a94814baaa36f2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 23100
+    FrenzyExit: 22500
+    RestlessEnterVolume: 101256200
+    RestlessExitVolume: 101253000
+    FrenzyEnterVolume: 101309600
+    FrenzyExitVolume: 101300000

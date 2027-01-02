@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Went In at One and Came Out of Another Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Went In at One and Came Out of Another
+  Description: There was an old bit of paper, and it was in code, and it was the wrong way round. And it said go down this volcano. And you had to go on the right day, because a shadow points at the hole. And his uncle was a professor, and he was always cross, and he pulled his plants to make them grow faster. So they went. And they ran out of water, and he got lost in the dark, and he could hear them, but it was only the wall, they were miles away. And then it got light. And it was a sea! It was all the way down there and it had got a beach and clouds, and there was a wood, and it was mushrooms and they were as big as trees. And they made a raft and they saw two monsters having a fight. And then they blew up some rock to get past, and it all went wrong, and they went up. They went up on some hot lava, on the raft, faster and faster, and they came out of the top and they were in Italy. And it is not like that. It is not hollow, they can tell, because when there is an earthquake it rings. But they did dig a hole to see. It was in Russia and it took twenty years. And it is the deepest one in the world and it is only as wide as a plate. And it got too hot and the rock went like toffee. And they had only got a bit of the way. If it was an apple they would not even be through the skin. And they put a lid on it and it has got rust on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3548fcf9a647be75ee84a66b18c85c1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: bfb3bf58d5eada542ac25fde83f70c34, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: cbf03c0a567b9a3bde37302af3000e19, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a9a82a54c1e2d5ddef54e700c37482a2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dc6109b7eca359b379f41667ba24b63b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 65101200
+    RestlessExitVolume: 65098000
+    FrenzyEnterVolume: 65147600
+    FrenzyExitVolume: 65138000

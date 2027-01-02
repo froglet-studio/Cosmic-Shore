@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Lift Your Foot Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: Lift Your Foot Up
+  Description: Time has stood still. It was about twenty to four. The milk is half way into the cup and it is stopping there. There is a dog in the air. And there is a lady with a cloth, she comes round every time it does it. She dusts the dog. She has just turned a man round, so he is facing the right way.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1767c245f64e765a927dd8bd0f467cf0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 51e529fd72228e3a7526252a6852ed7c, type: 3}
+  Sky: {fileID: 2100000, guid: 1ac03e7f0a1b4d1939ecde1292af612a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7bb05d3d37d5d4e504cdd5ed152bd68f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 33d2432422ddd91f9ceb7742fc85f7f4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12300
+    RestlessExit: 12100
+    FrenzyEnter: 26500
+    FrenzyExit: 25900
+    RestlessEnterVolume: 47659200
+    RestlessExitVolume: 47656000
+    FrenzyEnterVolume: 47725600
+    FrenzyExitVolume: 47716000

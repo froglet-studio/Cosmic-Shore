@@ -42,6 +42,7 @@ SCRIPT_PATHS = {
     "CoronaSettingsSO":       f"{AR}/Corona/CoronaSettingsSO.cs",
     "CoronaScoringRuleSO":    f"{AR}/Corona/CoronaScoringRuleSO.cs",
     "CoronaStinger":          f"{AR}/Corona/CoronaStinger.cs",
+    "CoronaStingerPlan":      f"{AR}/Corona/CoronaStingerPlan.cs",
     "CoronaBloomTurnMonitor": f"{AR}/TurnMonitors/CoronaBloomTurnMonitor.cs",
     "SpawnableCorona":        "Assets/_Scripts/Controller/Environment/MiniGameObjects/SpawnableCorona.cs",
 }
@@ -149,17 +150,19 @@ g.emit_asset("Assets/_SO_Assets/Scoring Rules/CoronaScoringRule.asset", G_ASSET[
 # ── 3. Mode settings (the ladders: index = AI difficulty - 1; Easy, Medium, Hard, Legendary) ──
 LADDERS = {
     "aiRetargetSeconds":            ([1.2, 0.9, 0.6, 0.4], "down"),
-    "aiHuntRange":                  ([350, 500, 650, 850], "up"),
-    "aiLeadSeconds":                ([0, 0.15, 0.3, 0.45], "up"),
+    "aiHuntRange":                  ([150, 220, 300, 380], "up"),
+    "aiLeadFraction":               ([0.4, 0.6, 0.8, 1], "up"),
     "aiGrazeOffset":                ([9, 7, 5, 4], "down"),
     "aiSkimStandoff":               ([10, 9, 8, 7], "down"),
     "aiGateError":                  ([0.5, 0.35, 0.2, 0.1], "down"),
-    "aiCashAtBombs":                ([1, 2, 3, 3], "up"),
+    "aiCrystalError":               ([24, 14, 6, 0], "down"),
+    "aiCashAtBombs":                ([1, 1, 2, 2], "up"),
     "aiCashAtFuseSeconds":          ([11, 9, 7, 6], "down"),
     "aiBreakOffWhenSilencedChance": ([0, 0.5, 1, 1], "up"),
     "aiSilencedPreyFocus":          ([1, 1, 1.5, 2], "up"),
 }
-SHARED = {"aiHumanFocus": 2, "aiGateApproach": 45, "aiSkimLookahead": 60, "aiBandClearance": 25}
+SHARED = {"aiHumanFocus": 2, "aiNoseLeadGain": 2.5, "aiRunwayTurns": 1.9, "aiFurthestTurns": 2.8, "aiTouchRadius": 18,
+          "aiPassSeconds": 1.5, "aiPassConeDegrees": 30, "aiLeashRadius": 260, "aiGateDetourDegrees": 12, "aiSkimLookahead": 60}
 
 
 def ladder_yaml(name):

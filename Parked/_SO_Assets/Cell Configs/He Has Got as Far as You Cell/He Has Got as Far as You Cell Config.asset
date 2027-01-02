@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Got as Far as You Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Got as Far as You
+  Description: The core is her shell. It goes round to the left, there is only the one like it. They are snails, and they came out for a walk, it was only from the drain. And there was a willow. It was the most beautiful willow that he had ever seen, it came right down to the ground all the way round, and it was all silver, and it smelled of lemons. And there was nobody there. And he thought, well, it is now or it is never. So he put the picnic down. He is asking her to marry him. He is a snail, and it takes a bit of time. He said will on the Thursday. She thought about that, she had an idea of where it might be going. She got the lettuce out. And on the Friday he went red, right up to the ends of his eyes, and he began on the next one. He has got as far as you. She has known since will. She has not said anything, because he has practised it, she heard him through the wall. And there is a clank. It is a lady with a bucket, and a very big hand is coming in at the top. And the willow has begun to go up. He has got his mouth open for the m. And she said yes. She said that she was sorry, she could not wait. She said that he was to go on, though, she would like to hear the rest.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3118f8282d8ccaea87a3c648bec92b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 468b6fe7a97f3633b536bc25b3c6369d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a8890e3967087dd0aaeccb4d4f04b50f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 23000
+    FrenzyExit: 22400
+    RestlessEnterVolume: 183132200
+    RestlessExitVolume: 183129000
+    FrenzyEnterVolume: 183184600
+    FrenzyExitVolume: 183175000

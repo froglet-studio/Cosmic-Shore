@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Laid an Egg and They Had Him Up in Front of the Judge Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Laid an Egg and They Had Him Up in Front of the Judge
+  Description: It is a cockerel and he is in the dock. And he was eleven, and he had laid an egg, and cockerels do not. And everybody knew what was in it, if a toad sat on it then it would be a snake with a chicken's head, and it could kill you by looking. So they had a trial. And he had got a man to speak for him, and he said, my lords, he did not do it on purpose. And there is not a law against it, it is only an egg. And the other man said that it was the devil. And they all went to see. And it was in Switzerland and there was a big crowd. And he did not say anything. And he lost. And afterwards they thought that he might have been a hen.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99f77f1b25fb7727ec00dea93cebeb48, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 814115cdcf574f0b9aa6bcda5522507a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 59cae46477b27fa9df7919060a72cd21, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 47400200
+    RestlessExitVolume: 47397000
+    FrenzyEnterVolume: 47447600
+    FrenzyExitVolume: 47438000

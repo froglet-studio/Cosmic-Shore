@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Six Minutes and You Will Get Wet Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Six Minutes and You Will Get Wet
+  Description: When the tide is out you can walk to the island. When the tide is in there is the bus. It has got a floor and a roof and seats, and underneath it has legs, and at the bottom of the legs there are four wheels, and they are on the sand and you are not. The waves go through in the middle. A dog has come all the way out to have a look, swimming. The driver says that it never gets stuck. The driver's brother is up on the hill with a rope.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18b8dab26244b71db5a197d8473928ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 53df0877fecdbba20faeae95098c1d34, type: 3}
+  Sky: {fileID: 2100000, guid: 441fa0fef745893cc54a5290a70f2ff2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 95d3a0576e0e7fa0695a639ea34e9c16, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a9752a8e5b874db32648561f3fb3fb6e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 20000
+    FrenzyExit: 19400
+    RestlessEnterVolume: 83888200
+    RestlessExitVolume: 83885000
+    FrenzyEnterVolume: 83935600
+    FrenzyExitVolume: 83926000

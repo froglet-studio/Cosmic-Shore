@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Got a Corner Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Got a Corner Off
+  Description: The core is the clock. It is only ever the one time that matters. It is all flats in here, they go right up to the lid, and they are all very white and very square. And at four the lid comes off. There is a light, and there is a chink, and it is the tongs. They take the top floor. It does not hurt, everybody says the same, you go up in the air and you see the whole of the table, and you get one good hot bath. They all put a clean face on for it. And there is Doris. She has got a corner off. It was in the packet, it was nobody's fault. The tongs have had a hold of her eleven times. They hold her up and they turn her round, and they put her back. She says that she does not mind, she likes to see the others get off. And then the doctor told them that they had to cut it out. There were no tongs for three weeks. There was dust. And one morning it was not four, it was ten past nine, and the lid came off, and it was fingers. They took what there was. It was Doris. They went out by the back door, and it was cold, and there was a gate. She was on a hand, and it was quite flat. And there came down a great big nose, it was like velvet, and it did not turn her round. He shut both his eyes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a33e6ab900bdb75cab9ce90d9ac6cf21, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 551c3f22cd80735bf77b634db1bc896a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3668dac9ded7bb4768f60ae1d8fe0f1e, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 026d4e7ac70482daa8ec0282c62087c2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 260d4bac77832c958df12441e287a0b8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 318335200
+    RestlessExitVolume: 318332000
+    FrenzyEnterVolume: 318386600
+    FrenzyExitVolume: 318377000

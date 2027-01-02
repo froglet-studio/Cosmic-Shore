@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is a Very Good Tune and It Is Slightly Wrong Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is a Very Good Tune and It Is Slightly Wrong
+  Description: In 2008 somebody cut grooves across a road, close together for a high note and far apart for a low one, so that when a car goes over them at fifty-five the whole car hums a tune. It is a famous tune, with galloping in it. It worked at once, and it was wrong. The man had measured the gaps, and he had not counted the grooves. So every note is a bit out, and it gets more out as it goes up. The people in the houses could hear it all night long, because everybody turned round and did it again. They wrote in. The road was filled up, and then other people wrote in, who had liked it, so it was done again two miles further out with nobody near it. They used the same measurements. The core is a small round car. It has been over it nine times and it thinks it might be the car.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cd895433b7a9438ee89b903cf3edbed2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c63830ae9715dffa5f1dd7db5bfd490c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 65c74ff2ffc011c1c3394107ad6316b4, type: 3}
+  Sky: {fileID: 2100000, guid: 018e30275ed0fde76aa0a0e49f38dc2b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7b90f64453f627f08f31c24e33eb25ea, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e716da2d4a717095918e51a65b187cc3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 19600
+    FrenzyExit: 19000
+    RestlessEnterVolume: 65568200
+    RestlessExitVolume: 65565000
+    FrenzyEnterVolume: 65632600
+    FrenzyExitVolume: 65623000

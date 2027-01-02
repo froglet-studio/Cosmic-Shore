@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Lane Four Has a Seal in It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Lane Four Has a Seal in It
+  Description: They built a pool in the sea, so that you could swim in the sea without being in the sea. Now and then a wave comes over the wall to see how it is going.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14535540cda403e94096bc895be35352, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 47551c9463cf5465018740cb01f08b7c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f4fecd3ac4254a07e6b36b5cf2e0b52, type: 3}
+  Sky: {fileID: 2100000, guid: 4020672939c004e8c890bcee49d86f5d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 44a6809ed50363b4d5a1cf4df08f96a4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 09202e2dea16476e9a8aa79c0947087d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 18500
+    FrenzyExit: 17900
+    RestlessEnterVolume: 60547200
+    RestlessExitVolume: 60544000
+    FrenzyEnterVolume: 60594600
+    FrenzyExitVolume: 60585000

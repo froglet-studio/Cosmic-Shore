@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Said That She Could Tell Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Said That She Could Tell
+  Description: Somebody made her a cup of tea, and she said, no thank you, I like it with the milk in first. And he said that it does not make any difference. And she said that it does. And he said, you could not possibly tell. So there were a lot of clever people in the room, and it was a wet afternoon, and somebody said, well, let us find out. So they went round the corner where she could not see. And they made eight cups. Four of them had the milk in first, and four of them had the tea in first, and they mixed them all up and they brought them in, in a row. And one of them was thinking. He thought, she could get one right by luck. She could get two. How many would she have to get, before I had to believe her. And he worked it out, on the back of something, and there are seventy ways to do it, and only one of them is right. So she had a sip, and she had another sip, and nobody said anything. And she went along the row. That one, she said. Not that one. And he wrote a very famous book, and it is how everybody does it now, for medicine, and for corn. It has got the tea in. He never put in the book how many she got. But somebody else was there. She got them all.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12caa104842556aa50a465796a2a2d0a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 351bfe2c9d14988555132baeea0c4e53, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: db9740c93e37f57d1513037c174ce261, type: 3}
+  Sky: {fileID: 2100000, guid: e35c37bd7c014f746f3c390682d0be25, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 23e92798a5f26b73d2937d8324335d06, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bb9eadbe2bfd557613166fc7df3d5fee, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 48017200
+    RestlessExitVolume: 48014000
+    FrenzyEnterVolume: 48064600
+    FrenzyExitVolume: 48055000

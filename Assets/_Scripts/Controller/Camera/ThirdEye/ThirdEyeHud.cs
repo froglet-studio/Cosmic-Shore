@@ -154,6 +154,8 @@ namespace CosmicShore.Gameplay
                 if (c) _dirty = true;
                 if (_dirty && Event.current.rawType == EventType.MouseUp) { s.Save(); _dirty = false; }
                 if (GUILayout.Button("Save")) s.Save();
+                bool idleAI = IdlePilotAutopilot.Enabled;
+                if (Toggle(ref idleAI, "Idle pilot flies on AI (your hull, after 4 s untouched)")) IdlePilotAutopilot.Enabled = idleAI;
             }
 
             GUILayout.EndScrollView();

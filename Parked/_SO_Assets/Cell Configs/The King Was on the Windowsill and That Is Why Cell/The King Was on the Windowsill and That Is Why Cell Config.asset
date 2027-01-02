@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The King Was on the Windowsill and That Is Why Cell Config
+  m_EditorClassIdentifier:
+  CellName: The King Was on the Windowsill and That Is Why
+  Description: There were two men, and they had fallen out, and it had gone on for years. So the king came, and he was only young, and he said that everybody had got to come and talk about it. So they did, and it was upstairs. And they all brought somebody. And they had got their armour on, and their big hats, and there were about a hundred of them, and they were all leaning on the same bit. And the king said to one of them, can I have a word, and they went and sat on the windowsill, and it was made of stone. And then there was a creak. And the floor went. And they all went down, and they went through the next floor as well. And underneath that there was a big room, and it was where all of the toilets went. And it had not been emptied for a very long time. And that was that, for quite a lot of them. And the king was still on the windowsill. And there was not a floor. And he had his feet pulled up. And they had to go and get him a ladder. And he went home straight afterwards, and he never said who had won.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 021b0d00eeb62a34cb22386a5c8b82ce, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5bad7a374339172558016591cd5256d6, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 00182bbb453326619aa47b42d7c8f80a, type: 3}
+  Sky: {fileID: 2100000, guid: 9592d3e28c5bbdb9765ace7b49f2a5c7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0ec814b81601c17a69f373800f65e5ed, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b27489c42e6544efef45d301b25b181f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 34574200
+    RestlessExitVolume: 34571000
+    FrenzyEnterVolume: 34620600
+    FrenzyExitVolume: 34611000

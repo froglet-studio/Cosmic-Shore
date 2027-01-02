@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not for the Grass, They Take the Bit Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not for the Grass, They Take the Bit Off
+  Description: It is a lawn mower and it is as big as a bus, and there is a man sitting on it with a helmet on, and it is the middle of the night. And they were in a pub, and they said, racing cars cost too much. And what has everybody got? And it was a lawn mower, in the shed. And so they had a race in a field, and there were sixty of them. And you have to take the blade off, that is the first rule. And it goes on for twelve hours, and it starts when it gets dark, and it does not stop, even for rain. And there are three men for each one and they take it in turns, and one sleeps in a wheelbarrow. And they have all got lights on the front like a frog. And some of them can go as fast as a car. And there was a very famous racing driver, he had won all the big ones, and he came and he won it, on a mower. And there is one that you only run along behind. And the field is not nice afterwards. And nobody has cut their grass, because it is at the race.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fee3d9b2a8d7067eb76a942fbb791be, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4c5827cf4775a1a562efe86ccc6361d6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6bd59f17b7895808ee89dff40d33df00, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 60834200
+    RestlessExitVolume: 60831000
+    FrenzyEnterVolume: 60880600
+    FrenzyExitVolume: 60871000

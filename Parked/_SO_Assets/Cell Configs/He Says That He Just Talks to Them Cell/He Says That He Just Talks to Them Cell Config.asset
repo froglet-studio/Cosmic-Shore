@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Says That He Just Talks to Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Says That He Just Talks to Them
+  Description: He grew beans, that was his work. He had seen two branches in a hedge that had rubbed together and turned into one, and he went home and he could not leave it alone. So he planted six little trees in a ring, no thicker than your finger, and he bent them, and he tied them where they crossed, and he waited. You do have to wait. It was about four years until they stopped being six trees, and about ten until you could not get your hand in. And then he did a ladder. And then he did one like a corkscrew, and a needle with its thread in it, and he put a sign up on the road and charged people twelve cents. They all asked the same thing, they would stand there with their mouths open and say, but how do you get them to do that? And he never told anybody. There was a fence round it when he was working. He told the children, though, if they asked him nicely. He said, I just talk to them. Fly in through any of the holes, they were all left there on purpose, once round the light, up inside, and out through the top where it goes back to being trees. Talk to it. You never know.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a509a7656b161bf6391c3251ebef5ca5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 61a811a36fd06ac7c86feac1252051ee, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 48433cf803f46855a8fbfa21f9872476, type: 3}
+  Sky: {fileID: 2100000, guid: a072df74c26bd560596a0f72edbc9f9d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5b017f45372cc849cff5f81126ab4792, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 70df224177a415d5f1d176686c365084, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 18200
+    FrenzyExit: 17600
+    RestlessEnterVolume: 30934200
+    RestlessExitVolume: 30931000
+    FrenzyEnterVolume: 30982600
+    FrenzyExitVolume: 30973000

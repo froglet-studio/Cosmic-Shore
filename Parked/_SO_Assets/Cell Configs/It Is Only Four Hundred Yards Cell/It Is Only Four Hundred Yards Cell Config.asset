@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only Four Hundred Yards Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only Four Hundred Yards
+  Description: The core is the ferry. He is a crab. It is four hundred yards to the other side, and you can see it, you can see your aunt, she is waving. But he can only go sideways. So you go along, and you go along, past the pub, and past the pillars, and past the back of the pub, all the way round, and it is an hour and ten minutes. Everybody has to sit and look at the wall. He is very good about it. He does the talk. He says, on your left there is some wall. And last week there was a small girl on, by herself, with a cake. And she said, why don't you look at the pub, and then go. He said, I beg your pardon. She said, look at the pub, and then go sideways. It went very quiet up there. And he looked at the pub. And he went. It took four minutes. He did not say one word, and he let them all off, and he sat down on the jetty with his feet in. And they were furious. They had only just got their sandwiches out. They have had a meeting, and they have asked him very nicely to go back to doing it wrong. They had not even got to the good bit of wall.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fee3d9b2a8d7067eb76a942fbb791be, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2d5a34bdb23894b8b73268daf4f11ad3, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4513c83b992fd4ffecbacf7fdec0d1f2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3d5282270be3c0d01040124757a01da4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12800
+    RestlessExit: 12600
+    FrenzyEnter: 23700
+    FrenzyExit: 23100
+    RestlessEnterVolume: 340799200
+    RestlessExitVolume: 340796000
+    FrenzyEnterVolume: 340854600
+    FrenzyExitVolume: 340845000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Two Leaves and One That Has Not Made Up Its Mind Cell Config
+  m_EditorClassIdentifier:
+  CellName: Two Leaves and One That Has Not Made Up Its Mind
+  Description: All of this is hedges. They go round the hills in lines, one below another, and when they come to another hill they join up and go round that as well, so that from up here it looks as if somebody has pressed a thumb on it. If you left one alone it would be a tree. Nobody has ever left one alone. Every nine days they come along the rows with a basket on their backs and take the top off. It is only two leaves, and the one at the end that has not opened and has not made up its mind. The rest is no good. It takes two thousand of those to fill a pot for the office. There is a shed where they dry it, and you can smell it from the other side of the world. Go along the rows. Mind the baskets.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ed0944832f76ec2dc9fe92ab9dce759, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 715c37dda904dcd7d49c728596489181, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d404caa8ad93bb0995e669381936191e, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1cf12144c3b78418d7da64e0332ce988, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8a6140836c1c449d150d0e854c6a2eed, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 19700
+    FrenzyExit: 19100
+    RestlessEnterVolume: 64582200
+    RestlessExitVolume: 64579000
+    FrenzyEnterVolume: 64628600
+    FrenzyExitVolume: 64619000

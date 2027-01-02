@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Agreed to All of It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Agreed to All of It
+  Description: The core is the tick. He only wanted to look up a train. It said that it had made some small changes, and would he like to read them, and he went down past them as you go past a field, and at the bottom there was a box, and he ticked it. I have read all of this, it said. Now they have come about it. It was on page forty. There is a goose, which he is to have on Thursdays. There are two men with a piano. He has got to call the company sir. He has let them have the good chair, and the use of his left arm in March, and a man called Dennis is going to live in the loft. You did have the chance to say no, they say, it was on page eighty-eight, in grey. They are very nice about it. Nobody has ever read it. One person did, in Hull, and they wrote and thanked her.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c1d62647309a68f5a3c352db4a68a12, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: be8789f8ff7dd2933c95756530671363, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 74d5fe1bf98158ac45e6de91593672d8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 65022200
+    RestlessExitVolume: 65019000
+    FrenzyEnterVolume: 65073600
+    FrenzyExitVolume: 65064000

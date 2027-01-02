@@ -16,7 +16,7 @@ KEY = "chinchilla"
 SEED = 1276
 NAME = "That Is It Clean"
 DESCRIPTION = "It mustn't get wet. There are sixty hairs where you have one, and water goes in and never comes out. So it has a bath in dust. It has found the finest dust on the whole mountain, and it gets in, and goes round and round on its back like a wheel, and there's dust in its ears and dust in the neighbours. Then it gets out and gives one shake, and it's the cleanest thing for miles, and nobody else is."
-PARTS = {"nucleus": "Pollen", "membrane": "Roots", "cytoplasm": ("Bubbles", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Somebodysin", "membrane": "Attic", "cytoplasm": ("Bubbles", "even"), "sky": "Moonwalkers"}
 ORIGIN = {
     "maker": "a living chinchilla in its dust bath",
     "today": "a creature that washes without water",

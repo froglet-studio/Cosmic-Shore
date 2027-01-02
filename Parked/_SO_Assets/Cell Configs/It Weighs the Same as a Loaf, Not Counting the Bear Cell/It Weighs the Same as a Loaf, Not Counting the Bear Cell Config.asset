@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Weighs the Same as a Loaf, Not Counting the Bear Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Weighs the Same as a Loaf, Not Counting the Bear
+  Description: There's a hospital in Costa Rica and it's for sloths. And there's a baby one's come in, it fell off its mother. And they've got to weigh it. And it won't be put down, it has to be holding on to something. It's held on to the nurse, and it's held on to the scales, and it's held on to the tap. So somebody's fetched a teddy. And it's gone, very, very slowly, and it's put one arm round. And they've all waited. And it's put the other one. And it's shut its eyes. So they've weighed them both and they've took off the bear. And the nurse has gone home, and she's got a teddy with one ear on her list that says, staff.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 28a8eea7fa3c39ca32ded9c1c01820c9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 124cafb70c3c89919a0d391252dece52, type: 3}
+  Sky: {fileID: 2100000, guid: 5a5d2f10a29ac90c19409f52147bb2fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1689ae3a8b15c04bf56a03fd3ce8489e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f3d416bebeea26e51470df7085b91373, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11300
+    RestlessExit: 11100
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 90956200
+    RestlessExitVolume: 90953000
+    FrenzyEnterVolume: 91006600
+    FrenzyExitVolume: 90997000

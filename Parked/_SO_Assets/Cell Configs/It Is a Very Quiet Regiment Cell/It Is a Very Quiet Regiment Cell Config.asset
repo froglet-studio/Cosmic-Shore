@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is a Very Quiet Regiment Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is a Very Quiet Regiment
+  Description: The core is an egg. It is the biggest one, she has got thirty-one of them, and they have only just gone off. Mrs. Dabney is an ear wig. She came in at the vent on the Friday because it was round and dry and there was nobody using it. And on the Saturday there was a boot, and a lot of shouting, and it got picked up. She came out on the top. She was in her night things. She looked at the drummer, and he was nineteen and he had got both sticks in the air. She put a finger to her lips. Well, he has got a sister with a baby. So he did it on the air. He did it ever so well, he did the rolls. And the man next to him looked at him, and looked in the drum, and he turned his trumpet round. It went back along the lines like that. The boots came down one at a time and on the outside edge. There were six hundred men going down the Mall on their toes, and the horses had got it as well. And the Queen was up on the balcony, she had a head on her like a bucket. She had been dreading it since March. She watched them all go by and round the corner. She said that it was the best one that they had ever done.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 603ca8854ce2cd5f9c9e2950bb442356, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1cd6f9d0280f80a1a954e771e3698264, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 83e55891418750ea5b7d63edbb86f64a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 22100
+    FrenzyExit: 21500
+    RestlessEnterVolume: 110512200
+    RestlessExitVolume: 110509000
+    FrenzyEnterVolume: 110565600
+    FrenzyExitVolume: 110556000

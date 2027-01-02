@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: All of the Trees Were Lying Down and Pointing Cell Config
+  m_EditorClassIdentifier:
+  CellName: All of the Trees Were Lying Down and Pointing
+  Description: A man was sitting outside a shop, forty miles away, having his breakfast. The sky came open. It got so hot down one side of him that he thought that his shirt was on fire, and he went to pull it off, and then there was a bang and he was over there. All of the windows broke. That night in London it did not get dark, and people played cricket, and wrote to the newspaper about it. Nobody knew why. It was nineteen years before anybody went to look, because it is a very long way and there had been a war or two. There were eighty million trees. They were all lying down. They lay with their feet to the middle and their heads away from it, for thirty miles, as if somebody had combed them. So he walked the way that the trees told him, to the middle, to find the hole. There was not a hole. In the very middle the trees were still standing up. They had no branches on. Whatever it was had come down right over the top of them, and it had not landed. It had gone off in the air. The core is that. It was a stone, probably, about as big as a block of flats. It was there for a second and then it was not there at all.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 142395c2e6a958a64483cd62638e7a8c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2b038a6faaa70e618224c73be78fc583, type: 3}
+  Sky: {fileID: 2100000, guid: ab783668058048440c79d9c6b78d68a0, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f34d66fe80069cb4adb1eba22b9875f2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f5c8d93cc66a50849cba78ad9824ed05, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 22200
+    FrenzyExit: 21600
+    RestlessEnterVolume: 71413200
+    RestlessExitVolume: 71410000
+    FrenzyEnterVolume: 71519600
+    FrenzyExitVolume: 71510000

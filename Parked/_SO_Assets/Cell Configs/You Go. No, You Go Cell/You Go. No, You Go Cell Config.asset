@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Go. No, You Go Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Go. No, You Go
+  Description: It was here when they got here. Nobody has ever met the person who put it up. It has got a knot at the bottom, and a stick through it, and you run, and then there is a bit where there was some ground, and there is not any more. And they are all screaming. It is a good one. You go out, and you go up, and right at the end you stop, and for about one second you are not going anywhere. You are just there, with your feet off. You can see the church. And that is when you have to let go. And he has seen everybody do it. He has seen his sister do it, and she is six. He has got hold of the rope. He is going to do it on three. And he has said one, and he has said two, and he has said, hang on, is it deep, and they said yes, and he said, is it cold, and they said no. It is cold. And the tree leans out a bit more, every year, because it likes the ones who are taking their time. It thinks, take your time. Fly along the way that the rope goes, out past the light, and let go at the end.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 70bd8b6164d15889019726edba525036, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4466556f46ab1f0a3a0a7d88ddc4b36d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: bd516ef040bd1c7e3330206a4eefd222, type: 3}
+  Sky: {fileID: 2100000, guid: e86648f2440206da8b8f853dd73c79b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2df5cb7ce55f606b40191e8ce014cd59, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d190d65d468bcec155f463c62a67773f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 7900
+    FrenzyExit: 7300
+    RestlessEnterVolume: 4657200
+    RestlessExitVolume: 4654000
+    FrenzyEnterVolume: 4704600
+    FrenzyExitVolume: 4695000

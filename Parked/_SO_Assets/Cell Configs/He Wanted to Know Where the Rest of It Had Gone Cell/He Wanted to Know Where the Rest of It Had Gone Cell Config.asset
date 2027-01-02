@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Wanted to Know Where the Rest of It Had Gone Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Wanted to Know Where the Rest of It Had Gone
+  Description: He was a doctor, and he had a chair, and it hung from the ceiling on the end of a big arm, and on the other end of the arm there was a weight. And he sat in it and he had his dinner. And he had weighed the dinner. And when he had eaten just enough the chair went down, and it was down off the table, and that was that, and he had to stop. And he weighed himself before and he weighed himself after. And he weighed what went in, and he weighed what came out, and he did not mind telling people. And it did not come to the same. There was some missing. And it was a lot, it was five pounds a day, and he had not seen it go. So he did it again. And he had his bed put on it, and he had his desk put on it, and he worked on it and he slept on it, and he did it for thirty years. And every day some of him went off somewhere. And he worked it out. And it was going off him all the time, like the steam off a horse, and you cannot see it, and it is only you, going out into the room. And he was so pleased. And he told everybody. And his friends came in to see him, and there he was, half way up the wall, with his spoon. And he said, do come in, and please do not lean on anything.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c79fc0b328a4f9f3b93f2b6a2f980612, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57422aefa0a5359f044ce96b450dd36e, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7faf5fe0ca4c538bafc8328c610382b0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 635991a7ee08cadf4aec33a3537ca40b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 22668200
+    RestlessExitVolume: 22665000
+    FrenzyEnterVolume: 22715600
+    FrenzyExitVolume: 22706000

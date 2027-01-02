@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Expecting a Dog Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Expecting a Dog
+  Description: The core is the cat, who is asleep, and who does not know that there is a town. They have been there since the spring. They have got streets, and lamps in the windows, and a mayor. It has gone round that there is a dog next door. Their grandfathers came over on a dog, and they still talk about it, the size of it, and the weather, and how you could go for days and never meet a soul. So the flags are out, and the band has been practising, and the old ones have packed. They have been sitting on their cases by the left ear since Friday with their hats on, all facing the door. Now and then the cat stretches, and the whole of the High Street goes up in the air and comes down again, and nobody spills a drop. They have never told the cat. They think that it might be hurt.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d1ef34e8b6e9db28e21d0301d214ff22, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 551c3f22cd80735bf77b634db1bc896a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 119ab6430431f10949aa64ee8ed4c92f, type: 3}
+  Sky: {fileID: 2100000, guid: ee3ad335316bbf196c273e66eac022a3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cb1556686a7bef5120dfb3e926fb0eb3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6ff9d796e1f0d3868a26d12f63fac8d1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 18500
+    FrenzyExit: 17900
+    RestlessEnterVolume: 73605200
+    RestlessExitVolume: 73602000
+    FrenzyEnterVolume: 73660600
+    FrenzyExitVolume: 73651000

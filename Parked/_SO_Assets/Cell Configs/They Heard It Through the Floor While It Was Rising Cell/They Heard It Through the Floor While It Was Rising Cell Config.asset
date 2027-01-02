@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Heard It Through the Floor While It Was Rising Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Heard It Through the Floor While It Was Rising
+  Description: There was a very big army and it was all round the town, and it had been there for two months. And nobody could get in, and nobody could get out, and they had eaten the donkeys. And there was a big wall. And the army thought, we will go under it. And they dug at night, so that nobody would hear. And everybody was asleep. But there were some men who have to get up at three, and it was the bakers. And they were in the cellar, and they had their sleeves up, and it was nice and warm. And there was a bowl of peas on the floor. And the peas were jumping. And one of them put his ear on the bricks. And he said, that is not a mouse. And he ran, and he had flour all up him, and he left white feet all along the street. And they stopped it just in time. And there was a king who came down a hill with a lot of horses, and they had wings on, and that was the end of that. And they said to the bakers, what would you like. And they said, can we do a special one. And there had been a moon on all the flags. And so they did it that shape, so that you could bite it. And somebody took it to France and forgot to say. And it is probably not true, and I had two.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 22fd3f0764e3061238b8d9da412ef5e7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c7888e1c20b1bec2d3ad92f4fab7e7cd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ee6401a8302c556e88d7ef730d35ebe4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 30382200
+    RestlessExitVolume: 30379000
+    FrenzyEnterVolume: 30428600
+    FrenzyExitVolume: 30419000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Other One Came Down on Monday Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Other One Came Down on Monday
+  Description: The core is his big toe. It came in through the roof, and they all got under the table. And it did not do anything. It was only that he had sat down, up there, and there was a hole. And it had come through the sock as well. They all had a good look at it. It was Mrs Threlfall who said it. She said, somebody ought to see to that. You could not leave it, you would not leave it on a dog. So there was a needle, they had to take down a lamp post, and there was the wool, that was everybody's, they undid a good many jumpers. And you go under one and over the next, all the way across, and then you do the same the other way. It took forty of them from the Tuesday to the Friday. The Vicar did the scaffold. And they were putting in the last bit, and it went, oh. It was a great big oh. It had been tickling. And it all went up, sock and all, and there was a hole, with the sky in it, and there was an eye. It was about as big as the pond. And it looked at them, with their needles, and it looked at the sock. Nobody had done that for him since his mother. It got very wet, for a minute, they had to move the hens. And then it went away. And nobody said a lot at tea. And they had only just got the lamp post back. The other one came down on Monday. It is worse. It has got two holes in it, and there was a note, and a cake.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95fcabf10e52c69b416ffcfabae683cf, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2780ddc6df7f45a3736144fcac8b8304, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c96a5917fa4f818acdc6813711da88ad, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 293089200
+    RestlessExitVolume: 293086000
+    FrenzyEnterVolume: 293142600
+    FrenzyExitVolume: 293133000

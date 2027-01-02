@@ -23,7 +23,9 @@ namespace CosmicShore.Editor
     ///
     /// <para><b>Fixes come back the same way.</b> Claude (<c>bug_ledger.py mark-fixed --commit</c>)
     /// rewrites an issue on this branch as VALIDATING with the commit that fixes it. Every sync
-    /// (editor load, and before every send) reads the branch and adopts such a fix — but only once
+    /// (when the editor opens, then after a script reload once HEAD has moved or
+    /// <see cref="BugLedgerSettings.FixSyncMinutes"/> have passed, and before every send; see
+    /// <see cref="BugHuntAutoSend"/>) reads the branch and adopts such a fix — but only once
     /// that commit is in this machine's HEAD, so play runs on code without the fix never credit
     /// it. Until then the send keeps Claude's claim on the branch instead of overwriting it.</para>
     ///
@@ -57,7 +59,8 @@ namespace CosmicShore.Editor
 
         public static string BranchFor(string user) => "bugledger/" + BugHuntReports.Slug(user);
 
-        /// <summary>Background: adopt any fix Claude published for this machine. Called at editor load.</summary>
+        /// <summary>Background: adopt any fix Claude published for this machine. Called when the editor opens and,
+        /// after a script reload, when <see cref="BugHuntAutoSend"/> finds it due.</summary>
         public static void SyncFixesInBackground()
         {
             if (!TryBegin(out var ctx)) return;

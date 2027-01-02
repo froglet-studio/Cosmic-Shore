@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Will Have to Ask the Tide Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Will Have to Ask the Tide
+  Description: There are three runways, and they are marked with poles, and twice a day they are all under the sea. It is the only airport in the world where the timetable says what time the tide is. If the sand is still wet you land in a lot of spray. People come and dig for cockles on it when the windsock is down, and when it is up they are supposed to move. There is a small building with a cafe in it, and the coastguard, and that is the tower. Come in low over the water, put your wheels down on the sand, and look out for the lady with the bucket.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 609e16237918575f42e5e3615110c970, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 36bb1b2b35674322215a1737879f8b17, type: 3}
+  Sky: {fileID: 2100000, guid: 3f2032b3f352e6fab56b2dcbd075d901, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d802ab91dd18a12b827f3c3a2a2d67c8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5fe29ac8b47d7926cb7e6902e985d021, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 66816200
+    RestlessExitVolume: 66813000
+    FrenzyEnterVolume: 66863600
+    FrenzyExitVolume: 66854000

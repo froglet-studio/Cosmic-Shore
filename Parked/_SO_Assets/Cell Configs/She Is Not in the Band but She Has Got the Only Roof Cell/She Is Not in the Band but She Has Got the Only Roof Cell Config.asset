@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Is Not in the Band but She Has Got the Only Roof Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Is Not in the Band but She Has Got the Only Roof
+  Description: A cow in the middle of the bandstand, in the rain, looking out, and the core's the big drum that they left. She'd got out of the field by the canal. It was coming down in stair rods. And she's walked through the roses, and she's gone up the steps, one at a time, and it's dry. And there's people under every tree. There's forty deckchairs with puddles in. And they've all looked at her. And she's looked at them. And she's mooed. It's got a lovely sound to it in there, it's the dome. And she's heard it. And she's done a longer one. And somebody's clapped. Then it stopped raining, and nobody went home. She did three quarters of an hour. The band came back for the drum, and they stood at the side. They've put her on the poster.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 96df0cf645a53a9c1a1e20d8c8494d96, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 13e0e459f32b9c1b300db8481dd83b56, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c8c4a18ae22c065770926c91c8dc4bd7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 130636200
+    RestlessExitVolume: 130633000
+    FrenzyEnterVolume: 130685600
+    FrenzyExitVolume: 130676000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is the Humidity Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is the Humidity
+  Description: The core is the big lump of ice. They take it in turns to lean on it. They come down at Easter, before it gets silly, with a bag, and they get a chair, and then they sit there until November and say that it is not the heat, it is the humidity. It is four below. One of them did not come one year. Nobody talks about it. He sent a card, with a beach on it, and somebody has put it up, and they do all look at it when the others are not looking. It has got a sun on it, right down to the edge, and people with nothing on their heads. He said that he was having a lovely time. It was a bit smudged. They have kept his chair.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9fc93221d6c6d6f0a01b6335b0808ac0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 538794c67392390926d3ba8dd7f58ad1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7bc1918a20a04617f43abccdb6378520, type: 3}
+  Sky: {fileID: 2100000, guid: 7c83c04af25004af633fd369e178afe6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a3913010a740bd8f6b02d927d238461e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 97c7ea242e3963000116b561b2279af9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14000
+    RestlessExit: 13800
+    FrenzyEnter: 27600
+    FrenzyExit: 27000
+    RestlessEnterVolume: 129139200
+    RestlessExitVolume: 129136000
+    FrenzyEnterVolume: 129191600
+    FrenzyExitVolume: 129182000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Is to Put a Foot Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Is to Put a Foot Down
+  Description: The core is his face. He is called Hob, and he has got one eye shut. He had only just put them in. He looked up, and one of them went. It is about as big as a paddling pool, and you can see straight through it. So they have all come. They are down on their hands and knees with candles, and they are doing it in rows, and Constable Nudd has got his arms out. They have found nine pence. They have found the vicar's bicycle, and a cow. Hob is stood on one leg. He has been stood on it since half past nine, and he is ever so sorry. He had only got them on Tuesday. He had always known that there was a village, it was a sort of a green smudge, and there was a bell in it. And he had put them in, and he had gone to the front of the cave, and there were windows. There was a man looking for his other glove. He had not known that they had got faces. He sat down there all day, and they thought that he was looking at them funny. And there is a small boy, and he had got fed up, and he has sat down. And he is looking at his own hand, and it is enormous. He is sitting in it. And he was going to shout. But he has looked up. You do not look at a giant's face, nobody does, you look at the boots. And he can see all of it, right up there, every bit of it, as clear as anything. He has got freckles.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12827fc1fc9c9975b50c4b5eb9c02096, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 72c09090b78c67776fb39fa6b0b89801, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e373fc0ad7898818ab4e1ecf2415e982, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 037de6569df17e15b6fbac513571cbb0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4ca231d8209a4f2a312e9ab9685dc6c4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 18400
+    FrenzyExit: 17800
+    RestlessEnterVolume: 198880200
+    RestlessExitVolume: 198877000
+    FrenzyEnterVolume: 198942600
+    FrenzyExitVolume: 198933000

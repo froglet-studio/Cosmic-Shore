@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Are Not Going Out on Just a Star Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Are Not Going Out on Just a Star
+  Description: It says it is not hungry. It has got one boot on. They have done it a hill of porridge and there is a hole in the middle with a lake of honey. A cockerel is stood in the door with a watch. Half the world is waiting in the dark with the kettle on. It has burnt the toast by looking at it. It wants to know if it has got to go behind a cloud again. Its scarf is red. Eat. It is four minutes to. Fly round the bowl, in under its chin, over the burnt end of the table, and out by the door with the cockerel.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4b93170ca5c742e823e1e0e0e8615f09, type: 3}
+  Sky: {fileID: 2100000, guid: c407b7c53d5cb977d5a740b2d5e3e33b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 204de23c3e9241e7ffcc0d93d331e2b0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6709fd5895c72878cd7318649b50120b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11900
+    RestlessExit: 11700
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 108132200
+    RestlessExitVolume: 108129000
+    FrenzyEnterVolume: 108178600
+    FrenzyExitVolume: 108169000

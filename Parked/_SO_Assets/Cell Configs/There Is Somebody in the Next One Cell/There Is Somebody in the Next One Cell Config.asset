@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Somebody in the Next One Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Somebody in the Next One
+  Description: The core is the teapot. It is much too big for one. She got the flat in 1983. It is only narrow, but it is dry, and nobody bothers you, and there is a very good drip. She is a small sort of spider and she has never been one for company. And on the second night there was a tap on the wall. It went tap, tap. So she thought about it for a week, and she did it back. And it has been every night since then, at ten to nine. It is two taps for good evening, and one for yes. When she had her bad leg it did eleven, very quietly, and it did them again in the morning. She does not know who it is. She has never been round. You have to go all the way up to the roof, and along, and what if they were busy. But she has always made enough tea for two. She pours it out, and it goes cold, and she has the other one herself. Last night it did not go tap, tap. It went tap, and then there was a scraping noise. And there is a small hole in the wall now, just there, with some light coming through. She is holding very still. She has got out the good cups.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 25e5938288ef0c1fbcd3c0d2a57cc246, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7555b6e759c8838be69e560131e5c5d2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2aa3ec65a9d753855c9ec776989a8d22, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 22200
+    FrenzyExit: 21600
+    RestlessEnterVolume: 207604200
+    RestlessExitVolume: 207601000
+    FrenzyEnterVolume: 207657600
+    FrenzyExitVolume: 207648000

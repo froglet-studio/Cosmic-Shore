@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Her Eyes Shut and She Had Some Beer Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Her Eyes Shut and She Had Some Beer
+  Description: It is a rhinoceros and she is on a cart. She was called Clara. It was in 1741, and there was a sea captain from Holland, and she had been brought up in somebody's drawing room in India, when she was little, and she used to go round the table at dinner. And then she did not fit. So he took her home on his boat, and he rubbed her with fish oil so that she did not dry up. And nobody had seen one, only in a picture, and in the picture it had got armour on and a horn in the wrong place. And he had a big wooden coach made, and it took eight horses, and she went everywhere in it for seventeen years. She went to Vienna and to Venice and to Paris. And ladies in Paris had their hair done like a rhinoceros. She liked oranges, and she liked beer, and she liked it if you blew some tobacco at her. And a man painted her, as big as she was, and he did her as if she was somebody. And in Venice she had rubbed her horn off, so in that one she has not got one, and he is holding it up at the back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b8a56a20bbf3a3d09c2cff8de48f5495, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 84bd12e3155a1515dd42ca0f558fb4d1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e521e5ad0e1954755df99aebbe3d9b90, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 38400200
+    RestlessExitVolume: 38397000
+    FrenzyEnterVolume: 38446600
+    FrenzyExitVolume: 38437000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Slam the Door Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Slam the Door
+  Description: It has been snowing for nine days. It is all still up there. You can see it if you lean back, over the roofs, a great curl of it sticking out from the top of the mountain with nothing under it. So they have taken the clapper out of the church bell, and tied up the dogs' mouths with a scarf, and they are all wearing socks. They have been playing cards since Tuesday and nobody has said snap. There are fences on the slopes, and the fences are holding on. Last night somebody had to sneeze, and went down into the cellar to do it, with a pillow, and the whole village stood and looked up. A little bit came down. It was about as much as you would put on a cake. Fly very quietly.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 759d8453144ad6077360375f5d34ef54, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c02ca24b48bd9056b3d14ff4d13ea1f0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fe52263c2be47dc754dcd645073410f7, type: 3}
+  Sky: {fileID: 2100000, guid: 916f48732539da92039317472090f4bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 10cb3a71d3d472625c28188b2ac31bb8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 62641263cd9ce619cdf5303e80f5c280, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 77045200
+    RestlessExitVolume: 77042000
+    FrenzyEnterVolume: 77092600
+    FrenzyExitVolume: 77083000

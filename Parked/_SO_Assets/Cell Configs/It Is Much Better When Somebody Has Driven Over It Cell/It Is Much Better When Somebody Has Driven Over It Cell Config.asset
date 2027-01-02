@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Much Better When Somebody Has Driven Over It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Much Better When Somebody Has Driven Over It
+  Description: A new carpet is no good to anybody. It is too bright, and it is stiff, and it smells of sheep. So they bring them out in the morning and lay them down in the road, red ones and blue ones, edge to edge, right round the corner, and then they sit down on a wall and have some tea. First a lorry goes over. Then a bus, and then eleven goats. By the end of the week it looks as if somebody's great grandmother was married on it, and that is what it says on the label. One man has stopped his car and got out and is trying to wipe his feet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: bf90ce0bdc9399fb4e123a2142b70bf2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c56e0a33e989886c6684de876dcfe1cb, type: 3}
+  Sky: {fileID: 2100000, guid: 75e4d6dee28b0b1229536b589fc9b515, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: aa26ff86b59361816bad86c556abb41d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8626d079c7691ae8b2729c7036b04aff, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12400
+    RestlessExit: 12200
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 83915200
+    RestlessExitVolume: 83912000
+    FrenzyEnterVolume: 83962600
+    FrenzyExitVolume: 83953000

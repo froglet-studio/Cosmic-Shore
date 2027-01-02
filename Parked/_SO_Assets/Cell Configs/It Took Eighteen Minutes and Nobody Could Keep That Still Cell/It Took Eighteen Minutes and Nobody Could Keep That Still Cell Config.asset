@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Took Eighteen Minutes and Nobody Could Keep That Still Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Took Eighteen Minutes and Nobody Could Keep That Still
+  Description: It is a tunnel and there is a man in it and he is not a man. Nadar, underneath Paris. It was in 1861. He took everybody's photograph, and he had done it from a balloon, and he thought that he would do it from underneath. There were miles of new drains, and nobody had ever seen them, only the men. And there was not any light down there. So he had to bring his own, and it was fifty batteries, and they would not go down the hole, so they were up in the street, and there was a wire all the way down, and it fizzed. And it took eighteen minutes to do one picture. And you had to keep absolutely still. And nobody could. So he brought a dummy. He dressed him up in big boots and a hat, and he stood him next to a cart, and he put his hands on it. And they waited. And after seventeen minutes a bit of steam came along, from somebody's bath. And they had to start again. He did it for three months. He said that he would not wish it on anybody. And afterwards ladies went down there in a boat, for the day out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4f29d7a73c1b73266038fb4ec6c42743, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1dab71bb4b8d45dd595f22054c631b12, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7a238ac12c874cc4b7d85acc665d4d17, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 32138200
+    RestlessExitVolume: 32135000
+    FrenzyEnterVolume: 32184600
+    FrenzyExitVolume: 32175000

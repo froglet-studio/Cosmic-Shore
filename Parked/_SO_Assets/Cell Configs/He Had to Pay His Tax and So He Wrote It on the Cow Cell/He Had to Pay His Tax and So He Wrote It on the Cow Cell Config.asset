@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had to Pay His Tax and So He Wrote It on the Cow Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had to Pay His Tax and So He Wrote It on the Cow
+  Description: It is a cow and it is a cheque. And there was a man and he did not want to pay his income tax. And they said, you have got to, it is fifty seven pounds. And he said, what is a cheque, then. And they said it is only a bit of writing, it does not say what it has got to be on. And so he got some paint, and he wrote it on her side, it said, to the London and Literary Bank, pay the tax man. And he put a stamp on her. And he took her to the office. And they would not have it. And there was a crowd, and a policeman, and he said, it is a crime to say no to a cheque. And the judge said, was the cow crossed. And he said, no, your lordship, but it was open. And it was all made up, and people still think that it is true.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f2049d50b8203fe4582263c529566cf5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9bbac272f78c7de5e4cb3db50a9ca2e2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 35005200
+    RestlessExitVolume: 35002000
+    FrenzyEnterVolume: 35052600
+    FrenzyExitVolume: 35043000

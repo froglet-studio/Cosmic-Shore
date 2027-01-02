@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was a Snail Up There Already Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was a Snail Up There Already
+  Description: They set off on the Monday. There are nine of them, and a cook. They had got ropes and they had got spikes and they had got forty tins of the same thing. And there was a man with ice in his beard and it was June. And they slept on the side of it, in little bags, with their boots on, and somebody always wanted to go in the night. And on the Wednesday there was some weather. And on the Friday one of them saw a goat, and it was a squirrel. And there was the bit with the overhang. And they said, leave me here. And nobody did, because he had got the tin opener. And on the Sunday, with the very last of the rope, they put a hand up over the edge, and they pulled, and there they were, there was only the sky. And they were all crying. And they got out the flag. And there was a snail. He was having a leaf. He said, morning. And they said, how long have you been up here. And he said, what day is it. And he said, I came up for some peace and quiet. Fly up along the ropes, in between the bark and the light, over the top past the flag, right round and down, and wipe your feet, he lives there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0193108bb03eb5159039a63b4b45198a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2128aee771a54ad055d946c7d2a450de, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 83dfd78c5d9ee18f15f99ef6d393b8c1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 84e86ad05c6f80164ec1226336fe796f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 8200
+    FrenzyExit: 7600
+    RestlessEnterVolume: 9958200
+    RestlessExitVolume: 9955000
+    FrenzyEnterVolume: 10005600
+    FrenzyExitVolume: 9996000

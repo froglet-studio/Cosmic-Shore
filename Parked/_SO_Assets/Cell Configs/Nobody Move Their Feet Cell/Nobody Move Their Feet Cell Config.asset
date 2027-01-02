@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Move Their Feet Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Move Their Feet
+  Description: The core is the glass ball in the roof. It has stopped going round. Somebody said nobody move, and nobody has. She has lost a lens, it is about as big as a pea and you can see through it. So the whole of the ballroom has gone down on its hands and knees. There is a colonel. There is a lady in nine yards of silk. The band has come down as well, and the man with the big drum is doing the bit by the door. They pat the floor with flat hands, very softly, and it makes a noise like rain. So far they have found a tooth and four earrings and a very small key, and two people who had not spoken since the spring have met under a table. Is this it, says somebody. It is a sequin. It is always a sequin. After an hour she blinks. Oh, she says. It had only gone round the back. Nobody gets up for a bit. It was the nicest dance they have ever had.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: aa044287baa8470e6d1d1e0d80767a47, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 578d213e59c09bea47c3729707231e26, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9f6f329b37df906b8054a7d1d142f8d8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 22800
+    FrenzyExit: 22200
+    RestlessEnterVolume: 164571200
+    RestlessExitVolume: 164568000
+    FrenzyEnterVolume: 164630600
+    FrenzyExitVolume: 164621000

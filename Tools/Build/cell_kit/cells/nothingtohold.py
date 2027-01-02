@@ -182,7 +182,7 @@ SHOTS = {
     "camels": eye([-300, -120, 1100], [-420, -520, 520], 104),
     "through": eye([300, 200, 1080], [0, 0, 0], 108),
 }
-PARTS = {"nucleus": "Husk", "membrane": "Pawprints", "cytoplasm": ("Ring", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Brassdiver", "membrane": "Pawprints", "cytoplasm": ("Ring", "even"), "sky": "Moonrise"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

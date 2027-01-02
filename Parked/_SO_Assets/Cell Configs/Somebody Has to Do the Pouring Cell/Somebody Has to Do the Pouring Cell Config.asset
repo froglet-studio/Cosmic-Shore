@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Has to Do the Pouring Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Has to Do the Pouring
+  Description: It is a king, sitting down, and he is as tall as four men standing on each other. He is made out of all one stone. And he has got to go across the sand to where he lives, and there are no wheels. So they have put him on a sledge, and there are four long ropes, and all those people. There is a man up on his knee, clapping, so that they pull all together. And there is a picture of it on a wall. And right on the front, standing on the king's toes, there is a man pouring out a jug. People looked at that for a hundred years. They said, that is to be polite. It is a holy thing, they said, you would not understand. And then somebody got a tray of sand and a little sledge, and tried it. If it is dry then the sand heaps up in front and you are stuck. If it is too wet, then it is mud. But if it is only just wet, like for a sandcastle, then it goes stiff, and it slides, and you only want half the people. So he is not being polite. He is doing as much as eighty-five of them. He has got the best job, and he has also got to go back for more water.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cbc89c5243d7648a5440dee02a5f7204, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 32aac2ce351020e1739d8c22959041ce, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8982d57f3545ce0fe291cb4381e0cd41, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 98e0ff47a99fbfdf879d69c09083b490, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b4bf4bbe43dd0cd482e740a242abb647, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 15400
+    FrenzyExit: 14800
+    RestlessEnterVolume: 43668200
+    RestlessExitVolume: 43665000
+    FrenzyEnterVolume: 43714600
+    FrenzyExitVolume: 43705000

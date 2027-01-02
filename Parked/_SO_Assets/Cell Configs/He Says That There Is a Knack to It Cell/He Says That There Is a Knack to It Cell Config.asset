@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Says That There Is a Knack to It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Says That There Is a Knack to It
+  Description: The core is the cork. Uncle Ron said, give it here, there is a knack to it. He took off the wire, and he pointed it at nobody, and it went off, and everybody clapped. Then it hit the chandelier. It hit the clock, and it hit a painting of a duke, and it came back through the band, and that was the trombone. It has been round the hall eleven times. It has had the groom off the cake. It does not look as if it wants to stop. They have all got under the tables, and they are having the soup there, and it is really very nice. They have done the speeches from under there as well. Uncle Ron is the only one who is still standing up. He has got a glass, and he is holding it out where he thinks that it will come. He says that it is all in the wrist. He says that there are forty more to open.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 082dd95226c8341ec146ba9e0addfc88, type: 3}
+  Sky: {fileID: 2100000, guid: 6b7227e12ae275a4b2d8a079e7d71b04, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4d38fcdb1ca6eabbe011e7533148a213, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f1f355d7b67140e48e183ae5187b23b0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14900
+    RestlessExit: 14700
+    FrenzyEnter: 26200
+    FrenzyExit: 25600
+    RestlessEnterVolume: 293797200
+    RestlessExitVolume: 293794000
+    FrenzyEnterVolume: 293861600
+    FrenzyExitVolume: 293852000

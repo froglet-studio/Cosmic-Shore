@@ -72,6 +72,8 @@ nor robbed. `VesselImpulseByExplosionEffectSO` (the same container) is self-laun
 - Quantitative: none since 2026-12-11. The cannon has had no button since the bombs took the
   triggers, so its Space scaling (explosion size x0.5..x2.5) moved to the trigger bombs' throw
   (`GrizzlyTriggerBombConfigSO.throwReach`, GRIZZLY_TRIGGER_BOMBS.md).
+- (Since 2026-12-30 the Grizzly's Space level 5 is **Wide Pop**, on the trigger bombs: `GRIZZLY_TRIGGER_BOMBS.md`.
+  The line below describes the retired cannon's old gate, which no player can reach.)
 - Level 5 — "Safe Detonation": same-domain vessels are spared by the impulse
   effect and direct damage spares own-domain prisms — but the SHOOTER is always
   hit, so friendly-fire-off never kills self-launch.

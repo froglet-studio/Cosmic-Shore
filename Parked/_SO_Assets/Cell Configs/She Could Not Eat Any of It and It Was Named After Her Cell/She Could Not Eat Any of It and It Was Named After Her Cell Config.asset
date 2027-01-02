@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Could Not Eat Any of It and It Was Named After Her Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Could Not Eat Any of It and It Was Named After Her
+  Description: She was a dancer, and she was so light that people said she did not come down, she only decided to. And she went everywhere, on ships, and she had her own swans, and there was one called Jack. And she went right round to the bottom of the world. And she had a skirt that went out flat all the way round, and it was white. And there was a cook at the hotel. And he saw her. And he went back to his kitchen and he thought about it. And he got some eggs, and he only used the white bit, and he whisked it until it stood up on its own. And he made it go up at the sides like her skirt. And he put it in the oven and then he turned the oven off, and he left it in there all night. And in the morning it was all crisp and it was soft inside. And he put cream on, and he put some fruit, and it was green. And he said, it is as light as she is. And that was in one country. And there is another country, over the water, and they said, excuse me, that was us. And they have been arguing about it for a hundred years, and there have been books, and somebody made one as big as a football pitch. And they wrote and asked her. And she had had a cup of tea, and she had gone to do her exercises.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f0e46e0eaa73bbfe00c47b24a75246, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: ecbc37def528ff5cfa1135133eab301c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ac57f38ceb059ee5ac5e8287fa938c0f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7d2317b5eaee70c1778fc06ccf2a25a1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 24543200
+    RestlessExitVolume: 24540000
+    FrenzyEnterVolume: 24589600
+    FrenzyExitVolume: 24580000

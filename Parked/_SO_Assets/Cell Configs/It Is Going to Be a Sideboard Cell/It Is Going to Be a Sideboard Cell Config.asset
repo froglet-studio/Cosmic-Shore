@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Going to Be a Sideboard Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Going to Be a Sideboard
+  Description: It took a year. It hung up there, being a pod, it did not say what it was doing. And people came and knocked on it. And one morning it said, right. And it went crack, five ways, and there was a lot of banging, there was a door came down in the road. And then it was quiet. And then they all came out. They have got one wing each. And you would think, that is no good, you want two. And they step off, and they go round and round and round, and they are ever so slow, they have got time to look at everything. There was one who had time to change her mind. And they have all been told about the sideboard. It is a big tree, it is a good tree, and there is a man standing underneath with a pencil, and he has got a catalogue. And they said, no, thank you. And one of them wants to be a boat. And one of them just wants to do this. And they are the only ones who ever will, once, for about a minute, and then it is two hundred years of standing still. So they are going the long way round. Fly in under the doors and up, round and round with all of them, right round the light, and take your time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1b9ac59f561aca0ca6013129f35c286, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9ab4ebc51deb94518bc4efdf95af9cf7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90ebb8a17b90206c4c488446c6d6d8ff, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a7ff16ad3d401bdb0c49dabcc0cd93f2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7f7ba1a5217a8a20de9ecd52af29d09b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 24413200
+    RestlessExitVolume: 24410000
+    FrenzyEnterVolume: 24460600
+    FrenzyExitVolume: 24451000

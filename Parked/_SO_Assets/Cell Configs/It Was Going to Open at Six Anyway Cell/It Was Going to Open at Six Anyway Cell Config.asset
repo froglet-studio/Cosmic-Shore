@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Going to Open at Six Anyway Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Going to Open at Six Anyway
+  Description: There have been others. We do not talk about it, they were very nice boys, they came too early. It was a hundred years, it was quite clear, she said it out loud at the christening. And everyone went at once. The cook had his hand up to give the boy a clip round the ear, and he has still got it up. The dog has got one leg up. The fire went to sleep. And then the hedge came, a bit at a time, and it went over the gate and over the flag, and people forgot, and it was just that hill with the roses. So it is ten to six. And along he comes. He has got a new hat. And he says stand back, and he goes to give it a great whack, and it opens. It goes, there you are, sir. And he looks at the sword. And he looks at the hedge. And he will tell that story every single Christmas until he is ninety, and she has never once said. She only wanted to know if there was any breakfast. Fly in at the gap, before it is six, round the light, and out over the roses, and do not wake the cook.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: bc44069bcd7351c0e0f9ca2132664614, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a725b78afe70754477c30b904da23988, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4c1531132be39fa99dc8cb53488c6d87, type: 3}
+  Sky: {fileID: 2100000, guid: 3f4a6380d9d7f34ab212eb1aa754bb67, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 42b77cb83cf0665b257727873be3ec9b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: eb2d730ca5df6fa598f0a70e61540588, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 13300
+    FrenzyExit: 12700
+    RestlessEnterVolume: 28854200
+    RestlessExitVolume: 28851000
+    FrenzyEnterVolume: 28901600
+    FrenzyExitVolume: 28892000

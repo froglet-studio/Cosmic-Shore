@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Does Its Own Neck Afterwards Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Does Its Own Neck Afterwards
+  Description: A swan that's the harp as well, with the strings going down past the core from its neck to its back. They'd sent off for a harp. And it's come, and it's got feet. And he's looked at the box and he's looked at it, and he's thought, well, it's the right shape. And they've strung it. It holds its head just so. And it's lovely in the slow bits. And then in the interval it's had the brass section's sandwiches, all of them, and nobody has said anything, because there is a second half and it's got a solo in it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3c713b48eb62c0a0e453b1d90f297fd7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2626556e6eaadb28d07fc9a7704c2e3a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: c0566b19559c1631e74c1668957c28f2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 565d007542ae93e266bb63dbc14e1bfb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dd27ce2dc48843a7a408d093dd3d1cd3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 24873200
+    RestlessExitVolume: 24870000
+    FrenzyEnterVolume: 24922600
+    FrenzyExitVolume: 24913000

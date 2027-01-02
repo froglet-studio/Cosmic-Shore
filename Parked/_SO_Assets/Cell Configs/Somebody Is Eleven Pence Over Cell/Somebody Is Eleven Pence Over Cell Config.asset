@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Is Eleven Pence Over Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Is Eleven Pence Over
+  Description: The core is the bell. It goes when the drawer goes, and you have to keep your feet off it. Mr. Pinnock is a spider, and he does the books. Nobody asked him to. It all goes quiet at half past five, and he comes down on a thread and he does the brass, and he does the copper, and he does it again. And it is always eleven pence over. It is not ever ten and it is not ever a shilling. It has been eleven pence over since the week that Miss Farrow came, and that was in the spring of 1931. She was fifteen then. She had missed the last bus on her first Friday, and it had been raining, and she had borrowed it. She had only borrowed it. She put it back on the Saturday. And then she could not remember if she had or not. So she puts it back. She does it every night when she has got her hat on, she looks at the door and then in it goes. Mr. Pinnock has never said. He has been putting it by. He has got it all up in the top, behind the pounds, in a web like a hammock. And on the Friday that she left they gave her a clock, and they gave her an envelope, and she took it home on the bus. And it was ever so heavy. Nobody at Lumb and Daughters can account for it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1767c245f64e765a927dd8bd0f467cf0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 74e25ae882c4f4ff7753180b921c33a8, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b94043790cab6b7f8c38bc7759f345c2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 42f31a627a84d8e32f07a92383604958, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 23500
+    FrenzyExit: 22900
+    RestlessEnterVolume: 68634200
+    RestlessExitVolume: 68631000
+    FrenzyEnterVolume: 68686600
+    FrenzyExitVolume: 68677000

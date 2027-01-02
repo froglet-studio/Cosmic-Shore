@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Been Counted Before Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Been Counted Before
+  Description: Once a year they count the swans. They have done it since the year 1186. Six boats come up the river, with flags on, and the men wear red and stand up, and they shout ALL UP, and then they go round her in a ring. The core is the swan. She knows all about it. She is going to be picked up, and measured, and told that she is a very good weight, and put back. She has five cygnets, and there were five last night, and she could have told them that. The King's Swan Marker has got a white feather in his hat. She has seen that feather before. It is one of hers. He says good morning, Your Majesty, to nobody in particular, and he gets his thumb bitten, and it goes down in the book. The pike has never been counted. He has thought of writing to somebody.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ba85f21d127ee1bb412f21e87dd00472, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 92cb54d42d2171fdcf5c6cdb2bd8ef9d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0ae4fcb12a4bcf540625fc2d654e1fcd, type: 3}
+  Sky: {fileID: 2100000, guid: 81eff578bf6fdb8741e25080f40d5ca8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0c0a6a136e9b6aad7b97c6f180171277, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 239a166f14347a25da95f8471ea987b9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6900
+    RestlessExit: 6700
+    FrenzyEnter: 16700
+    FrenzyExit: 16100
+    RestlessEnterVolume: 42340200
+    RestlessExitVolume: 42337000
+    FrenzyEnterVolume: 42398600
+    FrenzyExitVolume: 42389000

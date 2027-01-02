@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Went In by Itself and He Did Not Take It Out Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Went In by Itself and He Did Not Take It Out
+  Description: He was a king and he was a sort of farmer. And he had tried all the plants there are, to see what they did. And he had a see through tummy, and he could look down and see. And he had been poisoned seventy two times, and it was only on a Tuesday. And he said that everybody had got to boil the water first, it is safer. And so he only ever had hot water, and he said that he liked it. And he was sitting under a tree, and they were getting it ready, and there was a big pot. And there was some wind. And there were some leaves, and they came down, very slow, and they went in. And the man said, I am so sorry, I will do you another one. And he said, wait. And it was going brown, and there were little curls coming off it. And it smelt like after it has rained. And he looked at it for a long time. And he had some. And he looked down, and he could see it going round, and it was washing everything, it was like somebody going round with a lamp. And he said, oh. And he had another one. And that was five thousand years ago. And they have it in the afternoon now, and there is a biscuit. And if somebody has had some bad news then you put the kettle on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e4d7316d219e9f89fe0ecfd690fd1d4d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 889a02cde610022a2d4e5fabf5b4850c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 125c6859ec931ea7f5146af0db74d860, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 454b54ddfb81d4753c2e620574d01eed, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 35596200
+    RestlessExitVolume: 35593000
+    FrenzyEnterVolume: 35642600
+    FrenzyExitVolume: 35633000

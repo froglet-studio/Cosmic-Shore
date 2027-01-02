@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was in the Fish and He Had Only Got Rid of It on Monday Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was in the Fish and He Had Only Got Rid of It on Monday
+  Description: He was the luckiest man in the world. He had got an island, and a hundred ships, and whenever he had a war he won it. And he had a friend who was a king too, and he wrote him a letter. And he said, I do not like it. Nobody is that lucky. You want something to go wrong, a little one, or there will be a big one. So think of the thing that you would mind most, and go and throw it away. And he thought about it. And he had got a ring, and it was gold, and it had a big green stone in it. So he went out in a boat, a long way out, with everybody on it. And he took it off, and he threw it in the sea. And he went home and he was very upset. And that was all right then. And five or six days later there was a fisherman. And he had caught a fish, and it was so big and so beautiful that he thought it was wrong to sell it. So he took it to the king. And the king was very pleased and he asked him to stay for his dinner. And they cut it open in the kitchen. And they all came running up the stairs, and they were so happy. And his friend heard about it. And he wrote and he said that he was not his friend any more.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5c650e50e6b35d23314d8bebe0da1921, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 644126f3e525f503003deee35ad4f32b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8a129b1f5a2a2da19f8e8ac5efa22c0c, type: 3}
+  Sky: {fileID: 2100000, guid: 3a3eda96430e3c4cdb88fd478a5fad87, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f759f07c8c07dcdc279c0eacc79ec1b4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 54a406503b7fc41ed471c1126faf7433, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 41532200
+    RestlessExitVolume: 41529000
+    FrenzyEnterVolume: 41579600
+    FrenzyExitVolume: 41570000

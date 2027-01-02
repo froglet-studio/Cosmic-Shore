@@ -60,8 +60,9 @@ namespace CosmicShore.UI
                 view.SetLatchState(latch.HasLock);
             }
             if (sling) view.SetAccretion(sling.Accretion01);
-            // The Mass card keeps its authored icon (no mode swap); its gauge is the feed toward the next Mass petal.
-            view.SetMode(sling ? sling.FeedProgress01 : 0f);
+            // The Mass card keeps its authored icon (no mode swap); its gauge is how near a placed hole is to leaving its
+            // stone (the feed toward the next Mass petal while the feed is on: it ships off).
+            view.SetMode(sling ? sling.MassGauge01 : 0f);
 
             // Time: how far through the turn the stick asks for the swing is, the domain while it swings you.
             if (sling && sling.IsOrbiting) view.SetTime(sling.SweetProgress01, sling.Timing01 >= 0.999f);

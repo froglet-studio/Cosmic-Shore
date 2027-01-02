@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: WorldLibrary
   m_EditorClassIdentifier:
   worlds:
-  - Config: {fileID: 11400000, guid: f7ff70ec4584eedd1150ee0801835903, type: 2}
+  - ConfigKey: f7ff70ec4584eedd1150ee0801835903
+    ConfigName: Acorn Granary Cell Config
+    CellName: Acorn Granary
     Prisms: 11267
     Volume: 40383200
     Starts:
@@ -26,7 +28,9 @@ MonoBehaviour:
     - {x: 700, y: 105}
     - {x: 740, y: 105}
     - {x: 780, y: 255}
-  - Config: {fileID: 11400000, guid: 802d6c3061cf1daa166625cbff0e4223, type: 2}
+  - ConfigKey: 802d6c3061cf1daa166625cbff0e4223
+    ConfigName: After the Fire Cell Config
+    CellName: After the Fire
     Prisms: 9087
     Volume: 7139700
     Starts:
@@ -39,7 +43,9 @@ MonoBehaviour:
     - {x: 720, y: 330}
     - {x: 700, y: 15}
     - {x: 800, y: 255}
-  - Config: {fileID: 11400000, guid: 5021a2d1c9abcf64cbe9bd934b1522fb, type: 2}
+  - ConfigKey: 5021a2d1c9abcf64cbe9bd934b1522fb
+    ConfigName: Air Plants Cell Config
+    CellName: Air Plants
     Prisms: 10578
     Volume: 5102600
     Starts:
@@ -52,7 +58,9 @@ MonoBehaviour:
     - {x: 700, y: 195}
     - {x: 760, y: 0}
     - {x: 760, y: 135}
-  - Config: {fileID: 11400000, guid: f7a71b7962fdac6821838575f28e8ed9, type: 2}
+  - ConfigKey: f7a71b7962fdac6821838575f28e8ed9
+    ConfigName: Airways Cell Config
+    CellName: Airways
     Prisms: 9926
     Volume: 81203000
     Starts:
@@ -65,7 +73,9 @@ MonoBehaviour:
     - {x: 860, y: 255}
     - {x: 880, y: 150}
     - {x: 920, y: 150}
-  - Config: {fileID: 11400000, guid: c441576b7e7ca70bab98a3411452ae21, type: 2}
+  - ConfigKey: c441576b7e7ca70bab98a3411452ae21
+    ConfigName: Amber Cell Config
+    CellName: Amber
     Prisms: 12798
     Volume: 9537700
     Starts:
@@ -78,7 +88,9 @@ MonoBehaviour:
     - {x: 700, y: 30}
     - {x: 700, y: 15}
     - {x: 700, y: 0}
-  - Config: {fileID: 11400000, guid: bc06c31ff8b1b35ee1c5b5023cbf05b3, type: 2}
+  - ConfigKey: bc06c31ff8b1b35ee1c5b5023cbf05b3
+    ConfigName: Anemones Cell Config
+    CellName: Anemones
     Prisms: 8390
     Volume: 2507800
     Starts:
@@ -91,7 +103,9 @@ MonoBehaviour:
     - {x: 700, y: 45}
     - {x: 700, y: 210}
     - {x: 700, y: 345}
-  - Config: {fileID: 11400000, guid: 4992cf0b198a31d820d8f2f1ab3e7ce3, type: 2}
+  - ConfigKey: 4992cf0b198a31d820d8f2f1ab3e7ce3
+    ConfigName: The Lamp Cell Config
+    CellName: The Lamp
     Prisms: 4431
     Volume: 90460700
     Starts:
@@ -104,7 +118,9 @@ MonoBehaviour:
     - {x: 700, y: 300}
     - {x: 700, y: 165}
     - {x: 700, y: 210}
-  - Config: {fileID: 11400000, guid: c0e9c3ef7c2b5c744f90e0ad8264559c, type: 2}
+  - ConfigKey: c0e9c3ef7c2b5c744f90e0ad8264559c
+    ConfigName: Fifty Times Its Weight Cell Config
+    CellName: Fifty Times Its Weight
     Prisms: 5378
     Volume: 40755500
     Starts:
@@ -117,7 +133,9 @@ MonoBehaviour:
     - {x: 700, y: 60}
     - {x: 680, y: 135}
     - {x: 700, y: 270}
-  - Config: {fileID: 11400000, guid: 27455ef479b68e47193eef24776e0c99, type: 2}
+  - ConfigKey: 27455ef479b68e47193eef24776e0c99
+    ConfigName: Ant Bridge Cell Config
+    CellName: Ant Bridge
     Prisms: 7025
     Volume: 26784100
     Starts:
@@ -130,7 +148,9 @@ MonoBehaviour:
     - {x: 680, y: 60}
     - {x: 700, y: 300}
     - {x: 700, y: 300}
-  - Config: {fileID: 11400000, guid: d562f8ff1992f8a43fb15fc93c253bbe, type: 2}
+  - ConfigKey: d562f8ff1992f8a43fb15fc93c253bbe
+    ConfigName: Leave Some Cell Config
+    CellName: Leave Some
     Prisms: 4370
     Volume: 47088400
     Starts:
@@ -143,7 +163,9 @@ MonoBehaviour:
     - {x: 640, y: 285}
     - {x: 440, y: 255}
     - {x: 440, y: 15}
-  - Config: {fileID: 11400000, guid: fe36759ac2241539ebd6e39e1ba3c564, type: 2}
+  - ConfigKey: fe36759ac2241539ebd6e39e1ba3c564
+    ConfigName: Aqueducts Cell Config
+    CellName: Aqueducts
     Prisms: 4990
     Volume: 21562400
     Starts:
@@ -156,7 +178,9 @@ MonoBehaviour:
     - {x: 700, y: 180}
     - {x: 940, y: 195}
     - {x: 660, y: 180}
-  - Config: {fileID: 11400000, guid: 9dd4c0609955fac1d4dd38a8377860c0, type: 2}
+  - ConfigKey: 9dd4c0609955fac1d4dd38a8377860c0
+    ConfigName: Arches Cell Config
+    CellName: Arches
     Prisms: 9703
     Volume: 34614900
     Starts:
@@ -169,7 +193,9 @@ MonoBehaviour:
     - {x: 940, y: 225}
     - {x: 900, y: 270}
     - {x: 980, y: 135}
-  - Config: {fileID: 11400000, guid: 848bc4218e26437d372fb70d38f8827e, type: 2}
+  - ConfigKey: 848bc4218e26437d372fb70d38f8827e
+    ConfigName: Artichokes Cell Config
+    CellName: Artichokes
     Prisms: 7554
     Volume: 13184400
     Starts:
@@ -182,7 +208,9 @@ MonoBehaviour:
     - {x: 720, y: 0}
     - {x: 740, y: 345}
     - {x: 740, y: 345}
-  - Config: {fileID: 11400000, guid: 5252f8a2429f9d9f51df65c2e388f756, type: 2}
+  - ConfigKey: 5252f8a2429f9d9f51df65c2e388f756
+    ConfigName: Ask It Something Else Cell Config
+    CellName: Ask It Something Else
     Prisms: 2454
     Volume: 70003800
     Starts:
@@ -195,7 +223,9 @@ MonoBehaviour:
     - {x: 740, y: 345}
     - {x: 760, y: 0}
     - {x: 760, y: 345}
-  - Config: {fileID: 11400000, guid: 26da7836f2bdb28f39c1d8e7fbe60724, type: 2}
+  - ConfigKey: 26da7836f2bdb28f39c1d8e7fbe60724
+    ConfigName: Falling Aspens Cell Config
+    CellName: Falling Aspens
     Prisms: 10938
     Volume: 8524400
     Starts:
@@ -208,7 +238,9 @@ MonoBehaviour:
     - {x: 700, y: 330}
     - {x: 720, y: 210}
     - {x: 940, y: 150}
-  - Config: {fileID: 11400000, guid: 911b14f71c88517ccca7e69417b74832, type: 2}
+  - ConfigKey: 911b14f71c88517ccca7e69417b74832
+    ConfigName: Leave It as You Found It Cell Config
+    CellName: Leave It as You Found It
     Prisms: 2999
     Volume: 39671000
     Starts:
@@ -221,7 +253,9 @@ MonoBehaviour:
     - {x: 860, y: 165}
     - {x: 900, y: 75}
     - {x: 860, y: 165}
-  - Config: {fileID: 11400000, guid: 3f6c0fbcefebc7664154d3c5ae4163a5, type: 2}
+  - ConfigKey: 3f6c0fbcefebc7664154d3c5ae4163a5
+    ConfigName: Atoll Cell Config
+    CellName: Atoll
     Prisms: 9616
     Volume: 32152500
     Starts:
@@ -234,7 +268,9 @@ MonoBehaviour:
     - {x: 700, y: 30}
     - {x: 1080, y: 30}
     - {x: 1080, y: 0}
-  - Config: {fileID: 11400000, guid: 4199c86461996788073844d40d73740f, type: 2}
+  - ConfigKey: 4199c86461996788073844d40d73740f
+    ConfigName: The Avenue Cell Config
+    CellName: The Avenue
     Prisms: 10812
     Volume: 36435000
     Starts:
@@ -247,7 +283,9 @@ MonoBehaviour:
     - {x: 700, y: 45}
     - {x: 1080, y: 90}
     - {x: 1100, y: 45}
-  - Config: {fileID: 11400000, guid: 2c1bcb29f92cf4c52f7cfb5126b345b7, type: 2}
+  - ConfigKey: 2c1bcb29f92cf4c52f7cfb5126b345b7
+    ConfigName: Never Grew Up Cell Config
+    CellName: Never Grew Up
     Prisms: 5074
     Volume: 43528400
     Starts:
@@ -260,7 +298,9 @@ MonoBehaviour:
     - {x: 700, y: 330}
     - {x: 700, y: 90}
     - {x: 700, y: 240}
-  - Config: {fileID: 11400000, guid: 9ca1c2da6a94ef1d1ae6685210cfb9fb, type: 2}
+  - ConfigKey: 9ca1c2da6a94ef1d1ae6685210cfb9fb
+    ConfigName: Bait Ball Cell Config
+    CellName: Bait Ball
     Prisms: 10770
     Volume: 7869200
     Starts:
@@ -273,7 +313,9 @@ MonoBehaviour:
     - {x: 420, y: 75}
     - {x: 420, y: 210}
     - {x: 440, y: 0}
-  - Config: {fileID: 11400000, guid: aa061bda2f189bbc5687cefc8e5edb69, type: 2}
+  - ConfigKey: aa061bda2f189bbc5687cefc8e5edb69
+    ConfigName: Balloon Fiesta Cell Config
+    CellName: Balloon Fiesta
     Prisms: 7114
     Volume: 13535400
     Starts:
@@ -286,7 +328,9 @@ MonoBehaviour:
     - {x: 700, y: 75}
     - {x: 700, y: 195}
     - {x: 780, y: 195}
-  - Config: {fileID: 11400000, guid: 3d09f74cbc1eef110fc124e162c760a0, type: 2}
+  - ConfigKey: 3d09f74cbc1eef110fc124e162c760a0
+    ConfigName: Bamboo Path Cell Config
+    CellName: Bamboo Path
     Prisms: 12385
     Volume: 14052900
     Starts:
@@ -299,7 +343,9 @@ MonoBehaviour:
     - {x: 1020, y: 195}
     - {x: 1080, y: 330}
     - {x: 1080, y: 105}
-  - Config: {fileID: 11400000, guid: c3294dc48e649c51524d39986aab949c, type: 2}
+  - ConfigKey: c3294dc48e649c51524d39986aab949c
+    ConfigName: Banksias Cell Config
+    CellName: Banksias
     Prisms: 12131
     Volume: 10536600
     Starts:
@@ -312,7 +358,9 @@ MonoBehaviour:
     - {x: 700, y: 255}
     - {x: 700, y: 345}
     - {x: 700, y: 0}
-  - Config: {fileID: 11400000, guid: 64248784a108bbf9346db323199240dd, type: 2}
+  - ConfigKey: 64248784a108bbf9346db323199240dd
+    ConfigName: Banyan Court Cell Config
+    CellName: Banyan Court
     Prisms: 12492
     Volume: 18491000
     Starts:
@@ -325,7 +373,9 @@ MonoBehaviour:
     - {x: 1040, y: 255}
     - {x: 1060, y: 0}
     - {x: 1060, y: 0}
-  - Config: {fileID: 11400000, guid: 60ff6dbbf8146fd1c8f7dab51223774c, type: 2}
+  - ConfigKey: 60ff6dbbf8146fd1c8f7dab51223774c
+    ConfigName: Baobabs Cell Config
+    CellName: Baobabs
     Prisms: 6050
     Volume: 20912400
     Starts:
@@ -338,7 +388,9 @@ MonoBehaviour:
     - {x: 700, y: 45}
     - {x: 700, y: 210}
     - {x: 700, y: 45}
-  - Config: {fileID: 11400000, guid: d1d2c3b71e6320e00d3a0218cb35e917, type: 2}
+  - ConfigKey: d1d2c3b71e6320e00d3a0218cb35e917
+    ConfigName: Barley Cell Config
+    CellName: Barley
     Prisms: 9229
     Volume: 10125900
     Starts:
@@ -351,7 +403,9 @@ MonoBehaviour:
     - {x: 400, y: 15}
     - {x: 400, y: 15}
     - {x: 1060, y: 75}
-  - Config: {fileID: 11400000, guid: 1ec1504a8eaa1f8fb007e1418b70f080, type: 2}
+  - ConfigKey: 1ec1504a8eaa1f8fb007e1418b70f080
+    ConfigName: Barnacles Cell Config
+    CellName: Barnacles
     Prisms: 10150
     Volume: 19892000
     Starts:
@@ -364,7 +418,9 @@ MonoBehaviour:
     - {x: 780, y: 180}
     - {x: 820, y: 165}
     - {x: 920, y: 105}
-  - Config: {fileID: 11400000, guid: 59992ba955e6f0db6d65d4492b6f4042, type: 2}
+  - ConfigKey: 59992ba955e6f0db6d65d4492b6f4042
+    ConfigName: Without a Sound Cell Config
+    CellName: Without a Sound
     Prisms: 5903
     Volume: 36468700
     Starts:
@@ -377,7 +433,9 @@ MonoBehaviour:
     - {x: 700, y: 45}
     - {x: 700, y: 45}
     - {x: 700, y: 180}
-  - Config: {fileID: 11400000, guid: c7e24d11213d1551aee4a7f358d2cead, type: 2}
+  - ConfigKey: c7e24d11213d1551aee4a7f358d2cead
+    ConfigName: Basket Star Cell Config
+    CellName: Basket Star
     Prisms: 6050
     Volume: 14330100
     Starts:
@@ -390,7 +448,9 @@ MonoBehaviour:
     - {x: 700, y: 75}
     - {x: 640, y: 285}
     - {x: 660, y: 165}
-  - Config: {fileID: 11400000, guid: 74d893c5ea03776d9d56ebf4148e0ae0, type: 2}
+  - ConfigKey: 74d893c5ea03776d9d56ebf4148e0ae0
+    ConfigName: Belfry Cell Config
+    CellName: Belfry
     Prisms: 7890
     Volume: 127649000
     Starts:
@@ -403,7 +463,9 @@ MonoBehaviour:
     - {x: 400, y: 0}
     - {x: 400, y: 330}
     - {x: 400, y: 315}
-  - Config: {fileID: 11400000, guid: 0db8f70e4f2463f5215452419decd893, type: 2}
+  - ConfigKey: 0db8f70e4f2463f5215452419decd893
+    ConfigName: The Rival Cell Config
+    CellName: The Rival
     Prisms: 3733
     Volume: 15539300
     Starts:
@@ -416,7 +478,9 @@ MonoBehaviour:
     - {x: 700, y: 45}
     - {x: 700, y: 330}
     - {x: 700, y: 60}
-  - Config: {fileID: 11400000, guid: b2efdf9674192f621893329391d35bd0, type: 2}
+  - ConfigKey: b2efdf9674192f621893329391d35bd0
+    ConfigName: Up Again Four Times Cell Config
+    CellName: Up Again Four Times
     Prisms: 3711
     Volume: 176884500
     Starts:
@@ -429,7 +493,9 @@ MonoBehaviour:
     - {x: 420, y: 0}
     - {x: 420, y: 0}
     - {x: 420, y: 0}
-  - Config: {fileID: 11400000, guid: 8d215342bfce2bdd8e0e3aa13b3a416a, type: 2}
+  - ConfigKey: 8d215342bfce2bdd8e0e3aa13b3a416a
+    ConfigName: It Came in a Much Bigger Box Cell Config
+    CellName: It Came in a Much Bigger Box
     Prisms: 4865
     Volume: 46081500
     Starts:
@@ -442,7 +508,9 @@ MonoBehaviour:
     - {x: 480, y: 315}
     - {x: 460, y: 15}
     - {x: 460, y: 330}
-  - Config: {fileID: 11400000, guid: cc13bcc4aee44af17ff64f7dde3cf0d0, type: 2}
+  - ConfigKey: cc13bcc4aee44af17ff64f7dde3cf0d0
+    ConfigName: Small Things Go Straight Through Cell Config
+    CellName: Small Things Go Straight Through
     Prisms: 8436
     Volume: 57248500
     Starts:
@@ -455,7 +523,9 @@ MonoBehaviour:
     - {x: 600, y: 0}
     - {x: 580, y: 165}
     - {x: 580, y: 15}
-  - Config: {fileID: 11400000, guid: d98de5543638a8f552d643ea88cce1bf, type: 2}
+  - ConfigKey: d98de5543638a8f552d643ea88cce1bf
+    ConfigName: Safety in Numbers Cell Config
+    CellName: Safety in Numbers
     Prisms: 10142
     Volume: 27400800
     Starts:
@@ -468,7 +538,9 @@ MonoBehaviour:
     - {x: 800, y: 210}
     - {x: 840, y: 210}
     - {x: 860, y: 75}
-  - Config: {fileID: 11400000, guid: 76b879c3fa559b568825f71d0fd12dd0, type: 2}
+  - ConfigKey: 76b879c3fa559b568825f71d0fd12dd0
+    ConfigName: Birch Scrolls Cell Config
+    CellName: Birch Scrolls
     Prisms: 12272
     Volume: 12544700
     Starts:
@@ -481,7 +553,9 @@ MonoBehaviour:
     - {x: 700, y: 45}
     - {x: 700, y: 45}
     - {x: 700, y: 60}
-  - Config: {fileID: 11400000, guid: b531a5a95a2d8206430dcbf75e7aa690, type: 2}
+  - ConfigKey: b531a5a95a2d8206430dcbf75e7aa690
+    ConfigName: Hopper Crystals Cell Config
+    CellName: Hopper Crystals
     Prisms: 8374
     Volume: 35777100
     Starts:
@@ -494,7 +568,9 @@ MonoBehaviour:
     - {x: 700, y: 60}
     - {x: 700, y: 0}
     - {x: 700, y: 0}
-  - Config: {fileID: 11400000, guid: c73522fd5ae4b0093d497c43648d58ef, type: 2}
+  - ConfigKey: c73522fd5ae4b0093d497c43648d58ef
+    ConfigName: The Shade Cell Config
+    CellName: The Shade
     Prisms: 4904
     Volume: 45684800
     Starts:
@@ -507,7 +583,9 @@ MonoBehaviour:
     - {x: 700, y: 345}
     - {x: 700, y: 345}
     - {x: 700, y: 180}
-  - Config: {fileID: 11400000, guid: c3a6698bc3028aeecf58f46a3168435f, type: 2}
+  - ConfigKey: c3a6698bc3028aeecf58f46a3168435f
+    ConfigName: The Bloodstream Cell Config
+    CellName: The Bloodstream
     Prisms: 10646
     Volume: 34433800
     Starts:
@@ -520,7 +598,9 @@ MonoBehaviour:
     - {x: 640, y: 75}
     - {x: 980, y: 60}
     - {x: 1020, y: 240}
-  - Config: {fileID: 11400000, guid: 5c120698263adf838a9fc83845116ce1, type: 2}
+  - ConfigKey: 5c120698263adf838a9fc83845116ce1
+    ConfigName: Boojums Cell Config
+    CellName: Boojums
     Prisms: 9268
     Volume: 13447000
     Starts:
@@ -533,7 +613,9 @@ MonoBehaviour:
     - {x: 840, y: 45}
     - {x: 840, y: 45}
     - {x: 860, y: 105}
-  - Config: {fileID: 11400000, guid: 509efa8ea256e30365afab64a518e7cd, type: 2}
+  - ConfigKey: 509efa8ea256e30365afab64a518e7cd
+    ConfigName: And Behind Your Ears Cell Config
+    CellName: And Behind Your Ears
     Prisms: 3580
     Volume: 47038300
     Starts:
@@ -546,7 +628,9 @@ MonoBehaviour:
     - {x: 440, y: 330}
     - {x: 440, y: 120}
     - {x: 440, y: 120}
-  - Config: {fileID: 11400000, guid: 9b31deaa1d22d772a79328bb0829735c, type: 2}
+  - ConfigKey: 9b31deaa1d22d772a79328bb0829735c
+    ConfigName: Two Minutes, Both Sides Cell Config
+    CellName: Two Minutes, Both Sides
     Prisms: 4802
     Volume: 91149100
     Starts:
@@ -559,7 +643,9 @@ MonoBehaviour:
     - {x: 520, y: 120}
     - {x: 480, y: 120}
     - {x: 460, y: 270}
-  - Config: {fileID: 11400000, guid: 92d9aa1b979c6e16dd34336cc61ae9ee, type: 2}
+  - ConfigKey: 92d9aa1b979c6e16dd34336cc61ae9ee
+    ConfigName: There Is Not Much in It Cell Config
+    CellName: There Is Not Much in It
     Prisms: 5963
     Volume: 67019800
     Starts:
@@ -572,7 +658,9 @@ MonoBehaviour:
     - {x: 460, y: 90}
     - {x: 440, y: 90}
     - {x: 420, y: 0}
-  - Config: {fileID: 11400000, guid: 2d9a4a1e359d42fd55346f5854f6c3c6, type: 2}
+  - ConfigKey: 2d9a4a1e359d42fd55346f5854f6c3c6
+    ConfigName: Are You Still There Cell Config
+    CellName: Are You Still There
     Prisms: 4446
     Volume: 120585100
     Starts:
@@ -585,7 +673,9 @@ MonoBehaviour:
     - {x: 440, y: 30}
     - {x: 480, y: 15}
     - {x: 440, y: 300}
-  - Config: {fileID: 11400000, guid: d9f9ad34d024ddefb6d65a9619c0945b, type: 2}
+  - ConfigKey: d9f9ad34d024ddefb6d65a9619c0945b
+    ConfigName: Anything Blue Cell Config
+    CellName: Anything Blue
     Prisms: 4955
     Volume: 19520100
     Starts:
@@ -598,7 +688,9 @@ MonoBehaviour:
     - {x: 580, y: 0}
     - {x: 580, y: 315}
     - {x: 580, y: 315}
-  - Config: {fileID: 11400000, guid: 2444478ca9f56d578168dc156d69ef60, type: 2}
+  - ConfigKey: 2444478ca9f56d578168dc156d69ef60
+    ConfigName: Boxwork Cell Config
+    CellName: Boxwork
     Prisms: 10843
     Volume: 158235200
     Starts:
@@ -611,7 +703,9 @@ MonoBehaviour:
     - {x: 480, y: 195}
     - {x: 480, y: 345}
     - {x: 460, y: 30}
-  - Config: {fileID: 11400000, guid: a43aa9b0f0913d10c5df4b46527c3854, type: 2}
+  - ConfigKey: a43aa9b0f0913d10c5df4b46527c3854
+    ConfigName: Bracket Wood Cell Config
+    CellName: Bracket Wood
     Prisms: 10084
     Volume: 3578900
     Starts:
@@ -624,7 +718,9 @@ MonoBehaviour:
     - {x: 700, y: 30}
     - {x: 700, y: 30}
     - {x: 700, y: 75}
-  - Config: {fileID: 11400000, guid: d37bf6bc5e23be99b8b68bb295ae13e5, type: 2}
+  - ConfigKey: d37bf6bc5e23be99b8b68bb295ae13e5
+    ConfigName: Brain Coral Cell Config
+    CellName: Brain Coral
     Prisms: 8433
     Volume: 38252300
     Starts:
@@ -637,7 +733,9 @@ MonoBehaviour:
     - {x: 480, y: 0}
     - {x: 480, y: 0}
     - {x: 480, y: 15}
-  - Config: {fileID: 11400000, guid: b1893535169a253524d483cf98f8092c, type: 2}
+  - ConfigKey: b1893535169a253524d483cf98f8092c
+    ConfigName: Bramble Cell Config
+    CellName: Bramble
     Prisms: 9546
     Volume: 18334300
     Starts:
@@ -650,7 +748,9 @@ MonoBehaviour:
     - {x: 700, y: 60}
     - {x: 700, y: 60}
     - {x: 700, y: 345}
-  - Config: {fileID: 11400000, guid: b7af664173165c72cb54fb91d8007423, type: 2}
+  - ConfigKey: b7af664173165c72cb54fb91d8007423
+    ConfigName: Is It Still There Cell Config
+    CellName: Is It Still There
     Prisms: 3687
     Volume: 79889300
     Starts:
@@ -663,7 +763,9 @@ MonoBehaviour:
     - {x: 800, y: 270}
     - {x: 580, y: 135}
     - {x: 820, y: 135}
-  - Config: {fileID: 11400000, guid: 882955cae7fd14709b5beb2605d467b7, type: 2}
+  - ConfigKey: 882955cae7fd14709b5beb2605d467b7
+    ConfigName: Long Burrow Cell Config
+    CellName: Long Burrow
     Prisms: 10764
     Volume: 115697300
     Starts:
@@ -676,7 +778,9 @@ MonoBehaviour:
     - {x: 700, y: 30}
     - {x: 700, y: 90}
     - {x: 700, y: 0}
-  - Config: {fileID: 11400000, guid: 209e982c92d88ab38c81680f7cb7d554, type: 2}
+  - ConfigKey: 209e982c92d88ab38c81680f7cb7d554
+    ConfigName: Lantern Cages Cell Config
+    CellName: Lantern Cages
     Prisms: 7514
     Volume: 3168100
     Starts:
@@ -689,7 +793,9 @@ MonoBehaviour:
     - {x: 780, y: 75}
     - {x: 880, y: 150}
     - {x: 780, y: 135}
-  - Config: {fileID: 11400000, guid: 399ad22318632ad0f51835749046b876, type: 2}
+  - ConfigKey: 399ad22318632ad0f51835749046b876
+    ConfigName: The Last Straw Cell Config
+    CellName: The Last Straw
     Prisms: 6102
     Volume: 47826700
     Starts:
@@ -702,7 +808,9 @@ MonoBehaviour:
     - {x: 700, y: 150}
     - {x: 700, y: 150}
     - {x: 700, y: 285}
-  - Config: {fileID: 11400000, guid: bb2be9a0dbf1e062412d9d8c867b2f08, type: 2}
+  - ConfigKey: bb2be9a0dbf1e062412d9d8c867b2f08
+    ConfigName: Canal Town Cell Config
+    CellName: Canal Town
     Prisms: 9452
     Volume: 41607200
     Starts:
@@ -715,7 +823,9 @@ MonoBehaviour:
     - {x: 860, y: 345}
     - {x: 860, y: 30}
     - {x: 880, y: 225}
-  - Config: {fileID: 11400000, guid: 858f5cc4fa6ca4834327463f15f1f8ab, type: 2}
+  - ConfigKey: 858f5cc4fa6ca4834327463f15f1f8ab
+    ConfigName: I Said, It Is Your Turn to Cook Cell Config
+    CellName: I Said, It Is Your Turn to Cook
     Prisms: 3178
     Volume: 38499400
     Starts:
@@ -728,7 +838,9 @@ MonoBehaviour:
     - {x: 620, y: 270}
     - {x: 600, y: 285}
     - {x: 600, y: 60}
-  - Config: {fileID: 11400000, guid: 0022ea96fc82c4625f65cbd3db7864dc, type: 2}
+  - ConfigKey: 0022ea96fc82c4625f65cbd3db7864dc
+    ConfigName: House of Cards Cell Config
+    CellName: House of Cards
     Prisms: 5882
     Volume: 42499400
     Starts:
@@ -741,7 +853,9 @@ MonoBehaviour:
     - {x: 720, y: 105}
     - {x: 680, y: 105}
     - {x: 800, y: 0}
-  - Config: {fileID: 11400000, guid: 1ebd8415ed8c5a61be6a1ee56dd0867a, type: 2}
+  - ConfigKey: 1ebd8415ed8c5a61be6a1ee56dd0867a
+    ConfigName: Carousel Cell Config
+    CellName: Carousel
     Prisms: 8068
     Volume: 21917700
     Starts:
@@ -754,7 +868,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 700, y: 30}
     - {x: 700, y: 30}
-  - Config: {fileID: 11400000, guid: a2730d36d76d1f1e78e79f62b8f94b1d, type: 2}
+  - ConfigKey: a2730d36d76d1f1e78e79f62b8f94b1d
+    ConfigName: Two Keeps Cell Config
+    CellName: Two Keeps
     Prisms: 7139
     Volume: 41940100
     Starts:
@@ -767,7 +883,9 @@ MonoBehaviour:
     - {x: 820, y: 120}
     - {x: 900, y: 60}
     - {x: 840, y: 285}
-  - Config: {fileID: 11400000, guid: 97c0d11318a5626b4485b838359f6fd7, type: 2}
+  - ConfigKey: 97c0d11318a5626b4485b838359f6fd7
+    ConfigName: Catkins Cell Config
+    CellName: Catkins
     Prisms: 13557
     Volume: 51059900
     Starts:
@@ -780,7 +898,9 @@ MonoBehaviour:
     - {x: 700, y: 105}
     - {x: 700, y: 195}
     - {x: 640, y: 345}
-  - Config: {fileID: 11400000, guid: d5d29eda4f13bf07c79132e7c5cf1d0e, type: 2}
+  - ConfigKey: d5d29eda4f13bf07c79132e7c5cf1d0e
+    ConfigName: Cat's Cradle Cell Config
+    CellName: Cat's Cradle
     Prisms: 2995
     Volume: 38745300
     Starts:
@@ -793,7 +913,9 @@ MonoBehaviour:
     - {x: 700, y: 165}
     - {x: 720, y: 315}
     - {x: 700, y: 285}
-  - Config: {fileID: 11400000, guid: ad6380509a110ee6c6aa330e3ca001a8, type: 2}
+  - ConfigKey: ad6380509a110ee6c6aa330e3ca001a8
+    ConfigName: The Great Cellar Cell Config
+    CellName: The Great Cellar
     Prisms: 10896
     Volume: 381108000
     Starts:
@@ -806,7 +928,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 680, y: 165}
     - {x: 700, y: 0}
-  - Config: {fileID: 11400000, guid: ff764083fe01198de7c2065272015508, type: 2}
+  - ConfigKey: ff764083fe01198de7c2065272015508
+    ConfigName: Cenotes Cell Config
+    CellName: Cenotes
     Prisms: 9238
     Volume: 98687900
     Starts:
@@ -819,7 +943,9 @@ MonoBehaviour:
     - {x: 960, y: 15}
     - {x: 920, y: 90}
     - {x: 940, y: 75}
-  - Config: {fileID: 11400000, guid: a0b52d1330e22f3e1af5d68bed47f6da, type: 2}
+  - ConfigKey: a0b52d1330e22f3e1af5d68bed47f6da
+    ConfigName: Centipede Cell Config
+    CellName: Centipede
     Prisms: 8391
     Volume: 15538500
     Starts:
@@ -832,7 +958,9 @@ MonoBehaviour:
     - {x: 900, y: 240}
     - {x: 1020, y: 240}
     - {x: 1100, y: 30}
-  - Config: {fileID: 11400000, guid: 656f9547efe44d1b0257ec64f4e806f0, type: 2}
+  - ConfigKey: 656f9547efe44d1b0257ec64f4e806f0
+    ConfigName: Chalk Wheels Cell Config
+    CellName: Chalk Wheels
     Prisms: 8450
     Volume: 47456900
     Starts:
@@ -845,7 +973,9 @@ MonoBehaviour:
     - {x: 1100, y: 0}
     - {x: 1100, y: 0}
     - {x: 1100, y: 15}
-  - Config: {fileID: 11400000, guid: 1db976993aa0af55733d930224613ed5, type: 2}
+  - ConfigKey: 1db976993aa0af55733d930224613ed5
+    ConfigName: The Chameleon Cell Config
+    CellName: The Chameleon
     Prisms: 6660
     Volume: 23566400
     Starts:
@@ -858,7 +988,9 @@ MonoBehaviour:
     - {x: 940, y: 210}
     - {x: 920, y: 0}
     - {x: 940, y: 225}
-  - Config: {fileID: 11400000, guid: 5eca34d0ae8d31caf2552c1c65101dd9, type: 2}
+  - ConfigKey: 5eca34d0ae8d31caf2552c1c65101dd9
+    ConfigName: Big Cheese Cell Config
+    CellName: Big Cheese
     Prisms: 9917
     Volume: 189591800
     Starts:
@@ -871,7 +1003,9 @@ MonoBehaviour:
     - {x: 720, y: 345}
     - {x: 700, y: 60}
     - {x: 700, y: 105}
-  - Config: {fileID: 11400000, guid: 31ff6bc70a52cf796832ceac9b66a634, type: 2}
+  - ConfigKey: 31ff6bc70a52cf796832ceac9b66a634
+    ConfigName: Endgame Cell Config
+    CellName: Endgame
     Prisms: 6481
     Volume: 29343800
     Starts:
@@ -884,7 +1018,9 @@ MonoBehaviour:
     - {x: 820, y: 45}
     - {x: 900, y: 225}
     - {x: 720, y: 45}
-  - Config: {fileID: 11400000, guid: 00949915747d45a8ebb53fd38e23c828, type: 2}
+  - ConfigKey: 00949915747d45a8ebb53fd38e23c828
+    ConfigName: Open Wide Cell Config
+    CellName: Open Wide
     Prisms: 7408
     Volume: 70764000
     Starts:
@@ -897,7 +1033,9 @@ MonoBehaviour:
     - {x: 700, y: 345}
     - {x: 700, y: 30}
     - {x: 700, y: 45}
-  - Config: {fileID: 11400000, guid: 2053cf20bd53a9756d427a3ee16763bb, type: 2}
+  - ConfigKey: 2053cf20bd53a9756d427a3ee16763bb
+    ConfigName: Chrysalis Cell Config
+    CellName: Chrysalis
     Prisms: 6948
     Volume: 21435700
     Starts:
@@ -910,7 +1048,9 @@ MonoBehaviour:
     - {x: 940, y: 120}
     - {x: 960, y: 150}
     - {x: 400, y: 150}
-  - Config: {fileID: 11400000, guid: c18183ab216a3731f344931993b93dbc, type: 2}
+  - ConfigKey: c18183ab216a3731f344931993b93dbc
+    ConfigName: Mainboard Cell Config
+    CellName: Mainboard
     Prisms: 7375
     Volume: 18154900
     Starts:
@@ -923,7 +1063,9 @@ MonoBehaviour:
     - {x: 740, y: 30}
     - {x: 760, y: 30}
     - {x: 740, y: 60}
-  - Config: {fileID: 11400000, guid: 9f379797b8a532c2e41c0eb648c20b8f, type: 2}
+  - ConfigKey: 9f379797b8a532c2e41c0eb648c20b8f
+    ConfigName: The Clay Army Cell Config
+    CellName: The Clay Army
     Prisms: 10981
     Volume: 237007400
     Starts:
@@ -936,7 +1078,9 @@ MonoBehaviour:
     - {x: 680, y: 0}
     - {x: 700, y: 285}
     - {x: 700, y: 0}
-  - Config: {fileID: 11400000, guid: 0e07bc9f21be3d75dc8fd9334ab129b5, type: 2}
+  - ConfigKey: 0e07bc9f21be3d75dc8fd9334ab129b5
+    ConfigName: As Old as You Are Cell Config
+    CellName: As Old as You Are
     Prisms: 6819
     Volume: 83303100
     Starts:
@@ -949,7 +1093,9 @@ MonoBehaviour:
     - {x: 440, y: 30}
     - {x: 440, y: 330}
     - {x: 440, y: 45}
-  - Config: {fileID: 11400000, guid: 68c0a08f0e9b06fc2bc523ebc923ee8c, type: 2}
+  - ConfigKey: 68c0a08f0e9b06fc2bc523ebc923ee8c
+    ConfigName: Clockwork Cell Config
+    CellName: Clockwork
     Prisms: 9600
     Volume: 134361300
     Starts:
@@ -962,7 +1108,9 @@ MonoBehaviour:
     - {x: 1120, y: 345}
     - {x: 1120, y: 345}
     - {x: 1120, y: 15}
-  - Config: {fileID: 11400000, guid: 1477707b5657f2dc1b660e2423d098e8, type: 2}
+  - ConfigKey: 1477707b5657f2dc1b660e2423d098e8
+    ConfigName: Cloud Pruned Cell Config
+    CellName: Cloud Pruned
     Prisms: 9918
     Volume: 9554600
     Starts:
@@ -975,7 +1123,9 @@ MonoBehaviour:
     - {x: 820, y: 75}
     - {x: 820, y: 120}
     - {x: 820, y: 345}
-  - Config: {fileID: 11400000, guid: b3005ebd12be56326a02d499fe261b2e, type: 2}
+  - ConfigKey: b3005ebd12be56326a02d499fe261b2e
+    ConfigName: Cloud Wood Cell Config
+    CellName: Cloud Wood
     Prisms: 9947
     Volume: 21872500
     Starts:
@@ -988,7 +1138,9 @@ MonoBehaviour:
     - {x: 820, y: 120}
     - {x: 1120, y: 300}
     - {x: 840, y: 15}
-  - Config: {fileID: 11400000, guid: b63005f42bc31fb4f9898fef48cfe1bd, type: 2}
+  - ConfigKey: b63005f42bc31fb4f9898fef48cfe1bd
+    ConfigName: The Clutch Cell Config
+    CellName: The Clutch
     Prisms: 9505
     Volume: 33440300
     Starts:
@@ -1001,7 +1153,9 @@ MonoBehaviour:
     - {x: 1000, y: 15}
     - {x: 1000, y: 345}
     - {x: 940, y: 270}
-  - Config: {fileID: 11400000, guid: 6480b7464c915ed524545488ca980499, type: 2}
+  - ConfigKey: 6480b7464c915ed524545488ca980499
+    ConfigName: Switchback Cell Config
+    CellName: Switchback
     Prisms: 6235
     Volume: 14333500
     Starts:
@@ -1014,7 +1168,9 @@ MonoBehaviour:
     - {x: 740, y: 315}
     - {x: 720, y: 90}
     - {x: 760, y: 225}
-  - Config: {fileID: 11400000, guid: 9ae4abdca0ee3f9beaa67c2c2873655e, type: 2}
+  - ConfigKey: 9ae4abdca0ee3f9beaa67c2c2873655e
+    ConfigName: Wrong Coat Cell Config
+    CellName: Wrong Coat
     Prisms: 7239
     Volume: 40997000
     Starts:
@@ -1027,7 +1183,9 @@ MonoBehaviour:
     - {x: 520, y: 195}
     - {x: 500, y: 330}
     - {x: 440, y: 330}
-  - Config: {fileID: 11400000, guid: 1ffdf5f4a2ac536c731e7cdf7dea2036, type: 2}
+  - ConfigKey: 1ffdf5f4a2ac536c731e7cdf7dea2036
+    ConfigName: The Hood Cell Config
+    CellName: The Hood
     Prisms: 6114
     Volume: 47390200
     Starts:
@@ -1040,7 +1198,9 @@ MonoBehaviour:
     - {x: 700, y: 60}
     - {x: 640, y: 210}
     - {x: 620, y: 330}
-  - Config: {fileID: 11400000, guid: 6b1e6c5344c896676570ecbfa64831f9, type: 2}
+  - ConfigKey: 6b1e6c5344c896676570ecbfa64831f9
+    ConfigName: Cobra Lilies Cell Config
+    CellName: Cobra Lilies
     Prisms: 10985
     Volume: 22936000
     Starts:
@@ -1053,7 +1213,9 @@ MonoBehaviour:
     - {x: 780, y: 195}
     - {x: 860, y: 345}
     - {x: 820, y: 210}
-  - Config: {fileID: 11400000, guid: 9e10ecc1c9027af82fa759eb4acb5f50, type: 2}
+  - ConfigKey: 9e10ecc1c9027af82fa759eb4acb5f50
+    ConfigName: Columns Cell Config
+    CellName: Columns
     Prisms: 8202
     Volume: 93200800
     Starts:
@@ -1066,7 +1228,9 @@ MonoBehaviour:
     - {x: 720, y: 240}
     - {x: 740, y: 285}
     - {x: 740, y: 300}
-  - Config: {fileID: 11400000, guid: a5a2b2803009bfa65c788cc52bb63d8d, type: 2}
+  - ConfigKey: a5a2b2803009bfa65c788cc52bb63d8d
+    ConfigName: Combwild Cell Config
+    CellName: Combwild
     Prisms: 10589
     Volume: 6961200
     Starts:
@@ -1079,7 +1243,9 @@ MonoBehaviour:
     - {x: 700, y: 345}
     - {x: 780, y: 300}
     - {x: 900, y: 30}
-  - Config: {fileID: 11400000, guid: 8fca1dc6678685328e50898aaf8b3431, type: 2}
+  - ConfigKey: 8fca1dc6678685328e50898aaf8b3431
+    ConfigName: Comets Cell Config
+    CellName: Comets
     Prisms: 4732
     Volume: 13135900
     Starts:
@@ -1092,7 +1258,9 @@ MonoBehaviour:
     - {x: 700, y: 90}
     - {x: 880, y: 180}
     - {x: 700, y: 225}
-  - Config: {fileID: 11400000, guid: 5532fb0666c02e32d78b47511d9a82e9, type: 2}
+  - ConfigKey: 5532fb0666c02e32d78b47511d9a82e9
+    ConfigName: Excuse Me, Coming Through Cell Config
+    CellName: Excuse Me, Coming Through
     Prisms: 5611
     Volume: 47112300
     Starts:
@@ -1105,7 +1273,9 @@ MonoBehaviour:
     - {x: 820, y: 0}
     - {x: 400, y: 0}
     - {x: 400, y: 0}
-  - Config: {fileID: 11400000, guid: 0df0de02136ecf58f5cf80de514fcc0f, type: 2}
+  - ConfigKey: 0df0de02136ecf58f5cf80de514fcc0f
+    ConfigName: Cones Cell Config
+    CellName: Cones
     Prisms: 10582
     Volume: 4823500
     Starts:
@@ -1118,7 +1288,9 @@ MonoBehaviour:
     - {x: 700, y: 75}
     - {x: 660, y: 300}
     - {x: 760, y: 120}
-  - Config: {fileID: 11400000, guid: 8f17c698b43b740c3132fc2dd40908a3, type: 2}
+  - ConfigKey: 8f17c698b43b740c3132fc2dd40908a3
+    ConfigName: Conkers Cell Config
+    CellName: Conkers
     Prisms: 14093
     Volume: 16197000
     Starts:
@@ -1131,7 +1303,9 @@ MonoBehaviour:
     - {x: 480, y: 345}
     - {x: 540, y: 120}
     - {x: 440, y: 120}
-  - Config: {fileID: 11400000, guid: 814ccff008a8299faf115aa94112ce89, type: 2}
+  - ConfigKey: 814ccff008a8299faf115aa94112ce89
+    ConfigName: Contrails Cell Config
+    CellName: Contrails
     Prisms: 5576
     Volume: 12960000
     Starts:
@@ -1144,7 +1318,9 @@ MonoBehaviour:
     - {x: 700, y: 195}
     - {x: 660, y: 345}
     - {x: 400, y: 225}
-  - Config: {fileID: 11400000, guid: 6b73953d40c0528c8bb61888cbbb3199, type: 2}
+  - ConfigKey: 6b73953d40c0528c8bb61888cbbb3199
+    ConfigName: The Coppice Cell Config
+    CellName: The Coppice
     Prisms: 13841
     Volume: 31235000
     Starts:
@@ -1157,7 +1333,9 @@ MonoBehaviour:
     - {x: 920, y: 75}
     - {x: 740, y: 75}
     - {x: 740, y: 75}
-  - Config: {fileID: 11400000, guid: c048d46867ac6d6326120cbdb1b12bfd, type: 2}
+  - ConfigKey: c048d46867ac6d6326120cbdb1b12bfd
+    ConfigName: Cork Oaks Cell Config
+    CellName: Cork Oaks
     Prisms: 6762
     Volume: 23294200
     Starts:
@@ -1170,7 +1348,9 @@ MonoBehaviour:
     - {x: 740, y: 210}
     - {x: 760, y: 15}
     - {x: 760, y: 30}
-  - Config: {fileID: 11400000, guid: 75f2b54816d3ec706513de503150279b, type: 2}
+  - ConfigKey: 75f2b54816d3ec706513de503150279b
+    ConfigName: Low Tide Cell Config
+    CellName: Low Tide
     Prisms: 4354
     Volume: 33953000
     Starts:
@@ -1183,7 +1363,9 @@ MonoBehaviour:
     - {x: 700, y: 45}
     - {x: 700, y: 15}
     - {x: 700, y: 60}
-  - Config: {fileID: 11400000, guid: fe7664113df43f4fae3956eacc9223c9, type: 2}
+  - ConfigKey: fe7664113df43f4fae3956eacc9223c9
+    ConfigName: Crack It and Shake It Cell Config
+    CellName: Crack It and Shake It
     Prisms: 6319
     Volume: 107530000
     Starts:
@@ -1196,7 +1378,9 @@ MonoBehaviour:
     - {x: 540, y: 30}
     - {x: 560, y: 180}
     - {x: 540, y: 165}
-  - Config: {fileID: 11400000, guid: 6bc3dd67a157dce0ac56b14843d71a4b, type: 2}
+  - ConfigKey: 6bc3dd67a157dce0ac56b14843d71a4b
+    ConfigName: Paper Cranes Cell Config
+    CellName: Paper Cranes
     Prisms: 9953
     Volume: 10005900
     Starts:
@@ -1209,7 +1393,9 @@ MonoBehaviour:
     - {x: 700, y: 15}
     - {x: 700, y: 315}
     - {x: 700, y: 15}
-  - Config: {fileID: 11400000, guid: b47416fabbc9ec68cf12d1337d413fd7, type: 2}
+  - ConfigKey: b47416fabbc9ec68cf12d1337d413fd7
+    ConfigName: The Crooked Wood Cell Config
+    CellName: The Crooked Wood
     Prisms: 9580
     Volume: 15678600
     Starts:
@@ -1222,7 +1408,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 700, y: 0}
     - {x: 700, y: 30}
-  - Config: {fileID: 11400000, guid: 602388775da158a5e1e0735c0bd29cd8, type: 2}
+  - ConfigKey: 602388775da158a5e1e0735c0bd29cd8
+    ConfigName: Curtains Cell Config
+    CellName: Curtains
     Prisms: 6947
     Volume: 4536400
     Starts:
@@ -1235,7 +1423,9 @@ MonoBehaviour:
     - {x: 700, y: 240}
     - {x: 700, y: 15}
     - {x: 660, y: 210}
-  - Config: {fileID: 11400000, guid: a992dd9d30672504aea16d0093792c04, type: 2}
+  - ConfigKey: a992dd9d30672504aea16d0093792c04
+    ConfigName: Look Into My Eyes Cell Config
+    CellName: Look Into My Eyes
     Prisms: 3848
     Volume: 47638800
     Starts:
@@ -1248,7 +1438,9 @@ MonoBehaviour:
     - {x: 700, y: 120}
     - {x: 720, y: 90}
     - {x: 480, y: 315}
-  - Config: {fileID: 11400000, guid: 2862ac3336a2c8ac1e4b6c0bc679e37a, type: 2}
+  - ConfigKey: 2862ac3336a2c8ac1e4b6c0bc679e37a
+    ConfigName: One Eye Is Plenty Cell Config
+    CellName: One Eye Is Plenty
     Prisms: 6548
     Volume: 32181400
     Starts:
@@ -1261,7 +1453,9 @@ MonoBehaviour:
     - {x: 880, y: 105}
     - {x: 900, y: 0}
     - {x: 880, y: 0}
-  - Config: {fileID: 11400000, guid: 15ec519ff36f71ebf2e87080de30ecbd, type: 2}
+  - ConfigKey: 15ec519ff36f71ebf2e87080de30ecbd
+    ConfigName: Drowned Cypress Cell Config
+    CellName: Drowned Cypress
     Prisms: 10406
     Volume: 14521600
     Starts:
@@ -1274,7 +1468,9 @@ MonoBehaviour:
     - {x: 740, y: 30}
     - {x: 740, y: 90}
     - {x: 760, y: 90}
-  - Config: {fileID: 11400000, guid: abe1da2c669e3781acf4be6bb61d2558, type: 2}
+  - ConfigKey: abe1da2c669e3781acf4be6bb61d2558
+    ConfigName: It Is the House Cell Config
+    CellName: It Is the House
     Prisms: 1497
     Volume: 58379600
     Starts:
@@ -1287,7 +1483,9 @@ MonoBehaviour:
     - {x: 560, y: 0}
     - {x: 520, y: 30}
     - {x: 580, y: 150}
-  - Config: {fileID: 11400000, guid: 5bdbedb9958778187b742ef24e043110, type: 2}
+  - ConfigKey: 5bdbedb9958778187b742ef24e043110
+    ConfigName: Twisted Junipers Cell Config
+    CellName: Twisted Junipers
     Prisms: 8359
     Volume: 5560000
     Starts:
@@ -1300,7 +1498,9 @@ MonoBehaviour:
     - {x: 700, y: 75}
     - {x: 700, y: 345}
     - {x: 700, y: 45}
-  - Config: {fileID: 11400000, guid: 6ad48c6fc3e8296cee3c864ee340c860, type: 2}
+  - ConfigKey: 6ad48c6fc3e8296cee3c864ee340c860
+    ConfigName: Diatoms Cell Config
+    CellName: Diatoms
     Prisms: 9555
     Volume: 7482600
     Starts:
@@ -1313,7 +1513,9 @@ MonoBehaviour:
     - {x: 860, y: 60}
     - {x: 780, y: 345}
     - {x: 760, y: 180}
-  - Config: {fileID: 11400000, guid: dba4f4549583cbb091ec63cdc3d3cd47, type: 2}
+  - ConfigKey: dba4f4549583cbb091ec63cdc3d3cd47
+    ConfigName: The Division Cell Config
+    CellName: The Division
     Prisms: 10464
     Volume: 42947600
     Starts:
@@ -1326,7 +1528,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 680, y: 315}
     - {x: 680, y: 345}
-  - Config: {fileID: 11400000, guid: a542f551bdcbcdf31744a9ded9d43696, type: 2}
+  - ConfigKey: a542f551bdcbcdf31744a9ded9d43696
+    ConfigName: The Docks Cell Config
+    CellName: The Docks
     Prisms: 7672
     Volume: 26405100
     Starts:
@@ -1339,7 +1543,9 @@ MonoBehaviour:
     - {x: 760, y: 45}
     - {x: 840, y: 45}
     - {x: 820, y: 45}
-  - Config: {fileID: 11400000, guid: 4db7d8dfbfd3a1163acb9def99334bbd, type: 2}
+  - ConfigKey: 4db7d8dfbfd3a1163acb9def99334bbd
+    ConfigName: Clean Over Cell Config
+    CellName: Clean Over
     Prisms: 3706
     Volume: 43661300
     Starts:
@@ -1352,7 +1558,9 @@ MonoBehaviour:
     - {x: 700, y: 330}
     - {x: 700, y: 330}
     - {x: 700, y: 330}
-  - Config: {fileID: 11400000, guid: 934a10ad1684370d6683f38e9f30a668, type: 2}
+  - ConfigKey: 934a10ad1684370d6683f38e9f30a668
+    ConfigName: Do Not Open That Door Cell Config
+    CellName: Do Not Open That Door
     Prisms: 843
     Volume: 28013100
     Starts:
@@ -1365,7 +1573,9 @@ MonoBehaviour:
     - {x: 700, y: 45}
     - {x: 700, y: 60}
     - {x: 700, y: 210}
-  - Config: {fileID: 11400000, guid: 943607bee89f7ae250105e6df584da07, type: 2}
+  - ConfigKey: 943607bee89f7ae250105e6df584da07
+    ConfigName: Dovecote Cell Config
+    CellName: Dovecote
     Prisms: 9664
     Volume: 205485400
     Starts:
@@ -1378,7 +1588,9 @@ MonoBehaviour:
     - {x: 400, y: 15}
     - {x: 400, y: 0}
     - {x: 400, y: 0}
-  - Config: {fileID: 11400000, guid: 423aa40da0dfde48d4a067165490de37, type: 2}
+  - ConfigKey: 423aa40da0dfde48d4a067165490de37
+    ConfigName: Down in One Cell Config
+    CellName: Down in One
     Prisms: 6968
     Volume: 34123300
     Starts:
@@ -1391,7 +1603,9 @@ MonoBehaviour:
     - {x: 740, y: 345}
     - {x: 860, y: 120}
     - {x: 760, y: 255}
-  - Config: {fileID: 11400000, guid: b0b8b1f105916746d5eb9f05c5118725, type: 2}
+  - ConfigKey: b0b8b1f105916746d5eb9f05c5118725
+    ConfigName: Miles Downwind Cell Config
+    CellName: Miles Downwind
     Prisms: 6169
     Volume: 37219800
     Starts:
@@ -1404,7 +1618,9 @@ MonoBehaviour:
     - {x: 560, y: 345}
     - {x: 500, y: 345}
     - {x: 480, y: 120}
-  - Config: {fileID: 11400000, guid: b6c28725422261f13081c968c87d9077, type: 2}
+  - ConfigKey: b6c28725422261f13081c968c87d9077
+    ConfigName: Dragon Trees Cell Config
+    CellName: Dragon Trees
     Prisms: 11361
     Volume: 9321800
     Starts:
@@ -1417,7 +1633,9 @@ MonoBehaviour:
     - {x: 700, y: 75}
     - {x: 700, y: 345}
     - {x: 700, y: 345}
-  - Config: {fileID: 11400000, guid: 8ce91e69d900f4ef0770978283fd9cf9, type: 2}
+  - ConfigKey: 8ce91e69d900f4ef0770978283fd9cf9
+    ConfigName: It Was Raining, and She Had Gone Cell Config
+    CellName: It Was Raining, and She Had Gone
     Prisms: 1905
     Volume: 35300000
     Starts:
@@ -1430,7 +1648,9 @@ MonoBehaviour:
     - {x: 960, y: 135}
     - {x: 420, y: 165}
     - {x: 400, y: 45}
-  - Config: {fileID: 11400000, guid: eb7bb259b97b4d19389db8b8ddfcef80, type: 2}
+  - ConfigKey: eb7bb259b97b4d19389db8b8ddfcef80
+    ConfigName: Dripstone Cell Config
+    CellName: Dripstone
     Prisms: 10725
     Volume: 56360500
     Starts:
@@ -1443,7 +1663,9 @@ MonoBehaviour:
     - {x: 740, y: 90}
     - {x: 700, y: 105}
     - {x: 720, y: 240}
-  - Config: {fileID: 11400000, guid: ecd3cd7fc3264373f198530b5e06cf1c, type: 2}
+  - ConfigKey: ecd3cd7fc3264373f198530b5e06cf1c
+    ConfigName: Due North Cell Config
+    CellName: Due North
     Prisms: 4809
     Volume: 21405300
     Starts:
@@ -1456,7 +1678,9 @@ MonoBehaviour:
     - {x: 400, y: 60}
     - {x: 400, y: 60}
     - {x: 400, y: 195}
-  - Config: {fileID: 11400000, guid: ea428e10f4bd77025b161e1e81e8d94b, type: 2}
+  - ConfigKey: ea428e10f4bd77025b161e1e81e8d94b
+    ConfigName: Dunes Cell Config
+    CellName: Dunes
     Prisms: 7904
     Volume: 24420800
     Starts:
@@ -1469,7 +1693,9 @@ MonoBehaviour:
     - {x: 520, y: 150}
     - {x: 500, y: 345}
     - {x: 500, y: 330}
-  - Config: {fileID: 11400000, guid: df338c5ba9b5f28d6f38e795301f715e, type: 2}
+  - ConfigKey: df338c5ba9b5f28d6f38e795301f715e
+    ConfigName: Dust Devils Cell Config
+    CellName: Dust Devils
     Prisms: 7576
     Volume: 14015300
     Starts:
@@ -1482,7 +1708,9 @@ MonoBehaviour:
     - {x: 720, y: 255}
     - {x: 740, y: 255}
     - {x: 740, y: 345}
-  - Config: {fileID: 11400000, guid: 65cebc920ab47e197e9c32ea0f8648b9, type: 2}
+  - ConfigKey: 65cebc920ab47e197e9c32ea0f8648b9
+    ConfigName: Feet First Cell Config
+    CellName: Feet First
     Prisms: 3294
     Volume: 26068100
     Starts:
@@ -1495,7 +1723,9 @@ MonoBehaviour:
     - {x: 700, y: 15}
     - {x: 700, y: 330}
     - {x: 700, y: 330}
-  - Config: {fileID: 11400000, guid: 47b50b9de294823dce048a482ec06a3f, type: 2}
+  - ConfigKey: 47b50b9de294823dce048a482ec06a3f
+    ConfigName: Egg Ribbon Cell Config
+    CellName: Egg Ribbon
     Prisms: 5381
     Volume: 16114700
     Starts:
@@ -1508,7 +1738,9 @@ MonoBehaviour:
     - {x: 820, y: 120}
     - {x: 880, y: 285}
     - {x: 1000, y: 285}
-  - Config: {fileID: 11400000, guid: 45455e71e65d8125dc7a20278d577b24, type: 2}
+  - ConfigKey: 45455e71e65d8125dc7a20278d577b24
+    ConfigName: What She Remembers Cell Config
+    CellName: What She Remembers
     Prisms: 4873
     Volume: 88116200
     Starts:
@@ -1521,7 +1753,9 @@ MonoBehaviour:
     - {x: 700, y: 345}
     - {x: 700, y: 15}
     - {x: 720, y: 330}
-  - Config: {fileID: 11400000, guid: 7a819805bbdf5323742e54bd863463bf, type: 2}
+  - ConfigKey: 7a819805bbdf5323742e54bd863463bf
+    ConfigName: Eruption Cell Config
+    CellName: Eruption
     Prisms: 8171
     Volume: 26197400
     Starts:
@@ -1534,7 +1768,9 @@ MonoBehaviour:
     - {x: 700, y: 60}
     - {x: 720, y: 60}
     - {x: 720, y: 60}
-  - Config: {fileID: 11400000, guid: 1e1399fa17af2c6439e90b6b6501ac2a, type: 2}
+  - ConfigKey: 1e1399fa17af2c6439e90b6b6501ac2a
+    ConfigName: Espaliers Cell Config
+    CellName: Espaliers
     Prisms: 6639
     Volume: 5218900
     Starts:
@@ -1547,7 +1783,9 @@ MonoBehaviour:
     - {x: 780, y: 75}
     - {x: 900, y: 195}
     - {x: 540, y: 210}
-  - Config: {fileID: 11400000, guid: e7d2626bf003b53abe6213458bfce544, type: 2}
+  - ConfigKey: e7d2626bf003b53abe6213458bfce544
+    ConfigName: Everybody Stir Cell Config
+    CellName: Everybody Stir
     Prisms: 5876
     Volume: 77758900
     Starts:
@@ -1560,7 +1798,9 @@ MonoBehaviour:
     - {x: 600, y: 300}
     - {x: 600, y: 210}
     - {x: 600, y: 300}
-  - Config: {fileID: 11400000, guid: e3efde3cf6738aaedd0fccf445e15efd, type: 2}
+  - ConfigKey: e3efde3cf6738aaedd0fccf445e15efd
+    ConfigName: Every Breath Cell Config
+    CellName: Every Breath
     Prisms: 10434
     Volume: 60074900
     Starts:
@@ -1573,7 +1813,9 @@ MonoBehaviour:
     - {x: 960, y: 270}
     - {x: 960, y: 30}
     - {x: 960, y: 255}
-  - Config: {fileID: 11400000, guid: d822170c0d9606f9e801b3e955717092, type: 2}
+  - ConfigKey: d822170c0d9606f9e801b3e955717092
+    ConfigName: Evening Flight Cell Config
+    CellName: Evening Flight
     Prisms: 10184
     Volume: 128658300
     Starts:
@@ -1586,7 +1828,9 @@ MonoBehaviour:
     - {x: 980, y: 225}
     - {x: 1000, y: 315}
     - {x: 700, y: 0}
-  - Config: {fileID: 11400000, guid: b68e62195d0283299180959b5c237de3, type: 2}
+  - ConfigKey: b68e62195d0283299180959b5c237de3
+    ConfigName: Stone Sleepers Cell Config
+    CellName: Stone Sleepers
     Prisms: 11040
     Volume: 160311800
     Starts:
@@ -1599,7 +1843,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 700, y: 0}
     - {x: 700, y: 0}
-  - Config: {fileID: 11400000, guid: b8a104c603952b44edc9ceef482012b2, type: 2}
+  - ConfigKey: b8a104c603952b44edc9ceef482012b2
+    ConfigName: Everybody Face This Way Cell Config
+    CellName: Everybody Face This Way
     Prisms: 6772
     Volume: 99454600
     Starts:
@@ -1612,7 +1858,9 @@ MonoBehaviour:
     - {x: 420, y: 255}
     - {x: 440, y: 30}
     - {x: 440, y: 165}
-  - Config: {fileID: 11400000, guid: fd9f9dc58db83617a35bfe96b37dbbeb, type: 2}
+  - ConfigKey: fd9f9dc58db83617a35bfe96b37dbbeb
+    ConfigName: Night at the Fair Cell Config
+    CellName: Night at the Fair
     Prisms: 8829
     Volume: 28101100
     Starts:
@@ -1625,7 +1873,9 @@ MonoBehaviour:
     - {x: 880, y: 45}
     - {x: 720, y: 270}
     - {x: 400, y: 240}
-  - Config: {fileID: 11400000, guid: ac59c4e974c4ed93d1c4d1ed57ab967f, type: 2}
+  - ConfigKey: ac59c4e974c4ed93d1c4d1ed57ab967f
+    ConfigName: A Fair Trade Cell Config
+    CellName: A Fair Trade
     Prisms: 5008
     Volume: 111731000
     Starts:
@@ -1638,7 +1888,9 @@ MonoBehaviour:
     - {x: 520, y: 90}
     - {x: 860, y: 300}
     - {x: 520, y: 255}
-  - Config: {fileID: 11400000, guid: 2a05f0981928e6babdfcbb2760a8e8d7, type: 2}
+  - ConfigKey: 2a05f0981928e6babdfcbb2760a8e8d7
+    ConfigName: Fairy Rings Cell Config
+    CellName: Fairy Rings
     Prisms: 7798
     Volume: 1819700
     Starts:
@@ -1651,7 +1903,9 @@ MonoBehaviour:
     - {x: 860, y: 285}
     - {x: 680, y: 300}
     - {x: 860, y: 135}
-  - Config: {fileID: 11400000, guid: 3467ba446cea996086d3ffa2fd4e8bef, type: 2}
+  - ConfigKey: 3467ba446cea996086d3ffa2fd4e8bef
+    ConfigName: Fiddleheads Cell Config
+    CellName: Fiddleheads
     Prisms: 5445
     Volume: 2031400
     Starts:
@@ -1664,7 +1918,9 @@ MonoBehaviour:
     - {x: 720, y: 255}
     - {x: 720, y: 255}
     - {x: 720, y: 120}
-  - Config: {fileID: 11400000, guid: 6551978d5626071d3d6d1834dba1de74, type: 2}
+  - ConfigKey: 6551978d5626071d3d6d1834dba1de74
+    ConfigName: Go On, Touch It Cell Config
+    CellName: Go On, Touch It
     Prisms: 2076
     Volume: 19254800
     Starts:
@@ -1677,7 +1933,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 700, y: 0}
     - {x: 700, y: 0}
-  - Config: {fileID: 11400000, guid: 8e31ab2f844a28b7b5ee41a6a3aa7b2d, type: 2}
+  - ConfigKey: 8e31ab2f844a28b7b5ee41a6a3aa7b2d
+    ConfigName: Firefalls Cell Config
+    CellName: Firefalls
     Prisms: 9762
     Volume: 82048400
     Starts:
@@ -1690,7 +1948,9 @@ MonoBehaviour:
     - {x: 700, y: 45}
     - {x: 700, y: 165}
     - {x: 700, y: 300}
-  - Config: {fileID: 11400000, guid: a4bf71fbe907ef412bfc02d92744d8e9, type: 2}
+  - ConfigKey: a4bf71fbe907ef412bfc02d92744d8e9
+    ConfigName: Fireworks Cell Config
+    CellName: Fireworks
     Prisms: 10238
     Volume: 11098600
     Starts:
@@ -1703,7 +1963,9 @@ MonoBehaviour:
     - {x: 1000, y: 30}
     - {x: 1020, y: 0}
     - {x: 1060, y: 30}
-  - Config: {fileID: 11400000, guid: 03487fb688440b9a35f57c5d694a0eaa, type: 2}
+  - ConfigKey: 03487fb688440b9a35f57c5d694a0eaa
+    ConfigName: First Green Cell Config
+    CellName: First Green
     Prisms: 8317
     Volume: 10980000
     Starts:
@@ -1716,7 +1978,9 @@ MonoBehaviour:
     - {x: 720, y: 345}
     - {x: 740, y: 60}
     - {x: 760, y: 300}
-  - Config: {fileID: 11400000, guid: 5108a3dc508152332eb54f389be4322e, type: 2}
+  - ConfigKey: 5108a3dc508152332eb54f389be4322e
+    ConfigName: Draw What You See Cell Config
+    CellName: Draw What You See
     Prisms: 2431
     Volume: 52372700
     Starts:
@@ -1729,7 +1993,9 @@ MonoBehaviour:
     - {x: 700, y: 105}
     - {x: 660, y: 105}
     - {x: 640, y: 30}
-  - Config: {fileID: 11400000, guid: 58df011e843e486ccac1c3537c5d5924, type: 2}
+  - ConfigKey: 58df011e843e486ccac1c3537c5d5924
+    ConfigName: Leave It with Me Cell Config
+    CellName: Leave It with Me
     Prisms: 3371
     Volume: 69800900
     Starts:
@@ -1742,7 +2008,9 @@ MonoBehaviour:
     - {x: 440, y: 270}
     - {x: 460, y: 255}
     - {x: 480, y: 30}
-  - Config: {fileID: 11400000, guid: 74b33c9e1f695b442b14a6a51c4f912d, type: 2}
+  - ConfigKey: 74b33c9e1f695b442b14a6a51c4f912d
+    ConfigName: Do Not Come In Cell Config
+    CellName: Do Not Come In
     Prisms: 5701
     Volume: 54839400
     Starts:
@@ -1755,7 +2023,9 @@ MonoBehaviour:
     - {x: 460, y: 150}
     - {x: 440, y: 285}
     - {x: 440, y: 285}
-  - Config: {fileID: 11400000, guid: c4fd9bdcc72979a97177852f48b7d220, type: 2}
+  - ConfigKey: c4fd9bdcc72979a97177852f48b7d220
+    ConfigName: Bill to Bill Cell Config
+    CellName: Bill to Bill
     Prisms: 3599
     Volume: 29384100
     Starts:
@@ -1768,7 +2038,9 @@ MonoBehaviour:
     - {x: 700, y: 45}
     - {x: 700, y: 315}
     - {x: 700, y: 330}
-  - Config: {fileID: 11400000, guid: 749a39e598bcad1851776f49bdcb73d2, type: 2}
+  - ConfigKey: 749a39e598bcad1851776f49bdcb73d2
+    ConfigName: Solar Flare Cell Config
+    CellName: Solar Flare
     Prisms: 10457
     Volume: 24995000
     Starts:
@@ -1781,7 +2053,9 @@ MonoBehaviour:
     - {x: 900, y: 135}
     - {x: 920, y: 135}
     - {x: 920, y: 135}
-  - Config: {fileID: 11400000, guid: 096cab33e9fdaeacf2c2280dc5e189d7, type: 2}
+  - ConfigKey: 096cab33e9fdaeacf2c2280dc5e189d7
+    ConfigName: Full Sail Cell Config
+    CellName: Full Sail
     Prisms: 9484
     Volume: 23956600
     Starts:
@@ -1794,7 +2068,9 @@ MonoBehaviour:
     - {x: 860, y: 105}
     - {x: 860, y: 345}
     - {x: 880, y: 300}
-  - Config: {fileID: 11400000, guid: 38c2a3fce3c9d674d91b8571beb80fdb, type: 2}
+  - ConfigKey: 38c2a3fce3c9d674d91b8571beb80fdb
+    ConfigName: Formicary Cell Config
+    CellName: Formicary
     Prisms: 10489
     Volume: 67095200
     Starts:
@@ -1807,7 +2083,9 @@ MonoBehaviour:
     - {x: 420, y: 105}
     - {x: 420, y: 150}
     - {x: 420, y: 285}
-  - Config: {fileID: 11400000, guid: 131666c4d85309a32da5fc4dd05243b2, type: 2}
+  - ConfigKey: 131666c4d85309a32da5fc4dd05243b2
+    ConfigName: Bone Beds Cell Config
+    CellName: Bone Beds
     Prisms: 10217
     Volume: 142601300
     Starts:
@@ -1820,7 +2098,9 @@ MonoBehaviour:
     - {x: 700, y: 15}
     - {x: 700, y: 15}
     - {x: 700, y: 0}
-  - Config: {fileID: 11400000, guid: 6c2e9813c9cd5d55f5c96ae933b88c46, type: 2}
+  - ConfigKey: 6c2e9813c9cd5d55f5c96ae933b88c46
+    ConfigName: Everything It Found Cell Config
+    CellName: Everything It Found
     Prisms: 8585
     Volume: 29357900
     Starts:
@@ -1833,7 +2113,9 @@ MonoBehaviour:
     - {x: 700, y: 45}
     - {x: 700, y: 225}
     - {x: 580, y: 240}
-  - Config: {fileID: 11400000, guid: bd8af204b1e8e330e016eeb789ac30f8, type: 2}
+  - ConfigKey: bd8af204b1e8e330e016eeb789ac30f8
+    ConfigName: Foxglove Spires Cell Config
+    CellName: Foxglove Spires
     Prisms: 14305
     Volume: 11527000
     Starts:
@@ -1846,7 +2128,9 @@ MonoBehaviour:
     - {x: 780, y: 180}
     - {x: 740, y: 60}
     - {x: 820, y: 75}
-  - Config: {fileID: 11400000, guid: af8451f8d05eb7d5135c41b4a6fbf6c2, type: 2}
+  - ConfigKey: af8451f8d05eb7d5135c41b4a6fbf6c2
+    ConfigName: All Bluff Cell Config
+    CellName: All Bluff
     Prisms: 5909
     Volume: 91347700
     Starts:
@@ -1859,7 +2143,9 @@ MonoBehaviour:
     - {x: 580, y: 255}
     - {x: 440, y: 0}
     - {x: 560, y: 165}
-  - Config: {fileID: 11400000, guid: 9e42646512941da3f80ede93d50efff4, type: 2}
+  - ConfigKey: 9e42646512941da3f80ede93d50efff4
+    ConfigName: Frogspawn Cell Config
+    CellName: Frogspawn
     Prisms: 10138
     Volume: 3532400
     Starts:
@@ -1872,7 +2158,9 @@ MonoBehaviour:
     - {x: 720, y: 60}
     - {x: 860, y: 30}
     - {x: 720, y: 75}
-  - Config: {fileID: 11400000, guid: f1bbbbbcf4ea78d86b91e8e35432a954, type: 2}
+  - ConfigKey: f1bbbbbcf4ea78d86b91e8e35432a954
+    ConfigName: Have You Cleaned the Ball Cell Config
+    CellName: Have You Cleaned the Ball
     Prisms: 1898
     Volume: 24366800
     Starts:
@@ -1885,7 +2173,9 @@ MonoBehaviour:
     - {x: 640, y: 165}
     - {x: 660, y: 195}
     - {x: 700, y: 195}
-  - Config: {fileID: 11400000, guid: 27ec5b36465df254618d8af931cf3715, type: 2}
+  - ConfigKey: 27ec5b36465df254618d8af931cf3715
+    ConfigName: What the Breath Is For Cell Config
+    CellName: What the Breath Is For
     Prisms: 6244
     Volume: 93400900
     Starts:
@@ -1898,7 +2188,9 @@ MonoBehaviour:
     - {x: 440, y: 180}
     - {x: 420, y: 180}
     - {x: 420, y: 180}
-  - Config: {fileID: 11400000, guid: 093f2dbed3c4514b1ea278164ac76d5a, type: 2}
+  - ConfigKey: 093f2dbed3c4514b1ea278164ac76d5a
+    ConfigName: Tidal Tails Cell Config
+    CellName: Tidal Tails
     Prisms: 8338
     Volume: 15473300
     Starts:
@@ -1911,7 +2203,9 @@ MonoBehaviour:
     - {x: 700, y: 150}
     - {x: 680, y: 300}
     - {x: 700, y: 0}
-  - Config: {fileID: 11400000, guid: a2c7baf6c7e470daa3285697e42a5054, type: 2}
+  - ConfigKey: a2c7baf6c7e470daa3285697e42a5054
+    ConfigName: Beetle Galleries Cell Config
+    CellName: Beetle Galleries
     Prisms: 6940
     Volume: 23807900
     Starts:
@@ -1924,7 +2218,9 @@ MonoBehaviour:
     - {x: 820, y: 75}
     - {x: 940, y: 195}
     - {x: 1080, y: 345}
-  - Config: {fileID: 11400000, guid: 1e576d618a557dc777d763f1ee64e40a, type: 2}
+  - ConfigKey: 1e576d618a557dc777d763f1ee64e40a
+    ConfigName: Raked Garden Cell Config
+    CellName: Raked Garden
     Prisms: 7330
     Volume: 22998700
     Starts:
@@ -1937,7 +2233,9 @@ MonoBehaviour:
     - {x: 700, y: 330}
     - {x: 660, y: 45}
     - {x: 700, y: 45}
-  - Config: {fileID: 11400000, guid: 4d3109a903bc2ec1523aa06a62530614, type: 2}
+  - ConfigKey: 4d3109a903bc2ec1523aa06a62530614
+    ConfigName: Garden Eels Cell Config
+    CellName: Garden Eels
     Prisms: 11023
     Volume: 19418900
     Starts:
@@ -1950,7 +2248,9 @@ MonoBehaviour:
     - {x: 1060, y: 150}
     - {x: 1060, y: 285}
     - {x: 1100, y: 195}
-  - Config: {fileID: 11400000, guid: 0007fbd0f615e15e2c5c2600b211ed74, type: 2}
+  - ConfigKey: 0007fbd0f615e15e2c5c2600b211ed74
+    ConfigName: Geode Cell Config
+    CellName: Geode
     Prisms: 7797
     Volume: 346595500
     Starts:
@@ -1963,7 +2263,9 @@ MonoBehaviour:
     - {x: 700, y: 15}
     - {x: 700, y: 15}
     - {x: 700, y: 15}
-  - Config: {fileID: 11400000, guid: 341753f46d742a2fe0a81b8af5b33914, type: 2}
+  - ConfigKey: 341753f46d742a2fe0a81b8af5b33914
+    ConfigName: One More and I Am Getting Up Cell Config
+    CellName: One More and I Am Getting Up
     Prisms: 2003
     Volume: 35523500
     Starts:
@@ -1976,7 +2278,9 @@ MonoBehaviour:
     - {x: 700, y: 300}
     - {x: 700, y: 300}
     - {x: 720, y: 300}
-  - Config: {fileID: 11400000, guid: e552a6984e8c059a1a3ae44b33f13867, type: 2}
+  - ConfigKey: e552a6984e8c059a1a3ae44b33f13867
+    ConfigName: Geyser Field Cell Config
+    CellName: Geyser Field
     Prisms: 5497
     Volume: 15263700
     Starts:
@@ -1989,7 +2293,9 @@ MonoBehaviour:
     - {x: 700, y: 330}
     - {x: 900, y: 60}
     - {x: 700, y: 345}
-  - Config: {fileID: 11400000, guid: 35da8b1e100a1e07bf4bb4dd5173c673, type: 2}
+  - ConfigKey: 35da8b1e100a1e07bf4bb4dd5173c673
+    ConfigName: Giant Clams Cell Config
+    CellName: Giant Clams
     Prisms: 9939
     Volume: 32748300
     Starts:
@@ -2002,7 +2308,9 @@ MonoBehaviour:
     - {x: 860, y: 300}
     - {x: 980, y: 300}
     - {x: 980, y: 180}
-  - Config: {fileID: 11400000, guid: 5560abe7279d48a4002bfe13dfddc4a4, type: 2}
+  - ConfigKey: 5560abe7279d48a4002bfe13dfddc4a4
+    ConfigName: Crystal Giants Cell Config
+    CellName: Crystal Giants
     Prisms: 9051
     Volume: 129630200
     Starts:
@@ -2015,7 +2323,9 @@ MonoBehaviour:
     - {x: 840, y: 75}
     - {x: 400, y: 15}
     - {x: 400, y: 15}
-  - Config: {fileID: 11400000, guid: 1613f546862e6b7bb389dacc198c58fd, type: 2}
+  - ConfigKey: 1613f546862e6b7bb389dacc198c58fd
+    ConfigName: Gill Hall Cell Config
+    CellName: Gill Hall
     Prisms: 4347
     Volume: 2044100
     Starts:
@@ -2028,7 +2338,9 @@ MonoBehaviour:
     - {x: 700, y: 150}
     - {x: 700, y: 225}
     - {x: 700, y: 75}
-  - Config: {fileID: 11400000, guid: 3a1f99d44c2086e0a0851e7281d50d2d, type: 2}
+  - ConfigKey: 3a1f99d44c2086e0a0851e7281d50d2d
+    ConfigName: Two Long Necks Cell Config
+    CellName: Two Long Necks
     Prisms: 7942
     Volume: 97318100
     Starts:
@@ -2041,7 +2353,9 @@ MonoBehaviour:
     - {x: 700, y: 45}
     - {x: 680, y: 225}
     - {x: 700, y: 15}
-  - Config: {fileID: 11400000, guid: 1b1d36228e29c02b59430fae2ffa3407, type: 2}
+  - ConfigKey: 1b1d36228e29c02b59430fae2ffa3407
+    ConfigName: Hold That Thought Cell Config
+    CellName: Hold That Thought
     Prisms: 4239
     Volume: 61157500
     Starts:
@@ -2054,7 +2368,9 @@ MonoBehaviour:
     - {x: 680, y: 120}
     - {x: 640, y: 75}
     - {x: 780, y: 0}
-  - Config: {fileID: 11400000, guid: 3757f1b62b08a7bc1dfc72296b43184e, type: 2}
+  - ConfigKey: 3757f1b62b08a7bc1dfc72296b43184e
+    ConfigName: Glasswing Cell Config
+    CellName: Glasswing
     Prisms: 11332
     Volume: 12517300
     Starts:
@@ -2067,7 +2383,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 720, y: 45}
     - {x: 880, y: 285}
-  - Config: {fileID: 11400000, guid: 7856db9a92ebcc10dc24ef123f541ccb, type: 2}
+  - ConfigKey: 7856db9a92ebcc10dc24ef123f541ccb
+    ConfigName: Home by Dark Cell Config
+    CellName: Home by Dark
     Prisms: 9459
     Volume: 30863100
     Starts:
@@ -2080,7 +2398,9 @@ MonoBehaviour:
     - {x: 1100, y: 210}
     - {x: 1100, y: 60}
     - {x: 400, y: 210}
-  - Config: {fileID: 11400000, guid: 14b9515248e985323f5b615c2289114f, type: 2}
+  - ConfigKey: 14b9515248e985323f5b615c2289114f
+    ConfigName: Glow-worm Grotto Cell Config
+    CellName: Glow-worm Grotto
     Prisms: 10972
     Volume: 108494700
     Starts:
@@ -2093,7 +2413,9 @@ MonoBehaviour:
     - {x: 700, y: 120}
     - {x: 700, y: 345}
     - {x: 700, y: 300}
-  - Config: {fileID: 11400000, guid: c14f51abf2beaaa0f765ccf23141ffcc, type: 2}
+  - ConfigKey: c14f51abf2beaaa0f765ccf23141ffcc
+    ConfigName: That Is Plenty, Thank You Cell Config
+    CellName: That Is Plenty, Thank You
     Prisms: 4725
     Volume: 57491500
     Starts:
@@ -2106,7 +2428,9 @@ MonoBehaviour:
     - {x: 900, y: 105}
     - {x: 940, y: 15}
     - {x: 900, y: 75}
-  - Config: {fileID: 11400000, guid: 95348a7d96f2e9f8326cc23c1f14402a, type: 2}
+  - ConfigKey: 95348a7d96f2e9f8326cc23c1f14402a
+    ConfigName: Not a Squeak Cell Config
+    CellName: Not a Squeak
     Prisms: 2297
     Volume: 30401300
     Starts:
@@ -2119,7 +2443,9 @@ MonoBehaviour:
     - {x: 620, y: 270}
     - {x: 580, y: 0}
     - {x: 560, y: 135}
-  - Config: {fileID: 11400000, guid: 64aa810770abae274a65d67fab85df1a, type: 2}
+  - ConfigKey: 64aa810770abae274a65d67fab85df1a
+    ConfigName: It Is Not Drying, It Is Growing Cell Config
+    CellName: It Is Not Drying, It Is Growing
     Prisms: 2085
     Volume: 30983800
     Starts:
@@ -2132,7 +2458,9 @@ MonoBehaviour:
     - {x: 400, y: 15}
     - {x: 960, y: 345}
     - {x: 400, y: 180}
-  - Config: {fileID: 11400000, guid: 37499f3e5cb507c75e273c400b787719, type: 2}
+  - ConfigKey: 37499f3e5cb507c75e273c400b787719
+    ConfigName: Golden Fans Cell Config
+    CellName: Golden Fans
     Prisms: 9881
     Volume: 18524200
     Starts:
@@ -2145,7 +2473,9 @@ MonoBehaviour:
     - {x: 700, y: 345}
     - {x: 700, y: 120}
     - {x: 700, y: 330}
-  - Config: {fileID: 11400000, guid: e78c8e72143d82ceb54f69da73ad1afc, type: 2}
+  - ConfigKey: e78c8e72143d82ceb54f69da73ad1afc
+    ConfigName: Signed, Sealed Cell Config
+    CellName: Signed, Sealed
     Prisms: 10405
     Volume: 69960800
     Starts:
@@ -2158,7 +2488,9 @@ MonoBehaviour:
     - {x: 420, y: 150}
     - {x: 400, y: 0}
     - {x: 400, y: 285}
-  - Config: {fileID: 11400000, guid: c7afb8579954066dd33066d8a1ac471f, type: 2}
+  - ConfigKey: c7afb8579954066dd33066d8a1ac471f
+    ConfigName: It Has Not Gone In Straight Cell Config
+    CellName: It Has Not Gone In Straight
     Prisms: 3925
     Volume: 74085900
     Starts:
@@ -2171,7 +2503,9 @@ MonoBehaviour:
     - {x: 620, y: 240}
     - {x: 540, y: 90}
     - {x: 500, y: 75}
-  - Config: {fileID: 11400000, guid: 843f209d380d60cf1354843a3acc44b8, type: 2}
+  - ConfigKey: 843f209d380d60cf1354843a3acc44b8
+    ConfigName: The Gorge Cell Config
+    CellName: The Gorge
     Prisms: 7105
     Volume: 94267700
     Starts:
@@ -2184,7 +2518,9 @@ MonoBehaviour:
     - {x: 620, y: 225}
     - {x: 800, y: 330}
     - {x: 900, y: 210}
-  - Config: {fileID: 11400000, guid: b5070c810b43da863cbeafd77d9b53a6, type: 2}
+  - ConfigKey: b5070c810b43da863cbeafd77d9b53a6
+    ConfigName: The Great Eye Cell Config
+    CellName: The Great Eye
     Prisms: 4740
     Volume: 33755700
     Starts:
@@ -2197,7 +2533,9 @@ MonoBehaviour:
     - {x: 760, y: 30}
     - {x: 760, y: 30}
     - {x: 800, y: 150}
-  - Config: {fileID: 11400000, guid: 0322c991a305885b796f75700df8780c, type: 2}
+  - ConfigKey: 0322c991a305885b796f75700df8780c
+    ConfigName: Three Generations Cell Config
+    CellName: Three Generations
     Prisms: 7940
     Volume: 28450300
     Starts:
@@ -2210,7 +2548,9 @@ MonoBehaviour:
     - {x: 820, y: 345}
     - {x: 840, y: 120}
     - {x: 840, y: 60}
-  - Config: {fileID: 11400000, guid: 5531ac2bed90630c95f01277a00a2013, type: 2}
+  - ConfigKey: 5531ac2bed90630c95f01277a00a2013
+    ConfigName: Shell Grotto Cell Config
+    CellName: Shell Grotto
     Prisms: 7918
     Volume: 87519100
     Starts:
@@ -2223,7 +2563,9 @@ MonoBehaviour:
     - {x: 940, y: 195}
     - {x: 860, y: 195}
     - {x: 1120, y: 240}
-  - Config: {fileID: 11400000, guid: 2ef7b7b172684f87b8f4a6ad46d8b1cf, type: 2}
+  - ConfigKey: 2ef7b7b172684f87b8f4a6ad46d8b1cf
+    ConfigName: Growth Rings Cell Config
+    CellName: Growth Rings
     Prisms: 9120
     Volume: 167190300
     Starts:
@@ -2236,7 +2578,9 @@ MonoBehaviour:
     - {x: 420, y: 315}
     - {x: 420, y: 270}
     - {x: 420, y: 270}
-  - Config: {fileID: 11400000, guid: 363e01c35bf69a0b40d5dfdb64030dd0, type: 2}
+  - ConfigKey: 363e01c35bf69a0b40d5dfdb64030dd0
+    ConfigName: Somebody Walked Over It Cell Config
+    CellName: Somebody Walked Over It
     Prisms: 3723
     Volume: 30382700
     Starts:
@@ -2249,7 +2593,9 @@ MonoBehaviour:
     - {x: 880, y: 225}
     - {x: 900, y: 345}
     - {x: 900, y: 0}
-  - Config: {fileID: 11400000, guid: 98be7366d27f5261d673dd7f63a6cadf, type: 2}
+  - ConfigKey: 98be7366d27f5261d673dd7f63a6cadf
+    ConfigName: Hair Trigger Cell Config
+    CellName: Hair Trigger
     Prisms: 6710
     Volume: 28272600
     Starts:
@@ -2262,7 +2608,9 @@ MonoBehaviour:
     - {x: 800, y: 225}
     - {x: 820, y: 15}
     - {x: 800, y: 15}
-  - Config: {fileID: 11400000, guid: 3060582fdebffa16852e073b0e02bc6c, type: 2}
+  - ConfigKey: 3060582fdebffa16852e073b0e02bc6c
+    ConfigName: There Was Only One on Sunday Cell Config
+    CellName: There Was Only One on Sunday
     Prisms: 4499
     Volume: 47446100
     Starts:
@@ -2275,7 +2623,9 @@ MonoBehaviour:
     - {x: 700, y: 60}
     - {x: 700, y: 60}
     - {x: 700, y: 195}
-  - Config: {fileID: 11400000, guid: 0027042a350b242decb2100a1c9e9868, type: 2}
+  - ConfigKey: 0027042a350b242decb2100a1c9e9868
+    ConfigName: Exactly Half of It Cell Config
+    CellName: Exactly Half of It
     Prisms: 8396
     Volume: 119312300
     Starts:
@@ -2288,7 +2638,9 @@ MonoBehaviour:
     - {x: 540, y: 300}
     - {x: 520, y: 345}
     - {x: 480, y: 330}
-  - Config: {fileID: 11400000, guid: 1ec212f2d60aa05edfeb23e53a029c26, type: 2}
+  - ConfigKey: 1ec212f2d60aa05edfeb23e53a029c26
+    ConfigName: Mad in March Cell Config
+    CellName: Mad in March
     Prisms: 6986
     Volume: 46298500
     Starts:
@@ -2301,7 +2653,9 @@ MonoBehaviour:
     - {x: 700, y: 135}
     - {x: 680, y: 0}
     - {x: 620, y: 0}
-  - Config: {fileID: 11400000, guid: 6923f4a87459b2586c78b46d0c876fb1, type: 2}
+  - ConfigKey: 6923f4a87459b2586c78b46d0c876fb1
+    ConfigName: Hatching Cell Config
+    CellName: Hatching
     Prisms: 5431
     Volume: 94551900
     Starts:
@@ -2314,7 +2668,9 @@ MonoBehaviour:
     - {x: 500, y: 210}
     - {x: 520, y: 0}
     - {x: 480, y: 0}
-  - Config: {fileID: 11400000, guid: d9c8bfafb98ad6e6c3e170902d42d641, type: 2}
+  - ConfigKey: d9c8bfafb98ad6e6c3e170902d42d641
+    ConfigName: Great Heart Cell Config
+    CellName: Great Heart
     Prisms: 5535
     Volume: 20651700
     Starts:
@@ -2327,7 +2683,9 @@ MonoBehaviour:
     - {x: 920, y: 315}
     - {x: 1020, y: 120}
     - {x: 1040, y: 60}
-  - Config: {fileID: 11400000, guid: 238810f3643c83268aaf0ce950cee8e8, type: 2}
+  - ConfigKey: 238810f3643c83268aaf0ce950cee8e8
+    ConfigName: Heartstrings Cell Config
+    CellName: Heartstrings
     Prisms: 3641
     Volume: 17575800
     Starts:
@@ -2340,7 +2698,9 @@ MonoBehaviour:
     - {x: 820, y: 210}
     - {x: 540, y: 60}
     - {x: 540, y: 45}
-  - Config: {fileID: 11400000, guid: 040a3ed7016c09f6aff04468a5239cf6, type: 2}
+  - ConfigKey: 040a3ed7016c09f6aff04468a5239cf6
+    ConfigName: Not at Home Cell Config
+    CellName: Not at Home
     Prisms: 9895
     Volume: 93917600
     Starts:
@@ -2353,7 +2713,9 @@ MonoBehaviour:
     - {x: 540, y: 0}
     - {x: 540, y: 0}
     - {x: 540, y: 0}
-  - Config: {fileID: 11400000, guid: 56e1e9c7a85f68a652669bfcd4743faf, type: 2}
+  - ConfigKey: 56e1e9c7a85f68a652669bfcd4743faf
+    ConfigName: Hedge Maze Cell Config
+    CellName: Hedge Maze
     Prisms: 7766
     Volume: 21551800
     Starts:
@@ -2366,7 +2728,9 @@ MonoBehaviour:
     - {x: 900, y: 45}
     - {x: 920, y: 45}
     - {x: 940, y: 45}
-  - Config: {fileID: 11400000, guid: 49d4f9d27e877e80d3ae31b59c478cda, type: 2}
+  - ConfigKey: 49d4f9d27e877e80d3ae31b59c478cda
+    ConfigName: Held Note Cell Config
+    CellName: Held Note
     Prisms: 6429
     Volume: 45155500
     Starts:
@@ -2379,7 +2743,9 @@ MonoBehaviour:
     - {x: 660, y: 255}
     - {x: 620, y: 255}
     - {x: 600, y: 15}
-  - Config: {fileID: 11400000, guid: 8d8ab140d88ab9e062f78aa14718bcdc, type: 2}
+  - ConfigKey: 8d8ab140d88ab9e062f78aa14718bcdc
+    ConfigName: Come a Little Closer Cell Config
+    CellName: Come a Little Closer
     Prisms: 9920
     Volume: 36480500
     Starts:
@@ -2392,7 +2758,9 @@ MonoBehaviour:
     - {x: 780, y: 210}
     - {x: 920, y: 30}
     - {x: 800, y: 45}
-  - Config: {fileID: 11400000, guid: 9c3b224c34b3bd0cb1c3d85a1cb86613, type: 2}
+  - ConfigKey: 9c3b224c34b3bd0cb1c3d85a1cb86613
+    ConfigName: Double Helix Cell Config
+    CellName: Double Helix
     Prisms: 8403
     Volume: 5729400
     Starts:
@@ -2405,7 +2773,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 700, y: 0}
     - {x: 700, y: 315}
-  - Config: {fileID: 11400000, guid: d5ffd1a1603583d24221422c418b1cfb, type: 2}
+  - ConfigKey: d5ffd1a1603583d24221422c418b1cfb
+    ConfigName: Next in Line Cell Config
+    CellName: Next in Line
     Prisms: 9201
     Volume: 25037700
     Starts:
@@ -2418,7 +2788,9 @@ MonoBehaviour:
     - {x: 720, y: 315}
     - {x: 720, y: 60}
     - {x: 700, y: 210}
-  - Config: {fileID: 11400000, guid: 4539ea1a3df0cd8364794798baff0cec, type: 2}
+  - ConfigKey: 4539ea1a3df0cd8364794798baff0cec
+    ConfigName: He Says He Did Not Cell Config
+    CellName: He Says He Did Not
     Prisms: 1926
     Volume: 20117900
     Starts:
@@ -2431,7 +2803,9 @@ MonoBehaviour:
     - {x: 760, y: 195}
     - {x: 500, y: 30}
     - {x: 480, y: 15}
-  - Config: {fileID: 11400000, guid: 20c2cb41a035deb3cc11ada4ad275883, type: 2}
+  - ConfigKey: 20c2cb41a035deb3cc11ada4ad275883
+    ConfigName: That Is Not a Yawn Cell Config
+    CellName: That Is Not a Yawn
     Prisms: 4404
     Volume: 51536500
     Starts:
@@ -2444,7 +2818,9 @@ MonoBehaviour:
     - {x: 480, y: 0}
     - {x: 900, y: 90}
     - {x: 480, y: 300}
-  - Config: {fileID: 11400000, guid: bc37e3519c2a2eff20e986986954dfe2, type: 2}
+  - ConfigKey: bc37e3519c2a2eff20e986986954dfe2
+    ConfigName: Hitching a Ride Cell Config
+    CellName: Hitching a Ride
     Prisms: 10222
     Volume: 22610600
     Starts:
@@ -2457,7 +2833,9 @@ MonoBehaviour:
     - {x: 1100, y: 165}
     - {x: 1060, y: 240}
     - {x: 1100, y: 345}
-  - Config: {fileID: 11400000, guid: 7f343248ef6dc7c816c6ceadb6044330, type: 2}
+  - ConfigKey: 7f343248ef6dc7c816c6ceadb6044330
+    ConfigName: The Hoard Cell Config
+    CellName: The Hoard
     Prisms: 7982
     Volume: 147450200
     Starts:
@@ -2470,7 +2848,9 @@ MonoBehaviour:
     - {x: 700, y: 225}
     - {x: 700, y: 225}
     - {x: 700, y: 0}
-  - Config: {fileID: 11400000, guid: 564fbd9dc8887829594a106fc19a1d17, type: 2}
+  - ConfigKey: 564fbd9dc8887829594a106fc19a1d17
+    ConfigName: Hoarfrost Cell Config
+    CellName: Hoarfrost
     Prisms: 10818
     Volume: 3135400
     Starts:
@@ -2483,7 +2863,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 660, y: 90}
     - {x: 700, y: 75}
-  - Config: {fileID: 11400000, guid: e58a4d48bee856b47fd278aec7971dc7, type: 2}
+  - ConfigKey: e58a4d48bee856b47fd278aec7971dc7
+    ConfigName: Nobody Remembers Who Suggested It Cell Config
+    CellName: Nobody Remembers Who Suggested It
     Prisms: 2180
     Volume: 20130800
     Starts:
@@ -2496,7 +2878,9 @@ MonoBehaviour:
     - {x: 440, y: 165}
     - {x: 760, y: 300}
     - {x: 760, y: 60}
-  - Config: {fileID: 11400000, guid: dc5447745acda4a4d26f6b9613141b65, type: 2}
+  - ConfigKey: dc5447745acda4a4d26f6b9613141b65
+    ConfigName: Hold On Cell Config
+    CellName: Hold On
     Prisms: 6106
     Volume: 15544300
     Starts:
@@ -2509,7 +2893,9 @@ MonoBehaviour:
     - {x: 700, y: 195}
     - {x: 700, y: 300}
     - {x: 760, y: 105}
-  - Config: {fileID: 11400000, guid: a7ac0eae11262ca2a2196bb768f38c62, type: 2}
+  - ConfigKey: a7ac0eae11262ca2a2196bb768f38c62
+    ConfigName: Hold That End, and Do Not Let Go Cell Config
+    CellName: Hold That End, and Do Not Let Go
     Prisms: 1719
     Volume: 32157200
     Starts:
@@ -2522,7 +2908,9 @@ MonoBehaviour:
     - {x: 840, y: 285}
     - {x: 440, y: 105}
     - {x: 460, y: 210}
-  - Config: {fileID: 11400000, guid: c43aa4b88b307e13ece471a93bddb915, type: 2}
+  - ConfigKey: c43aa4b88b307e13ece471a93bddb915
+    ConfigName: Back from Holiday Cell Config
+    CellName: Back from Holiday
     Prisms: 9845
     Volume: 17487400
     Starts:
@@ -2535,7 +2923,9 @@ MonoBehaviour:
     - {x: 920, y: 180}
     - {x: 960, y: 45}
     - {x: 960, y: 345}
-  - Config: {fileID: 11400000, guid: 5002b6d6f85d72b2a3015df666581fc4, type: 2}
+  - ConfigKey: 5002b6d6f85d72b2a3015df666581fc4
+    ConfigName: Honesty Cell Config
+    CellName: Honesty
     Prisms: 9844
     Volume: 14950100
     Starts:
@@ -2548,7 +2938,9 @@ MonoBehaviour:
     - {x: 700, y: 120}
     - {x: 700, y: 345}
     - {x: 700, y: 60}
-  - Config: {fileID: 11400000, guid: 2f25d18188743eb5e239b5c0a5c49f74, type: 2}
+  - ConfigKey: 2f25d18188743eb5e239b5c0a5c49f74
+    ConfigName: Badlands Cell Config
+    CellName: Badlands
     Prisms: 8917
     Volume: 55181200
     Starts:
@@ -2561,7 +2953,9 @@ MonoBehaviour:
     - {x: 840, y: 315}
     - {x: 820, y: 60}
     - {x: 840, y: 180}
-  - Config: {fileID: 11400000, guid: f243aa6da432585647f13e1ffeeb359b, type: 2}
+  - ConfigKey: f243aa6da432585647f13e1ffeeb359b
+    ConfigName: Hooray, I Suppose Cell Config
+    CellName: Hooray, I Suppose
     Prisms: 3016
     Volume: 21366700
     Starts:
@@ -2574,7 +2968,9 @@ MonoBehaviour:
     - {x: 520, y: 285}
     - {x: 520, y: 285}
     - {x: 500, y: 60}
-  - Config: {fileID: 11400000, guid: 098b3c19b248777737c56589bafb79b5, type: 2}
+  - ConfigKey: 098b3c19b248777737c56589bafb79b5
+    ConfigName: Hop Garden Cell Config
+    CellName: Hop Garden
     Prisms: 11653
     Volume: 16000800
     Starts:
@@ -2587,7 +2983,9 @@ MonoBehaviour:
     - {x: 400, y: 135}
     - {x: 1100, y: 15}
     - {x: 1080, y: 330}
-  - Config: {fileID: 11400000, guid: f2e0ddfa7597706756cfce22c4ef1cdf, type: 2}
+  - ConfigKey: f2e0ddfa7597706756cfce22c4ef1cdf
+    ConfigName: Room Service Cell Config
+    CellName: Room Service
     Prisms: 3262
     Volume: 38373900
     Starts:
@@ -2600,7 +2998,9 @@ MonoBehaviour:
     - {x: 660, y: 15}
     - {x: 620, y: 150}
     - {x: 620, y: 150}
-  - Config: {fileID: 11400000, guid: 918214507a9fac01a002e58c7abdd72e, type: 2}
+  - ConfigKey: 918214507a9fac01a002e58c7abdd72e
+    ConfigName: The Horsefly Cell Config
+    CellName: The Horsefly
     Prisms: 6083
     Volume: 59548300
     Starts:
@@ -2613,7 +3013,9 @@ MonoBehaviour:
     - {x: 1100, y: 270}
     - {x: 1120, y: 45}
     - {x: 1100, y: 285}
-  - Config: {fileID: 11400000, guid: ff949e32a15e407f50433258223a3c8e, type: 2}
+  - ConfigKey: ff949e32a15e407f50433258223a3c8e
+    ConfigName: Hourglasses Cell Config
+    CellName: Hourglasses
     Prisms: 6142
     Volume: 21581200
     Starts:
@@ -2626,7 +3028,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 700, y: 0}
     - {x: 700, y: 105}
-  - Config: {fileID: 11400000, guid: 59b9a7c126a75a5e62083ef124cdba22, type: 2}
+  - ConfigKey: 59b9a7c126a75a5e62083ef124cdba22
+    ConfigName: Do You Take Milk Cell Config
+    CellName: Do You Take Milk
     Prisms: 4527
     Volume: 47045700
     Starts:
@@ -2639,7 +3043,9 @@ MonoBehaviour:
     - {x: 960, y: 225}
     - {x: 980, y: 30}
     - {x: 400, y: 210}
-  - Config: {fileID: 11400000, guid: 0634e54b6b8955ad31ea523606b47733, type: 2}
+  - ConfigKey: 0634e54b6b8955ad31ea523606b47733
+    ConfigName: Overdressed Cell Config
+    CellName: Overdressed
     Prisms: 7357
     Volume: 33327900
     Starts:
@@ -2652,7 +3058,9 @@ MonoBehaviour:
     - {x: 760, y: 270}
     - {x: 780, y: 60}
     - {x: 780, y: 330}
-  - Config: {fileID: 11400000, guid: 3c6f38e9485de264c19fdc14312d4630, type: 2}
+  - ConfigKey: 3c6f38e9485de264c19fdc14312d4630
+    ConfigName: Hummingbirds Cell Config
+    CellName: Hummingbirds
     Prisms: 9572
     Volume: 11664500
     Starts:
@@ -2665,7 +3073,9 @@ MonoBehaviour:
     - {x: 700, y: 255}
     - {x: 740, y: 255}
     - {x: 720, y: 180}
-  - Config: {fileID: 11400000, guid: cac609b3b33ac1fc1cf7835f010722ed, type: 2}
+  - ConfigKey: cac609b3b33ac1fc1cf7835f010722ed
+    ConfigName: Huntsman Cell Config
+    CellName: Huntsman
     Prisms: 10423
     Volume: 28714200
     Starts:
@@ -2678,7 +3088,9 @@ MonoBehaviour:
     - {x: 700, y: 105}
     - {x: 700, y: 105}
     - {x: 720, y: 105}
-  - Config: {fileID: 11400000, guid: ebd0e877eb3a94a4a87ba4fbccbb024e, type: 2}
+  - ConfigKey: ebd0e877eb3a94a4a87ba4fbccbb024e
+    ConfigName: Hurricane Cell Config
+    CellName: Hurricane
     Prisms: 9625
     Volume: 48232400
     Starts:
@@ -2691,7 +3103,9 @@ MonoBehaviour:
     - {x: 1060, y: 45}
     - {x: 1040, y: 180}
     - {x: 1100, y: 300}
-  - Config: {fileID: 11400000, guid: eae0a3e56792dd861b0a4a15b73b4ea7, type: 2}
+  - ConfigKey: eae0a3e56792dd861b0a4a15b73b4ea7
+    ConfigName: Lantern Husk Cell Config
+    CellName: Lantern Husk
     Prisms: 10085
     Volume: 11342400
     Starts:
@@ -2704,7 +3118,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 700, y: 0}
     - {x: 700, y: 0}
-  - Config: {fileID: 11400000, guid: 3faabe1f18fd4cb9e9b31834b87954df, type: 2}
+  - ConfigKey: 3faabe1f18fd4cb9e9b31834b87954df
+    ConfigName: Icefall Cell Config
+    CellName: Icefall
     Prisms: 8271
     Volume: 33206900
     Starts:
@@ -2717,7 +3133,9 @@ MonoBehaviour:
     - {x: 700, y: 75}
     - {x: 1120, y: 345}
     - {x: 700, y: 0}
-  - Config: {fileID: 11400000, guid: a4363ac24be911e969760bb1222feb19, type: 2}
+  - ConfigKey: a4363ac24be911e969760bb1222feb19
+    ConfigName: Inner Ear Cell Config
+    CellName: Inner Ear
     Prisms: 6403
     Volume: 75645700
     Starts:
@@ -2730,7 +3148,9 @@ MonoBehaviour:
     - {x: 780, y: 150}
     - {x: 700, y: 150}
     - {x: 700, y: 300}
-  - Config: {fileID: 11400000, guid: c424929dba8edfc1530a6cf63dfd656a, type: 2}
+  - ConfigKey: c424929dba8edfc1530a6cf63dfd656a
+    ConfigName: It Walks, It Yaps, It Falls Over Cell Config
+    CellName: It Walks, It Yaps, It Falls Over
     Prisms: 2328
     Volume: 77509000
     Starts:
@@ -2743,7 +3163,9 @@ MonoBehaviour:
     - {x: 740, y: 270}
     - {x: 720, y: 45}
     - {x: 700, y: 45}
-  - Config: {fileID: 11400000, guid: 2d1e3b8027b914f66b2305f9dab55160, type: 2}
+  - ConfigKey: 2d1e3b8027b914f66b2305f9dab55160
+    ConfigName: Is This On Cell Config
+    CellName: Is This On
     Prisms: 2455
     Volume: 32535800
     Starts:
@@ -2756,7 +3178,9 @@ MonoBehaviour:
     - {x: 460, y: 240}
     - {x: 480, y: 225}
     - {x: 440, y: 0}
-  - Config: {fileID: 11400000, guid: 56a29440bec011d7e1e24ebbd16eb9be, type: 2}
+  - ConfigKey: 56a29440bec011d7e1e24ebbd16eb9be
+    ConfigName: Hold Still, It Likes You Cell Config
+    CellName: Hold Still, It Likes You
     Prisms: 5559
     Volume: 24225600
     Starts:
@@ -2769,7 +3193,9 @@ MonoBehaviour:
     - {x: 900, y: 345}
     - {x: 480, y: 45}
     - {x: 920, y: 210}
-  - Config: {fileID: 11400000, guid: a98c131b3652dc85a9bee270dd95de0d, type: 2}
+  - ConfigKey: a98c131b3652dc85a9bee270dd95de0d
+    ConfigName: Jaws Cell Config
+    CellName: Jaws
     Prisms: 8777
     Volume: 22872100
     Starts:
@@ -2782,7 +3208,9 @@ MonoBehaviour:
     - {x: 700, y: 15}
     - {x: 700, y: 0}
     - {x: 700, y: 0}
-  - Config: {fileID: 11400000, guid: 1fb13a74cecffe27cb9c135c79b22d79, type: 2}
+  - ConfigKey: 1fb13a74cecffe27cb9c135c79b22d79
+    ConfigName: Jiggle the Handle Cell Config
+    CellName: Jiggle the Handle
     Prisms: 1641
     Volume: 60015500
     Starts:
@@ -2795,7 +3223,9 @@ MonoBehaviour:
     - {x: 520, y: 165}
     - {x: 500, y: 300}
     - {x: 500, y: 30}
-  - Config: {fileID: 11400000, guid: 26534f47c8ca9a0ed3844d9764d00087, type: 2}
+  - ConfigKey: 26534f47c8ca9a0ed3844d9764d00087
+    ConfigName: It Jumps the Gaps Cell Config
+    CellName: It Jumps the Gaps
     Prisms: 6465
     Volume: 63898600
     Starts:
@@ -2808,7 +3238,9 @@ MonoBehaviour:
     - {x: 780, y: 345}
     - {x: 760, y: 330}
     - {x: 800, y: 120}
-  - Config: {fileID: 11400000, guid: 88251fe45b475802fd172cb905332e1d, type: 2}
+  - ConfigKey: 88251fe45b475802fd172cb905332e1d
+    ConfigName: Grand Junction Cell Config
+    CellName: Grand Junction
     Prisms: 8329
     Volume: 24725000
     Starts:
@@ -2821,7 +3253,9 @@ MonoBehaviour:
     - {x: 860, y: 165}
     - {x: 960, y: 345}
     - {x: 960, y: 105}
-  - Config: {fileID: 11400000, guid: ae21888cc61d38793c05f79289325aed, type: 2}
+  - ConfigKey: ae21888cc61d38793c05f79289325aed
+    ConfigName: Just a Small One Cell Config
+    CellName: Just a Small One
     Prisms: 1377
     Volume: 62215200
     Starts:
@@ -2834,7 +3268,9 @@ MonoBehaviour:
     - {x: 540, y: 255}
     - {x: 440, y: 330}
     - {x: 520, y: 255}
-  - Config: {fileID: 11400000, guid: 68f757e0a34446649fdf8cd1af1b1313, type: 2}
+  - ConfigKey: 68f757e0a34446649fdf8cd1af1b1313
+    ConfigName: Kaleidoscope Cell Config
+    CellName: Kaleidoscope
     Prisms: 10220
     Volume: 113696900
     Starts:
@@ -2847,7 +3283,9 @@ MonoBehaviour:
     - {x: 920, y: 75}
     - {x: 400, y: 45}
     - {x: 400, y: 30}
-  - Config: {fileID: 11400000, guid: 4e500b22b57d97baf8670b0b31f458ef, type: 2}
+  - ConfigKey: 4e500b22b57d97baf8670b0b31f458ef
+    ConfigName: Kapok Fins Cell Config
+    CellName: Kapok Fins
     Prisms: 10892
     Volume: 12615500
     Starts:
@@ -2860,7 +3298,9 @@ MonoBehaviour:
     - {x: 700, y: 45}
     - {x: 700, y: 45}
     - {x: 700, y: 45}
-  - Config: {fileID: 11400000, guid: 0681beb0827aa61d4e5d325c2bbf39b0, type: 2}
+  - ConfigKey: 0681beb0827aa61d4e5d325c2bbf39b0
+    ConfigName: Not a Star, Strictly Cell Config
+    CellName: Not a Star, Strictly
     Prisms: 4478
     Volume: 30775900
     Starts:
@@ -2873,7 +3313,9 @@ MonoBehaviour:
     - {x: 860, y: 285}
     - {x: 860, y: 45}
     - {x: 860, y: 345}
-  - Config: {fileID: 11400000, guid: 6aeafebbebe3a8b3408203f68f3c7d4e, type: 2}
+  - ConfigKey: 6aeafebbebe3a8b3408203f68f3c7d4e
+    ConfigName: Nearly a Point Cell Config
+    CellName: Nearly a Point
     Prisms: 1759
     Volume: 40546400
     Starts:
@@ -2886,7 +3328,9 @@ MonoBehaviour:
     - {x: 780, y: 210}
     - {x: 760, y: 345}
     - {x: 520, y: 195}
-  - Config: {fileID: 11400000, guid: 3f0211cf507ac8b458c0cfef530bdeaf, type: 2}
+  - ConfigKey: 3f0211cf507ac8b458c0cfef530bdeaf
+    ConfigName: Kelp Forest Cell Config
+    CellName: Kelp Forest
     Prisms: 10957
     Volume: 6314600
     Starts:
@@ -2899,7 +3343,9 @@ MonoBehaviour:
     - {x: 840, y: 345}
     - {x: 1040, y: 45}
     - {x: 700, y: 120}
-  - Config: {fileID: 11400000, guid: e0382a9faab02f742f7323e4e7145132, type: 2}
+  - ConfigKey: e0382a9faab02f742f7323e4e7145132
+    ConfigName: Already Too Late Cell Config
+    CellName: Already Too Late
     Prisms: 3743
     Volume: 36103400
     Starts:
@@ -2912,7 +3358,9 @@ MonoBehaviour:
     - {x: 860, y: 240}
     - {x: 460, y: 210}
     - {x: 460, y: 0}
-  - Config: {fileID: 11400000, guid: 738f2d99ee464d2c39fb0dce5a16fb54, type: 2}
+  - ConfigKey: 738f2d99ee464d2c39fb0dce5a16fb54
+    ConfigName: Kite Day Cell Config
+    CellName: Kite Day
     Prisms: 5102
     Volume: 15348700
     Starts:
@@ -2925,7 +3373,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 700, y: 0}
     - {x: 700, y: 0}
-  - Config: {fileID: 11400000, guid: ed50cb17e462b88cfb978b5382526036, type: 2}
+  - ConfigKey: ed50cb17e462b88cfb978b5382526036
+    ConfigName: Ball of Yarn Cell Config
+    CellName: Ball of Yarn
     Prisms: 8283
     Volume: 62394000
     Starts:
@@ -2938,7 +3388,9 @@ MonoBehaviour:
     - {x: 1020, y: 300}
     - {x: 720, y: 165}
     - {x: 1080, y: 75}
-  - Config: {fileID: 11400000, guid: a67dc3326312bd7f0e294260e22f8f9f, type: 2}
+  - ConfigKey: a67dc3326312bd7f0e294260e22f8f9f
+    ConfigName: Nearly Time Cell Config
+    CellName: Nearly Time
     Prisms: 4617
     Volume: 41551600
     Starts:
@@ -2951,7 +3403,9 @@ MonoBehaviour:
     - {x: 820, y: 165}
     - {x: 840, y: 315}
     - {x: 800, y: 15}
-  - Config: {fileID: 11400000, guid: 4ff67399c54e02a92f75198213debe21, type: 2}
+  - ConfigKey: 4ff67399c54e02a92f75198213debe21
+    ConfigName: Kraken Cell Config
+    CellName: Kraken
     Prisms: 10628
     Volume: 7009600
     Starts:
@@ -2964,7 +3418,9 @@ MonoBehaviour:
     - {x: 700, y: 210}
     - {x: 700, y: 210}
     - {x: 880, y: 60}
-  - Config: {fileID: 11400000, guid: fce6ed5bea96695d8ff56d56fc08c538, type: 2}
+  - ConfigKey: fce6ed5bea96695d8ff56d56fc08c538
+    ConfigName: Labyrinth Cell Config
+    CellName: Labyrinth
     Prisms: 9208
     Volume: 100939700
     Starts:
@@ -2977,7 +3433,9 @@ MonoBehaviour:
     - {x: 1020, y: 240}
     - {x: 1100, y: 195}
     - {x: 1100, y: 330}
-  - Config: {fileID: 11400000, guid: a8e8529ade8d81a139f6ee40c50a44fb, type: 2}
+  - ConfigKey: a8e8529ade8d81a139f6ee40c50a44fb
+    ConfigName: Lace Rock Cell Config
+    CellName: Lace Rock
     Prisms: 9323
     Volume: 153662500
     Starts:
@@ -2990,7 +3448,9 @@ MonoBehaviour:
     - {x: 920, y: 210}
     - {x: 940, y: 15}
     - {x: 900, y: 285}
-  - Config: {fileID: 11400000, guid: 3f8df15929ad7d3eced72200b18c1c3a, type: 2}
+  - ConfigKey: 3f8df15929ad7d3eced72200b18c1c3a
+    ConfigName: Something Landed Cell Config
+    CellName: Something Landed
     Prisms: 6142
     Volume: 93369100
     Starts:
@@ -3003,7 +3463,9 @@ MonoBehaviour:
     - {x: 1080, y: 150}
     - {x: 1120, y: 285}
     - {x: 1120, y: 285}
-  - Config: {fileID: 11400000, guid: 87dcedda57cedb550c92f2caf279b9fc, type: 2}
+  - ConfigKey: 87dcedda57cedb550c92f2caf279b9fc
+    ConfigName: One Size Fits All Cell Config
+    CellName: One Size Fits All
     Prisms: 10267
     Volume: 53901000
     Starts:
@@ -3016,7 +3478,9 @@ MonoBehaviour:
     - {x: 740, y: 270}
     - {x: 400, y: 345}
     - {x: 400, y: 15}
-  - Config: {fileID: 11400000, guid: 0cd03a667087d6ca350c6c7d48ee92a0, type: 2}
+  - ConfigKey: 0cd03a667087d6ca350c6c7d48ee92a0
+    ConfigName: Last One in the Box Cell Config
+    CellName: Last One in the Box
     Prisms: 1239
     Volume: 28229000
     Starts:
@@ -3029,7 +3493,9 @@ MonoBehaviour:
     - {x: 840, y: 255}
     - {x: 860, y: 195}
     - {x: 480, y: 270}
-  - Config: {fileID: 11400000, guid: 6f3b8edca0e94bf3230860aa75a40af0, type: 2}
+  - ConfigKey: 6f3b8edca0e94bf3230860aa75a40af0
+    ConfigName: Leaf Fall Cell Config
+    CellName: Leaf Fall
     Prisms: 5627
     Volume: 5271000
     Starts:
@@ -3042,7 +3508,9 @@ MonoBehaviour:
     - {x: 900, y: 150}
     - {x: 860, y: 165}
     - {x: 960, y: 240}
-  - Config: {fileID: 11400000, guid: 4a6fb6b5a0592cda6443d938a9aa80c2, type: 2}
+  - ConfigKey: 4a6fb6b5a0592cda6443d938a9aa80c2
+    ConfigName: Leaf Hairs Cell Config
+    CellName: Leaf Hairs
     Prisms: 6611
     Volume: 13449500
     Starts:
@@ -3055,7 +3523,9 @@ MonoBehaviour:
     - {x: 900, y: 105}
     - {x: 980, y: 0}
     - {x: 760, y: 240}
-  - Config: {fileID: 11400000, guid: 16b22c285d8d1c6d44558c2d7a7cc7ae, type: 2}
+  - ConfigKey: 16b22c285d8d1c6d44558c2d7a7cc7ae
+    ConfigName: Leaf Skeletons Cell Config
+    CellName: Leaf Skeletons
     Prisms: 8261
     Volume: 4206900
     Starts:
@@ -3068,7 +3538,9 @@ MonoBehaviour:
     - {x: 660, y: 225}
     - {x: 900, y: 240}
     - {x: 640, y: 210}
-  - Config: {fileID: 11400000, guid: a98cd26d7664354ba32a587143801e91, type: 2}
+  - ConfigKey: a98cd26d7664354ba32a587143801e91
+    ConfigName: Left Four, Right Seventeen Cell Config
+    CellName: Left Four, Right Seventeen
     Prisms: 2512
     Volume: 41587600
     Starts:
@@ -3081,7 +3553,9 @@ MonoBehaviour:
     - {x: 960, y: 315}
     - {x: 420, y: 0}
     - {x: 440, y: 120}
-  - Config: {fileID: 11400000, guid: de295ca721186a90782ec2858e4db418, type: 2}
+  - ConfigKey: de295ca721186a90782ec2858e4db418
+    ConfigName: It Went In That Time Cell Config
+    CellName: It Went In That Time
     Prisms: 1640
     Volume: 30030900
     Starts:
@@ -3094,7 +3568,9 @@ MonoBehaviour:
     - {x: 860, y: 60}
     - {x: 920, y: 195}
     - {x: 820, y: 285}
-  - Config: {fileID: 11400000, guid: 4b12768c9694c3189a7b5117862d2acd, type: 2}
+  - ConfigKey: 4b12768c9694c3189a7b5117862d2acd
+    ConfigName: Light Bones Cell Config
+    CellName: Light Bones
     Prisms: 8079
     Volume: 58452000
     Starts:
@@ -3107,7 +3583,9 @@ MonoBehaviour:
     - {x: 560, y: 255}
     - {x: 540, y: 15}
     - {x: 540, y: 15}
-  - Config: {fileID: 11400000, guid: d219db80be4f971cc2266b4a2a33e45f, type: 2}
+  - ConfigKey: d219db80be4f971cc2266b4a2a33e45f
+    ConfigName: Eight Lights Cell Config
+    CellName: Eight Lights
     Prisms: 6519
     Volume: 21268200
     Starts:
@@ -3120,7 +3598,9 @@ MonoBehaviour:
     - {x: 700, y: 345}
     - {x: 700, y: 15}
     - {x: 700, y: 15}
-  - Config: {fileID: 11400000, guid: c96875e43b417258a7fa4dfec6c3fa84, type: 2}
+  - ConfigKey: c96875e43b417258a7fa4dfec6c3fa84
+    ConfigName: Lightning Glass Cell Config
+    CellName: Lightning Glass
     Prisms: 7759
     Volume: 18282200
     Starts:
@@ -3133,7 +3613,9 @@ MonoBehaviour:
     - {x: 700, y: 120}
     - {x: 700, y: 240}
     - {x: 700, y: 240}
-  - Config: {fileID: 11400000, guid: 27b162958c933bdf7b4814a8e4b2ccc6, type: 2}
+  - ConfigKey: 27b162958c933bdf7b4814a8e4b2ccc6
+    ConfigName: The Light Works Cell Config
+    CellName: The Light Works
     Prisms: 8790
     Volume: 56013500
     Starts:
@@ -3146,7 +3628,9 @@ MonoBehaviour:
     - {x: 460, y: 300}
     - {x: 480, y: 0}
     - {x: 440, y: 0}
-  - Config: {fileID: 11400000, guid: 3f3f02baa47e443a42d96d7aa622f41c, type: 2}
+  - ConfigKey: 3f3f02baa47e443a42d96d7aa622f41c
+    ConfigName: Under the Lilies Cell Config
+    CellName: Under the Lilies
     Prisms: 11263
     Volume: 47970700
     Starts:
@@ -3159,7 +3643,9 @@ MonoBehaviour:
     - {x: 700, y: 30}
     - {x: 700, y: 15}
     - {x: 700, y: 15}
-  - Config: {fileID: 11400000, guid: 6a3f71d90b8343444f49d4c8a98a2990, type: 2}
+  - ConfigKey: 6a3f71d90b8343444f49d4c8a98a2990
+    ConfigName: Linked Rings Cell Config
+    CellName: Linked Rings
     Prisms: 9276
     Volume: 52471100
     Starts:
@@ -3172,7 +3658,9 @@ MonoBehaviour:
     - {x: 1100, y: 150}
     - {x: 1060, y: 285}
     - {x: 1080, y: 45}
-  - Config: {fileID: 11400000, guid: 7d51502e8dd3e8f79ac7f59f077a5b30, type: 2}
+  - ConfigKey: 7d51502e8dd3e8f79ac7f59f077a5b30
+    ConfigName: Into the Wind Cell Config
+    CellName: Into the Wind
     Prisms: 3903
     Volume: 94622300
     Starts:
@@ -3185,7 +3673,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 700, y: 0}
     - {x: 700, y: 0}
-  - Config: {fileID: 11400000, guid: 66a3f5742ad5658c11e775397aff6e07, type: 2}
+  - ConfigKey: 66a3f5742ad5658c11e775397aff6e07
+    ConfigName: Lionfish Cell Config
+    CellName: Lionfish
     Prisms: 5459
     Volume: 13253000
     Starts:
@@ -3198,7 +3688,9 @@ MonoBehaviour:
     - {x: 1040, y: 45}
     - {x: 700, y: 225}
     - {x: 1040, y: 300}
-  - Config: {fileID: 11400000, guid: 49184b10932b693b082121092198fac6, type: 2}
+  - ConfigKey: 49184b10932b693b082121092198fac6
+    ConfigName: Liverworts Cell Config
+    CellName: Liverworts
     Prisms: 12039
     Volume: 22897800
     Starts:
@@ -3211,7 +3703,9 @@ MonoBehaviour:
     - {x: 700, y: 345}
     - {x: 700, y: 120}
     - {x: 900, y: 90}
-  - Config: {fileID: 11400000, guid: fdcedc55f3a064a37463d8fcadc99294, type: 2}
+  - ConfigKey: fdcedc55f3a064a37463d8fcadc99294
+    ConfigName: Living Bridges Cell Config
+    CellName: Living Bridges
     Prisms: 10453
     Volume: 11155300
     Starts:
@@ -3224,7 +3718,9 @@ MonoBehaviour:
     - {x: 840, y: 345}
     - {x: 700, y: 60}
     - {x: 700, y: 195}
-  - Config: {fileID: 11400000, guid: b60efaf303f6065ffe024f1d2380f5de, type: 2}
+  - ConfigKey: b60efaf303f6065ffe024f1d2380f5de
+    ConfigName: The Living Cell Cell Config
+    CellName: The Living Cell
     Prisms: 10830
     Volume: 73086400
     Starts:
@@ -3237,7 +3733,9 @@ MonoBehaviour:
     - {x: 1020, y: 285}
     - {x: 1020, y: 60}
     - {x: 1060, y: 345}
-  - Config: {fileID: 11400000, guid: 7531622b49f8164aa7c7e623242c35d6, type: 2}
+  - ConfigKey: 7531622b49f8164aa7c7e623242c35d6
+    ConfigName: Lodgers Cell Config
+    CellName: Lodgers
     Prisms: 6051
     Volume: 36565700
     Starts:
@@ -3250,7 +3748,9 @@ MonoBehaviour:
     - {x: 720, y: 345}
     - {x: 740, y: 345}
     - {x: 800, y: 330}
-  - Config: {fileID: 11400000, guid: 494a4128e998ee214f9d9a475b977047, type: 2}
+  - ConfigKey: 494a4128e998ee214f9d9a475b977047
+    ConfigName: Logjam Cell Config
+    CellName: Logjam
     Prisms: 8983
     Volume: 33017000
     Starts:
@@ -3263,7 +3763,9 @@ MonoBehaviour:
     - {x: 540, y: 30}
     - {x: 560, y: 30}
     - {x: 920, y: 225}
-  - Config: {fileID: 11400000, guid: 2597e4da5f462ac3772e6dd5f282de49, type: 2}
+  - ConfigKey: 2597e4da5f462ac3772e6dd5f282de49
+    ConfigName: The Long Drink Cell Config
+    CellName: The Long Drink
     Prisms: 7354
     Volume: 27055500
     Starts:
@@ -3276,7 +3778,9 @@ MonoBehaviour:
     - {x: 700, y: 330}
     - {x: 760, y: 225}
     - {x: 700, y: 0}
-  - Config: {fileID: 11400000, guid: 375f1b41bee9e1b6d6ed3eaeb07099b4, type: 2}
+  - ConfigKey: 375f1b41bee9e1b6d6ed3eaeb07099b4
+    ConfigName: Long Legs Cell Config
+    CellName: Long Legs
     Prisms: 5266
     Volume: 14747000
     Starts:
@@ -3289,7 +3793,9 @@ MonoBehaviour:
     - {x: 620, y: 285}
     - {x: 620, y: 255}
     - {x: 920, y: 120}
-  - Config: {fileID: 11400000, guid: 43e038367f8735262e39a464f65064e6, type: 2}
+  - ConfigKey: 43e038367f8735262e39a464f65064e6
+    ConfigName: The Long Walk Cell Config
+    CellName: The Long Walk
     Prisms: 8429
     Volume: 17195800
     Starts:
@@ -3302,7 +3808,9 @@ MonoBehaviour:
     - {x: 920, y: 0}
     - {x: 980, y: 75}
     - {x: 1000, y: 180}
-  - Config: {fileID: 11400000, guid: ebe0a202a23bf631cdf5c31b140d58df, type: 2}
+  - ConfigKey: ebe0a202a23bf631cdf5c31b140d58df
+    ConfigName: Everybody in the Library Looked Round Cell Config
+    CellName: Everybody in the Library Looked Round
     Prisms: 6669
     Volume: 32157900
     Starts:
@@ -3315,7 +3823,9 @@ MonoBehaviour:
     - {x: 800, y: 300}
     - {x: 900, y: 75}
     - {x: 900, y: 75}
-  - Config: {fileID: 11400000, guid: 18f4646803493970d77caa67286f932c, type: 2}
+  - ConfigKey: 18f4646803493970d77caa67286f932c
+    ConfigName: The Loom Cell Config
+    CellName: The Loom
     Prisms: 7848
     Volume: 21533400
     Starts:
@@ -3328,7 +3838,9 @@ MonoBehaviour:
     - {x: 700, y: 30}
     - {x: 700, y: 30}
     - {x: 680, y: 165}
-  - Config: {fileID: 11400000, guid: 4d719cc636d447ac36abdb80c860abf5, type: 2}
+  - ConfigKey: 4d719cc636d447ac36abdb80c860abf5
+    ConfigName: No Loose Ends Cell Config
+    CellName: No Loose Ends
     Prisms: 4377
     Volume: 21591200
     Starts:
@@ -3341,7 +3853,9 @@ MonoBehaviour:
     - {x: 780, y: 285}
     - {x: 780, y: 285}
     - {x: 800, y: 285}
-  - Config: {fileID: 11400000, guid: 9689bd8a1b6900eb8dc4afaab3df262f, type: 2}
+  - ConfigKey: 9689bd8a1b6900eb8dc4afaab3df262f
+    ConfigName: I Had It a Second Ago Cell Config
+    CellName: I Had It a Second Ago
     Prisms: 2009
     Volume: 41857200
     Starts:
@@ -3354,7 +3868,9 @@ MonoBehaviour:
     - {x: 500, y: 285}
     - {x: 500, y: 15}
     - {x: 480, y: 345}
-  - Config: {fileID: 11400000, guid: 9f6cd817aaf23598d458edf976ebca7a, type: 2}
+  - ConfigKey: 9f6cd817aaf23598d458edf976ebca7a
+    ConfigName: Lotus Cell Config
+    CellName: Lotus
     Prisms: 8720
     Volume: 4284300
     Starts:
@@ -3367,7 +3883,9 @@ MonoBehaviour:
     - {x: 780, y: 45}
     - {x: 780, y: 225}
     - {x: 880, y: 30}
-  - Config: {fileID: 11400000, guid: a28745f471eb2033b1e6e49d9149fc1d, type: 2}
+  - ConfigKey: a28745f471eb2033b1e6e49d9149fc1d
+    ConfigName: An Hour After Lunch Cell Config
+    CellName: An Hour After Lunch
     Prisms: 8536
     Volume: 174751300
     Starts:
@@ -3380,7 +3898,9 @@ MonoBehaviour:
     - {x: 540, y: 270}
     - {x: 560, y: 345}
     - {x: 580, y: 195}
-  - Config: {fileID: 11400000, guid: 357b817e9f81dc0a8b247dda308c6cbe, type: 2}
+  - ConfigKey: 357b817e9f81dc0a8b247dda308c6cbe
+    ConfigName: The Lunge Cell Config
+    CellName: The Lunge
     Prisms: 9251
     Volume: 31218400
     Starts:
@@ -3393,7 +3913,9 @@ MonoBehaviour:
     - {x: 700, y: 15}
     - {x: 700, y: 15}
     - {x: 700, y: 150}
-  - Config: {fileID: 11400000, guid: 2ede745f12ca84c409850ae3f3bbad14, type: 2}
+  - ConfigKey: 2ede745f12ca84c409850ae3f3bbad14
+    ConfigName: It Can Do You Cell Config
+    CellName: It Can Do You
     Prisms: 3517
     Volume: 28759700
     Starts:
@@ -3406,7 +3928,9 @@ MonoBehaviour:
     - {x: 700, y: 90}
     - {x: 700, y: 225}
     - {x: 680, y: 15}
-  - Config: {fileID: 11400000, guid: 41591684695d5986295c5ee3f429447a, type: 2}
+  - ConfigKey: 41591684695d5986295c5ee3f429447a
+    ConfigName: Mangrove Creek Cell Config
+    CellName: Mangrove Creek
     Prisms: 10264
     Volume: 15778700
     Starts:
@@ -3419,7 +3943,9 @@ MonoBehaviour:
     - {x: 700, y: 45}
     - {x: 1060, y: 195}
     - {x: 1040, y: 195}
-  - Config: {fileID: 11400000, guid: 4f5be1ee8bf87a2461b419dbaa607ad3, type: 2}
+  - ConfigKey: 4f5be1ee8bf87a2461b419dbaa607ad3
+    ConfigName: Manta Cyclone Cell Config
+    CellName: Manta Cyclone
     Prisms: 7222
     Volume: 9095300
     Starts:
@@ -3432,7 +3958,9 @@ MonoBehaviour:
     - {x: 680, y: 45}
     - {x: 920, y: 315}
     - {x: 1080, y: 315}
-  - Config: {fileID: 11400000, guid: 49437cfb1c2208bf5344cdba06fb6d01, type: 2}
+  - ConfigKey: 49437cfb1c2208bf5344cdba06fb6d01
+    ConfigName: Not a Flower Cell Config
+    CellName: Not a Flower
     Prisms: 4030
     Volume: 47022300
     Starts:
@@ -3445,7 +3973,9 @@ MonoBehaviour:
     - {x: 400, y: 15}
     - {x: 980, y: 255}
     - {x: 400, y: 345}
-  - Config: {fileID: 11400000, guid: 414e408080fd6fee27ea11360b861042, type: 2}
+  - ConfigKey: 414e408080fd6fee27ea11360b861042
+    ConfigName: Marble Run Cell Config
+    CellName: Marble Run
     Prisms: 10546
     Volume: 30189900
     Starts:
@@ -3458,7 +3988,9 @@ MonoBehaviour:
     - {x: 800, y: 15}
     - {x: 780, y: 165}
     - {x: 740, y: 45}
-  - Config: {fileID: 11400000, guid: 24d6cc9486aa5f0ef0ba8a51b896ac14, type: 2}
+  - ConfigKey: 24d6cc9486aa5f0ef0ba8a51b896ac14
+    ConfigName: Dew Meadow Cell Config
+    CellName: Dew Meadow
     Prisms: 8548
     Volume: 12100300
     Starts:
@@ -3471,7 +4003,9 @@ MonoBehaviour:
     - {x: 620, y: 120}
     - {x: 560, y: 345}
     - {x: 560, y: 120}
-  - Config: {fileID: 11400000, guid: 85b2f1cc28e17c1e0793d50150c79632, type: 2}
+  - ConfigKey: 85b2f1cc28e17c1e0793d50150c79632
+    ConfigName: Medusae Cell Config
+    CellName: Medusae
     Prisms: 10958
     Volume: 5275100
     Starts:
@@ -3484,7 +4018,9 @@ MonoBehaviour:
     - {x: 700, y: 255}
     - {x: 900, y: 345}
     - {x: 960, y: 345}
-  - Config: {fileID: 11400000, guid: cc51e16ec24c5f15fd22dab9341d58d4, type: 2}
+  - ConfigKey: cc51e16ec24c5f15fd22dab9341d58d4
+    ConfigName: Somebody's Coming Cell Config
+    CellName: Somebody's Coming
     Prisms: 9245
     Volume: 40864700
     Starts:
@@ -3497,7 +4033,9 @@ MonoBehaviour:
     - {x: 700, y: 90}
     - {x: 700, y: 150}
     - {x: 680, y: 225}
-  - Config: {fileID: 11400000, guid: e108908fc51fa9972fdda8208256ab06, type: 2}
+  - ConfigKey: e108908fc51fa9972fdda8208256ab06
+    ConfigName: Mended Cell Config
+    CellName: Mended
     Prisms: 5165
     Volume: 66333600
     Starts:
@@ -3510,7 +4048,9 @@ MonoBehaviour:
     - {x: 620, y: 315}
     - {x: 620, y: 330}
     - {x: 600, y: 15}
-  - Config: {fileID: 11400000, guid: a771ac78381ef066cc514a48a41c2971, type: 2}
+  - ConfigKey: a771ac78381ef066cc514a48a41c2971
+    ConfigName: Four Minutes Later Cell Config
+    CellName: Four Minutes Later
     Prisms: 8652
     Volume: 108299500
     Starts:
@@ -3523,7 +4063,9 @@ MonoBehaviour:
     - {x: 700, y: 15}
     - {x: 440, y: 45}
     - {x: 700, y: 0}
-  - Config: {fileID: 11400000, guid: 39450bd05b82274a91b55a144ecc49c7, type: 2}
+  - ConfigKey: 39450bd05b82274a91b55a144ecc49c7
+    ConfigName: Square Halls Cell Config
+    CellName: Square Halls
     Prisms: 8256
     Volume: 47928000
     Starts:
@@ -3536,7 +4078,9 @@ MonoBehaviour:
     - {x: 1100, y: 315}
     - {x: 1040, y: 180}
     - {x: 1080, y: 315}
-  - Config: {fileID: 11400000, guid: 4583d0ea6acdb22e589de600c2a12fb6, type: 2}
+  - ConfigKey: 4583d0ea6acdb22e589de600c2a12fb6
+    ConfigName: Metamorphosis Cell Config
+    CellName: Metamorphosis
     Prisms: 8988
     Volume: 17794500
     Starts:
@@ -3549,7 +4093,9 @@ MonoBehaviour:
     - {x: 740, y: 120}
     - {x: 820, y: 225}
     - {x: 820, y: 30}
-  - Config: {fileID: 11400000, guid: 460c6a43b6d896a74e4996bb20b8b037, type: 2}
+  - ConfigKey: 460c6a43b6d896a74e4996bb20b8b037
+    ConfigName: We Have Met Before Cell Config
+    CellName: We Have Met Before
     Prisms: 7072
     Volume: 65170300
     Starts:
@@ -3562,7 +4108,9 @@ MonoBehaviour:
     - {x: 700, y: 345}
     - {x: 700, y: 345}
     - {x: 700, y: 345}
-  - Config: {fileID: 11400000, guid: 2fa09368ba67420ad9dade4f4bbf2d6d, type: 2}
+  - ConfigKey: 2fa09368ba67420ad9dade4f4bbf2d6d
+    ConfigName: Last Train Cell Config
+    CellName: Last Train
     Prisms: 7781
     Volume: 167689300
     Starts:
@@ -3575,7 +4123,9 @@ MonoBehaviour:
     - {x: 660, y: 120}
     - {x: 660, y: 255}
     - {x: 1000, y: 330}
-  - Config: {fileID: 11400000, guid: 87df549a2e1e1c4318649bbe299f620d, type: 2}
+  - ConfigKey: 87df549a2e1e1c4318649bbe299f620d
+    ConfigName: You Were Told Not To Cell Config
+    CellName: You Were Told Not To
     Prisms: 6405
     Volume: 49547600
     Starts:
@@ -3588,7 +4138,9 @@ MonoBehaviour:
     - {x: 440, y: 15}
     - {x: 440, y: 345}
     - {x: 460, y: 105}
-  - Config: {fileID: 11400000, guid: 26eb772ba78d52001bbd6ff7645f6284, type: 2}
+  - ConfigKey: 26eb772ba78d52001bbd6ff7645f6284
+    ConfigName: Mind the Gap Cell Config
+    CellName: Mind the Gap
     Prisms: 7409
     Volume: 44492000
     Starts:
@@ -3601,7 +4153,9 @@ MonoBehaviour:
     - {x: 480, y: 0}
     - {x: 480, y: 15}
     - {x: 480, y: 30}
-  - Config: {fileID: 11400000, guid: ce35cb36bd6c884178bad3fcc2c94404, type: 2}
+  - ConfigKey: ce35cb36bd6c884178bad3fcc2c94404
+    ConfigName: Mind Your Knuckles Cell Config
+    CellName: Mind Your Knuckles
     Prisms: 1439
     Volume: 50811000
     Starts:
@@ -3614,7 +4168,9 @@ MonoBehaviour:
     - {x: 540, y: 255}
     - {x: 540, y: 285}
     - {x: 560, y: 15}
-  - Config: {fileID: 11400000, guid: d6b485136c22fc04b8fe47bd70d6b0cd, type: 2}
+  - ConfigKey: d6b485136c22fc04b8fe47bd70d6b0cd
+    ConfigName: Mirror Flat Cell Config
+    CellName: Mirror Flat
     Prisms: 10333
     Volume: 23229600
     Starts:
@@ -3627,7 +4183,9 @@ MonoBehaviour:
     - {x: 700, y: 165}
     - {x: 700, y: 135}
     - {x: 1020, y: 225}
-  - Config: {fileID: 11400000, guid: 7a77e925ae606ac429769c216cc77e1e, type: 2}
+  - ConfigKey: 7a77e925ae606ac429769c216cc77e1e
+    ConfigName: Mistletoe Cell Config
+    CellName: Mistletoe
     Prisms: 12910
     Volume: 11063500
     Starts:
@@ -3640,7 +4198,9 @@ MonoBehaviour:
     - {x: 740, y: 60}
     - {x: 720, y: 345}
     - {x: 700, y: 75}
-  - Config: {fileID: 11400000, guid: e9ad5ede9aa98cbb31f67c2f64619b7a, type: 2}
+  - ConfigKey: e9ad5ede9aa98cbb31f67c2f64619b7a
+    ConfigName: Hanging Balance Cell Config
+    CellName: Hanging Balance
     Prisms: 7399
     Volume: 17075800
     Starts:
@@ -3653,7 +4213,9 @@ MonoBehaviour:
     - {x: 780, y: 90}
     - {x: 860, y: 255}
     - {x: 920, y: 105}
-  - Config: {fileID: 11400000, guid: 0ccea8d6478a0f400f54305a8c607780, type: 2}
+  - ConfigKey: 0ccea8d6478a0f400f54305a8c607780
+    ConfigName: This Might Pinch Cell Config
+    CellName: This Might Pinch
     Prisms: 4380
     Volume: 121230500
     Starts:
@@ -3666,7 +4228,9 @@ MonoBehaviour:
     - {x: 1000, y: 270}
     - {x: 1000, y: 30}
     - {x: 1040, y: 0}
-  - Config: {fileID: 11400000, guid: fbef41aad8137910ec5fae44e84a803a, type: 2}
+  - ConfigKey: fbef41aad8137910ec5fae44e84a803a
+    ConfigName: Monkey Ladders Cell Config
+    CellName: Monkey Ladders
     Prisms: 6791
     Volume: 14924300
     Starts:
@@ -3679,7 +4243,9 @@ MonoBehaviour:
     - {x: 600, y: 210}
     - {x: 580, y: 60}
     - {x: 700, y: 120}
-  - Config: {fileID: 11400000, guid: e9a60ab3f0e36dbbb210934a8bbf7936, type: 2}
+  - ConfigKey: e9a60ab3f0e36dbbb210934a8bbf7936
+    ConfigName: Moss Giants Cell Config
+    CellName: Moss Giants
     Prisms: 8995
     Volume: 8935100
     Starts:
@@ -3692,7 +4258,9 @@ MonoBehaviour:
     - {x: 780, y: 345}
     - {x: 820, y: 120}
     - {x: 840, y: 345}
-  - Config: {fileID: 11400000, guid: 8dc46864e7964f00e9f06316d29aa357, type: 2}
+  - ConfigKey: 8dc46864e7964f00e9f06316d29aa357
+    ConfigName: Moth Court Cell Config
+    CellName: Moth Court
     Prisms: 10825
     Volume: 8095300
     Starts:
@@ -3705,7 +4273,9 @@ MonoBehaviour:
     - {x: 700, y: 315}
     - {x: 700, y: 0}
     - {x: 700, y: 315}
-  - Config: {fileID: 11400000, guid: edbef2e433c1bc4c157d1460f2399839, type: 2}
+  - ConfigKey: edbef2e433c1bc4c157d1460f2399839
+    ConfigName: Moulin Cell Config
+    CellName: Moulin
     Prisms: 10483
     Volume: 83602200
     Starts:
@@ -3718,7 +4288,9 @@ MonoBehaviour:
     - {x: 780, y: 270}
     - {x: 780, y: 60}
     - {x: 800, y: 45}
-  - Config: {fileID: 11400000, guid: b0b22ec108c8e65ca825ab9096c4d648, type: 2}
+  - ConfigKey: b0b22ec108c8e65ca825ab9096c4d648
+    ConfigName: Honeycomb Domes Cell Config
+    CellName: Honeycomb Domes
     Prisms: 9250
     Volume: 79927500
     Starts:
@@ -3731,7 +4303,9 @@ MonoBehaviour:
     - {x: 700, y: 75}
     - {x: 700, y: 210}
     - {x: 1080, y: 30}
-  - Config: {fileID: 11400000, guid: b53b9a2848989c7a7104ba205a69d7d3, type: 2}
+  - ConfigKey: b53b9a2848989c7a7104ba205a69d7d3
+    ConfigName: Venus Comb Cell Config
+    CellName: Venus Comb
     Prisms: 7694
     Volume: 28238600
     Starts:
@@ -3744,7 +4318,9 @@ MonoBehaviour:
     - {x: 920, y: 90}
     - {x: 900, y: 255}
     - {x: 900, y: 30}
-  - Config: {fileID: 11400000, guid: d9e83bc76c0daf192f4ef24eb1432954, type: 2}
+  - ConfigKey: d9e83bc76c0daf192f4ef24eb1432954
+    ConfigName: Music Box Cell Config
+    CellName: Music Box
     Prisms: 5788
     Volume: 31631200
     Starts:
@@ -3757,7 +4333,9 @@ MonoBehaviour:
     - {x: 700, y: 15}
     - {x: 700, y: 300}
     - {x: 700, y: 60}
-  - Config: {fileID: 11400000, guid: 8a007d605779bae4cb49014652297ab3, type: 2}
+  - ConfigKey: 8a007d605779bae4cb49014652297ab3
+    ConfigName: Standing Together Cell Config
+    CellName: Standing Together
     Prisms: 6276
     Volume: 46193300
     Starts:
@@ -3770,7 +4348,9 @@ MonoBehaviour:
     - {x: 480, y: 165}
     - {x: 460, y: 165}
     - {x: 480, y: 240}
-  - Config: {fileID: 11400000, guid: ef84293e40f1cd5c492add8247e5ced9, type: 2}
+  - ConfigKey: ef84293e40f1cd5c492add8247e5ced9
+    ConfigName: Narrows Cell Config
+    CellName: Narrows
     Prisms: 10774
     Volume: 127090100
     Starts:
@@ -3783,7 +4363,9 @@ MonoBehaviour:
     - {x: 880, y: 15}
     - {x: 940, y: 285}
     - {x: 900, y: 285}
-  - Config: {fileID: 11400000, guid: c4a68897d25fcca4dbd4f27def89da37, type: 2}
+  - ConfigKey: c4a68897d25fcca4dbd4f27def89da37
+    ConfigName: Crossed Tusks Cell Config
+    CellName: Crossed Tusks
     Prisms: 3386
     Volume: 42343900
     Starts:
@@ -3796,7 +4378,9 @@ MonoBehaviour:
     - {x: 480, y: 315}
     - {x: 480, y: 90}
     - {x: 440, y: 30}
-  - Config: {fileID: 11400000, guid: 0875a4acbab60c56d686a26f05e8d62a, type: 2}
+  - ConfigKey: 0875a4acbab60c56d686a26f05e8d62a
+    ConfigName: Nautilus Cell Config
+    CellName: Nautilus
     Prisms: 10967
     Volume: 6589600
     Starts:
@@ -3809,7 +4393,9 @@ MonoBehaviour:
     - {x: 820, y: 210}
     - {x: 840, y: 345}
     - {x: 840, y: 345}
-  - Config: {fileID: 11400000, guid: c71689297a6a3fd014099e58337acf6e, type: 2}
+  - ConfigKey: c71689297a6a3fd014099e58337acf6e
+    ConfigName: Fallen Needles Cell Config
+    CellName: Fallen Needles
     Prisms: 6850
     Volume: 14936400
     Starts:
@@ -3822,7 +4408,9 @@ MonoBehaviour:
     - {x: 980, y: 345}
     - {x: 1060, y: 90}
     - {x: 1020, y: 255}
-  - Config: {fileID: 11400000, guid: b54211882f7058a11d6edca6ccc671c3, type: 2}
+  - ConfigKey: b54211882f7058a11d6edca6ccc671c3
+    ConfigName: Nerves Cell Config
+    CellName: Nerves
     Prisms: 10572
     Volume: 50647200
     Starts:
@@ -3835,7 +4423,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 700, y: 45}
     - {x: 700, y: 45}
-  - Config: {fileID: 11400000, guid: dbf10a0f48e0544c708900a105619925, type: 2}
+  - ConfigKey: dbf10a0f48e0544c708900a105619925
+    ConfigName: Ten Years Old at Most Cell Config
+    CellName: Ten Years Old at Most
     Prisms: 7720
     Volume: 51265300
     Starts:
@@ -3848,7 +4438,9 @@ MonoBehaviour:
     - {x: 580, y: 0}
     - {x: 540, y: 0}
     - {x: 520, y: 195}
-  - Config: {fileID: 11400000, guid: 8e96c7970ee126c8b1ca267f628e7239, type: 2}
+  - ConfigKey: 8e96c7970ee126c8b1ca267f628e7239
+    ConfigName: Nine Months, Meals Included Cell Config
+    CellName: Nine Months, Meals Included
     Prisms: 7161
     Volume: 85961800
     Starts:
@@ -3861,7 +4453,9 @@ MonoBehaviour:
     - {x: 620, y: 30}
     - {x: 720, y: 90}
     - {x: 540, y: 30}
-  - Config: {fileID: 11400000, guid: 5b9b2a30a46fe253da6627c46650d48e, type: 2}
+  - ConfigKey: 5b9b2a30a46fe253da6627c46650d48e
+    ConfigName: Nobody Decided This Cell Config
+    CellName: Nobody Decided This
     Prisms: 3849
     Volume: 89186700
     Starts:
@@ -3874,7 +4468,9 @@ MonoBehaviour:
     - {x: 700, y: 30}
     - {x: 700, y: 60}
     - {x: 520, y: 30}
-  - Config: {fileID: 11400000, guid: 80446fecbaf5b1d4cf32fe46c241b11c, type: 2}
+  - ConfigKey: 80446fecbaf5b1d4cf32fe46c241b11c
+    ConfigName: Nothing Sticks Cell Config
+    CellName: Nothing Sticks
     Prisms: 11020
     Volume: 13261700
     Starts:
@@ -3887,7 +4483,9 @@ MonoBehaviour:
     - {x: 760, y: 60}
     - {x: 760, y: 15}
     - {x: 760, y: 15}
-  - Config: {fileID: 11400000, guid: 996718f04b611f0fded3cd819e02a8e6, type: 2}
+  - ConfigKey: 996718f04b611f0fded3cd819e02a8e6
+    ConfigName: It Started as a Nuisance Cell Config
+    CellName: It Started as a Nuisance
     Prisms: 2793
     Volume: 120097900
     Starts:
@@ -3900,7 +4498,9 @@ MonoBehaviour:
     - {x: 420, y: 0}
     - {x: 440, y: 135}
     - {x: 420, y: 270}
-  - Config: {fileID: 11400000, guid: caf126d9ba27d3ec73dac038ab98bdfb, type: 2}
+  - ConfigKey: caf126d9ba27d3ec73dac038ab98bdfb
+    ConfigName: Nurse Logs Cell Config
+    CellName: Nurse Logs
     Prisms: 11234
     Volume: 22532300
     Starts:
@@ -3913,7 +4513,9 @@ MonoBehaviour:
     - {x: 800, y: 90}
     - {x: 820, y: 225}
     - {x: 800, y: 345}
-  - Config: {fileID: 11400000, guid: 2ce629d94e4da28815b579886fd20649, type: 2}
+  - ConfigKey: 2ce629d94e4da28815b579886fd20649
+    ConfigName: Ten Thousand Oars Cell Config
+    CellName: Ten Thousand Oars
     Prisms: 7205
     Volume: 47213500
     Starts:
@@ -3926,7 +4528,9 @@ MonoBehaviour:
     - {x: 560, y: 60}
     - {x: 540, y: 330}
     - {x: 520, y: 15}
-  - Config: {fileID: 11400000, guid: fc53c5cc1cd22957dccb170b0ae77fa0, type: 2}
+  - ConfigKey: fc53c5cc1cd22957dccb170b0ae77fa0
+    ConfigName: The Caravan Rests Cell Config
+    CellName: The Caravan Rests
     Prisms: 6523
     Volume: 23213100
     Starts:
@@ -3939,7 +4543,9 @@ MonoBehaviour:
     - {x: 760, y: 315}
     - {x: 780, y: 300}
     - {x: 780, y: 315}
-  - Config: {fileID: 11400000, guid: c980933e30f0bf8882a1da15955b4b23, type: 2}
+  - ConfigKey: c980933e30f0bf8882a1da15955b4b23
+    ConfigName: Observatories Cell Config
+    CellName: Observatories
     Prisms: 6019
     Volume: 16145000
     Starts:
@@ -3952,7 +4558,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 700, y: 0}
     - {x: 700, y: 0}
-  - Config: {fileID: 11400000, guid: e7d921db5932cc01cdd1c596b1d4b708, type: 2}
+  - ConfigKey: e7d921db5932cc01cdd1c596b1d4b708
+    ConfigName: The Old King Cell Config
+    CellName: The Old King
     Prisms: 4897
     Volume: 23800300
     Starts:
@@ -3965,7 +4573,9 @@ MonoBehaviour:
     - {x: 740, y: 180}
     - {x: 800, y: 270}
     - {x: 800, y: 270}
-  - Config: {fileID: 11400000, guid: 9964b937e08c81fe0e78ca83d3bada32, type: 2}
+  - ConfigKey: 9964b937e08c81fe0e78ca83d3bada32
+    ConfigName: You Should Have Changed Down Before the Hill Cell Config
+    CellName: You Should Have Changed Down Before the Hill
     Prisms: 1860
     Volume: 25102000
     Starts:
@@ -3978,7 +4588,9 @@ MonoBehaviour:
     - {x: 860, y: 60}
     - {x: 900, y: 225}
     - {x: 480, y: 300}
-  - Config: {fileID: 11400000, guid: 06fe97337d293c2af236c99921b17c8a, type: 2}
+  - ConfigKey: 06fe97337d293c2af236c99921b17c8a
+    ConfigName: It Was Bigger Than Me Cell Config
+    CellName: It Was Bigger Than Me
     Prisms: 2711
     Volume: 49520200
     Starts:
@@ -3991,7 +4603,9 @@ MonoBehaviour:
     - {x: 420, y: 0}
     - {x: 420, y: 0}
     - {x: 420, y: 120}
-  - Config: {fileID: 11400000, guid: 4939418e66ca18e122927e8b342817d4, type: 2}
+  - ConfigKey: 4939418e66ca18e122927e8b342817d4
+    ConfigName: Once Every Turn Cell Config
+    CellName: Once Every Turn
     Prisms: 4250
     Volume: 30646800
     Starts:
@@ -4004,7 +4618,9 @@ MonoBehaviour:
     - {x: 480, y: 0}
     - {x: 880, y: 165}
     - {x: 920, y: 120}
-  - Config: {fileID: 11400000, guid: 9a424996acb1d2b6f906127e1a8b276a, type: 2}
+  - ConfigKey: 9a424996acb1d2b6f906127e1a8b276a
+    ConfigName: By One Candle Cell Config
+    CellName: By One Candle
     Prisms: 3142
     Volume: 62262800
     Starts:
@@ -4017,7 +4633,9 @@ MonoBehaviour:
     - {x: 880, y: 150}
     - {x: 920, y: 15}
     - {x: 440, y: 0}
-  - Config: {fileID: 11400000, guid: 07975ec38768105a502fe3fddfccf9b7, type: 2}
+  - ConfigKey: 07975ec38768105a502fe3fddfccf9b7
+    ConfigName: They Were Eggs When I Bought Them Cell Config
+    CellName: They Were Eggs When I Bought Them
     Prisms: 1755
     Volume: 40359000
     Starts:
@@ -4030,7 +4648,9 @@ MonoBehaviour:
     - {x: 620, y: 330}
     - {x: 620, y: 105}
     - {x: 920, y: 15}
-  - Config: {fileID: 11400000, guid: 0c931c275ff75908c2f6738ae7371393, type: 2}
+  - ConfigKey: 0c931c275ff75908c2f6738ae7371393
+    ConfigName: One Drop of Rain Cell Config
+    CellName: One Drop of Rain
     Prisms: 7368
     Volume: 41948600
     Starts:
@@ -4043,7 +4663,9 @@ MonoBehaviour:
     - {x: 720, y: 300}
     - {x: 700, y: 120}
     - {x: 840, y: 150}
-  - Config: {fileID: 11400000, guid: c48c9d3d704b8910b7097c7ebeb16622, type: 2}
+  - ConfigKey: c48c9d3d704b8910b7097c7ebeb16622
+    ConfigName: One More Room Cell Config
+    CellName: One More Room
     Prisms: 8204
     Volume: 44048100
     Starts:
@@ -4056,7 +4678,9 @@ MonoBehaviour:
     - {x: 980, y: 90}
     - {x: 1080, y: 0}
     - {x: 1060, y: 105}
-  - Config: {fileID: 11400000, guid: b12815bad3d17fa1a7173e37843efeaf, type: 2}
+  - ConfigKey: b12815bad3d17fa1a7173e37843efeaf
+    ConfigName: Standing on End Cell Config
+    CellName: Standing on End
     Prisms: 5002
     Volume: 89671600
     Starts:
@@ -4069,7 +4693,9 @@ MonoBehaviour:
     - {x: 480, y: 15}
     - {x: 480, y: 0}
     - {x: 460, y: 0}
-  - Config: {fileID: 11400000, guid: 9ca0bb586a9f298e47db29b07671b8dc, type: 2}
+  - ConfigKey: 9ca0bb586a9f298e47db29b07671b8dc
+    ConfigName: One Per Cent Cell Config
+    CellName: One Per Cent
     Prisms: 5772
     Volume: 85056200
     Starts:
@@ -4082,7 +4708,9 @@ MonoBehaviour:
     - {x: 500, y: 315}
     - {x: 480, y: 30}
     - {x: 440, y: 315}
-  - Config: {fileID: 11400000, guid: 764e774dda53302d3f8474e812761891, type: 2}
+  - ConfigKey: 764e774dda53302d3f8474e812761891
+    ConfigName: One Side Cell Config
+    CellName: One Side
     Prisms: 8502
     Volume: 28597400
     Starts:
@@ -4095,7 +4723,9 @@ MonoBehaviour:
     - {x: 720, y: 345}
     - {x: 620, y: 315}
     - {x: 880, y: 315}
-  - Config: {fileID: 11400000, guid: 60e83c3385bca90ff9d5b0113341ff6d, type: 2}
+  - ConfigKey: 60e83c3385bca90ff9d5b0113341ff6d
+    ConfigName: Who Used the Last One Cell Config
+    CellName: Who Used the Last One
     Prisms: 1328
     Volume: 81694800
     Starts:
@@ -4108,7 +4738,9 @@ MonoBehaviour:
     - {x: 480, y: 90}
     - {x: 480, y: 75}
     - {x: 440, y: 75}
-  - Config: {fileID: 11400000, guid: 55cd35b43f1f1f70399877f8f08de8d4, type: 2}
+  - ConfigKey: 55cd35b43f1f1f70399877f8f08de8d4
+    ConfigName: One Throw Cell Config
+    CellName: One Throw
     Prisms: 9192
     Volume: 24711200
     Starts:
@@ -4121,7 +4753,9 @@ MonoBehaviour:
     - {x: 940, y: 15}
     - {x: 880, y: 30}
     - {x: 920, y: 90}
-  - Config: {fileID: 11400000, guid: 598cb5de885768d10a1460bb7c670aa7, type: 2}
+  - ConfigKey: 598cb5de885768d10a1460bb7c670aa7
+    ConfigName: One Tree Cell Config
+    CellName: One Tree
     Prisms: 8419
     Volume: 15239500
     Starts:
@@ -4134,7 +4768,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 700, y: 15}
     - {x: 700, y: 15}
-  - Config: {fileID: 11400000, guid: 132c193ed07e3add41a32407704e37bd, type: 2}
+  - ConfigKey: 132c193ed07e3add41a32407704e37bd
+    ConfigName: One Way Out Cell Config
+    CellName: One Way Out
     Prisms: 8109
     Volume: 71962800
     Starts:
@@ -4147,7 +4783,9 @@ MonoBehaviour:
     - {x: 600, y: 15}
     - {x: 580, y: 75}
     - {x: 580, y: 180}
-  - Config: {fileID: 11400000, guid: 1d9b9cb6c2936074ee7b922858de02f8, type: 2}
+  - ConfigKey: 1d9b9cb6c2936074ee7b922858de02f8
+    ConfigName: It Always Makes That Noise Cell Config
+    CellName: It Always Makes That Noise
     Prisms: 2751
     Volume: 40151700
     Starts:
@@ -4160,7 +4798,9 @@ MonoBehaviour:
     - {x: 660, y: 15}
     - {x: 660, y: 45}
     - {x: 640, y: 300}
-  - Config: {fileID: 11400000, guid: 806453b26a8a8ea2a0017a7f07e18b41, type: 2}
+  - ConfigKey: 806453b26a8a8ea2a0017a7f07e18b41
+    ConfigName: Only One of These Cell Config
+    CellName: Only One of These
     Prisms: 7127
     Volume: 54414900
     Starts:
@@ -4173,7 +4813,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 700, y: 90}
     - {x: 700, y: 90}
-  - Config: {fileID: 11400000, guid: 17286a2c13f3d86455c61ceb749b1769, type: 2}
+  - ConfigKey: 17286a2c13f3d86455c61ceb749b1769
+    ConfigName: Over the Top of Everest Cell Config
+    CellName: Over the Top of Everest
     Prisms: 2805
     Volume: 35836600
     Starts:
@@ -4186,7 +4828,9 @@ MonoBehaviour:
     - {x: 580, y: 270}
     - {x: 560, y: 270}
     - {x: 580, y: 270}
-  - Config: {fileID: 11400000, guid: 0af43293362c72df65446404c178e5e6, type: 2}
+  - ConfigKey: 0af43293362c72df65446404c178e5e6
+    ConfigName: Rub It on Your Jumper Cell Config
+    CellName: Rub It on Your Jumper
     Prisms: 1955
     Volume: 25961200
     Starts:
@@ -4199,7 +4843,9 @@ MonoBehaviour:
     - {x: 440, y: 45}
     - {x: 440, y: 30}
     - {x: 440, y: 45}
-  - Config: {fileID: 11400000, guid: 6cb8309cf74a08b60b88b5cf22300f20, type: 2}
+  - ConfigKey: 6cb8309cf74a08b60b88b5cf22300f20
+    ConfigName: Tick, Said the Ice Cell Config
+    CellName: Tick, Said the Ice
     Prisms: 3425
     Volume: 30540800
     Starts:
@@ -4212,7 +4858,9 @@ MonoBehaviour:
     - {x: 460, y: 180}
     - {x: 460, y: 105}
     - {x: 440, y: 315}
-  - Config: {fileID: 11400000, guid: 2f5a9541a709a58ffa49656ccf00e265, type: 2}
+  - ConfigKey: 2f5a9541a709a58ffa49656ccf00e265
+    ConfigName: Excuse Me, Sorry, Thank You Cell Config
+    CellName: Excuse Me, Sorry, Thank You
     Prisms: 1341
     Volume: 36767700
     Starts:
@@ -4225,7 +4873,9 @@ MonoBehaviour:
     - {x: 700, y: 15}
     - {x: 700, y: 15}
     - {x: 700, y: 330}
-  - Config: {fileID: 11400000, guid: d372b1f863671c8171c4e40fa8502fe5, type: 2}
+  - ConfigKey: d372b1f863671c8171c4e40fa8502fe5
+    ConfigName: House Lights Cell Config
+    CellName: House Lights
     Prisms: 7744
     Volume: 164836900
     Starts:
@@ -4238,7 +4888,9 @@ MonoBehaviour:
     - {x: 700, y: 15}
     - {x: 700, y: 60}
     - {x: 700, y: 15}
-  - Config: {fileID: 11400000, guid: 7a1ebade7dfd66cd3ba71e8261e41a13, type: 2}
+  - ConfigKey: 7a1ebade7dfd66cd3ba71e8261e41a13
+    ConfigName: Held Cell Config
+    CellName: Held
     Prisms: 6193
     Volume: 53104000
     Starts:
@@ -4251,7 +4903,9 @@ MonoBehaviour:
     - {x: 600, y: 300}
     - {x: 540, y: 300}
     - {x: 520, y: 0}
-  - Config: {fileID: 11400000, guid: c0f84e5535730eed4280d60be9c3008c, type: 2}
+  - ConfigKey: c0f84e5535730eed4280d60be9c3008c
+    ConfigName: Orb Webs Cell Config
+    CellName: Orb Webs
     Prisms: 10676
     Volume: 2428500
     Starts:
@@ -4264,7 +4918,9 @@ MonoBehaviour:
     - {x: 720, y: 345}
     - {x: 720, y: 120}
     - {x: 920, y: 75}
-  - Config: {fileID: 11400000, guid: be5b74141515eb8d5ed2558c3c9aafbb, type: 2}
+  - ConfigKey: be5b74141515eb8d5ed2558c3c9aafbb
+    ConfigName: The Great Organ Cell Config
+    CellName: The Great Organ
     Prisms: 7498
     Volume: 47019400
     Starts:
@@ -4277,7 +4933,9 @@ MonoBehaviour:
     - {x: 800, y: 180}
     - {x: 840, y: 150}
     - {x: 960, y: 300}
-  - Config: {fileID: 11400000, guid: 4933242311c473ce90c4dfc45e51ba4c, type: 2}
+  - ConfigKey: 4933242311c473ce90c4dfc45e51ba4c
+    ConfigName: The Raft Cell Config
+    CellName: The Raft
     Prisms: 4312
     Volume: 26980200
     Starts:
@@ -4290,7 +4948,9 @@ MonoBehaviour:
     - {x: 700, y: 15}
     - {x: 700, y: 330}
     - {x: 700, y: 285}
-  - Config: {fileID: 11400000, guid: 0bd280d3bce7be087f965fcbb2a2b00a, type: 2}
+  - ConfigKey: 0bd280d3bce7be087f965fcbb2a2b00a
+    ConfigName: Pack Ice Cell Config
+    CellName: Pack Ice
     Prisms: 8959
     Volume: 72579200
     Starts:
@@ -4303,7 +4963,9 @@ MonoBehaviour:
     - {x: 980, y: 15}
     - {x: 960, y: 135}
     - {x: 980, y: 15}
-  - Config: {fileID: 11400000, guid: 74f2c1732cc37df515c923516eff062d, type: 2}
+  - ConfigKey: 74f2c1732cc37df515c923516eff062d
+    ConfigName: Dragon Festival Cell Config
+    CellName: Dragon Festival
     Prisms: 10485
     Volume: 18490400
     Starts:
@@ -4316,7 +4978,9 @@ MonoBehaviour:
     - {x: 700, y: 120}
     - {x: 720, y: 120}
     - {x: 720, y: 120}
-  - Config: {fileID: 11400000, guid: 437f4f870b52d0c249dd0cd7e6cace91, type: 2}
+  - ConfigKey: 437f4f870b52d0c249dd0cd7e6cace91
+    ConfigName: Painted Cave Cell Config
+    CellName: Painted Cave
     Prisms: 8879
     Volume: 146981900
     Starts:
@@ -4329,7 +4993,9 @@ MonoBehaviour:
     - {x: 700, y: 225}
     - {x: 700, y: 0}
     - {x: 700, y: 0}
-  - Config: {fileID: 11400000, guid: 9e007cd7e3156649d84d9677373031c9, type: 2}
+  - ConfigKey: 9e007cd7e3156649d84d9677373031c9
+    ConfigName: Palm Gates Cell Config
+    CellName: Palm Gates
     Prisms: 13018
     Volume: 10152400
     Starts:
@@ -4342,7 +5008,9 @@ MonoBehaviour:
     - {x: 700, y: 30}
     - {x: 720, y: 330}
     - {x: 700, y: 330}
-  - Config: {fileID: 11400000, guid: 345ed46500688cfd492881c039e4e090, type: 2}
+  - ConfigKey: 345ed46500688cfd492881c039e4e090
+    ConfigName: Second Breakfast Cell Config
+    CellName: Second Breakfast
     Prisms: 6714
     Volume: 89708600
     Starts:
@@ -4355,7 +5023,9 @@ MonoBehaviour:
     - {x: 560, y: 30}
     - {x: 540, y: 30}
     - {x: 560, y: 165}
-  - Config: {fileID: 11400000, guid: 187b5a884e21be1a37da35ffe4a21b7e, type: 2}
+  - ConfigKey: 187b5a884e21be1a37da35ffe4a21b7e
+    ConfigName: Pangolin Cell Config
+    CellName: Pangolin
     Prisms: 7392
     Volume: 47709300
     Starts:
@@ -4368,7 +5038,9 @@ MonoBehaviour:
     - {x: 880, y: 180}
     - {x: 860, y: 45}
     - {x: 860, y: 150}
-  - Config: {fileID: 11400000, guid: fd82a84c6172df0e8cb49198e59c7ab5, type: 2}
+  - ConfigKey: fd82a84c6172df0e8cb49198e59c7ab5
+    ConfigName: Paperfold Cell Config
+    CellName: Paperfold
     Prisms: 8660
     Volume: 20065300
     Starts:
@@ -4381,7 +5053,9 @@ MonoBehaviour:
     - {x: 700, y: 345}
     - {x: 700, y: 135}
     - {x: 700, y: 285}
-  - Config: {fileID: 11400000, guid: e908ad58a392297ec903cf78de63b352, type: 2}
+  - ConfigKey: e908ad58a392297ec903cf78de63b352
+    ConfigName: Paper Nest Cell Config
+    CellName: Paper Nest
     Prisms: 10139
     Volume: 216793000
     Starts:
@@ -4394,7 +5068,9 @@ MonoBehaviour:
     - {x: 420, y: 60}
     - {x: 420, y: 195}
     - {x: 440, y: 195}
-  - Config: {fileID: 11400000, guid: ddd310228c3916d46d1d428aca70d0ba, type: 2}
+  - ConfigKey: ddd310228c3916d46d1d428aca70d0ba
+    ConfigName: I Was Never Here Cell Config
+    CellName: I Was Never Here
     Prisms: 4865
     Volume: 41449800
     Starts:
@@ -4407,7 +5083,9 @@ MonoBehaviour:
     - {x: 600, y: 105}
     - {x: 580, y: 330}
     - {x: 580, y: 210}
-  - Config: {fileID: 11400000, guid: a435466ebb57db1bfd92a781593cae95, type: 2}
+  - ConfigKey: a435466ebb57db1bfd92a781593cae95
+    ConfigName: Passion Flower Cell Config
+    CellName: Passion Flower
     Prisms: 6793
     Volume: 14466800
     Starts:
@@ -4420,7 +5098,9 @@ MonoBehaviour:
     - {x: 880, y: 60}
     - {x: 980, y: 120}
     - {x: 960, y: 330}
-  - Config: {fileID: 11400000, guid: ec700736aaeb3bb57ab4059df2cca98f, type: 2}
+  - ConfigKey: ec700736aaeb3bb57ab4059df2cca98f
+    ConfigName: Peacock Cell Config
+    CellName: Peacock
     Prisms: 12116
     Volume: 5775800
     Starts:
@@ -4433,7 +5113,9 @@ MonoBehaviour:
     - {x: 700, y: 225}
     - {x: 660, y: 120}
     - {x: 700, y: 225}
-  - Config: {fileID: 11400000, guid: 6429d0928db5339d3fad5663d1a1653e, type: 2}
+  - ConfigKey: 6429d0928db5339d3fad5663d1a1653e
+    ConfigName: The Dance Cell Config
+    CellName: The Dance
     Prisms: 7743
     Volume: 72851800
     Starts:
@@ -4446,7 +5128,9 @@ MonoBehaviour:
     - {x: 660, y: 165}
     - {x: 680, y: 270}
     - {x: 680, y: 165}
-  - Config: {fileID: 11400000, guid: cdd25f1d049bdcbfc44698017e134ee4, type: 2}
+  - ConfigKey: cdd25f1d049bdcbfc44698017e134ee4
+    ConfigName: Contour Peaks Cell Config
+    CellName: Contour Peaks
     Prisms: 7030
     Volume: 14174000
     Starts:
@@ -4459,7 +5143,9 @@ MonoBehaviour:
     - {x: 840, y: 15}
     - {x: 800, y: 15}
     - {x: 820, y: 210}
-  - Config: {fileID: 11400000, guid: b636df4ed9b6f470acadfb1af1791b5a, type: 2}
+  - ConfigKey: b636df4ed9b6f470acadfb1af1791b5a
+    ConfigName: Pea Pods Cell Config
+    CellName: Pea Pods
     Prisms: 11947
     Volume: 10358800
     Starts:
@@ -4472,7 +5158,9 @@ MonoBehaviour:
     - {x: 660, y: 60}
     - {x: 760, y: 345}
     - {x: 660, y: 210}
-  - Config: {fileID: 11400000, guid: 5d311429ce437353512983bf2e80aed2, type: 2}
+  - ConfigKey: 5d311429ce437353512983bf2e80aed2
+    ConfigName: Pearl Cell Config
+    CellName: Pearl
     Prisms: 8867
     Volume: 35042700
     Starts:
@@ -4485,7 +5173,9 @@ MonoBehaviour:
     - {x: 700, y: 135}
     - {x: 680, y: 270}
     - {x: 660, y: 45}
-  - Config: {fileID: 11400000, guid: 924248ccc0b7437f853a727405f5640b, type: 2}
+  - ConfigKey: 924248ccc0b7437f853a727405f5640b
+    ConfigName: A Good Mouthful Cell Config
+    CellName: A Good Mouthful
     Prisms: 2884
     Volume: 48984600
     Starts:
@@ -4498,7 +5188,9 @@ MonoBehaviour:
     - {x: 800, y: 30}
     - {x: 500, y: 165}
     - {x: 480, y: 15}
-  - Config: {fileID: 11400000, guid: 126b5812cf5779003f57b2107d87e6f5, type: 2}
+  - ConfigKey: 126b5812cf5779003f57b2107d87e6f5
+    ConfigName: Midwinter Cell Config
+    CellName: Midwinter
     Prisms: 6385
     Volume: 45269500
     Starts:
@@ -4511,7 +5203,9 @@ MonoBehaviour:
     - {x: 520, y: 270}
     - {x: 520, y: 225}
     - {x: 520, y: 300}
-  - Config: {fileID: 11400000, guid: ecd985b199e1bc4ee332e37b90df4259, type: 2}
+  - ConfigKey: ecd985b199e1bc4ee332e37b90df4259
+    ConfigName: Phages Cell Config
+    CellName: Phages
     Prisms: 8957
     Volume: 8978400
     Starts:
@@ -4524,7 +5218,9 @@ MonoBehaviour:
     - {x: 680, y: 30}
     - {x: 800, y: 285}
     - {x: 840, y: 45}
-  - Config: {fileID: 11400000, guid: cfee0b1bb638f8dac7e990cde9552131, type: 2}
+  - ConfigKey: cfee0b1bb638f8dac7e990cde9552131
+    ConfigName: Multiball Cell Config
+    CellName: Multiball
     Prisms: 5392
     Volume: 15596500
     Starts:
@@ -4537,7 +5233,9 @@ MonoBehaviour:
     - {x: 700, y: 330}
     - {x: 700, y: 330}
     - {x: 700, y: 90}
-  - Config: {fileID: 11400000, guid: 784e2ca7ba97460468895872a357bb71, type: 2}
+  - ConfigKey: 784e2ca7ba97460468895872a357bb71
+    ConfigName: A Pinch of Salt Cell Config
+    CellName: A Pinch of Salt
     Prisms: 8954
     Volume: 21221700
     Starts:
@@ -4550,7 +5248,9 @@ MonoBehaviour:
     - {x: 420, y: 0}
     - {x: 420, y: 0}
     - {x: 420, y: 15}
-  - Config: {fileID: 11400000, guid: 8d18cfe1b8efa0916f3efb4f3b2d061b, type: 2}
+  - ConfigKey: 8d18cfe1b8efa0916f3efb4f3b2d061b
+    ConfigName: Pitcher Cell Config
+    CellName: Pitcher
     Prisms: 6708
     Volume: 21937400
     Starts:
@@ -4563,7 +5263,9 @@ MonoBehaviour:
     - {x: 540, y: 255}
     - {x: 560, y: 0}
     - {x: 560, y: 345}
-  - Config: {fileID: 11400000, guid: 411f2340bb944bcef17b51835613f18f, type: 2}
+  - ConfigKey: 411f2340bb944bcef17b51835613f18f
+    ConfigName: Pixie Cups Cell Config
+    CellName: Pixie Cups
     Prisms: 13489
     Volume: 11527300
     Starts:
@@ -4576,7 +5278,9 @@ MonoBehaviour:
     - {x: 700, y: 345}
     - {x: 1120, y: 90}
     - {x: 700, y: 75}
-  - Config: {fileID: 11400000, guid: ecfc7f3a07b6778f0747cf833e98b03d, type: 2}
+  - ConfigKey: ecfc7f3a07b6778f0747cf833e98b03d
+    ConfigName: Plumes Cell Config
+    CellName: Plumes
     Prisms: 6264
     Volume: 3077600
     Starts:
@@ -4589,7 +5293,9 @@ MonoBehaviour:
     - {x: 700, y: 30}
     - {x: 700, y: 345}
     - {x: 700, y: 330}
-  - Config: {fileID: 11400000, guid: 567b7e2bad835a388197cc4174b1d947, type: 2}
+  - ConfigKey: 567b7e2bad835a388197cc4174b1d947
+    ConfigName: Bless You Cell Config
+    CellName: Bless You
     Prisms: 9196
     Volume: 86073400
     Starts:
@@ -4602,7 +5308,9 @@ MonoBehaviour:
     - {x: 420, y: 345}
     - {x: 420, y: 270}
     - {x: 420, y: 15}
-  - Config: {fileID: 11400000, guid: fcf8902942d9c64db4e785b66b981a26, type: 2}
+  - ConfigKey: fcf8902942d9c64db4e785b66b981a26
+    ConfigName: Pollen Grove Cell Config
+    CellName: Pollen Grove
     Prisms: 5734
     Volume: 59265600
     Starts:
@@ -4615,7 +5323,9 @@ MonoBehaviour:
     - {x: 460, y: 135}
     - {x: 460, y: 180}
     - {x: 440, y: 45}
-  - Config: {fileID: 11400000, guid: 58c5b9ce1c8d444765403dad961f5545, type: 2}
+  - ConfigKey: 58c5b9ce1c8d444765403dad961f5545
+    ConfigName: First One In Cell Config
+    CellName: First One In
     Prisms: 7037
     Volume: 50780600
     Starts:
@@ -4628,7 +5338,9 @@ MonoBehaviour:
     - {x: 780, y: 90}
     - {x: 940, y: 180}
     - {x: 1100, y: 345}
-  - Config: {fileID: 11400000, guid: e22bc55fed05b54ea234228b5c628720, type: 2}
+  - ConfigKey: e22bc55fed05b54ea234228b5c628720
+    ConfigName: Pomegranate Cell Config
+    CellName: Pomegranate
     Prisms: 7992
     Volume: 241215500
     Starts:
@@ -4641,7 +5353,9 @@ MonoBehaviour:
     - {x: 800, y: 0}
     - {x: 880, y: 345}
     - {x: 760, y: 300}
-  - Config: {fileID: 11400000, guid: a0c4c4f9c175b850e978686b42353c86, type: 2}
+  - ConfigKey: a0c4c4f9c175b850e978686b42353c86
+    ConfigName: Poppy Heads Cell Config
+    CellName: Poppy Heads
     Prisms: 12791
     Volume: 19505500
     Starts:
@@ -4654,7 +5368,9 @@ MonoBehaviour:
     - {x: 700, y: 90}
     - {x: 700, y: 225}
     - {x: 780, y: 225}
-  - Config: {fileID: 11400000, guid: 86bb7386142308c00c9a463d2708e654, type: 2}
+  - ConfigKey: 86bb7386142308c00c9a463d2708e654
+    ConfigName: Breathing Room Cell Config
+    CellName: Breathing Room
     Prisms: 8804
     Volume: 41600100
     Starts:
@@ -4667,7 +5383,9 @@ MonoBehaviour:
     - {x: 500, y: 285}
     - {x: 500, y: 15}
     - {x: 460, y: 30}
-  - Config: {fileID: 11400000, guid: 5d0acf9397b768358422bc42624b1952, type: 2}
+  - ConfigKey: 5d0acf9397b768358422bc42624b1952
+    ConfigName: Mind Your Backs Cell Config
+    CellName: Mind Your Backs
     Prisms: 7336
     Volume: 60634700
     Starts:
@@ -4680,7 +5398,9 @@ MonoBehaviour:
     - {x: 740, y: 180}
     - {x: 720, y: 180}
     - {x: 740, y: 315}
-  - Config: {fileID: 11400000, guid: 207a2539cd65eb8210d90a068a90dcc0, type: 2}
+  - ConfigKey: 207a2539cd65eb8210d90a068a90dcc0
+    ConfigName: Preened Cell Config
+    CellName: Preened
     Prisms: 8933
     Volume: 37616100
     Starts:
@@ -4693,7 +5413,9 @@ MonoBehaviour:
     - {x: 900, y: 150}
     - {x: 900, y: 285}
     - {x: 900, y: 60}
-  - Config: {fileID: 11400000, guid: e34f91c4b14a01f710002d6c45a3d047, type: 2}
+  - ConfigKey: e34f91c4b14a01f710002d6c45a3d047
+    ConfigName: Held Breath Cell Config
+    CellName: Held Breath
     Prisms: 5356
     Volume: 61556400
     Starts:
@@ -4706,7 +5428,9 @@ MonoBehaviour:
     - {x: 500, y: 285}
     - {x: 500, y: 15}
     - {x: 480, y: 345}
-  - Config: {fileID: 11400000, guid: c312087d5022394f3756502dd654a398, type: 2}
+  - ConfigKey: c312087d5022394f3756502dd654a398
+    ConfigName: Puffer Circles Cell Config
+    CellName: Puffer Circles
     Prisms: 7800
     Volume: 12196700
     Starts:
@@ -4719,7 +5443,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 700, y: 0}
     - {x: 700, y: 0}
-  - Config: {fileID: 11400000, guid: 67a2b6c586b119bb3460e0c27aecf10d, type: 2}
+  - ConfigKey: 67a2b6c586b119bb3460e0c27aecf10d
+    ConfigName: Mouth Full Cell Config
+    CellName: Mouth Full
     Prisms: 4005
     Volume: 48861800
     Starts:
@@ -4732,7 +5458,9 @@ MonoBehaviour:
     - {x: 700, y: 270}
     - {x: 680, y: 30}
     - {x: 720, y: 165}
-  - Config: {fileID: 11400000, guid: d7affc71eae48847f3571717fae16730, type: 2}
+  - ConfigKey: d7affc71eae48847f3571717fae16730
+    ConfigName: Pulled, Not Pushed Cell Config
+    CellName: Pulled, Not Pushed
     Prisms: 5585
     Volume: 74534100
     Starts:
@@ -4745,7 +5473,9 @@ MonoBehaviour:
     - {x: 820, y: 285}
     - {x: 400, y: 345}
     - {x: 400, y: 330}
-  - Config: {fileID: 11400000, guid: e1429622ae8d5cd04e3ffab6550ba09a, type: 2}
+  - ConfigKey: e1429622ae8d5cd04e3ffab6550ba09a
+    ConfigName: Everybody on the Left, Pull Cell Config
+    CellName: Everybody on the Left, Pull
     Prisms: 6339
     Volume: 82864700
     Starts:
@@ -4758,7 +5488,9 @@ MonoBehaviour:
     - {x: 520, y: 120}
     - {x: 460, y: 120}
     - {x: 480, y: 15}
-  - Config: {fileID: 11400000, guid: 7a784e0e148e686f598d48ca6d052c76, type: 2}
+  - ConfigKey: 7a784e0e148e686f598d48ca6d052c76
+    ConfigName: Pumice Cell Config
+    CellName: Pumice
     Prisms: 9563
     Volume: 137742100
     Starts:
@@ -4771,7 +5503,9 @@ MonoBehaviour:
     - {x: 420, y: 105}
     - {x: 420, y: 105}
     - {x: 440, y: 105}
-  - Config: {fileID: 11400000, guid: b7fcf8b9306414340ed99f5838803bce, type: 2}
+  - ConfigKey: b7fcf8b9306414340ed99f5838803bce
+    ConfigName: Pumpkin Patch Cell Config
+    CellName: Pumpkin Patch
     Prisms: 14605
     Volume: 14661800
     Starts:
@@ -4784,7 +5518,9 @@ MonoBehaviour:
     - {x: 800, y: 60}
     - {x: 820, y: 15}
     - {x: 840, y: 150}
-  - Config: {fileID: 11400000, guid: 53929e629754d68c64059d22b8c5eba3, type: 2}
+  - ConfigKey: 53929e629754d68c64059d22b8c5eba3
+    ConfigName: Puzzle Ball Cell Config
+    CellName: Puzzle Ball
     Prisms: 8980
     Volume: 141910400
     Starts:
@@ -4797,7 +5533,9 @@ MonoBehaviour:
     - {x: 980, y: 240}
     - {x: 400, y: 0}
     - {x: 400, y: 0}
-  - Config: {fileID: 11400000, guid: 960b940d2c01b85791a6b48c259c1835, type: 2}
+  - ConfigKey: 960b940d2c01b85791a6b48c259c1835
+    ConfigName: By Feel Cell Config
+    CellName: By Feel
     Prisms: 4317
     Volume: 61397200
     Starts:
@@ -4810,7 +5548,9 @@ MonoBehaviour:
     - {x: 700, y: 225}
     - {x: 820, y: 210}
     - {x: 580, y: 210}
-  - Config: {fileID: 11400000, guid: ddd12586b53de8c552aac95f0cccbd86, type: 2}
+  - ConfigKey: ddd12586b53de8c552aac95f0cccbd86
+    ConfigName: Radiolaria Cell Config
+    CellName: Radiolaria
     Prisms: 10556
     Volume: 3544300
     Starts:
@@ -4823,7 +5563,9 @@ MonoBehaviour:
     - {x: 720, y: 240}
     - {x: 700, y: 0}
     - {x: 860, y: 345}
-  - Config: {fileID: 11400000, guid: 61b44c83eaa753507704a3e59023d3f0, type: 2}
+  - ConfigKey: 61b44c83eaa753507704a3e59023d3f0
+    ConfigName: Rainbow Gums Cell Config
+    CellName: Rainbow Gums
     Prisms: 7954
     Volume: 23550400
     Starts:
@@ -4836,7 +5578,9 @@ MonoBehaviour:
     - {x: 700, y: 345}
     - {x: 700, y: 345}
     - {x: 700, y: 90}
-  - Config: {fileID: 11400000, guid: 890b601fb58bc0df397fadc46cf63812, type: 2}
+  - ConfigKey: 890b601fb58bc0df397fadc46cf63812
+    ConfigName: Rainy Day Cell Config
+    CellName: Rainy Day
     Prisms: 5380
     Volume: 12613500
     Starts:
@@ -4849,7 +5593,9 @@ MonoBehaviour:
     - {x: 780, y: 240}
     - {x: 880, y: 60}
     - {x: 860, y: 60}
-  - Config: {fileID: 11400000, guid: 3069080b0236ee606f3d61cc7ff871e9, type: 2}
+  - ConfigKey: 3069080b0236ee606f3d61cc7ff871e9
+    ConfigName: Both Horns Cell Config
+    CellName: Both Horns
     Prisms: 3919
     Volume: 66281000
     Starts:
@@ -4862,7 +5608,9 @@ MonoBehaviour:
     - {x: 700, y: 345}
     - {x: 700, y: 15}
     - {x: 700, y: 15}
-  - Config: {fileID: 11400000, guid: 86ca893822ade1babb59b978e1e0b2c7, type: 2}
+  - ConfigKey: 86ca893822ade1babb59b978e1e0b2c7
+    ConfigName: Hollow Redwoods Cell Config
+    CellName: Hollow Redwoods
     Prisms: 8900
     Volume: 13525600
     Starts:
@@ -4875,7 +5623,9 @@ MonoBehaviour:
     - {x: 800, y: 195}
     - {x: 760, y: 195}
     - {x: 820, y: 105}
-  - Config: {fileID: 11400000, guid: e48334dad9b7452212c89dcbb928268b, type: 2}
+  - ConfigKey: e48334dad9b7452212c89dcbb928268b
+    ConfigName: Resonance Cell Config
+    CellName: Resonance
     Prisms: 7173
     Volume: 20166400
     Starts:
@@ -4888,7 +5638,9 @@ MonoBehaviour:
     - {x: 1060, y: 75}
     - {x: 1020, y: 45}
     - {x: 1020, y: 30}
-  - Config: {fileID: 11400000, guid: 634c6bd13581570d64c9f7787856b361, type: 2}
+  - ConfigKey: 634c6bd13581570d64c9f7787856b361
+    ConfigName: Where Light Lands Cell Config
+    CellName: Where Light Lands
     Prisms: 9160
     Volume: 122007700
     Starts:
@@ -4901,7 +5653,9 @@ MonoBehaviour:
     - {x: 920, y: 255}
     - {x: 420, y: 90}
     - {x: 920, y: 90}
-  - Config: {fileID: 11400000, guid: 0094b51484fd3d1377a1293d0b7a5148, type: 2}
+  - ConfigKey: 0094b51484fd3d1377a1293d0b7a5148
+    ConfigName: Drawn from a Letter Cell Config
+    CellName: Drawn from a Letter
     Prisms: 4686
     Volume: 37769400
     Starts:
@@ -4914,7 +5668,9 @@ MonoBehaviour:
     - {x: 680, y: 315}
     - {x: 760, y: 195}
     - {x: 740, y: 180}
-  - Config: {fileID: 11400000, guid: 9dc87afe235cee7dfbaa0548abcaa7ea, type: 2}
+  - ConfigKey: 9dc87afe235cee7dfbaa0548abcaa7ea
+    ConfigName: Word for Word Cell Config
+    CellName: Word for Word
     Prisms: 5519
     Volume: 36407700
     Starts:
@@ -4927,7 +5683,9 @@ MonoBehaviour:
     - {x: 880, y: 60}
     - {x: 900, y: 330}
     - {x: 920, y: 150}
-  - Config: {fileID: 11400000, guid: e382b5d0a079e13df3c6658c5fcbf15b, type: 2}
+  - ConfigKey: e382b5d0a079e13df3c6658c5fcbf15b
+    ConfigName: Shepherd Moons Cell Config
+    CellName: Shepherd Moons
     Prisms: 7625
     Volume: 19222300
     Starts:
@@ -4940,7 +5698,9 @@ MonoBehaviour:
     - {x: 700, y: 195}
     - {x: 700, y: 210}
     - {x: 700, y: 345}
-  - Config: {fileID: 11400000, guid: 72a8674d6c72e6e1044125f47ed1c6c2, type: 2}
+  - ConfigKey: 72a8674d6c72e6e1044125f47ed1c6c2
+    ConfigName: Rise and Sink Cell Config
+    CellName: Rise and Sink
     Prisms: 9261
     Volume: 83722100
     Starts:
@@ -4953,7 +5713,9 @@ MonoBehaviour:
     - {x: 400, y: 0}
     - {x: 400, y: 0}
     - {x: 400, y: 0}
-  - Config: {fileID: 11400000, guid: bff9de64af2abee72b1a06abd08ec0eb, type: 2}
+  - ConfigKey: bff9de64af2abee72b1a06abd08ec0eb
+    ConfigName: Rising Cell Config
+    CellName: Rising
     Prisms: 10544
     Volume: 25484600
     Starts:
@@ -4966,7 +5728,9 @@ MonoBehaviour:
     - {x: 780, y: 315}
     - {x: 460, y: 330}
     - {x: 460, y: 315}
-  - Config: {fileID: 11400000, guid: 977885823bdfd6b18ef1d1c3c248132e, type: 2}
+  - ConfigKey: 977885823bdfd6b18ef1d1c3c248132e
+    ConfigName: Riverrun Cell Config
+    CellName: Riverrun
     Prisms: 8476
     Volume: 16608700
     Starts:
@@ -4979,7 +5743,9 @@ MonoBehaviour:
     - {x: 700, y: 75}
     - {x: 700, y: 240}
     - {x: 700, y: 315}
-  - Config: {fileID: 11400000, guid: 453c97a96024694cfc77437c60f370dd, type: 2}
+  - ConfigKey: 453c97a96024694cfc77437c60f370dd
+    ConfigName: The Roller Cell Config
+    CellName: The Roller
     Prisms: 5738
     Volume: 23202200
     Starts:
@@ -4992,7 +5758,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 700, y: 0}
     - {x: 700, y: 45}
-  - Config: {fileID: 11400000, guid: f22c6d7b073f5296c07889ff988549f3, type: 2}
+  - ConfigKey: f22c6d7b073f5296c07889ff988549f3
+    ConfigName: The Rookery Cell Config
+    CellName: The Rookery
     Prisms: 8108
     Volume: 14477400
     Starts:
@@ -5005,7 +5773,9 @@ MonoBehaviour:
     - {x: 700, y: 30}
     - {x: 700, y: 60}
     - {x: 700, y: 255}
-  - Config: {fileID: 11400000, guid: 550acec6fa84b7b1a3e71a01bde217e6, type: 2}
+  - ConfigKey: 550acec6fa84b7b1a3e71a01bde217e6
+    ConfigName: First Light Cell Config
+    CellName: First Light
     Prisms: 4896
     Volume: 18279000
     Starts:
@@ -5018,7 +5788,9 @@ MonoBehaviour:
     - {x: 700, y: 285}
     - {x: 700, y: 285}
     - {x: 700, y: 285}
-  - Config: {fileID: 11400000, guid: f5af7efb25e17d3e6b214579d1f3977e, type: 2}
+  - ConfigKey: f5af7efb25e17d3e6b214579d1f3977e
+    ConfigName: Root and Ruin Cell Config
+    CellName: Root and Ruin
     Prisms: 8820
     Volume: 35080700
     Starts:
@@ -5031,7 +5803,9 @@ MonoBehaviour:
     - {x: 700, y: 270}
     - {x: 700, y: 195}
     - {x: 740, y: 270}
-  - Config: {fileID: 11400000, guid: 460178e52817cdc4d81c84162bf39e6b, type: 2}
+  - ConfigKey: 460178e52817cdc4d81c84162bf39e6b
+    ConfigName: Whichever Way It Falls Cell Config
+    CellName: Whichever Way It Falls
     Prisms: 6191
     Volume: 67202700
     Starts:
@@ -5044,7 +5818,9 @@ MonoBehaviour:
     - {x: 440, y: 345}
     - {x: 460, y: 270}
     - {x: 440, y: 330}
-  - Config: {fileID: 11400000, guid: dd3230671d3aa4671124d44e21165130, type: 2}
+  - ConfigKey: dd3230671d3aa4671124d44e21165130
+    ConfigName: Rope Bridges Cell Config
+    CellName: Rope Bridges
     Prisms: 9717
     Volume: 24872600
     Starts:
@@ -5057,7 +5833,9 @@ MonoBehaviour:
     - {x: 760, y: 285}
     - {x: 920, y: 75}
     - {x: 840, y: 210}
-  - Config: {fileID: 11400000, guid: 467f5a42091088ad283cfa9adae50cd7, type: 2}
+  - ConfigKey: 467f5a42091088ad283cfa9adae50cd7
+    ConfigName: Rose Cell Config
+    CellName: Rose
     Prisms: 7941
     Volume: 34981700
     Starts:
@@ -5070,7 +5848,9 @@ MonoBehaviour:
     - {x: 400, y: 0}
     - {x: 400, y: 345}
     - {x: 400, y: 285}
-  - Config: {fileID: 11400000, guid: a126b3770a4cff67474630bb0f3b823f, type: 2}
+  - ConfigKey: a126b3770a4cff67474630bb0f3b823f
+    ConfigName: Rose Windows Cell Config
+    CellName: Rose Windows
     Prisms: 10006
     Volume: 70539900
     Starts:
@@ -5083,7 +5863,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 720, y: 270}
     - {x: 700, y: 60}
-  - Config: {fileID: 11400000, guid: 6393e1d821d3fd3dbfbf3736c7e3e934, type: 2}
+  - ConfigKey: 6393e1d821d3fd3dbfbf3736c7e3e934
+    ConfigName: It Must Be Round Here Somewhere Cell Config
+    CellName: It Must Be Round Here Somewhere
     Prisms: 2746
     Volume: 35013400
     Starts:
@@ -5096,7 +5878,9 @@ MonoBehaviour:
     - {x: 700, y: 330}
     - {x: 720, y: 15}
     - {x: 740, y: 150}
-  - Config: {fileID: 11400000, guid: 520fb78284228776ad481bb2b21830de, type: 2}
+  - ConfigKey: 520fb78284228776ad481bb2b21830de
+    ConfigName: Has Anyone Got a Pen Cell Config
+    CellName: Has Anyone Got a Pen
     Prisms: 1488
     Volume: 52346000
     Starts:
@@ -5109,7 +5893,9 @@ MonoBehaviour:
     - {x: 860, y: 255}
     - {x: 960, y: 270}
     - {x: 1100, y: 0}
-  - Config: {fileID: 11400000, guid: 6b614da315bc94223b26846110e03031, type: 2}
+  - ConfigKey: 6b614da315bc94223b26846110e03031
+    ConfigName: Night Cactus Cell Config
+    CellName: Night Cactus
     Prisms: 13079
     Volume: 23732100
     Starts:
@@ -5122,7 +5908,9 @@ MonoBehaviour:
     - {x: 840, y: 330}
     - {x: 820, y: 75}
     - {x: 880, y: 75}
-  - Config: {fileID: 11400000, guid: 8f162f510f04718a3ff01c5c77e8c0bd, type: 2}
+  - ConfigKey: 8f162f510f04718a3ff01c5c77e8c0bd
+    ConfigName: It Still Says Mum Cell Config
+    CellName: It Still Says Mum
     Prisms: 3796
     Volume: 54173700
     Starts:
@@ -5135,7 +5923,9 @@ MonoBehaviour:
     - {x: 700, y: 90}
     - {x: 700, y: 45}
     - {x: 700, y: 30}
-  - Config: {fileID: 11400000, guid: b51f3fe0978c1b35e90e9602c53a9767, type: 2}
+  - ConfigKey: b51f3fe0978c1b35e90e9602c53a9767
+    ConfigName: They Were All at the Same School Cell Config
+    CellName: They Were All at the Same School
     Prisms: 2215
     Volume: 27145300
     Starts:
@@ -5148,7 +5938,9 @@ MonoBehaviour:
     - {x: 900, y: 270}
     - {x: 960, y: 30}
     - {x: 400, y: 60}
-  - Config: {fileID: 11400000, guid: 253381d28ccb4c52aa8019f2f7bcc618, type: 2}
+  - ConfigKey: 253381d28ccb4c52aa8019f2f7bcc618
+    ConfigName: Sapwood Cell Config
+    CellName: Sapwood
     Prisms: 6933
     Volume: 24238400
     Starts:
@@ -5161,7 +5953,9 @@ MonoBehaviour:
     - {x: 500, y: 180}
     - {x: 500, y: 75}
     - {x: 480, y: 300}
-  - Config: {fileID: 11400000, guid: 71a535a70b961b1a4274e97f4b0fe0cf, type: 2}
+  - ConfigKey: 71a535a70b961b1a4274e97f4b0fe0cf
+    ConfigName: The Sargasso Cell Config
+    CellName: The Sargasso
     Prisms: 9840
     Volume: 14518000
     Starts:
@@ -5174,7 +5968,9 @@ MonoBehaviour:
     - {x: 840, y: 15}
     - {x: 700, y: 150}
     - {x: 520, y: 135}
-  - Config: {fileID: 11400000, guid: 892f2489b7b25233b3c9ea31f94e539d, type: 2}
+  - ConfigKey: 892f2489b7b25233b3c9ea31f94e539d
+    ConfigName: It Saw You Coming Cell Config
+    CellName: It Saw You Coming
     Prisms: 7383
     Volume: 33743200
     Starts:
@@ -5187,7 +5983,9 @@ MonoBehaviour:
     - {x: 560, y: 165}
     - {x: 560, y: 15}
     - {x: 540, y: 255}
-  - Config: {fileID: 11400000, guid: 27d496da02cc64f0f3669f806077cd15, type: 2}
+  - ConfigKey: 27d496da02cc64f0f3669f806077cd15
+    ConfigName: Say When Cell Config
+    CellName: Say When
     Prisms: 2310
     Volume: 38118000
     Starts:
@@ -5200,7 +5998,9 @@ MonoBehaviour:
     - {x: 560, y: 60}
     - {x: 560, y: 345}
     - {x: 680, y: 0}
-  - Config: {fileID: 11400000, guid: 3e4d0ce82908ff052e3d2ca4cd5236f8, type: 2}
+  - ConfigKey: 3e4d0ce82908ff052e3d2ca4cd5236f8
+    ConfigName: Don't Pick at It Cell Config
+    CellName: Don't Pick at It
     Prisms: 10312
     Volume: 62984800
     Starts:
@@ -5213,7 +6013,9 @@ MonoBehaviour:
     - {x: 840, y: 15}
     - {x: 840, y: 15}
     - {x: 880, y: 60}
-  - Config: {fileID: 11400000, guid: 1d77d7d3444d06ab16f0b3e6a99cb6f0, type: 2}
+  - ConfigKey: 1d77d7d3444d06ab16f0b3e6a99cb6f0
+    ConfigName: Coal Forest Cell Config
+    CellName: Coal Forest
     Prisms: 12378
     Volume: 10043200
     Starts:
@@ -5226,7 +6028,9 @@ MonoBehaviour:
     - {x: 800, y: 120}
     - {x: 820, y: 255}
     - {x: 820, y: 45}
-  - Config: {fileID: 11400000, guid: acce7544c7b4a34a2cdeb7cd27e12aa6, type: 2}
+  - ConfigKey: acce7544c7b4a34a2cdeb7cd27e12aa6
+    ConfigName: Only Weed Cell Config
+    CellName: Only Weed
     Prisms: 3406
     Volume: 51573000
     Starts:
@@ -5239,7 +6043,9 @@ MonoBehaviour:
     - {x: 800, y: 15}
     - {x: 620, y: 300}
     - {x: 540, y: 300}
-  - Config: {fileID: 11400000, guid: a84d011584e234314c0cad7eb984ccc4, type: 2}
+  - ConfigKey: a84d011584e234314c0cad7eb984ccc4
+    ConfigName: Sea Fans Cell Config
+    CellName: Sea Fans
     Prisms: 9018
     Volume: 1828900
     Starts:
@@ -5252,7 +6058,9 @@ MonoBehaviour:
     - {x: 700, y: 30}
     - {x: 700, y: 330}
     - {x: 700, y: 315}
-  - Config: {fileID: 11400000, guid: b858b74f5b986beb09ce6bdd9ea465b4, type: 2}
+  - ConfigKey: b858b74f5b986beb09ce6bdd9ea465b4
+    ConfigName: Seahorse Cell Config
+    CellName: Seahorse
     Prisms: 8259
     Volume: 12321300
     Starts:
@@ -5265,7 +6073,9 @@ MonoBehaviour:
     - {x: 880, y: 255}
     - {x: 800, y: 195}
     - {x: 840, y: 30}
-  - Config: {fileID: 11400000, guid: d54b12982c467369db99ac04656d4714, type: 2}
+  - ConfigKey: d54b12982c467369db99ac04656d4714
+    ConfigName: Keep It Up Cell Config
+    CellName: Keep It Up
     Prisms: 3669
     Volume: 33303700
     Starts:
@@ -5278,7 +6088,9 @@ MonoBehaviour:
     - {x: 700, y: 15}
     - {x: 700, y: 0}
     - {x: 700, y: 0}
-  - Config: {fileID: 11400000, guid: 48e69599d664ff38038c7140be543111, type: 2}
+  - ConfigKey: 48e69599d664ff38038c7140be543111
+    ConfigName: It Started with One Cell Config
+    CellName: It Started with One
     Prisms: 8491
     Volume: 27125100
     Starts:
@@ -5291,7 +6103,9 @@ MonoBehaviour:
     - {x: 860, y: 195}
     - {x: 840, y: 0}
     - {x: 860, y: 75}
-  - Config: {fileID: 11400000, guid: 3d29005cf77120d72201e85b92180847, type: 2}
+  - ConfigKey: 3d29005cf77120d72201e85b92180847
+    ConfigName: Serpent Knot Cell Config
+    CellName: Serpent Knot
     Prisms: 6824
     Volume: 27339100
     Starts:
@@ -5304,7 +6118,9 @@ MonoBehaviour:
     - {x: 700, y: 30}
     - {x: 700, y: 255}
     - {x: 700, y: 30}
-  - Config: {fileID: 11400000, guid: 43edcf5c6bb285e45f09c5d0fdc048b2, type: 2}
+  - ConfigKey: 43edcf5c6bb285e45f09c5d0fdc048b2
+    ConfigName: Shake for One Minute Cell Config
+    CellName: Shake for One Minute
     Prisms: 1742
     Volume: 45184800
     Starts:
@@ -5317,7 +6133,9 @@ MonoBehaviour:
     - {x: 720, y: 90}
     - {x: 540, y: 195}
     - {x: 500, y: 330}
-  - Config: {fileID: 11400000, guid: eb5873a4678d6b43c68910d5cb704e4f, type: 2}
+  - ConfigKey: eb5873a4678d6b43c68910d5cb704e4f
+    ConfigName: Just a Sharp Scratch Cell Config
+    CellName: Just a Sharp Scratch
     Prisms: 5034
     Volume: 55437300
     Starts:
@@ -5330,7 +6148,9 @@ MonoBehaviour:
     - {x: 960, y: 120}
     - {x: 940, y: 225}
     - {x: 1040, y: 255}
-  - Config: {fileID: 11400000, guid: d7abd59746c1c069bbbb784e8f0b3d9f, type: 2}
+  - ConfigKey: d7abd59746c1c069bbbb784e8f0b3d9f
+    ConfigName: Shed Skin Cell Config
+    CellName: Shed Skin
     Prisms: 6363
     Volume: 5445000
     Starts:
@@ -5343,7 +6163,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 700, y: 0}
     - {x: 700, y: 345}
-  - Config: {fileID: 11400000, guid: f3e8ed30777ccc8c4bc8a6dd453e09d8, type: 2}
+  - ConfigKey: f3e8ed30777ccc8c4bc8a6dd453e09d8
+    ConfigName: Shy Crowns Cell Config
+    CellName: Shy Crowns
     Prisms: 15048
     Volume: 14904600
     Starts:
@@ -5356,7 +6178,9 @@ MonoBehaviour:
     - {x: 820, y: 75}
     - {x: 820, y: 75}
     - {x: 840, y: 300}
-  - Config: {fileID: 11400000, guid: ad888463a213c772e229b8a3389f48e7, type: 2}
+  - ConfigKey: ad888463a213c772e229b8a3389f48e7
+    ConfigName: Side Two Cell Config
+    CellName: Side Two
     Prisms: 8442
     Volume: 35284500
     Starts:
@@ -5369,7 +6193,9 @@ MonoBehaviour:
     - {x: 800, y: 45}
     - {x: 760, y: 180}
     - {x: 460, y: 0}
-  - Config: {fileID: 11400000, guid: 966626886c6b5a49170dccbc984e7898, type: 2}
+  - ConfigKey: 966626886c6b5a49170dccbc984e7898
+    ConfigName: Silk Trees Cell Config
+    CellName: Silk Trees
     Prisms: 9177
     Volume: 8230900
     Starts:
@@ -5382,7 +6208,9 @@ MonoBehaviour:
     - {x: 700, y: 45}
     - {x: 700, y: 345}
     - {x: 740, y: 105}
-  - Config: {fileID: 11400000, guid: 47f3ca97bbbf3c00196beec2c952414e, type: 2}
+  - ConfigKey: 47f3ca97bbbf3c00196beec2c952414e
+    ConfigName: Siphonophore Cell Config
+    CellName: Siphonophore
     Prisms: 10530
     Volume: 3541200
     Starts:
@@ -5395,7 +6223,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 700, y: 60}
     - {x: 700, y: 0}
-  - Config: {fileID: 11400000, guid: c2d45dcd64e46656afb42ef3be74063b, type: 2}
+  - ConfigKey: c2d45dcd64e46656afb42ef3be74063b
+    ConfigName: Six Houses a Day Cell Config
+    CellName: Six Houses a Day
     Prisms: 4834
     Volume: 53875700
     Starts:
@@ -5408,7 +6238,9 @@ MonoBehaviour:
     - {x: 780, y: 210}
     - {x: 400, y: 105}
     - {x: 420, y: 120}
-  - Config: {fileID: 11400000, guid: cc44e42638e182735897d5b4261f622a, type: 2}
+  - ConfigKey: cc44e42638e182735897d5b4261f622a
+    ConfigName: Six Taps Cell Config
+    CellName: Six Taps
     Prisms: 7533
     Volume: 29250800
     Starts:
@@ -5421,7 +6253,9 @@ MonoBehaviour:
     - {x: 720, y: 240}
     - {x: 780, y: 30}
     - {x: 820, y: 15}
-  - Config: {fileID: 11400000, guid: 58965a7efa3c93b2945f93c3e560a440, type: 2}
+  - ConfigKey: 58965a7efa3c93b2945f93c3e560a440
+    ConfigName: Sixteen, Please Cell Config
+    CellName: Sixteen, Please
     Prisms: 5389
     Volume: 33807800
     Starts:
@@ -5434,7 +6268,9 @@ MonoBehaviour:
     - {x: 760, y: 270}
     - {x: 900, y: 165}
     - {x: 680, y: 0}
-  - Config: {fileID: 11400000, guid: 92431212e2431c07f9c3045ef19306db, type: 2}
+  - ConfigKey: 92431212e2431c07f9c3045ef19306db
+    ConfigName: All Six at Once Cell Config
+    CellName: All Six at Once
     Prisms: 2453
     Volume: 62776300
     Starts:
@@ -5447,7 +6283,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 700, y: 90}
     - {x: 700, y: 270}
-  - Config: {fileID: 11400000, guid: 7b981fb7d5ed7c7c1c64e48b135daeeb, type: 2}
+  - ConfigKey: 7b981fb7d5ed7c7c1c64e48b135daeeb
+    ConfigName: Room for One More Cell Config
+    CellName: Room for One More
     Prisms: 3543
     Volume: 29184500
     Starts:
@@ -5460,7 +6298,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 700, y: 345}
     - {x: 700, y: 15}
-  - Config: {fileID: 11400000, guid: 6f78bed9c4a484063aa6dcf2fefcb182, type: 2}
+  - ConfigKey: 6f78bed9c4a484063aa6dcf2fefcb182
+    ConfigName: You Were Told Twice Cell Config
+    CellName: You Were Told Twice
     Prisms: 4611
     Volume: 44867900
     Starts:
@@ -5473,7 +6313,9 @@ MonoBehaviour:
     - {x: 540, y: 0}
     - {x: 560, y: 270}
     - {x: 560, y: 270}
-  - Config: {fileID: 11400000, guid: 8b8bf61b8a4cf738c55743a5c7819f81, type: 2}
+  - ConfigKey: 8b8bf61b8a4cf738c55743a5c7819f81
+    ConfigName: Skylands Cell Config
+    CellName: Skylands
     Prisms: 8854
     Volume: 15756200
     Starts:
@@ -5486,7 +6328,9 @@ MonoBehaviour:
     - {x: 1000, y: 105}
     - {x: 800, y: 210}
     - {x: 880, y: 105}
-  - Config: {fileID: 11400000, guid: 353ed7725bcc5869739eff908a36b461, type: 2}
+  - ConfigKey: 353ed7725bcc5869739eff908a36b461
+    ConfigName: Fast Asleep Cell Config
+    CellName: Fast Asleep
     Prisms: 5356
     Volume: 54092000
     Starts:
@@ -5499,7 +6343,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 660, y: 180}
     - {x: 740, y: 135}
-  - Config: {fileID: 11400000, guid: b48263527f0101be4e758a93c8767e69, type: 2}
+  - ConfigKey: b48263527f0101be4e758a93c8767e69
+    ConfigName: Slime Mould Cell Config
+    CellName: Slime Mould
     Prisms: 10465
     Volume: 7313200
     Starts:
@@ -5512,7 +6358,9 @@ MonoBehaviour:
     - {x: 620, y: 45}
     - {x: 540, y: 135}
     - {x: 500, y: 75}
-  - Config: {fileID: 11400000, guid: f658b1bb89fb2c67cc3d85c5a3ab1581, type: 2}
+  - ConfigKey: f658b1bb89fb2c67cc3d85c5a3ab1581
+    ConfigName: Slipper Orchids Cell Config
+    CellName: Slipper Orchids
     Prisms: 10844
     Volume: 10388900
     Starts:
@@ -5525,7 +6373,9 @@ MonoBehaviour:
     - {x: 700, y: 345}
     - {x: 700, y: 15}
     - {x: 700, y: 345}
-  - Config: {fileID: 11400000, guid: 45c51194c4c2521ce2b3fd0fde6fe3ff, type: 2}
+  - ConfigKey: 45c51194c4c2521ce2b3fd0fde6fe3ff
+    ConfigName: The Hammock Cell Config
+    CellName: The Hammock
     Prisms: 7341
     Volume: 91040500
     Starts:
@@ -5538,7 +6388,9 @@ MonoBehaviour:
     - {x: 520, y: 90}
     - {x: 540, y: 240}
     - {x: 580, y: 15}
-  - Config: {fileID: 11400000, guid: 4fbe127c46beda390037abd7ee11641d, type: 2}
+  - ConfigKey: 4fbe127c46beda390037abd7ee11641d
+    ConfigName: The Smallest Motor Cell Config
+    CellName: The Smallest Motor
     Prisms: 9672
     Volume: 64572200
     Starts:
@@ -5551,7 +6403,9 @@ MonoBehaviour:
     - {x: 500, y: 315}
     - {x: 520, y: 315}
     - {x: 520, y: 195}
-  - Config: {fileID: 11400000, guid: 987da33d6fab1cb9deee9ba3723de357, type: 2}
+  - ConfigKey: 987da33d6fab1cb9deee9ba3723de357
+    ConfigName: Smoke Ring Cell Config
+    CellName: Smoke Ring
     Prisms: 8383
     Volume: 43912100
     Starts:
@@ -5564,7 +6418,9 @@ MonoBehaviour:
     - {x: 700, y: 105}
     - {x: 700, y: 240}
     - {x: 1100, y: 60}
-  - Config: {fileID: 11400000, guid: a4bc1865b0b973634ec5192dc4f7314b, type: 2}
+  - ConfigKey: a4bc1865b0b973634ec5192dc4f7314b
+    ConfigName: Black Smokers Cell Config
+    CellName: Black Smokers
     Prisms: 9547
     Volume: 14136100
     Starts:
@@ -5577,7 +6433,9 @@ MonoBehaviour:
     - {x: 700, y: 15}
     - {x: 700, y: 30}
     - {x: 700, y: 30}
-  - Config: {fileID: 11400000, guid: df55230da57411ff18cf470b0c810265, type: 2}
+  - ConfigKey: df55230da57411ff18cf470b0c810265
+    ConfigName: No Hurry Cell Config
+    CellName: No Hurry
     Prisms: 2603
     Volume: 47848100
     Starts:
@@ -5590,7 +6448,9 @@ MonoBehaviour:
     - {x: 760, y: 315}
     - {x: 820, y: 330}
     - {x: 780, y: 90}
-  - Config: {fileID: 11400000, guid: 238e9128b668d3759551c8199a8466f2, type: 2}
+  - ConfigKey: 238e9128b668d3759551c8199a8466f2
+    ConfigName: Snowfall Cell Config
+    CellName: Snowfall
     Prisms: 10304
     Volume: 2733700
     Starts:
@@ -5603,7 +6463,9 @@ MonoBehaviour:
     - {x: 700, y: 90}
     - {x: 700, y: 15}
     - {x: 700, y: 30}
-  - Config: {fileID: 11400000, guid: 43289a737f58858f971c75c04b853f6d, type: 2}
+  - ConfigKey: 43289a737f58858f971c75c04b853f6d
+    ConfigName: Snow Globes Cell Config
+    CellName: Snow Globes
     Prisms: 6417
     Volume: 18820400
     Starts:
@@ -5616,7 +6478,9 @@ MonoBehaviour:
     - {x: 780, y: 330}
     - {x: 880, y: 180}
     - {x: 860, y: 165}
-  - Config: {fileID: 11400000, guid: 74ae2dce1b4620f9219e24fe87ecea98, type: 2}
+  - ConfigKey: 74ae2dce1b4620f9219e24fe87ecea98
+    ConfigName: Is That Stiff Enough Cell Config
+    CellName: Is That Stiff Enough
     Prisms: 4477
     Volume: 24342900
     Starts:
@@ -5629,7 +6493,9 @@ MonoBehaviour:
     - {x: 480, y: 105}
     - {x: 460, y: 315}
     - {x: 460, y: 0}
-  - Config: {fileID: 11400000, guid: 3cffc5a70565e4edb5fc078002a3d003, type: 2}
+  - ConfigKey: 3cffc5a70565e4edb5fc078002a3d003
+    ConfigName: Somersault Cell Config
+    CellName: Somersault
     Prisms: 8712
     Volume: 29090600
     Starts:
@@ -5642,7 +6508,9 @@ MonoBehaviour:
     - {x: 640, y: 300}
     - {x: 940, y: 30}
     - {x: 940, y: 60}
-  - Config: {fileID: 11400000, guid: da5a192ab1a94491af5b4ca5e2f8dfba, type: 2}
+  - ConfigKey: da5a192ab1a94491af5b4ca5e2f8dfba
+    ConfigName: The Skirt Cell Config
+    CellName: The Skirt
     Prisms: 5527
     Volume: 33474700
     Starts:
@@ -5655,7 +6523,9 @@ MonoBehaviour:
     - {x: 700, y: 60}
     - {x: 700, y: 225}
     - {x: 700, y: 240}
-  - Config: {fileID: 11400000, guid: 12b82d510dc65bf31a57ce6d05ab8249, type: 2}
+  - ConfigKey: 12b82d510dc65bf31a57ce6d05ab8249
+    ConfigName: Spiral Worms Cell Config
+    CellName: Spiral Worms
     Prisms: 10883
     Volume: 18153900
     Starts:
@@ -5668,7 +6538,9 @@ MonoBehaviour:
     - {x: 760, y: 75}
     - {x: 780, y: 210}
     - {x: 900, y: 345}
-  - Config: {fileID: 11400000, guid: 306936440572e3e3f775347a53472c8a, type: 2}
+  - ConfigKey: 306936440572e3e3f775347a53472c8a
+    ConfigName: Spirogyra Cell Config
+    CellName: Spirogyra
     Prisms: 9920
     Volume: 19120600
     Starts:
@@ -5681,7 +6553,9 @@ MonoBehaviour:
     - {x: 700, y: 135}
     - {x: 700, y: 285}
     - {x: 680, y: 270}
-  - Config: {fileID: 11400000, guid: 5fa46b045fb6166ca3e5bf15674e212e, type: 2}
+  - ConfigKey: 5fa46b045fb6166ca3e5bf15674e212e
+    ConfigName: Splash Cell Config
+    CellName: Splash
     Prisms: 9475
     Volume: 15139200
     Starts:
@@ -5694,7 +6568,9 @@ MonoBehaviour:
     - {x: 840, y: 315}
     - {x: 920, y: 105}
     - {x: 820, y: 315}
-  - Config: {fileID: 11400000, guid: e6a307241a6efc9ae8ce1692aa718f77, type: 2}
+  - ConfigKey: e6a307241a6efc9ae8ce1692aa718f77
+    ConfigName: Glass Sponge Cell Config
+    CellName: Glass Sponge
     Prisms: 7505
     Volume: 2045500
     Starts:
@@ -5707,7 +6583,9 @@ MonoBehaviour:
     - {x: 700, y: 60}
     - {x: 700, y: 180}
     - {x: 860, y: 75}
-  - Config: {fileID: 11400000, guid: 152ff9b15efc88d4f21652e684a0ac18, type: 2}
+  - ConfigKey: 152ff9b15efc88d4f21652e684a0ac18
+    ConfigName: Spring Bells Cell Config
+    CellName: Spring Bells
     Prisms: 9925
     Volume: 13711000
     Starts:
@@ -5720,7 +6598,9 @@ MonoBehaviour:
     - {x: 700, y: 120}
     - {x: 700, y: 255}
     - {x: 700, y: 150}
-  - Config: {fileID: 11400000, guid: c66dd5b26617065016a68d11fd30ba97, type: 2}
+  - ConfigKey: c66dd5b26617065016a68d11fd30ba97
+    ConfigName: Anywhere but Here Cell Config
+    CellName: Anywhere but Here
     Prisms: 5704
     Volume: 35281600
     Starts:
@@ -5733,7 +6613,9 @@ MonoBehaviour:
     - {x: 720, y: 15}
     - {x: 700, y: 15}
     - {x: 740, y: 30}
-  - Config: {fileID: 11400000, guid: 1f7da6eee8d336c09edf108440d5f12e, type: 2}
+  - ConfigKey: 1f7da6eee8d336c09edf108440d5f12e
+    ConfigName: Spruce Towers Cell Config
+    CellName: Spruce Towers
     Prisms: 12758
     Volume: 9447500
     Starts:
@@ -5746,7 +6628,9 @@ MonoBehaviour:
     - {x: 740, y: 195}
     - {x: 760, y: 345}
     - {x: 760, y: 195}
-  - Config: {fileID: 11400000, guid: 853c708936a5b67c3a6659fd3e1c1320, type: 2}
+  - ConfigKey: 853c708936a5b67c3a6659fd3e1c1320
+    ConfigName: The Acorn Cell Config
+    CellName: The Acorn
     Prisms: 4711
     Volume: 66004100
     Starts:
@@ -5759,7 +6643,9 @@ MonoBehaviour:
     - {x: 400, y: 15}
     - {x: 400, y: 0}
     - {x: 400, y: 0}
-  - Config: {fileID: 11400000, guid: 874f37eb7e1d0139f415e499fa6a1aa8, type: 2}
+  - ConfigKey: 874f37eb7e1d0139f415e499fa6a1aa8
+    ConfigName: The Stacks Cell Config
+    CellName: The Stacks
     Prisms: 8336
     Volume: 103553700
     Starts:
@@ -5772,7 +6658,9 @@ MonoBehaviour:
     - {x: 1040, y: 315}
     - {x: 1040, y: 345}
     - {x: 1040, y: 330}
-  - Config: {fileID: 11400000, guid: 836b72dca43dbd6fef8301a3cf353142, type: 2}
+  - ConfigKey: 836b72dca43dbd6fef8301a3cf353142
+    ConfigName: The Crown Cell Config
+    CellName: The Crown
     Prisms: 6417
     Volume: 32123100
     Starts:
@@ -5785,7 +6673,9 @@ MonoBehaviour:
     - {x: 700, y: 345}
     - {x: 700, y: 120}
     - {x: 760, y: 255}
-  - Config: {fileID: 11400000, guid: 27877a027f9eb86dbf9b14a083fb7105, type: 2}
+  - ConfigKey: 27877a027f9eb86dbf9b14a083fb7105
+    ConfigName: Stag Beetles Cell Config
+    CellName: Stag Beetles
     Prisms: 6919
     Volume: 26079200
     Starts:
@@ -5798,7 +6688,9 @@ MonoBehaviour:
     - {x: 800, y: 120}
     - {x: 840, y: 330}
     - {x: 960, y: 270}
-  - Config: {fileID: 11400000, guid: 61e8cdbf4a177f2f6140130a9e3acf89, type: 2}
+  - ConfigKey: 61e8cdbf4a177f2f6140130a9e3acf89
+    ConfigName: Staghorns Cell Config
+    CellName: Staghorns
     Prisms: 12292
     Volume: 11283300
     Starts:
@@ -5811,7 +6703,9 @@ MonoBehaviour:
     - {x: 740, y: 240}
     - {x: 700, y: 240}
     - {x: 560, y: 15}
-  - Config: {fileID: 11400000, guid: 2d7f3d1d86f0fdbe0863b20b4069a432, type: 2}
+  - ConfigKey: 2d7f3d1d86f0fdbe0863b20b4069a432
+    ConfigName: Winding Stairs Cell Config
+    CellName: Winding Stairs
     Prisms: 8078
     Volume: 133517600
     Starts:
@@ -5824,7 +6718,9 @@ MonoBehaviour:
     - {x: 400, y: 0}
     - {x: 400, y: 15}
     - {x: 400, y: 345}
-  - Config: {fileID: 11400000, guid: 93a1c6c566ce63f29aa5a9c55d1e788d, type: 2}
+  - ConfigKey: 93a1c6c566ce63f29aa5a9c55d1e788d
+    ConfigName: It Can Wait Cell Config
+    CellName: It Can Wait
     Prisms: 7734
     Volume: 65418000
     Starts:
@@ -5837,7 +6733,9 @@ MonoBehaviour:
     - {x: 700, y: 120}
     - {x: 640, y: 270}
     - {x: 600, y: 45}
-  - Config: {fileID: 11400000, guid: 03f6430d8180c284b0e319600d7ba0e1, type: 2}
+  - ConfigKey: 03f6430d8180c284b0e319600d7ba0e1
+    ConfigName: Twenty-Two Fingers Cell Config
+    CellName: Twenty-Two Fingers
     Prisms: 6703
     Volume: 76166900
     Starts:
@@ -5850,7 +6748,9 @@ MonoBehaviour:
     - {x: 900, y: 225}
     - {x: 440, y: 345}
     - {x: 420, y: 135}
-  - Config: {fileID: 11400000, guid: 9f076436fa5cfdaca0850f8e29a5df12, type: 2}
+  - ConfigKey: 9f076436fa5cfdaca0850f8e29a5df12
+    ConfigName: The Station Cell Config
+    CellName: The Station
     Prisms: 3725
     Volume: 12863100
     Starts:
@@ -5863,7 +6763,9 @@ MonoBehaviour:
     - {x: 700, y: 45}
     - {x: 700, y: 45}
     - {x: 700, y: 45}
-  - Config: {fileID: 11400000, guid: 23d47624f6a7342f4d9576acdf52f91d, type: 2}
+  - ConfigKey: 23d47624f6a7342f4d9576acdf52f91d
+    ConfigName: Not Today, Thank You Cell Config
+    CellName: Not Today, Thank You
     Prisms: 8804
     Volume: 36111200
     Starts:
@@ -5876,7 +6778,9 @@ MonoBehaviour:
     - {x: 740, y: 195}
     - {x: 800, y: 195}
     - {x: 780, y: 195}
-  - Config: {fileID: 11400000, guid: 1780117976a0f841d651416b22c11b80, type: 2}
+  - ConfigKey: 1780117976a0f841d651416b22c11b80
+    ConfigName: Stepwells Cell Config
+    CellName: Stepwells
     Prisms: 7501
     Volume: 107111300
     Starts:
@@ -5889,7 +6793,9 @@ MonoBehaviour:
     - {x: 820, y: 45}
     - {x: 440, y: 240}
     - {x: 880, y: 240}
-  - Config: {fileID: 11400000, guid: 5c276ac6724e742b8df0d37f732f556c, type: 2}
+  - ConfigKey: 5c276ac6724e742b8df0d37f732f556c
+    ConfigName: One More Go, It Is Still Wet Cell Config
+    CellName: One More Go, It Is Still Wet
     Prisms: 2011
     Volume: 45444000
     Starts:
@@ -5902,7 +6808,9 @@ MonoBehaviour:
     - {x: 620, y: 0}
     - {x: 560, y: 135}
     - {x: 560, y: 270}
-  - Config: {fileID: 11400000, guid: 947b8d94ffda7bb503159b43e0e2011c, type: 2}
+  - ConfigKey: 947b8d94ffda7bb503159b43e0e2011c
+    ConfigName: She Left Something Behind Cell Config
+    CellName: She Left Something Behind
     Prisms: 6453
     Volume: 45032100
     Starts:
@@ -5915,7 +6823,9 @@ MonoBehaviour:
     - {x: 700, y: 300}
     - {x: 800, y: 285}
     - {x: 420, y: 15}
-  - Config: {fileID: 11400000, guid: 3fb50bc13b783ddf1e07ff8cc2212c2a, type: 2}
+  - ConfigKey: 3fb50bc13b783ddf1e07ff8cc2212c2a
+    ConfigName: That Is Not Its Face Cell Config
+    CellName: That Is Not Its Face
     Prisms: 3657
     Volume: 40671000
     Starts:
@@ -5928,7 +6838,9 @@ MonoBehaviour:
     - {x: 440, y: 240}
     - {x: 420, y: 15}
     - {x: 420, y: 15}
-  - Config: {fileID: 11400000, guid: 23ed504f31c6520be1f400550b1e0786, type: 2}
+  - ConfigKey: 23ed504f31c6520be1f400550b1e0786
+    ConfigName: Someone Stirred the Sea Cell Config
+    CellName: Someone Stirred the Sea
     Prisms: 4792
     Volume: 44809400
     Starts:
@@ -5941,7 +6853,9 @@ MonoBehaviour:
     - {x: 880, y: 30}
     - {x: 460, y: 315}
     - {x: 440, y: 0}
-  - Config: {fileID: 11400000, guid: 307c0b478e10e707bc209a9872725a0f, type: 2}
+  - ConfigKey: 307c0b478e10e707bc209a9872725a0f
+    ConfigName: Stone Forest Cell Config
+    CellName: Stone Forest
     Prisms: 9026
     Volume: 39430000
     Starts:
@@ -5954,7 +6868,9 @@ MonoBehaviour:
     - {x: 720, y: 45}
     - {x: 780, y: 225}
     - {x: 800, y: 0}
-  - Config: {fileID: 11400000, guid: c0aba7568c841f474a1f62b19b932fee, type: 2}
+  - ConfigKey: c0aba7568c841f474a1f62b19b932fee
+    ConfigName: That One Is for Hooves Cell Config
+    CellName: That One Is for Hooves
     Prisms: 1161
     Volume: 28433800
     Starts:
@@ -5967,7 +6883,9 @@ MonoBehaviour:
     - {x: 700, y: 345}
     - {x: 700, y: 105}
     - {x: 760, y: 240}
-  - Config: {fileID: 11400000, guid: f6521c81c5726565b3028ba8457bddd3, type: 2}
+  - ConfigKey: f6521c81c5726565b3028ba8457bddd3
+    ConfigName: Special Delivery Cell Config
+    CellName: Special Delivery
     Prisms: 5467
     Volume: 63011200
     Starts:
@@ -5980,7 +6898,9 @@ MonoBehaviour:
     - {x: 700, y: 30}
     - {x: 700, y: 30}
     - {x: 700, y: 45}
-  - Config: {fileID: 11400000, guid: 88a45d5dd048a9ed41dc822f360c11e0, type: 2}
+  - ConfigKey: 88a45d5dd048a9ed41dc822f360c11e0
+    ConfigName: That Was Meant to Be Straight Cell Config
+    CellName: That Was Meant to Be Straight
     Prisms: 2954
     Volume: 45944300
     Starts:
@@ -5993,7 +6913,9 @@ MonoBehaviour:
     - {x: 780, y: 45}
     - {x: 800, y: 210}
     - {x: 800, y: 225}
-  - Config: {fileID: 11400000, guid: d50cc66d4cacb8511101a12a067ed664, type: 2}
+  - ConfigKey: d50cc66d4cacb8511101a12a067ed664
+    ConfigName: The Strainer Cell Config
+    CellName: The Strainer
     Prisms: 10742
     Volume: 70535300
     Starts:
@@ -6006,7 +6928,9 @@ MonoBehaviour:
     - {x: 520, y: 0}
     - {x: 520, y: 225}
     - {x: 520, y: 0}
-  - Config: {fileID: 11400000, guid: 362aa154af79f19070cc70b1b1d1d64d, type: 2}
+  - ConfigKey: 362aa154af79f19070cc70b1b1d1d64d
+    ConfigName: Strangler Figs Cell Config
+    CellName: Strangler Figs
     Prisms: 10426
     Volume: 6211800
     Starts:
@@ -6019,7 +6943,9 @@ MonoBehaviour:
     - {x: 780, y: 165}
     - {x: 840, y: 300}
     - {x: 820, y: 75}
-  - Config: {fileID: 11400000, guid: 63522c46b2eaea25c611378e4c52d308, type: 2}
+  - ConfigKey: 63522c46b2eaea25c611378e4c52d308
+    ConfigName: Stringwork Cell Config
+    CellName: Stringwork
     Prisms: 10894
     Volume: 12624300
     Starts:
@@ -6032,7 +6958,9 @@ MonoBehaviour:
     - {x: 1000, y: 345}
     - {x: 980, y: 300}
     - {x: 1000, y: 300}
-  - Config: {fileID: 11400000, guid: af7e7e467c3725c298b1529aff8cba68, type: 2}
+  - ConfigKey: af7e7e467c3725c298b1529aff8cba68
+    ConfigName: How Do They Get the Stripes In Cell Config
+    CellName: How Do They Get the Stripes In
     Prisms: 2815
     Volume: 72582700
     Starts:
@@ -6045,7 +6973,9 @@ MonoBehaviour:
     - {x: 640, y: 0}
     - {x: 640, y: 105}
     - {x: 640, y: 135}
-  - Config: {fileID: 11400000, guid: 7aa4bbe1955fe58b06108f6a48a45f0f, type: 2}
+  - ConfigKey: 7aa4bbe1955fe58b06108f6a48a45f0f
+    ConfigName: Sundews Cell Config
+    CellName: Sundews
     Prisms: 10513
     Volume: 7520500
     Starts:
@@ -6058,7 +6988,9 @@ MonoBehaviour:
     - {x: 700, y: 15}
     - {x: 680, y: 255}
     - {x: 700, y: 30}
-  - Config: {fileID: 11400000, guid: 308618abb7c3e94d0f58efa738ae69bf, type: 2}
+  - ConfigKey: 308618abb7c3e94d0f58efa738ae69bf
+    ConfigName: Sunflower Cell Config
+    CellName: Sunflower
     Prisms: 6872
     Volume: 18047300
     Starts:
@@ -6071,7 +7003,9 @@ MonoBehaviour:
     - {x: 720, y: 240}
     - {x: 740, y: 15}
     - {x: 860, y: 270}
-  - Config: {fileID: 11400000, guid: 826da96c354efb338734363561d1924c, type: 2}
+  - ConfigKey: 826da96c354efb338734363561d1924c
+    ConfigName: Stay for Supper Cell Config
+    CellName: Stay for Supper
     Prisms: 4674
     Volume: 27348500
     Starts:
@@ -6084,7 +7018,9 @@ MonoBehaviour:
     - {x: 600, y: 90}
     - {x: 580, y: 225}
     - {x: 600, y: 75}
-  - Config: {fileID: 11400000, guid: e45f5b7637567c6f4a3ae56b29ef4a4b, type: 2}
+  - ConfigKey: e45f5b7637567c6f4a3ae56b29ef4a4b
+    ConfigName: The Swan Cell Config
+    CellName: The Swan
     Prisms: 5327
     Volume: 55667400
     Starts:
@@ -6097,7 +7033,9 @@ MonoBehaviour:
     - {x: 680, y: 330}
     - {x: 660, y: 105}
     - {x: 640, y: 300}
-  - Config: {fileID: 11400000, guid: dd0654a61f2666b02c0d2d04094c5809, type: 2}
+  - ConfigKey: dd0654a61f2666b02c0d2d04094c5809
+    ConfigName: I Will Swap You Two for It Cell Config
+    CellName: I Will Swap You Two for It
     Prisms: 2747
     Volume: 64020000
     Starts:
@@ -6110,7 +7048,9 @@ MonoBehaviour:
     - {x: 640, y: 15}
     - {x: 880, y: 60}
     - {x: 820, y: 60}
-  - Config: {fileID: 11400000, guid: 5d2f5f35647fae2f97a549046161eeed, type: 2}
+  - ConfigKey: 5d2f5f35647fae2f97a549046161eeed
+    ConfigName: Tell the Next One Cell Config
+    CellName: Tell the Next One
     Prisms: 10738
     Volume: 60470300
     Starts:
@@ -6123,7 +7063,9 @@ MonoBehaviour:
     - {x: 440, y: 15}
     - {x: 960, y: 135}
     - {x: 440, y: 330}
-  - Config: {fileID: 11400000, guid: 0d83f900de00b44de4e73223b1b5d65a, type: 2}
+  - ConfigKey: 0d83f900de00b44de4e73223b1b5d65a
+    ConfigName: Tank Plants Cell Config
+    CellName: Tank Plants
     Prisms: 12701
     Volume: 13645500
     Starts:
@@ -6136,7 +7078,9 @@ MonoBehaviour:
     - {x: 700, y: 15}
     - {x: 700, y: 0}
     - {x: 700, y: 0}
-  - Config: {fileID: 11400000, guid: 076795e1256390fe01f8cb5188361ca2, type: 2}
+  - ConfigKey: 076795e1256390fe01f8cb5188361ca2
+    ConfigName: Up All Night Cell Config
+    CellName: Up All Night
     Prisms: 4871
     Volume: 19652900
     Starts:
@@ -6149,7 +7093,9 @@ MonoBehaviour:
     - {x: 700, y: 105}
     - {x: 660, y: 180}
     - {x: 700, y: 240}
-  - Config: {fileID: 11400000, guid: 6794aca052c11d7d563772451377e308, type: 2}
+  - ConfigKey: 6794aca052c11d7d563772451377e308
+    ConfigName: Something Sweet Cell Config
+    CellName: Something Sweet
     Prisms: 8359
     Volume: 47652300
     Starts:
@@ -6162,7 +7108,9 @@ MonoBehaviour:
     - {x: 500, y: 240}
     - {x: 480, y: 0}
     - {x: 460, y: 15}
-  - Config: {fileID: 11400000, guid: 0ad366d5e240c0a4ca0152b719fd3aaf, type: 2}
+  - ConfigKey: 0ad366d5e240c0a4ca0152b719fd3aaf
+    ConfigName: Tea for Giants Cell Config
+    CellName: Tea for Giants
     Prisms: 7142
     Volume: 29876900
     Starts:
@@ -6175,7 +7123,9 @@ MonoBehaviour:
     - {x: 760, y: 285}
     - {x: 820, y: 75}
     - {x: 840, y: 270}
-  - Config: {fileID: 11400000, guid: 4d9d4718e7ca19bde2f26b99c0f67864, type: 2}
+  - ConfigKey: 4d9d4718e7ca19bde2f26b99c0f67864
+    ConfigName: Something in My Eye Cell Config
+    CellName: Something in My Eye
     Prisms: 5022
     Volume: 110105700
     Starts:
@@ -6188,7 +7138,9 @@ MonoBehaviour:
     - {x: 780, y: 345}
     - {x: 780, y: 285}
     - {x: 760, y: 150}
-  - Config: {fileID: 11400000, guid: 780e3e5d8994882cadee33d5eea9c053, type: 2}
+  - ConfigKey: 780e3e5d8994882cadee33d5eea9c053
+    ConfigName: Tendrils Cell Config
+    CellName: Tendrils
     Prisms: 6209
     Volume: 10097300
     Starts:
@@ -6201,7 +7153,9 @@ MonoBehaviour:
     - {x: 840, y: 210}
     - {x: 540, y: 75}
     - {x: 580, y: 210}
-  - Config: {fileID: 11400000, guid: 08f0d0b467dce0d7c85049d0221cfd52, type: 2}
+  - ConfigKey: 08f0d0b467dce0d7c85049d0221cfd52
+    ConfigName: Lights Out Cell Config
+    CellName: Lights Out
     Prisms: 4655
     Volume: 41982400
     Starts:
@@ -6214,7 +7168,9 @@ MonoBehaviour:
     - {x: 600, y: 0}
     - {x: 600, y: 105}
     - {x: 600, y: 135}
-  - Config: {fileID: 11400000, guid: 5382e37de8d2086d0082c7c8b4561fba, type: 2}
+  - ConfigKey: 5382e37de8d2086d0082c7c8b4561fba
+    ConfigName: The Call Cell Config
+    CellName: The Call
     Prisms: 6569
     Volume: 39369400
     Starts:
@@ -6227,7 +7183,9 @@ MonoBehaviour:
     - {x: 700, y: 135}
     - {x: 1060, y: 285}
     - {x: 1080, y: 30}
-  - Config: {fileID: 11400000, guid: b72d575121920a7db13fee073bd5ac79, type: 2}
+  - ConfigKey: b72d575121920a7db13fee073bd5ac79
+    ConfigName: The Fold Cell Config
+    CellName: The Fold
     Prisms: 8213
     Volume: 15052300
     Starts:
@@ -6240,7 +7198,9 @@ MonoBehaviour:
     - {x: 700, y: 300}
     - {x: 700, y: 300}
     - {x: 700, y: 285}
-  - Config: {fileID: 11400000, guid: 223fc005c92063c8821b5e9e1db1924c, type: 2}
+  - ConfigKey: 223fc005c92063c8821b5e9e1db1924c
+    ConfigName: The Haul Cell Config
+    CellName: The Haul
     Prisms: 5453
     Volume: 15844500
     Starts:
@@ -6253,7 +7213,9 @@ MonoBehaviour:
     - {x: 700, y: 285}
     - {x: 700, y: 45}
     - {x: 700, y: 30}
-  - Config: {fileID: 11400000, guid: 77bd09ffee7a6ca8d55ba080504bb4eb, type: 2}
+  - ConfigKey: 77bd09ffee7a6ca8d55ba080504bb4eb
+    ConfigName: The Pull Cell Config
+    CellName: The Pull
     Prisms: 8767
     Volume: 76047200
     Starts:
@@ -6266,7 +7228,9 @@ MonoBehaviour:
     - {x: 540, y: 90}
     - {x: 520, y: 135}
     - {x: 520, y: 60}
-  - Config: {fileID: 11400000, guid: c318c289e92590d5bca32af74840de57, type: 2}
+  - ConfigKey: c318c289e92590d5bca32af74840de57
+    ConfigName: There, That Is It, Hold It There Cell Config
+    CellName: There, That Is It, Hold It There
     Prisms: 2061
     Volume: 32398400
     Starts:
@@ -6279,7 +7243,9 @@ MonoBehaviour:
     - {x: 700, y: 255}
     - {x: 720, y: 150}
     - {x: 700, y: 30}
-  - Config: {fileID: 11400000, guid: 548d3350ec5b470055cc3756dc92f82b, type: 2}
+  - ConfigKey: 548d3350ec5b470055cc3756dc92f82b
+    ConfigName: Is This Thing On Cell Config
+    CellName: Is This Thing On
     Prisms: 4110
     Volume: 74019800
     Starts:
@@ -6292,7 +7258,9 @@ MonoBehaviour:
     - {x: 680, y: 330}
     - {x: 700, y: 330}
     - {x: 520, y: 120}
-  - Config: {fileID: 11400000, guid: baf228168beedc07cf796576b850c35b, type: 2}
+  - ConfigKey: baf228168beedc07cf796576b850c35b
+    ConfigName: Thistledown Cell Config
+    CellName: Thistledown
     Prisms: 10154
     Volume: 1539000
     Starts:
@@ -6305,7 +7273,9 @@ MonoBehaviour:
     - {x: 700, y: 255}
     - {x: 720, y: 255}
     - {x: 760, y: 30}
-  - Config: {fileID: 11400000, guid: 91b0a15e1d4a94cbcb33857e610c2a99, type: 2}
+  - ConfigKey: 91b0a15e1d4a94cbcb33857e610c2a99
+    ConfigName: Whistling Thorns Cell Config
+    CellName: Whistling Thorns
     Prisms: 10869
     Volume: 20096500
     Starts:
@@ -6318,7 +7288,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 700, y: 270}
     - {x: 700, y: 45}
-  - Config: {fileID: 11400000, guid: bd15cb9944b23cd487d4d0af909c3f7c, type: 2}
+  - ConfigKey: bd15cb9944b23cd487d4d0af909c3f7c
+    ConfigName: A Thousand Teeth Cell Config
+    CellName: A Thousand Teeth
     Prisms: 6866
     Volume: 52258600
     Starts:
@@ -6331,7 +7303,9 @@ MonoBehaviour:
     - {x: 640, y: 120}
     - {x: 660, y: 165}
     - {x: 620, y: 15}
-  - Config: {fileID: 11400000, guid: 33e2f999a15ec4719d4e4dfad3eafe73, type: 2}
+  - ConfigKey: 33e2f999a15ec4719d4e4dfad3eafe73
+    ConfigName: Three Downs Cell Config
+    CellName: Three Downs
     Prisms: 8482
     Volume: 58383600
     Starts:
@@ -6344,7 +7318,9 @@ MonoBehaviour:
     - {x: 400, y: 15}
     - {x: 400, y: 330}
     - {x: 400, y: 0}
-  - Config: {fileID: 11400000, guid: c7c58ca6e47bbf8d5aa21a432e34bc4d, type: 2}
+  - ConfigKey: c7c58ca6e47bbf8d5aa21a432e34bc4d
+    ConfigName: Three Short, One Long Cell Config
+    CellName: Three Short, One Long
     Prisms: 5688
     Volume: 33551200
     Starts:
@@ -6357,7 +7333,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 700, y: 330}
     - {x: 700, y: 0}
-  - Config: {fileID: 11400000, guid: 5dc87f3dcd8375a399c5abbdd446af9b, type: 2}
+  - ConfigKey: 5dc87f3dcd8375a399c5abbdd446af9b
+    ConfigName: Long Grass Cell Config
+    CellName: Long Grass
     Prisms: 5087
     Volume: 35304900
     Starts:
@@ -6370,7 +7348,9 @@ MonoBehaviour:
     - {x: 700, y: 90}
     - {x: 640, y: 60}
     - {x: 640, y: 195}
-  - Config: {fileID: 11400000, guid: a2948560e167ce2e64b9d19f366cfdea, type: 2}
+  - ConfigKey: a2948560e167ce2e64b9d19f366cfdea
+    ConfigName: Titan Arums Cell Config
+    CellName: Titan Arums
     Prisms: 7487
     Volume: 17187300
     Starts:
@@ -6383,7 +7363,9 @@ MonoBehaviour:
     - {x: 700, y: 75}
     - {x: 700, y: 210}
     - {x: 680, y: 210}
-  - Config: {fileID: 11400000, guid: 124596bdfc36af220848577a4862d700, type: 2}
+  - ConfigKey: 124596bdfc36af220848577a4862d700
+    ConfigName: Topple Cell Config
+    CellName: Topple
     Prisms: 5532
     Volume: 89527800
     Starts:
@@ -6396,7 +7378,9 @@ MonoBehaviour:
     - {x: 880, y: 225}
     - {x: 860, y: 75}
     - {x: 860, y: 120}
-  - Config: {fileID: 11400000, guid: 570a987e1669bf62e5f204a50644c311, type: 2}
+  - ConfigKey: 570a987e1669bf62e5f204a50644c311
+    ConfigName: Torn Banners Cell Config
+    CellName: Torn Banners
     Prisms: 11525
     Volume: 15456200
     Starts:
@@ -6409,7 +7393,9 @@ MonoBehaviour:
     - {x: 680, y: 0}
     - {x: 700, y: 105}
     - {x: 700, y: 105}
-  - Config: {fileID: 11400000, guid: 44dc89b2ef176d8563bbc2af00c8c52f, type: 2}
+  - ConfigKey: 44dc89b2ef176d8563bbc2af00c8c52f
+    ConfigName: The Berry Cell Config
+    CellName: The Berry
     Prisms: 5340
     Volume: 79915000
     Starts:
@@ -6422,7 +7408,9 @@ MonoBehaviour:
     - {x: 700, y: 90}
     - {x: 740, y: 225}
     - {x: 500, y: 30}
-  - Config: {fileID: 11400000, guid: ab191ea1e0048f9e7bc0030c419f0b9d, type: 2}
+  - ConfigKey: ab191ea1e0048f9e7bc0030c419f0b9d
+    ConfigName: Traveller's Fans Cell Config
+    CellName: Traveller's Fans
     Prisms: 11446
     Volume: 7720300
     Starts:
@@ -6435,7 +7423,9 @@ MonoBehaviour:
     - {x: 680, y: 135}
     - {x: 780, y: 315}
     - {x: 940, y: 0}
-  - Config: {fileID: 11400000, guid: 4d042f31f8c9ad59f084ec534e91b3d6, type: 2}
+  - ConfigKey: 4d042f31f8c9ad59f084ec534e91b3d6
+    ConfigName: Travertine Cell Config
+    CellName: Travertine
     Prisms: 10300
     Volume: 21004200
     Starts:
@@ -6448,7 +7438,9 @@ MonoBehaviour:
     - {x: 680, y: 345}
     - {x: 700, y: 120}
     - {x: 860, y: 75}
-  - Config: {fileID: 11400000, guid: 565c474fc65173954aeb6e01063ab3b7, type: 2}
+  - ConfigKey: 565c474fc65173954aeb6e01063ab3b7
+    ConfigName: Fern Wheels Cell Config
+    CellName: Fern Wheels
     Prisms: 11554
     Volume: 6536800
     Starts:
@@ -6461,7 +7453,9 @@ MonoBehaviour:
     - {x: 740, y: 285}
     - {x: 760, y: 60}
     - {x: 700, y: 300}
-  - Config: {fileID: 11400000, guid: e8dea729d3b72f5da7ed325f6fad10bb, type: 2}
+  - ConfigKey: e8dea729d3b72f5da7ed325f6fad10bb
+    ConfigName: Treehouses Cell Config
+    CellName: Treehouses
     Prisms: 11009
     Volume: 13187300
     Starts:
@@ -6474,7 +7468,9 @@ MonoBehaviour:
     - {x: 700, y: 45}
     - {x: 740, y: 195}
     - {x: 700, y: 195}
-  - Config: {fileID: 11400000, guid: 361184dedc85c0409c64de014c6ffeef, type: 2}
+  - ConfigKey: 361184dedc85c0409c64de014c6ffeef
+    ConfigName: Trilobite Cell Config
+    CellName: Trilobite
     Prisms: 6271
     Volume: 18372000
     Starts:
@@ -6487,7 +7483,9 @@ MonoBehaviour:
     - {x: 1000, y: 15}
     - {x: 660, y: 285}
     - {x: 1020, y: 30}
-  - Config: {fileID: 11400000, guid: c7463d99d2c01a4abbe1dd7af555043c, type: 2}
+  - ConfigKey: c7463d99d2c01a4abbe1dd7af555043c
+    ConfigName: Trumpets Cell Config
+    CellName: Trumpets
     Prisms: 8918
     Volume: 3019100
     Starts:
@@ -6500,7 +7498,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 700, y: 0}
     - {x: 700, y: 0}
-  - Config: {fileID: 11400000, guid: 67d2eac170bfd86fa895833fd1ae06f2, type: 2}
+  - ConfigKey: 67d2eac170bfd86fa895833fd1ae06f2
+    ConfigName: Two Caves Cell Config
+    CellName: Two Caves
     Prisms: 10631
     Volume: 73407200
     Starts:
@@ -6513,7 +7513,9 @@ MonoBehaviour:
     - {x: 1020, y: 210}
     - {x: 460, y: 15}
     - {x: 600, y: 165}
-  - Config: {fileID: 11400000, guid: 0881a472dc2f2fe1bbcbed8c812dba85, type: 2}
+  - ConfigKey: 0881a472dc2f2fe1bbcbed8c812dba85
+    ConfigName: Two Cities Cell Config
+    CellName: Two Cities
     Prisms: 9559
     Volume: 52168600
     Starts:
@@ -6526,7 +7528,9 @@ MonoBehaviour:
     - {x: 860, y: 135}
     - {x: 940, y: 150}
     - {x: 960, y: 150}
-  - Config: {fileID: 11400000, guid: 9c8edaf5d57649ee14a941a1798a5e62, type: 2}
+  - ConfigKey: 9c8edaf5d57649ee14a941a1798a5e62
+    ConfigName: Two Koi Cell Config
+    CellName: Two Koi
     Prisms: 4700
     Volume: 18059700
     Starts:
@@ -6539,7 +7543,9 @@ MonoBehaviour:
     - {x: 660, y: 345}
     - {x: 700, y: 240}
     - {x: 700, y: 150}
-  - Config: {fileID: 11400000, guid: 4bd2227adf0a6474c41a09f5b69d6a4d, type: 2}
+  - ConfigKey: 4bd2227adf0a6474c41a09f5b69d6a4d
+    ConfigName: Two Leaves Cell Config
+    CellName: Two Leaves
     Prisms: 10030
     Volume: 25889400
     Starts:
@@ -6552,7 +7558,9 @@ MonoBehaviour:
     - {x: 940, y: 255}
     - {x: 860, y: 120}
     - {x: 940, y: 255}
-  - Config: {fileID: 11400000, guid: f6b74c6f2ed982e36338667de9c8f3b1, type: 2}
+  - ConfigKey: f6b74c6f2ed982e36338667de9c8f3b1
+    ConfigName: Two Metres Cell Config
+    CellName: Two Metres
     Prisms: 10020
     Volume: 53155800
     Starts:
@@ -6565,7 +7573,9 @@ MonoBehaviour:
     - {x: 700, y: 180}
     - {x: 620, y: 180}
     - {x: 580, y: 315}
-  - Config: {fileID: 11400000, guid: 582f622f7f976d3bbe77df85ce6020b8, type: 2}
+  - ConfigKey: 582f622f7f976d3bbe77df85ce6020b8
+    ConfigName: Two Million a Second Cell Config
+    CellName: Two Million a Second
     Prisms: 5650
     Volume: 50903800
     Starts:
@@ -6578,7 +7588,9 @@ MonoBehaviour:
     - {x: 700, y: 45}
     - {x: 700, y: 225}
     - {x: 700, y: 120}
-  - Config: {fileID: 11400000, guid: 9eb05e66a0b0e06caf15eb799d2b2bf3, type: 2}
+  - ConfigKey: 9eb05e66a0b0e06caf15eb799d2b2bf3
+    ConfigName: Two Wheels Cell Config
+    CellName: Two Wheels
     Prisms: 4170
     Volume: 18579100
     Starts:
@@ -6591,7 +7603,9 @@ MonoBehaviour:
     - {x: 860, y: 315}
     - {x: 820, y: 315}
     - {x: 900, y: 330}
-  - Config: {fileID: 11400000, guid: ef1158926121541f08ab887f2636db39, type: 2}
+  - ConfigKey: ef1158926121541f08ab887f2636db39
+    ConfigName: Two Winds Cell Config
+    CellName: Two Winds
     Prisms: 6459
     Volume: 47926900
     Starts:
@@ -6604,7 +7618,9 @@ MonoBehaviour:
     - {x: 420, y: 225}
     - {x: 440, y: 345}
     - {x: 440, y: 330}
-  - Config: {fileID: 11400000, guid: 739bc2bd636b80387e554342ca90d6c7, type: 2}
+  - ConfigKey: 739bc2bd636b80387e554342ca90d6c7
+    ConfigName: Carriage Return Cell Config
+    CellName: Carriage Return
     Prisms: 6515
     Volume: 34110600
     Starts:
@@ -6617,7 +7633,9 @@ MonoBehaviour:
     - {x: 780, y: 75}
     - {x: 700, y: 165}
     - {x: 720, y: 165}
-  - Config: {fileID: 11400000, guid: 94d8e0e3e7ad74bed0f44cc7a797118e, type: 2}
+  - ConfigKey: 94d8e0e3e7ad74bed0f44cc7a797118e
+    ConfigName: Hogweed Cell Config
+    CellName: Hogweed
     Prisms: 15391
     Volume: 5531700
     Starts:
@@ -6630,7 +7648,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 740, y: 225}
     - {x: 560, y: 60}
-  - Config: {fileID: 11400000, guid: 7170e5d7d7ffe555373fe7bf785a7d74, type: 2}
+  - ConfigKey: 7170e5d7d7ffe555373fe7bf785a7d74
+    ConfigName: Umbrella Leaves Cell Config
+    CellName: Umbrella Leaves
     Prisms: 10648
     Volume: 19909300
     Starts:
@@ -6643,7 +7663,9 @@ MonoBehaviour:
     - {x: 700, y: 90}
     - {x: 700, y: 105}
     - {x: 700, y: 15}
-  - Config: {fileID: 11400000, guid: ae8776fa11c4e69bdaccf17144407587, type: 2}
+  - ConfigKey: ae8776fa11c4e69bdaccf17144407587
+    ConfigName: Under the Garden Cell Config
+    CellName: Under the Garden
     Prisms: 9243
     Volume: 21607200
     Starts:
@@ -6656,7 +7678,9 @@ MonoBehaviour:
     - {x: 700, y: 285}
     - {x: 700, y: 60}
     - {x: 680, y: 60}
-  - Config: {fileID: 11400000, guid: 85e17c8d5594f684a1927ad5c68d040c, type: 2}
+  - ConfigKey: 85e17c8d5594f684a1927ad5c68d040c
+    ConfigName: Under the Wing Cell Config
+    CellName: Under the Wing
     Prisms: 9120
     Volume: 17397200
     Starts:
@@ -6669,7 +7693,9 @@ MonoBehaviour:
     - {x: 1120, y: 345}
     - {x: 1120, y: 345}
     - {x: 1120, y: 45}
-  - Config: {fileID: 11400000, guid: 2a2df041183207cce9d46880893a1495, type: 2}
+  - ConfigKey: 2a2df041183207cce9d46880893a1495
+    ConfigName: It Will Do Until Tonight Cell Config
+    CellName: It Will Do Until Tonight
     Prisms: 3193
     Volume: 34465300
     Starts:
@@ -6682,7 +7708,9 @@ MonoBehaviour:
     - {x: 740, y: 90}
     - {x: 760, y: 15}
     - {x: 740, y: 0}
-  - Config: {fileID: 11400000, guid: a8641e054f839e2a202988c85bb3ed00, type: 2}
+  - ConfigKey: a8641e054f839e2a202988c85bb3ed00
+    ConfigName: Room for One Cell Config
+    CellName: Room for One
     Prisms: 7934
     Volume: 12990600
     Starts:
@@ -6695,7 +7723,9 @@ MonoBehaviour:
     - {x: 960, y: 285}
     - {x: 1100, y: 0}
     - {x: 960, y: 300}
-  - Config: {fileID: 11400000, guid: 55d0c69e8b86fa04e9077c3ab89d2880, type: 2}
+  - ConfigKey: 55d0c69e8b86fa04e9077c3ab89d2880
+    ConfigName: Urchins Cell Config
+    CellName: Urchins
     Prisms: 10976
     Volume: 10593300
     Starts:
@@ -6708,7 +7738,9 @@ MonoBehaviour:
     - {x: 700, y: 60}
     - {x: 740, y: 60}
     - {x: 740, y: 90}
-  - Config: {fileID: 11400000, guid: 165ef86ffb7ca7b705ba645931bb9381, type: 2}
+  - ConfigKey: 165ef86ffb7ca7b705ba645931bb9381
+    ConfigName: Inside Out Cell Config
+    CellName: Inside Out
     Prisms: 6056
     Volume: 29074100
     Starts:
@@ -6721,7 +7753,9 @@ MonoBehaviour:
     - {x: 600, y: 0}
     - {x: 600, y: 0}
     - {x: 560, y: 0}
-  - Config: {fileID: 11400000, guid: 6532ec597a911cab4f6e16595e812311, type: 2}
+  - ConfigKey: 6532ec597a911cab4f6e16595e812311
+    ConfigName: Mind the Vase Cell Config
+    CellName: Mind the Vase
     Prisms: 5810
     Volume: 42687200
     Starts:
@@ -6734,7 +7768,9 @@ MonoBehaviour:
     - {x: 780, y: 315}
     - {x: 780, y: 165}
     - {x: 780, y: 330}
-  - Config: {fileID: 11400000, guid: a0c0bf4935432e97f449bf74431942b0, type: 2}
+  - ConfigKey: a0c0bf4935432e97f449bf74431942b0
+    ConfigName: Fan Vault Cell Config
+    CellName: Fan Vault
     Prisms: 10874
     Volume: 79938100
     Starts:
@@ -6747,7 +7783,9 @@ MonoBehaviour:
     - {x: 700, y: 330}
     - {x: 700, y: 210}
     - {x: 700, y: 105}
-  - Config: {fileID: 11400000, guid: 2d2745fa2028296b5a76b6f804a6f536, type: 2}
+  - ConfigKey: 2d2745fa2028296b5a76b6f804a6f536
+    ConfigName: Volvox Cell Config
+    CellName: Volvox
     Prisms: 10183
     Volume: 3798600
     Starts:
@@ -6760,7 +7798,9 @@ MonoBehaviour:
     - {x: 700, y: 330}
     - {x: 700, y: 300}
     - {x: 860, y: 15}
-  - Config: {fileID: 11400000, guid: 12cf5182b9e705c1417e23a60952378d, type: 2}
+  - ConfigKey: 12cf5182b9e705c1417e23a60952378d
+    ConfigName: Dry Days Only Cell Config
+    CellName: Dry Days Only
     Prisms: 6161
     Volume: 38619200
     Starts:
@@ -6773,7 +7813,9 @@ MonoBehaviour:
     - {x: 700, y: 255}
     - {x: 700, y: 255}
     - {x: 700, y: 30}
-  - Config: {fileID: 11400000, guid: eb614a77ed0ff799d168c116a9300016, type: 2}
+  - ConfigKey: eb614a77ed0ff799d168c116a9300016
+    ConfigName: Walking Palms Cell Config
+    CellName: Walking Palms
     Prisms: 10659
     Volume: 10260100
     Starts:
@@ -6786,7 +7828,9 @@ MonoBehaviour:
     - {x: 700, y: 120}
     - {x: 720, y: 345}
     - {x: 720, y: 195}
-  - Config: {fileID: 11400000, guid: 9fb15a634d673d21e26624f34ee759bf, type: 2}
+  - ConfigKey: 9fb15a634d673d21e26624f34ee759bf
+    ConfigName: Long in the Tooth Cell Config
+    CellName: Long in the Tooth
     Prisms: 3456
     Volume: 40246000
     Starts:
@@ -6799,7 +7843,9 @@ MonoBehaviour:
     - {x: 700, y: 345}
     - {x: 700, y: 345}
     - {x: 700, y: 330}
-  - Config: {fileID: 11400000, guid: 588ba75a536222663d14cabc33f61ee9, type: 2}
+  - ConfigKey: 588ba75a536222663d14cabc33f61ee9
+    ConfigName: Is It Warm in Here Cell Config
+    CellName: Is It Warm in Here
     Prisms: 8143
     Volume: 85291800
     Starts:
@@ -6812,7 +7858,9 @@ MonoBehaviour:
     - {x: 860, y: 150}
     - {x: 400, y: 45}
     - {x: 1100, y: 225}
-  - Config: {fileID: 11400000, guid: a231d1ab63c0e1c5a22afa8d32b6ba92, type: 2}
+  - ConfigKey: a231d1ab63c0e1c5a22afa8d32b6ba92
+    ConfigName: It Was the Cat Cell Config
+    CellName: It Was the Cat
     Prisms: 3930
     Volume: 60064000
     Starts:
@@ -6825,7 +7873,9 @@ MonoBehaviour:
     - {x: 480, y: 210}
     - {x: 460, y: 345}
     - {x: 460, y: 30}
-  - Config: {fileID: 11400000, guid: ce9fcc779e77537942133c6bd439cc13, type: 2}
+  - ConfigKey: ce9fcc779e77537942133c6bd439cc13
+    ConfigName: Water Bear Cell Config
+    CellName: Water Bear
     Prisms: 10713
     Volume: 15223400
     Starts:
@@ -6838,7 +7888,9 @@ MonoBehaviour:
     - {x: 920, y: 120}
     - {x: 900, y: 45}
     - {x: 860, y: 60}
-  - Config: {fileID: 11400000, guid: b1d731f1fd160fb07cde99315f6d3900, type: 2}
+  - ConfigKey: b1d731f1fd160fb07cde99315f6d3900
+    ConfigName: Water Flea Cell Config
+    CellName: Water Flea
     Prisms: 7817
     Volume: 19707300
     Starts:
@@ -6851,7 +7903,9 @@ MonoBehaviour:
     - {x: 1040, y: 60}
     - {x: 1060, y: 285}
     - {x: 1080, y: 30}
-  - Config: {fileID: 11400000, guid: a7c7fd9ce33b8bb71c665d37bd31e0f7, type: 2}
+  - ConfigKey: a7c7fd9ce33b8bb71c665d37bd31e0f7
+    ConfigName: Great Wave Cell Config
+    CellName: Great Wave
     Prisms: 9594
     Volume: 18038600
     Starts:
@@ -6864,7 +7918,9 @@ MonoBehaviour:
     - {x: 780, y: 45}
     - {x: 500, y: 285}
     - {x: 480, y: 45}
-  - Config: {fileID: 11400000, guid: 6149b14349f73a8c83282bcc32fd5037, type: 2}
+  - ConfigKey: 6149b14349f73a8c83282bcc32fd5037
+    ConfigName: Woven Roads Cell Config
+    CellName: Woven Roads
     Prisms: 9828
     Volume: 161968700
     Starts:
@@ -6877,7 +7933,9 @@ MonoBehaviour:
     - {x: 420, y: 270}
     - {x: 420, y: 0}
     - {x: 420, y: 0}
-  - Config: {fileID: 11400000, guid: 8846d42247b75c3bdfb66b3be7dbadbb, type: 2}
+  - ConfigKey: 8846d42247b75c3bdfb66b3be7dbadbb
+    ConfigName: Weaver Nests Cell Config
+    CellName: Weaver Nests
     Prisms: 10869
     Volume: 15551900
     Starts:
@@ -6890,7 +7948,9 @@ MonoBehaviour:
     - {x: 700, y: 45}
     - {x: 640, y: 195}
     - {x: 620, y: 90}
-  - Config: {fileID: 11400000, guid: 8ff58152bd8bf8f5ff5fd83a97cc3d12, type: 2}
+  - ConfigKey: 8ff58152bd8bf8f5ff5fd83a97cc3d12
+    ConfigName: Wentletrap Cell Config
+    CellName: Wentletrap
     Prisms: 10624
     Volume: 33293000
     Starts:
@@ -6903,7 +7963,9 @@ MonoBehaviour:
     - {x: 1040, y: 15}
     - {x: 1120, y: 150}
     - {x: 1040, y: 0}
-  - Config: {fileID: 11400000, guid: b39b75db3b2dd7208253e414e4f9238c, type: 2}
+  - ConfigKey: b39b75db3b2dd7208253e414e4f9238c
+    ConfigName: Whale Fall Cell Config
+    CellName: Whale Fall
     Prisms: 8481
     Volume: 8397700
     Starts:
@@ -6916,7 +7978,9 @@ MonoBehaviour:
     - {x: 680, y: 45}
     - {x: 640, y: 90}
     - {x: 1100, y: 0}
-  - Config: {fileID: 11400000, guid: f697f609cb637874087ddc09a7a035e1, type: 2}
+  - ConfigKey: f697f609cb637874087ddc09a7a035e1
+    ConfigName: Mostly Plankton Cell Config
+    CellName: Mostly Plankton
     Prisms: 3271
     Volume: 26431000
     Starts:
@@ -6929,7 +7993,9 @@ MonoBehaviour:
     - {x: 700, y: 0}
     - {x: 600, y: 15}
     - {x: 640, y: 15}
-  - Config: {fileID: 11400000, guid: 1015019da5458c8988176f9df24e2f2e, type: 2}
+  - ConfigKey: 1015019da5458c8988176f9df24e2f2e
+    ConfigName: The Old Quarrel Cell Config
+    CellName: The Old Quarrel
     Prisms: 4607
     Volume: 53988000
     Starts:
@@ -6942,7 +8008,9 @@ MonoBehaviour:
     - {x: 700, y: 285}
     - {x: 740, y: 330}
     - {x: 760, y: 195}
-  - Config: {fileID: 11400000, guid: f91c3d76b9de1596bf72020dd6edf56d, type: 2}
+  - ConfigKey: f91c3d76b9de1596bf72020dd6edf56d
+    ConfigName: The Wheel Cell Config
+    CellName: The Wheel
     Prisms: 5536
     Volume: 23920700
     Starts:
@@ -6955,7 +8023,9 @@ MonoBehaviour:
     - {x: 680, y: 240}
     - {x: 700, y: 165}
     - {x: 700, y: 300}
-  - Config: {fileID: 11400000, guid: ba3db12e49e9f6b1ceb66e2d499e683f, type: 2}
+  - ConfigKey: ba3db12e49e9f6b1ceb66e2d499e683f
+    ConfigName: Weeping Willows Cell Config
+    CellName: Weeping Willows
     Prisms: 11577
     Volume: 9848300
     Starts:
@@ -6968,7 +8038,9 @@ MonoBehaviour:
     - {x: 800, y: 90}
     - {x: 760, y: 195}
     - {x: 760, y: 225}
-  - Config: {fileID: 11400000, guid: 1745d899f1cd18f8078742af1a33e133, type: 2}
+  - ConfigKey: 1745d899f1cd18f8078742af1a33e133
+    ConfigName: Windbent Cell Config
+    CellName: Windbent
     Prisms: 8407
     Volume: 8912300
     Starts:
@@ -6981,7 +8053,9 @@ MonoBehaviour:
     - {x: 940, y: 90}
     - {x: 640, y: 0}
     - {x: 940, y: 330}
-  - Config: {fileID: 11400000, guid: 17f069da90a54284418349f15e296ad8, type: 2}
+  - ConfigKey: 17f069da90a54284418349f15e296ad8
+    ConfigName: Mills and Tulips Cell Config
+    CellName: Mills and Tulips
     Prisms: 6240
     Volume: 18328400
     Starts:
@@ -6994,7 +8068,9 @@ MonoBehaviour:
     - {x: 740, y: 75}
     - {x: 800, y: 30}
     - {x: 820, y: 30}
-  - Config: {fileID: 11400000, guid: 2e9a4c28f7818c4a6bea154359565227, type: 2}
+  - ConfigKey: 2e9a4c28f7818c4a6bea154359565227
+    ConfigName: Window Leaves Cell Config
+    CellName: Window Leaves
     Prisms: 8036
     Volume: 12062600
     Starts:
@@ -7007,7 +8083,9 @@ MonoBehaviour:
     - {x: 640, y: 180}
     - {x: 660, y: 90}
     - {x: 660, y: 90}
-  - Config: {fileID: 11400000, guid: b1744c7d5e21fd2524381bbf72db5371, type: 2}
+  - ConfigKey: b1744c7d5e21fd2524381bbf72db5371
+    ConfigName: Windthrow Cell Config
+    CellName: Windthrow
     Prisms: 7187
     Volume: 9031200
     Starts:
@@ -7020,7 +8098,9 @@ MonoBehaviour:
     - {x: 700, y: 75}
     - {x: 700, y: 75}
     - {x: 700, y: 210}
-  - Config: {fileID: 11400000, guid: 34efd9cbc9a6accae0299a6b97c61ea2, type: 2}
+  - ConfigKey: 34efd9cbc9a6accae0299a6b97c61ea2
+    ConfigName: Wingbeat Cell Config
+    CellName: Wingbeat
     Prisms: 10907
     Volume: 11735400
     Starts:
@@ -7033,7 +8113,9 @@ MonoBehaviour:
     - {x: 700, y: 135}
     - {x: 700, y: 15}
     - {x: 660, y: 165}
-  - Config: {fileID: 11400000, guid: c19612fdfdf46468d936c003af6eac2a, type: 2}
+  - ConfigKey: c19612fdfdf46468d936c003af6eac2a
+    ConfigName: Wing Dust Cell Config
+    CellName: Wing Dust
     Prisms: 9954
     Volume: 25832500
     Starts:
@@ -7046,7 +8128,9 @@ MonoBehaviour:
     - {x: 860, y: 90}
     - {x: 860, y: 75}
     - {x: 880, y: 15}
-  - Config: {fileID: 11400000, guid: db2a2c0cd7bb27d9036c4bf4c9b73595, type: 2}
+  - ConfigKey: db2a2c0cd7bb27d9036c4bf4c9b73595
+    ConfigName: Wisteria Walk Cell Config
+    CellName: Wisteria Walk
     Prisms: 11146
     Volume: 8031000
     Starts:
@@ -7059,7 +8143,9 @@ MonoBehaviour:
     - {x: 700, y: 330}
     - {x: 660, y: 330}
     - {x: 1080, y: 315}
-  - Config: {fileID: 11400000, guid: 36242c6a1e26880a96eb2f02b12e8ae2, type: 2}
+  - ConfigKey: 36242c6a1e26880a96eb2f02b12e8ae2
+    ConfigName: The Answer Cell Config
+    CellName: The Answer
     Prisms: 5409
     Volume: 33473200
     Starts:
@@ -7072,7 +8158,9 @@ MonoBehaviour:
     - {x: 700, y: 240}
     - {x: 700, y: 345}
     - {x: 700, y: 345}
-  - Config: {fileID: 11400000, guid: 3983147bf18817e75e64e60e8d82b0f6, type: 2}
+  - ConfigKey: 3983147bf18817e75e64e60e8d82b0f6
+    ConfigName: Suck Harder Cell Config
+    CellName: Suck Harder
     Prisms: 2878
     Volume: 58960500
     Starts:
@@ -7085,7 +8173,9 @@ MonoBehaviour:
     - {x: 500, y: 330}
     - {x: 480, y: 15}
     - {x: 500, y: 225}
-  - Config: {fileID: 11400000, guid: 3d4250470dca35c8243a1e629b31fce4, type: 2}
+  - ConfigKey: 3d4250470dca35c8243a1e629b31fce4
+    ConfigName: Old Workings Cell Config
+    CellName: Old Workings
     Prisms: 9873
     Volume: 168855700
     Starts:
@@ -7098,7 +8188,9 @@ MonoBehaviour:
     - {x: 780, y: 300}
     - {x: 760, y: 300}
     - {x: 760, y: 300}
-  - Config: {fileID: 11400000, guid: f6f606917e5fa96a91231176b3712a3e, type: 2}
+  - ConfigKey: f6f606917e5fa96a91231176b3712a3e
+    ConfigName: World Turtle Cell Config
+    CellName: World Turtle
     Prisms: 7577
     Volume: 11867900
     Starts:
@@ -7111,7 +8203,9 @@ MonoBehaviour:
     - {x: 580, y: 15}
     - {x: 600, y: 150}
     - {x: 580, y: 300}
-  - Config: {fileID: 11400000, guid: 6ba899b6ee405036d4b45df975b128e6, type: 2}
+  - ConfigKey: 6ba899b6ee405036d4b45df975b128e6
+    ConfigName: Ship Graveyard Cell Config
+    CellName: Ship Graveyard
     Prisms: 6140
     Volume: 20083600
     Starts:
@@ -7124,7 +8218,9 @@ MonoBehaviour:
     - {x: 820, y: 345}
     - {x: 700, y: 135}
     - {x: 860, y: 45}
-  - Config: {fileID: 11400000, guid: 87ed7b23d953eda4de9da6b9836f9611, type: 2}
+  - ConfigKey: 87ed7b23d953eda4de9da6b9836f9611
+    ConfigName: Down the Wrong Way Cell Config
+    CellName: Down the Wrong Way
     Prisms: 8213
     Volume: 95623900
     Starts:
@@ -7137,7 +8233,9 @@ MonoBehaviour:
     - {x: 680, y: 270}
     - {x: 680, y: 15}
     - {x: 700, y: 225}
-  - Config: {fileID: 11400000, guid: d8b0f5341ffae44782df902c9bbc7521, type: 2}
+  - ConfigKey: d8b0f5341ffae44782df902c9bbc7521
+    ConfigName: Where One Stops Cell Config
+    CellName: Where One Stops
     Prisms: 6005
     Volume: 40424600
     Starts:
@@ -7150,7 +8248,9 @@ MonoBehaviour:
     - {x: 700, y: 285}
     - {x: 700, y: 105}
     - {x: 700, y: 285}
-  - Config: {fileID: 11400000, guid: 7fc29df06ebb7e248b1cc92eb191bf09, type: 2}
+  - ConfigKey: 7fc29df06ebb7e248b1cc92eb191bf09
+    ConfigName: Twelve Moments Cell Config
+    CellName: Twelve Moments
     Prisms: 4900
     Volume: 28466300
     Starts:

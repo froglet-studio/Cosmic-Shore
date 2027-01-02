@@ -214,7 +214,7 @@ SHOTS = {
     "crack": eye([-560, 720, -780], [0, 380, 0], 104),
     "hand": eye([-900, -200, -760], [-300, -400, -300], 100),
 }
-PARTS = {"nucleus": "Splash", "membrane": "Rigging", "cytoplasm": ("Fireworks", "layers"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Drumkit", "membrane": "Rigging", "cytoplasm": ("Fireworks", "layers"), "sky": "Phonographs"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

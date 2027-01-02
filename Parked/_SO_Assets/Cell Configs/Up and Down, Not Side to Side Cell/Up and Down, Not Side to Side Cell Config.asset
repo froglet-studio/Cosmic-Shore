@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Up and Down, Not Side to Side Cell Config
+  m_EditorClassIdentifier:
+  CellName: Up and Down, Not Side to Side
+  Description: Open wide. Wider. And they all go in. And it is dark, and there is a light on at the back, and there is some spinach. And there are seven of them, and they are little desert trees, and they have come straight from work. And they have each bitten off a bit of themselves and chewed the end of it. That is dedication. And they start at the back and they go round. And you try to say something. You say, uh uh uh. And one of them says, yes, going to Wales, just for the week. They always know. And there is a gold one, and she has been at that one for a quarter of an hour, she is doing her hair in it. And the tongue is not helping. It wants to know what is going on, it keeps coming and having a look. And it has been done like that for seven thousand years, and nobody has had to charge it up. And they say, and rinse. And there is a silence. And seven small trees look at each other, and they look at the door. Fly in between the teeth, over the bottom ones and under the top ones, right round the light, and try not to tickle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f58be435500876a924ab538c8294bd14, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 499e6609e0cbf54d4b9f59c2facac35e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ec2b8026e9d629b448889d2d01529480, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a14621e2f4e30cb70efbd0fbf25a7f0d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 15454200
+    RestlessExitVolume: 15451000
+    FrenzyEnterVolume: 15501600
+    FrenzyExitVolume: 15492000

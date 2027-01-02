@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Dug Round It Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Dug Round It
+  Description: The core is a marble. It was a very good one, it was a Tuesday, and a boy cried. They hit it with the third tunnel. It was as big as the moon and it was cold, and it did not smell of anything. They had a meeting. They tried to move it, all eleven thousand of them, on three, and it did not go. They tried to eat it. So they dug round it, and they left it where it was, and it has got a sort of a hall round it now. That is where you get your job. They have never known what it is for. They have been very careful to say so. But they come in and stand here, if they have had a bad day with a leaf. And the old queen said to leave that one hole at the top, she would not say why, she only said, you wait. And it is five to one, and it is the longest day. The sun has got as far as the goal posts. It is going to come down the hole, for about a minute and a half, and it will go in at one side of it as plain white, and it will come out all over the walls. There are some small ones who have not seen it. They have been put on people's shoulders.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5911a1deaf80f2a46b8ddc658a925ea5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: c1a5f01f15cae69ccdf453bea9191a34, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ab4dec1a0c58a22b25aecdcd447d786e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1e9ce8b65210e4770f3e3cc29a212a80, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 20000
+    FrenzyExit: 19400
+    RestlessEnterVolume: 170381200
+    RestlessExitVolume: 170378000
+    FrenzyEnterVolume: 170434600
+    FrenzyExitVolume: 170425000

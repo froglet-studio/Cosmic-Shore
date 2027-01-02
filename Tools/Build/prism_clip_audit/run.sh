@@ -17,9 +17,13 @@ CARD="$ROOT/Tools/Build/card_art_harness"
 DOTNET_ROOT="${DOTNET_ROOT:-$HOME/.dotnet}"
 DOTNET="$DOTNET_ROOT/dotnet"
 CSC=$(ls "$DOTNET_ROOT"/sdk/*/Roslyn/bincore/csc.dll | head -1)
-REFDIR=$(ls -d "$DOTNET_ROOT"/packs/Microsoft.NETCore.App.Ref/*/ref/net8.0 | head -1)
-OUT="${TMPDIR:-/tmp}/prism_clip_audit"
-mkdir -p "$OUT"
+# The SDK's own reference pack: ref/net8.0 where it has one, else its newest (a .NET 10 SDK has only ref/net10.0).
+REFDIR=$(ls -d "$DOTNET_ROOT"/packs/Microsoft.NETCore.App.Ref/*/ref/net8.0 2>/dev/null | head -1 || true)
+[ -n "$REFDIR" ] || REFDIR=$(ls -d "$DOTNET_ROOT"/packs/Microsoft.NETCore.App.Ref/*/ref/net* 2>/dev/null | sort -V | tail -1 || true)
+if [ -z "$REFDIR" ]; then echo "no reference pack under $DOTNET_ROOT/packs/Microsoft.NETCore.App.Ref" >&2; exit 1; fi
+# A build folder of its own per run, so two at once (--check beside --self-test) cannot overwrite each other.
+OUT="$(mktemp -d "${TMPDIR:-/tmp}/prism_clip_audit.XXXXXX")"
+trap 'rm -rf "$OUT"' EXIT
 ls "$REFDIR"/*.dll | sed 's/^/-r:/' > "$OUT/refs.rsp"
 
 for f in UnityShim PlatformShim; do
@@ -31,21 +35,23 @@ grep -q 'ClipAudit.Hook' "$OUT/PlatformShim.cs" || { echo "FAIL: the card-art Ge
 # ...and every cell-environment lay is tagged with the generator methods that emitted it.
 sed -i 's/^\(            _cachedLays.Add(new PrismLay(new SpawnPoint(pos, rot, scale), dom, kind));\)/            ClipAudit.TagEmit();\n\1/' "$OUT/PlatformShim.cs"
 grep -q 'ClipAudit.TagEmit' "$OUT/PlatformShim.cs" || { echo "FAIL: the card-art Emit moved; re-point run.sh's family tag" >&2; exit 1; }
-# The card-art shim stubs PaintingStrokeToolkit.CurlNoise (no photographed arena calls it). The
-# audit must measure the SHIPPED geometry of the worlds that do (Atlantis' kelp and currents,
-# Yggdra's veils), so its copy carries the real one, lifted verbatim with the two potential offsets
-# it reads; the shim's ValueNoise is already a verbatim copy of the real field.
+# The audit measures the SHIPPED geometry of the worlds that call PaintingStrokeToolkit.CurlNoise (Atlantis'
+# kelp and currents, Yggdra's veils), so its copy carries the real method and the two potential offsets it
+# reads, lifted verbatim. The card-art shim declares its own copy of all three; those come out first.
+# Its ValueNoise is already a verbatim copy of the real field.
 python3 - "$ROOT/Assets/_Scripts/Controller/Toys/PaintingStrokeToolkit.cs" "$OUT/PlatformShim.cs" <<'PY'
 import re, sys
 real, shim = open(sys.argv[1]).read(), open(sys.argv[2]).read()
-pots = "".join(m.group(0) + "\n" for m in re.finditer(r"^\s*static readonly Vector3 Pot[BC] = .*;$", real, re.M))
+POTS = re.compile(r"^[ \t]*static readonly Vector3 Pot[BC] = .*;\n", re.M)
+pots = "".join(POTS.findall(real))
 def method(text):
     a = text.index("        public static Vector3 CurlNoise(")
     b = text.index("\n        }\n", a) + len("\n        }\n")
     return a, b
+assert pots.count("Pot") == 2, "PaintingStrokeToolkit's curl potentials moved; re-point run.sh"
+shim = POTS.sub("", shim)
 ra, rb = method(real)
 sa, sb = method(shim)
-assert pots.count("Pot") == 2, "PaintingStrokeToolkit's curl potentials moved; re-point run.sh"
 shim = shim[:sa] + pots + real[ra:rb] + shim[sb:]
 open(sys.argv[2], "w").write(shim)
 PY

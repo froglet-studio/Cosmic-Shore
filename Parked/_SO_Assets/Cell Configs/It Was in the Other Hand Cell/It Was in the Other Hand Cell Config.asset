@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was in the Other Hand Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was in the Other Hand
+  Description: It was here a moment ago. The core is the soap. It is a new one, and it has still got the letters on it, and it has never been so happy. It has been behind the left knee. It has been all the way down to the plug and back. Twice he has had it, he has had it with both hands, and he has said, got you, and that was the mistake, because you must never hold it tight and you must never tell it. Up on the top there is a duck. She can see everything from there. She has seen him look under the sponge three times, and she has not said a word, she has only turned round slowly. There is one more place that he has not looked. He will feel very silly. The water is going cold, and his mother has asked through the door if he has washed behind his ears.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: 7b0c044b78a3e79c68b11b9e7ae4fbf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ea0eb51ddd122266f2d9a64081e2db98, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7136bee9c9514ad30d6c1f0a2b2d0b6f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 21200
+    FrenzyExit: 20600
+    RestlessEnterVolume: 89151200
+    RestlessExitVolume: 89148000
+    FrenzyEnterVolume: 89203600
+    FrenzyExitVolume: 89194000

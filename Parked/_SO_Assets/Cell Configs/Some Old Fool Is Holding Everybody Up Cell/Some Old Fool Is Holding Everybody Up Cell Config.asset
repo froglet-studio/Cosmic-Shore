@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Some Old Fool Is Holding Everybody Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: Some Old Fool Is Holding Everybody Up
+  Description: The core is the dog. She rides in the basket on the front, and she has got her goggles on. Arthur is eighty eight, and Stan is eighty nine, and they have both got one of those little electric chairs with a flag on the back. And at the traffic lights on Thursday Stan looked across at Arthur, and Arthur looked across at Stan. They are doing four miles an hour. They have been dead level since the lights. There is only room in the tunnel for the two of them, and neither one is going to be the one who drops back. There is a queue. There is a bus in it, and a fire engine, and a man with a bed on his roof, and most of a circus. Everybody was hooting at first, and now somebody has got a camp stove out. It is a very long queue, and it is a round sort of a road. And this morning they came up behind an ice cream van that was not moving at all. Look at that, says Arthur. There is always some old fool holding everybody up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a33e6ab900bdb75cab9ce90d9ac6cf21, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c63830ae9715dffa5f1dd7db5bfd490c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b7883f58ab38d9d58487746dcc92a775, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 61ebb5fe380d7e011d46cd476540f289, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1d779fcdef4f3dccb94cc501ced50f88, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 21700
+    FrenzyExit: 21100
+    RestlessEnterVolume: 386785200
+    RestlessExitVolume: 386782000
+    FrenzyEnterVolume: 386837600
+    FrenzyExitVolume: 386828000

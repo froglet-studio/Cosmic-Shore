@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Horses Knew It Was Not His Dad Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Horses Knew It Was Not His Dad
+  Description: They said at school that he was making it up. He said my dad drives the sun, and they said, no he does not. So he walked all the way there to ask him. And it was true. And his dad was so pleased to see him that he said, you can have anything you want, I promise. And he said, I want a go. And his dad went white. He said, ask me for something else. Even the big ones can not drive it, it is only me. It is so steep at the start and there is a scorpion. But he had promised. So he put some cream on his face so that it would not burn, and he said, do not use the whip, and stay in the middle. And he got in, and he had only gone a little way and the horses knew. It was too light. They were used to a big person, and it bounced about behind them like a boat with nobody in it. So they went where they liked. And it went up and everybody froze, and it went down and a whole country turned into sand. And somebody had to stop it, and they did it with lightning. And his sisters cried so much that they turned into trees and it went hard, and that is what amber is. I have got a bit and it has got a fly in it. And I know that it is only out of a pine tree. But when you rub it, it picks up paper. And that is the same stuff that lightning is, it is named after it. So somebody nearly knew.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 02c6e521461acd15da2247839ae0587f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef735937435f91e455e0bddd6b857fb1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 98f65e433c3253e92ced191f0a1676f5, type: 3}
+  Sky: {fileID: 2100000, guid: 861f5f53c43aae54e12f452b19020cfa, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4321cd2798a21bd8c69d31d193b13c99, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 69d227106e9bcf8dffae0063267e8a3e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 17848200
+    RestlessExitVolume: 17845000
+    FrenzyEnterVolume: 17894600
+    FrenzyExitVolume: 17885000

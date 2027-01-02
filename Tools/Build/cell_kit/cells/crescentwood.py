@@ -215,7 +215,7 @@ SHOTS = {
     "above": {"pos": P(300, 900, 620).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(640, -300, 840).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Agate", "membrane": "Telegraph", "cytoplasm": ("Star", "even"), "sky": "Well"}
+PARTS = {"nucleus": "Broomsticks", "membrane": "Witches", "cytoplasm": ("Bedtime", "even"), "sky": "Nearmoon"}
 FLORA = [
     {"species": "FrostFlower", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "ReindeerLichen", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

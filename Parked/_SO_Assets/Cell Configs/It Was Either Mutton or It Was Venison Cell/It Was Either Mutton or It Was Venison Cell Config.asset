@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Either Mutton or It Was Venison Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Either Mutton or It Was Venison
+  Description: The sky was completely clear. She was in the yard making soap. Then something hit the ground next to her with a slap, and then something else did, and it went on for some minutes, over a strip as long as a football pitch and half as wide. It was meat. It was in flakes, mostly about as big as a playing card, and it was fresh, and it was on the grass and it was hanging on the fence. The cat did not ask any questions. The next day two gentlemen came, and each of them picked up a piece and ate it, and they said that it was either mutton or it was venison. After that it was put in jars and sent to people. One man said that it was frog spawn. One man said that there must be a ring of meat round the world, like the ones that Saturn has, and that a bit had come loose. It was the hog farmers who knew. If you have a lot of buzzards together, very high up, and they have all had an enormous dinner, and one of them feels unwell, then all of the rest of them will too. You would not see them from the ground. Nobody much wanted it to be that one. The core is the pot of soap, and it has got a bit in it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c2ec52d87b8cb902e399b7700c557b5d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 005df3de0b62b0a9c97ae92a4237570f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c79e282614dbedf0385f0a14ad1812fc, type: 3}
+  Sky: {fileID: 2100000, guid: 92223f8330b6faecb2fff63d1dab6d31, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b451082ef5877122994ac8f98bbdafea, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5170d77eb0dd9cf54d9647865a0018ca, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 78065200
+    RestlessExitVolume: 78062000
+    FrenzyEnterVolume: 78117600
+    FrenzyExitVolume: 78108000
