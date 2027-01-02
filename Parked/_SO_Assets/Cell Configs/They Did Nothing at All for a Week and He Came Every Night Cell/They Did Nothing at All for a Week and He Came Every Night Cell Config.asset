@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Did Nothing at All for a Week and He Came Every Night Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Did Nothing at All for a Week and He Came Every Night
+  Description: There was a cobbler and he grew a flower. It was a mountain one. It had a ring round its eye as if it had been drawn with a plate, and it had flour on. And if it rained on that it ran, like a lady at a wedding. And so he had made it a roof. And it had wanted a back, and it had wanted some sides. And he did it in black. And then there was a curtain. And he stood off and he had looked at that, and it was a theatre. He had put them all on the shelves by height. And they were waiting. And there was a gentleman going by in a hat and he had sat down. And nothing had happened. It went on for a good while, nothing happening. There was one at the end had dropped a leaf, and he sat forward. And he had come again on the Tuesday. He brought his sister. And there was one in the middle of the top shelf, she was a green one with a white edge. She had not moved since the Friday. And he said, she is marvellous. He said, you can see she is thinking about it. And it was the last night. And he had his good gloves on. And there was a bee got in, it was not in the play. It went along the whole of the front row. And she had bent. It was only a bit. She had gone down and then she came up. And he was on his feet. Fly in under the curtain, along the shelves, round the core, and mind the flour.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7996b2d9647e2db1a60d20ed6d706080, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7c63d621ece5f6916032bfebec853a2e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8000
+    FrenzyExit: 7400
+    RestlessEnterVolume: 12155200
+    RestlessExitVolume: 12152000
+    FrenzyEnterVolume: 12202600
+    FrenzyExitVolume: 12193000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Been Stroked So Much That It Began to Follow Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Been Stroked So Much That It Began to Follow Them
+  Description: There was a garden and you were not to touch anything. It said so on a board. There were roses, and there were things with a Latin name on a tin label. And there was a bed at the end by the wall. It was grey. It was all ears. And there was a boy who had been brought, it was a wet Sunday. He had his hands behind his back. And he had got to the end. And he had put one finger out. And it was an ear, it was as soft as anything, and it was warm. And he had looked round. And it had leaned. He was sure of it, it was only a bit. He did it again, up the back of it. He had done all of the ones in the front. And there was his mother, she said, come away from there. And she had got her glove off. And there was a colonel after her. And there was a man who had come about the drains, and they were all of them bent down. And nobody had said a word. And it was five o clock and there was a bell. And they had gone out by the gate, the boy was last. And he had heard something on the path. It was a very small sort of a step. He did not turn round. He had said, you can not come home with me. And there was a gap in the bed by the wall. Fly in between the ears, along the soft side, round the core, and go on then, once.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 39cfc28023973d21e6d708bf0b8c2c41, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1ca095e8641a3dd08ecb1b04a72febf8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 8200
+    FrenzyExit: 7600
+    RestlessEnterVolume: 26402200
+    RestlessExitVolume: 26399000
+    FrenzyEnterVolume: 26448600
+    FrenzyExitVolume: 26439000

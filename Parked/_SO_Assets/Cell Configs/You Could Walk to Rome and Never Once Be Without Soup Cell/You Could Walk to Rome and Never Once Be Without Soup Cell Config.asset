@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Could Walk to Rome and Never Once Be Without Soup Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Could Walk to Rome and Never Once Be Without Soup
+  Description: There was a monk who had walked from Rome with some seeds in his sleeve. And they were black and they were as big as a peppercorn. And he had stopped at a wall by the sea, and he had been hungry. And he had put one in. He said, that is for the next one. And he had gone on and he had been hungry at a bridge. And there was one at the bridge. And it had come up in the January before there was anything, it was as high as his chest and it had umbrellas on. And there was another monk come along the next year in the sleet, and he had said well I never. And there was a pot. And there was one at the inn, and there was one at the ferry and there was one where you could see the sea. And it was three hundred years. And there was a king who had shut all of the doors, and there was nobody on the road then in sandals. And there was the wall with nothing behind it. And it had come up. It was January. And it had put up its umbrellas and it had stood there in the sleet, all the way down to Rome. And there was a girl on a bicycle. And she had stopped. She was not a monk, but she was wet. And it was just the size. Fly in under the umbrella, up through the spokes, round the core, and pass the salt.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8ef1224d0cd0c2b976b5f20c3a77a47c, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: be1c2729cb7880adf57d3e599e78d36a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2a92f0a3249534b7f6b5b28e96b7dfca, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 40682200
+    RestlessExitVolume: 40679000
+    FrenzyEnterVolume: 40728600
+    FrenzyExitVolume: 40719000

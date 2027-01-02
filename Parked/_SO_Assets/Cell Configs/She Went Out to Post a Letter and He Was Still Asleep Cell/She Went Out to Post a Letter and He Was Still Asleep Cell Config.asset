@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Went Out to Post a Letter and He Was Still Asleep Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Went Out to Post a Letter and He Was Still Asleep
+  Description: There was a man who could not sleep. He had counted everything there was. He had done sheep, he had gone on to goats. And there was a lady lived next door, she had said, try that. It was a yellow thing on a stalk. It was like a church with a lot of small bells. And she said, you put that under your head and you will be off. And you will stop off, she said, until somebody takes it out again. And so he wrote a note for his wife. He put it on the chair. It said, take the flower out at seven. And he lay down. And his nose had gone, and his feet went. And it was lovely. It was all yellow. And she had come up at seven with a cup of tea, and she had looked at him. And he had such a nice face on. He had not had that since the honeymoon. And she had read the note. And she had thought, I will just post this letter. And there was a sale on. And there was her sister in Wales. And there was a man that she had met on the boat. And it was a good while. And there is a lot of grass on the roof now. There are owls. And there was a girl had come in by the window, she was only being nosy. She saw a note. And she had got hold of it by the stalk, it was still yellow. She said, it is gone seven. Fly in between the steeples, under the bells, round the core, and leave that where it is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0c95199e4a2c5cec51c1949a4e4eda58, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e134078def72c3194336731691e118fc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 21606200
+    RestlessExitVolume: 21603000
+    FrenzyEnterVolume: 21653600
+    FrenzyExitVolume: 21644000

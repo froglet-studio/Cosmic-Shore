@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Put It in His Boots and in His Pillow on One Night Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Put It in His Boots and in His Pillow on One Night
+  Description: There was a weed by a road and it was grey on the back like the belly of a cat. And if you had it in your boots you did not get tired. The Romans did it. And if you had it in your pillow you would dream. And there was a man and he had a long way to go in the morning. And he had picked a good lot of it. He had put it in his boots and he had put what was left in the pillow. And he had gone off. And he was in a dream straight away, it was a big one with a lake in it. There was a horse who knew his mother. And down by the bed there were the boots. And they were not a bit tired. And they had looked at each other. And they had got up. And they went down the stairs one after the other, and there was the road. And it was a very good night for it. They had done nine miles by one o'clock. They had gone by a Roman, he was only the feet. And he was dreaming that he walked. He could feel it. And he had said in his sleep, mind the puddle. And it was the morning, and he had put his legs out of the bed. And there was nothing there. He looked under it. And there was a card come, it was with the milk. It was a picture of the sea. It said, it is lovely, and you are nearly here. Fly in along the road, over the bed, round the core, and follow the boots.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6724c02add1fb3a92fdd8286bf5242a9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: adc1e34846f454231a005e5a95481e5a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4d720cacfaba7bbbc33db906a32fcedf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 7500
+    FrenzyExit: 6900
+    RestlessEnterVolume: 26534200
+    RestlessExitVolume: 26531000
+    FrenzyEnterVolume: 26581600
+    FrenzyExitVolume: 26572000

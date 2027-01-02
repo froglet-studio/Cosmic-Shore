@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: What Can You See, Move Over. No, What Can You See Cell Config
+  m_EditorClassIdentifier:
+  CellName: What Can You See, Move Over. No, What Can You See
+  Description: It had been where a branch was. It was a small one, it had died when the tree was young. And the tree had grown round it, and it did not talk about it. And then it was a plank, and there was a knot in it. It was hard and it was dark. And folk do not like a knot. They say it is a fault. And it was in a fence, it was round a yard where they were doing something. There was a lot of banging. And there was a hot day, and it got a bit loose. And it fell out in the grass. And there was a hole. And there was a boy, he was going by with a loaf. And he stopped. And he put his eye to it. And he said, cor. And there was his sister. And she said, what is it. And he did not hear her. And there was a man with a bicycle. There were some nuns. There was a queue that went as far as the bank. And they each of them had a go. And nobody said a thing about it, they came away and they had a look on their faces. And they went home and they were nice to people. And the fence had never seen what it was. It has only got a back and a front. And it was the one bit of it that anybody had ever called a fault. And it is worn round the edge now, it has got a shine. It is from all the noses. Fly in at the hole, against the grain, round the core, and let somebody else have a go.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6d9c1fde336ca6bc608fc0670b77b272, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ebe28a4a4ac1183b26a962ba2ca1aaa0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cbc4fd16414759a9d9232321e896a7d0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2500
+    RestlessExit: 2300
+    FrenzyEnter: 6300
+    FrenzyExit: 5700
+    RestlessEnterVolume: 23712200
+    RestlessExitVolume: 23709000
+    FrenzyEnterVolume: 23758600
+    FrenzyExitVolume: 23749000

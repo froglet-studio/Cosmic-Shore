@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Robins Had Put Leaves on Them and Then Some More Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Robins Had Put Leaves on Them and Then Some More
+  Description: There were two of them and they were in a wood, and one of them had said that it was this way. And it was dark, and they had sat down, and then they had lain down. And there was a robin. And it had looked at them. It had a think. And it had seen it done once, it had seen a mother do it. And it had gone and got a leaf, and it put it on the little one. And it did not reach. And it had gone and got another. And there was a robin came to see what that one was up to. And they did not talk about it. There were about forty by the finish. They did the feet, and they did the backs, and there was one who only did ears. And they had done it in rows, the brown and then the red and then the gold. And there was a wren, and she had said, you have done their faces. And they had all looked. And they took those off again. And it had been quite cold in the night. It had gone right down. And it was the morning, and there was a hump. And there was a policeman. And he had looked at it and he scratched his head. And it had sat up. And there were leaves went everywhere. And there were forty robins on a branch. They had been up all night. And they had said, well. Fly in under the leaves, up by the robins, round the core, and tuck it in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 29e16ff4cabe6e74007eef757aafb5e5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 43e8e227d08827555aa8e46c9011d4f3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2800
+    RestlessExit: 2600
+    FrenzyEnter: 7000
+    FrenzyExit: 6400
+    RestlessEnterVolume: 43106200
+    RestlessExitVolume: 43103000
+    FrenzyEnterVolume: 43153600
+    FrenzyExitVolume: 43144000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Cost Forty Pounds and She Liked the Box It Came in Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Cost Forty Pounds and She Liked the Box It Came in
+  Description: There was a sofa and it had been a very good one. And there was a cat, and she had done the one arm of it and she was well on with the other. She did it with her eyes shut. And they had said, there has got to be something. And so there was a post. It came in a box and you had to put it together, and there was a bit left over. And it had rope round it, there was a hundred yards of it, it went round and round all the way up. And there was a shelf with carpet on, and there was a little house. And there was a ball on a string. And they had stood back. And they had said, look, puss. And the man had got down on his knees and he had scratched it himself to show her. And she had looked at him. She had thought about it for some time, you could tell that she was sorry for him. And she got in the box. It was only cardboard. It said this way up. And she had turned round three times and she sat. And there it stood. It was a tree once, and it had wanted somebody to come up it. And there was one night, it was gone two. And there was nobody about. And there was a noise, it went rrrip. It was only the once. And in the morning there was one bit of rope that had come undone. She said that she knew nothing about it. Fly in round the rope, over the shelf, round the core, and go for the ball.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8466cf09ba9a5a831ac50caa5c0a28be, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3345c42f7b13faf5ec1f2e2101d56345, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 35499200
+    RestlessExitVolume: 35496000
+    FrenzyEnterVolume: 35546600
+    FrenzyExitVolume: 35537000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Threw Up a Pair of Shoes and Then Everybody Did Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Threw Up a Pair of Shoes and Then Everybody Did
+  Description: There was a road and it went on for a very long time, and there was a tree on it. There was only the one. And there was a couple in a car who were not speaking. And he had stopped and he got out, and she had thrown his shoes up the tree. And that was that. And then it was a week after, and a man had come by who had never met them. And he looked up. And he thought, oh. He thought, that is where they go. And he had sat down and undone his laces. And it was a year, and there were four hundred pairs. There were boots and there were ballet shoes, there were some flippers. And nobody ever saw anybody do it. And the tree had thought that it was fruit. It was very pleased. It had never had any before. And there were some birds came, they each took a boot. And there was a wind, and it all went clop, clop, like a very thin horse. And there was an old man stopped a car and he had got out, and she got out of the other side. And they had looked at it for a good while. And she said, that is them. And they were right up at the top, brown ones. She said, I do not know what it was about. He said, it was about the map. And he was in his socks. And she had bent down. She was undoing hers. Fly in along the road, under the boots, round the core, and tie the laces first.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1b9ac59f561aca0ca6013129f35c286, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8e1d6026a65968a2a0ff2d325361d54a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6d9c1fde336ca6bc608fc0670b77b272, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0295e43619141b4ac38eefeede31d17c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0be1b1da58f41114e8e1470dbaed7fb0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 54746200
+    RestlessExitVolume: 54743000
+    FrenzyEnterVolume: 54793600
+    FrenzyExitVolume: 54784000

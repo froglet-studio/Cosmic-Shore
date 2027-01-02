@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was More Darn Than Sock by the End of the War Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was More Darn Than Sock by the End of the War
+  Description: There was a mushroom and it was made of beech and it had never been in a wood in its life. And it lived in a bag with a lot of wool. And of an evening she would put it in a sock. And it was dark in there and it was warm. And there would be a hole, and it had looked out of that. And it could see the lamp. It could see her with the end of the thread in her mouth. And there would go one line across it, and another one. And they were all going the one way. And then she had gone over and under. And it was like somebody shutting a gate very slowly. And it could see a bit less of the lamp. And it would always say to itself, that is the last of it then. And she had bitten the thread. And it was the same sock. It was his. And he had gone off in it and he came back with his toe out. And he had walked to Berlin. And she had done it in grey, and then there was not any grey and she did it in blue. And she had done it in the red off a hat. And there was a night that he was sat there with his feet up. And he had wiggled it. He said, I do not think that there is any of the first one left. And she looked at him over her glasses. And she had said, no. Fly in by the toe, over and under, round the core, and bite the thread.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9483ff99c43578aa5bd03bbf563481d7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: aee963413be02e07b8c07035e6e14a48, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 22181200
+    RestlessExitVolume: 22178000
+    FrenzyEnterVolume: 22227600
+    FrenzyExitVolume: 22218000

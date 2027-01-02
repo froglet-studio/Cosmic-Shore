@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Put It in a Drawer for Five Years and Then It Smelt Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Put It in a Drawer for Five Years and Then It Smelt
+  Description: There was a root and it looked like a hand that has been in the bath. And it was the bottom end of a very smart flower. And there was a man and he peeled it. And it did not smell of anything. It smelt of potato. And he had put it in a drawer and shut it. And there was a wall of drawers, it went right up to the ceiling. And he had gone in the next day with his nose, and he had said, no. And it was a year. And his friends had gone in for soap. And they had motor cars. And they said, what have you got in there. He said, wait. And his wife had left him in the third year, it was over the drawers. And he had gone round with the one candle. And he pulled one out and he had a sniff, and he put it back. It was potato. And it was the fifth year. And there was a morning, and he was not well, he had come down in his socks. And he had got to the top of the stairs. And he had stopped. And it was all up the wall. And it was violets, it was a wood with the snow just gone off it. It was everybody he had ever met. And there was a lady stood on the doorstep in a hat. She had only been going by. She had one foot in. And he had not combed his hair. She said, is it too late. He said, it is a bit early. Fly in at the bottom drawer, up the wall, round the core, and have a sniff.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 16989baef31e81add89d34eab14e10d0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 914a9d19e03e62163fe3e0ff1cdbc7e2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8100
+    FrenzyExit: 7500
+    RestlessEnterVolume: 37773200
+    RestlessExitVolume: 37770000
+    FrenzyEnterVolume: 37820600
+    FrenzyExitVolume: 37811000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Nine Hundred Pictures of a Fern and One Elbow Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Nine Hundred Pictures of a Fern and One Elbow
+  Description: There was a box and they had strapped it to a tree, and it had one big eye. And they were looking for a cat. It was a very rare sort of a cat, there were eleven. And the box had been told, you take a picture of anything that moves. And there was a fern. And it had moved. And it had moved again. And the box had thought, well it is doing it, that is what they said. And there was a night and there was a warm thing went by and it had got it. It was a bit of an elbow. And there was a badger, he had come up close and he breathed on it. And there was a pig who had brought the family. And there was a man in the wood with a lady and they had both of them looked up. And that one had been rubbed off. And there was the cat. She had come every night. She had sat down behind it. She was very interested in what it was doing. She had her chin on it. And they came at the end of the summer and they had looked through them all in the tent. And there was the fern. And in the very last one of the fern there was a bit of a tail, it was coming round the side. It was from behind. And there was a girl had said, who is that with their arm round us. Fly in at the lens, past the flash, round the core, and hold still.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f3b27d3aae4c7602a3da5353ea506d9e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9e95a1692bd68006b1170f32b4257291, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 7200
+    FrenzyExit: 6600
+    RestlessEnterVolume: 67140200
+    RestlessExitVolume: 67137000
+    FrenzyEnterVolume: 67187600
+    FrenzyExitVolume: 67178000

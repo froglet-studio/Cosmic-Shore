@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Lit Nothing and She Threw It and She Ran for the Bus Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Lit Nothing and She Threw It and She Ran for the Bus
+  Description: There was a bit of ground at the end of the road and it had a fence round it. And there was a sign, it said that there would be luxury flats, and that was in nineteen ninety eight. And there was a mattress. And there was a lady who went by it with her bag. And she had gone by it every day for a good many years, and it had begun to get on her nerves. So she had been in the kitchen. It was clay, it was a bit of old compost and it was poppies, it was cornflowers, she had rolled them in her hands. She had done two dozen on a baking tray. And it was ten at night. She had her scarf up. She had said to her friend, you keep a look out. And she had swung her arm, she used to play for the county. And it had gone over, it was a beauty. And there was a light went on. And they ran, they had got the giggles, there was a bus. And it had sat there on the bricks, and it did not do anything. It was a week. There was a cat sat on it. And then it rained. And it went off. It took until June, it was the slowest bang that there ever was. It went up over the fence. It had come out of the mattress. And there was a man in a tie got out of a car, and he had just stood there. Fly in over the fence, out with the bits, round the core, and walk, do not run.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2f8a02ca2a42fd8149a9bea802738d30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 03e00638efec3dc34c748828e2490513, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a80dd36880b74adea33fd0298ee04394, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2300
+    RestlessExit: 2100
+    FrenzyEnter: 7200
+    FrenzyExit: 6600
+    RestlessEnterVolume: 27722200
+    RestlessExitVolume: 27719000
+    FrenzyEnterVolume: 27769600
+    FrenzyExitVolume: 27760000

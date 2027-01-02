@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One Push for Him and One Pull for the Tree All Day Cell Config
+  m_EditorClassIdentifier:
+  CellName: One Push for Him and One Pull for the Tree All Day
+  Description: He had gone to the wood on the Monday with a bag, and he had not come home. He did not need to. He had a bit of a roof. And there was a young ash, and he had asked it. He said, can you bend. And it could, it was all that it did. And so he had tied a string to the top of it, and it went down and it went once round a bit of wood, and it went on to a plank. And he put his foot on the plank. And round it went. And the tree went, whoops. And it was pulled right down, and then it had pulled back. And that was how it was. It was one for him and it was one for the tree. And the shavings came off as long as your arm, they were white, and they went over his shoulder. And there was a leg. It had got a fat bit, and it had got a thin bit, and it had got three little rings just because. And he did forty four in a day. And they went off on a cart, and there is a whole town that was sat down on them. And he was seventy, and he had one leg that was twice as big as the other. And he had stopped. He sat there with his pipe. And it was all quiet. And it was only a bit of a wind. And the tree had bent down. And the wheel went round, all by itself. He said, all right, all right. I am coming. Fly in down the string, over the shavings, round the core, and keep your foot going.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c677e59c1fa1a702d01482ae6082676d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cd3e338f28da44b997c5e6ab4f4a70c9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 8100
+    FrenzyExit: 7500
+    RestlessEnterVolume: 27417200
+    RestlessExitVolume: 27414000
+    FrenzyEnterVolume: 27464600
+    FrenzyExitVolume: 27455000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was a Drink to Keep You Awake and It Never Blinked Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was a Drink to Keep You Awake and It Never Blinked
+  Description: There was a vine in the wood and it was looking at you. It had bunches on it, they were red, and they had come open at the front. And in there it was white, and in the white there was a big black one. And there were forty to a bunch. And there was nobody walked down that path with their hands in their pockets. And there was a man, he had not slept since he was married. And he had said, what is that. And they told him, you grind it up and you drink it and you stay awake. He said, I am awake. He had one anyway. And he could hear the ants. And he had another one, and he could hear what they were saying about him. And he had four. And he went home and he cut the grass, it was three in the morning. And he had painted the dog. And he sat on the edge of the bed with his eyes right open and he had looked at the wall. And there was the vine out there. It was looking at him in at the window. And neither of them would be the first. And it had got to Sunday. And the vine had thought, he is good. And it was a bit dry. It was a bit stingy round the edges. And there was a puff of wind. And it went, all forty, very quick. And he had stood up on the bed. He said, you blinked. Fly in between the bunches, past the lids, round the core, and look it in the eye.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 10fc0f41b6c0d58ac690d493b3882267, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7e84fe273688e2d836a695e9807f9b6f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 7800
+    FrenzyExit: 7200
+    RestlessEnterVolume: 21237200
+    RestlessExitVolume: 21234000
+    FrenzyEnterVolume: 21284600
+    FrenzyExitVolume: 21275000

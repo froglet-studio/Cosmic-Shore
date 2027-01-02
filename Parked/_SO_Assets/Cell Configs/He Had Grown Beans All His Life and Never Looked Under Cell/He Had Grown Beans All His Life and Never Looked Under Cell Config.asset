@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Grown Beans All His Life and Never Looked Under Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Grown Beans All His Life and Never Looked Under
+  Description: There is nothing else that can do it. There is a whole sky of it, it is four fifths of everything that there is, and it goes in and it goes out and nobody can eat it. You would starve. And there are these. They are so small that they have not got an inside to speak of. And they had been in the dirt. And there was a root went by, it was white, it was only young, and it had stopped. It had put out a bit of a hair, and it was curled over, like a finger. It said, psst. And they went in. There were nine of them to start with. And it built them a room, it had pink walls, it was as warm as a hand. And they never wanted for anything. It sent sugar down every morning. And they thought that they had better do something. And they breathed in. And there was the farmer. His father had said, put beans in that one, and then you put your wheat. And he had said, why, and his father said, because it likes it. And he had done it for fifty years. And here he was, and it had come up on the fork, and it was all over beads. And he got down on his knees, and it hurt him. And he rubbed one with his thumb. It was pink, all the way through. And he looked over his shoulder, and he said, thank you. Fly in down the main one, along the side roots, round the bean, and breathe in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2265acac5ed557dce66b735c5b8ba3f6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2fb6516de91023df150398a051f8cf8f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 7200
+    FrenzyExit: 6600
+    RestlessEnterVolume: 19678200
+    RestlessExitVolume: 19675000
+    FrenzyEnterVolume: 19724600
+    FrenzyExitVolume: 19715000

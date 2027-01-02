@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Fifteen Two and Fifteen Four and the Rest Do Not Score Cell Config
+  m_EditorClassIdentifier:
+  CellName: Fifteen Two and Fifteen Four and the Rest Do Not Score
+  Description: There was a boat under the sea and it was not allowed to make a noise. And there were two men in it with a board between them on a bunk. It was a bit of the old door. And it had holes up it and holes down it. And you had a peg and you had another peg, and the back one went over the front one like somebody going upstairs in the dark. And they had to do it in a whisper. He would say, fifteen two. He said, fifteen four, and a pair is six. And the other one had looked at him. He had a face like a shut shop. And there was a ship up there, it was going about and about. It was dropping things. And the light had gone out and it came on. And there was some water coming down the wall. And nobody had said a word. And he moved his peg. He was four holes off home, it had been eleven weeks. And there was a great big one. It was right over them, and it went dong. All the pegs had jumped up. And they had come down again. And they were all in a hole, they were not in the hole they had been in. And they had both looked at it. And it was very quiet up there. It had gone off. And there was a man further along had started to breathe. And he had bent right down to the board. He said, I was there. And the other one had whispered. He said, you were not. Fly in at the first hole, up one side, round the core, and it is your box.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4f56d19224a204d2523bfd9220bbe1e8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9ded864deb97387c501ff51232745f9e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2800
+    RestlessExit: 2600
+    FrenzyEnter: 6700
+    FrenzyExit: 6100
+    RestlessEnterVolume: 26469200
+    RestlessExitVolume: 26466000
+    FrenzyEnterVolume: 26516600
+    FrenzyExitVolume: 26507000

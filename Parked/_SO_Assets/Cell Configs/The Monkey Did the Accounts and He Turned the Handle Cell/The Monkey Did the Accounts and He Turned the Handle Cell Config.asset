@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Monkey Did the Accounts and He Turned the Handle Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Monkey Did the Accounts and He Turned the Handle
+  Description: There was a street and it was raining a bit. And there was a man with a box round his neck, it was a sort of a fiddle that had swallowed a mangle. And you turned the handle. And there was a wheel in it, it was pear wood, it was all over rosin. And it went round on the strings and it never stopped to take a breath. And there was one that only buzzed. It was called the dog. It had got a loose foot. And there were windows went up. And somebody had put their head out and they said, how much is it for you to go round the corner. And there was a monkey. He had a red hat and he had a tin, and he went up the drainpipe. And he looked at them until they were ashamed. And he had come down and he had bitten it to see if it was good. And they went on to the next street. And it was a long year. And there was a morning, he did not wake up. He was a very old man. And the monkey had sat there on the end of the bed, he had got his hat on. And he had waited for a bit. And there it was in the corner with the cloth on. And he had gone over there. And he could just reach. And he turned it. It only did the one note, it was the dog. And there was a window went up, and somebody had put a penny in it. Fly in under the lid, round with the wheel, round the core, and mind the dog.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0f26ba947ec2dac1653f24a0ec497876, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0fb78f78f401a15054ba761e512dc94c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2400
+    RestlessExit: 2200
+    FrenzyEnter: 6900
+    FrenzyExit: 6300
+    RestlessEnterVolume: 36953200
+    RestlessExitVolume: 36950000
+    FrenzyEnterVolume: 37000600
+    FrenzyExitVolume: 36991000

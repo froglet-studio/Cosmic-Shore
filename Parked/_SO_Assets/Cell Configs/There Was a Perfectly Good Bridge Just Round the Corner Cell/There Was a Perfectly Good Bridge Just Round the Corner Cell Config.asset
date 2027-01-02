@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was a Perfectly Good Bridge Just Round the Corner Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was a Perfectly Good Bridge Just Round the Corner
+  Description: There was a wood and there was a river in it, and there was a log over the river. And there was a man in green had got to the middle of it. And there was a big one coming the other way. And he said, after you. And the big one said, no, after you. And they had both of them stood there. And one said, I was here first. And there was a heron. And he had cut himself a pole, it was off a young oak, and the other one had a pole already. And so they had started. It went, tock. It went, tock, tock. They had gone up and they had gone down, and there were birds going up all over the wood. And they were enjoying it a good deal. And it had got to about eleven. And the big one had said, you have got a fly on you. And he had looked. And there was a great splash, it was as high as the trees. And he came up with a bit of weed on his hat. And he laughed so much that he went under again. And he said, what do they call you. And he had said, John. He said, well, that will not do. And there was a boy fishing. He had been there the whole time. He had pointed. There was a bridge. It was twenty yards down, it had a handrail. And they had both of them looked at it. They said that they had not seen that. Fly in under the log, up between the poles, round the core, and after you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 34cb5683d01dac12ff3370f1814a38ef, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e85d43b939b30ab0072faaac55521307, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2300
+    RestlessExit: 2100
+    FrenzyEnter: 5900
+    FrenzyExit: 5300
+    RestlessEnterVolume: 24606200
+    RestlessExitVolume: 24603000
+    FrenzyEnterVolume: 24653600
+    FrenzyExitVolume: 24644000

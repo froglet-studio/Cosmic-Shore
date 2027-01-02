@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Held Both Its Hands Out for You the Whole Time Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Held Both Its Hands Out for You the Whole Time
+  Description: There was a wood and there was a thing in it that was green, and it was in among the green. And it had two leaves and that was all it had. And they were held out. It was like when somebody is going to catch a baby. And there was a stick came up, and there were little men on it. And they had two legs and they had two arms and a big head and they were forty of them and nobody had said one word about it. And they had got a drop of glue. And there was a wasp would come for a drink, and he went away with two yellow horns on his face and he did not know where he had got them. And there was a lady who was looking for an orchid. She had a book, and she had a lens and good boots. And she had been up that path and down that path. She had been over to France. And it was eleven years, and she had caught her foot in a root. And she had gone down flat. And she was very cross and there was mud on the lens. And there it was. It was by her nose. It had got its two hands out. And there were the forty of them all looking at her. And she had not said a word, she had forgotten to be cross. And she said, how long have you been there. Fly in between the hands, up the stick, round the core, and mind your boots.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f020a8663231c5089fc7ec7f3dc3ed9c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0ebe2171936a7a26e3abee9fc6c6ba7e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2500
+    RestlessExit: 2300
+    FrenzyEnter: 6700
+    FrenzyExit: 6100
+    RestlessEnterVolume: 29275200
+    RestlessExitVolume: 29272000
+    FrenzyEnterVolume: 29322600
+    FrenzyExitVolume: 29313000

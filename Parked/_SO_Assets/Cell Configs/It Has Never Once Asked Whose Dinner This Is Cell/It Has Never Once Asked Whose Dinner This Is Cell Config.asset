@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Never Once Asked Whose Dinner This Is Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Never Once Asked Whose Dinner This Is
+  Description: There was a clover, she had three leaves and she had a job. And she was up with the sun and she was at it all of the day, and she put it all away down in the cellar. And she thought, there is not as much in here as there was. And next door there was a tall one. It was brown all over. It was very well dressed for a thing that had no leaves on, and it said good morning. It said, how do you do it, I could not. And she had gone a bit yellow. And she had got up earlier. And it had flowers on, and they all had their mouths open. There was a row of them right up. They had whiskers. And there was a bee thought very well of it. And she had gone down with a candle. And there was a hand. It had come in through the wall, it was round the back of the shelf, and it was feeling about. And she looked at it. It was not much of a hand. It was as thin as a thread. And she thought of a thing that she could do, she had got hold of a stone. And it had stopped. It said, is somebody there. And she had put the stone down. She had a bit of a think. And she moved the big jar over to where it could reach. She said, you could say please. Fly in by the cellar, up past all the mouths, round the core, and say please.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 048e8cedc32500927a927f844b068e81, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 03adb6e7b59ad631b4ce35496bce7e4c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2800
+    RestlessExit: 2600
+    FrenzyEnter: 6900
+    FrenzyExit: 6300
+    RestlessEnterVolume: 24321200
+    RestlessExitVolume: 24318000
+    FrenzyEnterVolume: 24368600
+    FrenzyExitVolume: 24359000

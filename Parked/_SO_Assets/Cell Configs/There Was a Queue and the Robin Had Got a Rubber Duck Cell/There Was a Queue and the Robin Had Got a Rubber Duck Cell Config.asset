@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was a Queue and the Robin Had Got a Rubber Duck Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was a Queue and the Robin Had Got a Rubber Duck
+  Description: There was a dish and it was on a leg. And there was an inch of water in it. And there was an old lady who came out in her slippers every day with a jug and she broke the ice, she had a spoon for it. And there was an order. It was the blackbird, and then it was the thrush, and then it was all of the sparrows at once. And there was a pigeon who only drank. And he would stand in it, that was the thing. And there was one day in the February and it was blue, it was so cold that it rang. And there was steam. She had used the kettle. And they had come from three gardens. There was a wren, and nobody had seen her since the autumn. There was an owl on the end of the line and nobody had said a word to him. And there was the robin had got in, and he had put his head under and he had gone like a sprinkler. And there was water on the window. And he was singing. And the blackbird had said, there are people waiting. And she was behind the curtain with her tea. And she had put her hand on the glass. And she had gone and she had put the kettle on again. Fly in over the rim, under the drops, round the core, and do behind your ears.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 95ea88a6cf949916763fccd663593963, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 46c26ff48bd19c1ff628632db60dde02, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 27712200
+    RestlessExitVolume: 27709000
+    FrenzyEnterVolume: 27759600
+    FrenzyExitVolume: 27750000

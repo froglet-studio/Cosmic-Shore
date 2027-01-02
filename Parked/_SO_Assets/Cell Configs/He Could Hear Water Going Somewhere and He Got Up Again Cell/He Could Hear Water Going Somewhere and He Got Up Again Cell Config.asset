@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Could Hear Water Going Somewhere and He Got Up Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Could Hear Water Going Somewhere and He Got Up Again
+  Description: There was a drip. That was all it was. It was three in the morning and he had been in bed since ten to. And she said, leave it. She did not even open her eyes. And he lay there. And they had got a very nice house. It was poplar, and there was a bit of willow for best, and he had done the mud with his own hands. It was dry, it had got a shelf. There were four little ones on it, all in a row, and they had their noses in each other. And outside there was a pond as wide as a farm, and there had not been a pond. There had been a ditch. And there were herons came to it now, there was a moose, there was a thing with a blue wing that nobody had seen for a hundred years. He had not done it for them. He had only wanted it to stop making that noise. And there it was again. It was a trickle. It was somewhere down by the left end. And he thought that he could put a pillow on his head. And he was a big beaver, and he was not young, and his teeth hurt. And he got up. He was so quiet about it. And he took a stick with him, from by the door. And she put her foot over on to where it was warm. She said, mind the step. Fly in at the front, round the core, over the shelf, and out along the dam.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 48882a758603a6a54bc6bb213e274b9e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f3261e3ec161997ec21db2dce649e655, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 26694200
+    RestlessExitVolume: 26691000
+    FrenzyEnterVolume: 26740600
+    FrenzyExitVolume: 26731000

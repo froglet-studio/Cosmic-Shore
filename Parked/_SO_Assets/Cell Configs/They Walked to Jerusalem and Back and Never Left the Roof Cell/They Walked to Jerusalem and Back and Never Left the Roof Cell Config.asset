@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Walked to Jerusalem and Back and Never Left the Roof Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Walked to Jerusalem and Back and Never Left the Roof
+  Description: There were the two of them. And they had carried it up there in bits and they had put it together. It was a wheel, it was as high as a house, it was up in the roof of a church that had not got a roof. And they got in. And one said, left foot. And off they went. And there was a rope and there was a stone on it. And they went for a mile and it had come up by a yard. And they did it in the wind. They had a song but it was only the one. And there was one with a bad chest, and he said, how far is it, do you think. And they had worked it out. They had been to the sea by Easter. They had been over the mountains, there was a bit of a hill at the Lammas. They had got as far as the Holy Land. And the wheel thought about it. It had never seen the sea. It had felt it, though. It was in the way that they put their feet. And there was a day they had hung the last one, and it was a little fat angel. And they got out. And they did not know what to do with their legs. They had to leave it up there, there was no way to get it down, they had built the roof on it. And it is there now. And there is a wind that gets in under the tiles. And it goes round a bit. It has got as far as the moon. Fly in between the spokes, along the boards, round the core, and left foot first.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fee3d9b2a8d7067eb76a942fbb791be, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cef110b6175347d8638d44e947914d65, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cf2362c875f7759d783cd27edec437f3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f5e49daf143c6bef6a62f6dd77123216, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 54021200
+    RestlessExitVolume: 54018000
+    FrenzyEnterVolume: 54067600
+    FrenzyExitVolume: 54058000

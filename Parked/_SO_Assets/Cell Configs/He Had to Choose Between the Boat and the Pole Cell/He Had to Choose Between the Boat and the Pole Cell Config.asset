@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had to Choose Between the Boat and the Pole Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had to Choose Between the Boat and the Pole
+  Description: There was a river and it was slow, there were willows hanging in it. And there was a young man in a straw hat and he had a boat like a drawer. And there was a young lady in the end of it on a cushion. She had a parasol, and she had a pie. And he had a pole. And he was telling her about himself. You push it down and you lean on it and then you pull it out. He was very good at it. He had got to where he was at school. And he had pushed it down and it had gone in, and he had leaned on it, and it stopped there. And the boat had not. And there is a moment in that. There is about a second, and you have a foot on the one and a hand on the other. And he had thought about it. And he chose the pole. And there he was. And the boat went off down the river with the young lady in it. And she did not look round. She thought that he had stopped for breath. And she had gone round the bend, and she had said, do go on. And there was a duck looking up. And he was going down very slowly. He still had his hat on. And there was the pie. And she had cut it in half and she turned round. She looked at where he was. And she ate his half. She said it was the best afternoon she had ever had. Fly in under the willows, over the boat, round the core, and let go of the pole.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 644126f3e525f503003deee35ad4f32b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 788c17ce6553900306cddd4b521443d8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 818df1c8fd483a82480eb2ec69958cbd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 17306200
+    RestlessExitVolume: 17303000
+    FrenzyEnterVolume: 17353600
+    FrenzyExitVolume: 17344000

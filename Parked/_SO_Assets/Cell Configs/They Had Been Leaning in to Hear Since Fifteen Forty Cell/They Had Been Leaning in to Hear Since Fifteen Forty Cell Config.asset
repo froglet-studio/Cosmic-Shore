@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Been Leaning in to Hear Since Fifteen Forty Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Been Leaning in to Hear Since Fifteen Forty
+  Description: There was a street and it had two sides. And there was a house on this one and a house on that one, and they were made of oak and mud. And they had stood up straight. And there was a lady in the one and she had said something to a man in the other. And it was not very loud. And the houses had not caught it. And they had leaned in a bit. And there was something about a butcher. And it was fifteen forty. And they had leaned in a bit more, and there were upstairs and there were more upstairs on that, they stuck out so as to hear better. And there was a whole lot about a king. And there was a wig. And there was the sky, it was about as wide as a plank. And there was a day when a cat had gone over from the one to the other and she did not even jump. And they had their heads together then. And they had creaked it to each other, the whole way up the street. And there were people come with cameras, and there was a man with a flag and he said that it was the clay. He said that it was the weight of the roof. And there was a window on this side and there was a window on that side. And there was an old lady in it, and there was an old man. And he had put his hand out. And he could reach. Fly in at the bottom, up between the beams, round the core, and you did not hear it from me.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 671fef6e21de8733c8cde6339bea8d86, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 957a72353b7f5ab77febd39266096fee, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8500
+    FrenzyExit: 7900
+    RestlessEnterVolume: 42701200
+    RestlessExitVolume: 42698000
+    FrenzyEnterVolume: 42748600
+    FrenzyExitVolume: 42739000

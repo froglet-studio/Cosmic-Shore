@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Two of the Strings Were the Same and So Was the Song Cell Config
+  m_EditorClassIdentifier:
+  CellName: Two of the Strings Were the Same and So Was the Song
+  Description: There was a very cold place and there was a fir tree in it. And there was a man. He had wanted a fiddle, and he had only got an axe. So it had three corners. And it had three strings, and two of them were the same note, he had not known what else to do with the last one. And he had sat on the stove, he hit it with one finger. And it went like the clappers. And it was only ever going to be the one song. It was about a tree. It was about a birch tree in a field, and there is nobody there to break a branch of it. And you start off slow. And everybody is crying. And then it goes round again, and it is a bit quicker, and there is somebody has got up. And there was a bear had come in for the honey, he had stopped with his hand in the jar. And it goes round again. And the lamp was swinging. And there were boots coming off all over. And they had handed it to him. He had looked at it, he had only got the one finger anyway, when you came down to it. And he hit it. And it was the note, it was the one that there are two of. And he cried so much that they had to open a window. And he plays it on a Saturday now. It is the same song. It starts off slow. Fly in along the neck, between the strings, round the core, and mind the lamp.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7b17c2e35366c32ccd655a8cba766075, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 486f1d01a9b053d883767301c83c71c3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2800
+    RestlessExit: 2600
+    FrenzyEnter: 8100
+    FrenzyExit: 7500
+    RestlessEnterVolume: 18263200
+    RestlessExitVolume: 18260000
+    FrenzyEnterVolume: 18310600
+    FrenzyExitVolume: 18301000

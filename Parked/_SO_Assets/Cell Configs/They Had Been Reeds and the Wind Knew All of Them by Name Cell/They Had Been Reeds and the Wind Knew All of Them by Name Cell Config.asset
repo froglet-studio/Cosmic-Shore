@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Been Reeds and the Wind Knew All of Them by Name Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Been Reeds and the Wind Knew All of Them by Name
+  Description: They had all stood in the same bit of river. There had been a hundred of them, and the wind came by most days, and it said, morning, morning, morning. And then there was a man with a knife. He took nineteen. And he cut them down, and one was long and one was short, and he had stopped up the bottoms with wax. And he had tied them in a row. And he blew. And it was all right. It was a bit out of breath. It was a tune about a sheep. And they did it, they all did their note, and they thought, well, it is a job. And he had put it down on a rock. And he had gone off for a minute. And there was the wind, it was coming up from the river. It had been looking for them. It had been in and out of the bank for weeks, it kept getting to that place and there was nobody there. And it came over the rock. And it went over the first one, and it stopped. It went back. And it said, is that you, and it went along, it did it ever so softly, it said all of them, one after another, and every one of them said, yes. And the goat put up her head. There was not anybody on that hill who could have told you what that was. And the man had stood up. And he had got his hat in his hand. Fly in over the ends, along the row, down a long one, round the core, and breathe out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b60755836ad1aa5dd7f5c414b4f92e75, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c4b55344fe912581c5f2b334c6bb5475, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8000
+    FrenzyExit: 7400
+    RestlessEnterVolume: 53782200
+    RestlessExitVolume: 53779000
+    FrenzyEnterVolume: 53830600
+    FrenzyExitVolume: 53821000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The King Had Asked for It by Name in the Middle of a Night Cell Config
+  m_EditorClassIdentifier:
+  CellName: The King Had Asked for It by Name in the Middle of a Night
+  Description: There is the cedar. It is as big as a street, and it is on the mountain. And there was a wise man, and he knew the name of every tree that there is. He would begin with that one, and he went right down. And the last of them was a thing that grows on a wall. It was the end of the list. And it did not mind that, you have got to have an end. And it was blue. It had got four whiskers. And there was a king. And he had done something. It was a dreadful thing, there was a man dead, and he could not sleep. And he was up on the roof in his bare feet. And he had a cedar house, he had got gold on the doors. And he looked at it all and it was not a bit of use. And he had said it out loud. He said, wash me with that small one. Do it, and I will be clean. And there was nobody there, it was only the wall. And it had heard. It was in a crack. And it had never been asked for, it had thought that he must mean somebody else. And it had not got a lot. It had got a sort of a smell. And there was a bit of a breeze. And it leaned out and it gave him all of it. And he put his hands on the wall, and he put down his head. Fly in over the lip, between the whiskers, round the core, and come out clean.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0499ace3452fa71b9f324e91a0f6038f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1b0b4b36fe1689d7b6704f47107f8fca, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 8000
+    FrenzyExit: 7400
+    RestlessEnterVolume: 23382200
+    RestlessExitVolume: 23379000
+    FrenzyEnterVolume: 23429600
+    FrenzyExitVolume: 23420000

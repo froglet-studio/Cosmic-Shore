@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Walked It Through on the Walls With Their Boots Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Walked It Through on the Walls With Their Boots
+  Description: There was a canal and there was a hill in the way of it. And they had dug a hole through, and it was only as wide as the boat and there was no path. So they had took off the horse. And she went over the top by herself in the sun. And there were two men who lay down on a plank with their heads together and their feet out at the sides. And they walked. They walked along the wall, lying down, in the dark, with twenty ton of coal. And it was a mile and three quarters. And there was a drip that went down the neck. And there was a lady at the back with a candle and she had a baby. And there were roses all over the doors, and there was a castle, she had painted them herself and nobody had ever seen a castle. And they had sung. It was so that they would know where the roof was. And there was a bit of light, it was like a pea. And the one had said, is that it. And the other had said that it was a cow. And they had walked. And it was a plate. And it was a door. And there was all of the green came in, and there was a blackbird. And there was the horse stood under a tree with her hat on. And they had both of them got up. And they could not for a minute remember which way was down. Fly in at the hole, along over the roses, round the core, and sing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4dd4e49f04a2ae35c54b299d93067c6f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 82a08719c399cc3054b98edba5b2ed90, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 71514200
+    RestlessExitVolume: 71511000
+    FrenzyEnterVolume: 71561600
+    FrenzyExitVolume: 71552000

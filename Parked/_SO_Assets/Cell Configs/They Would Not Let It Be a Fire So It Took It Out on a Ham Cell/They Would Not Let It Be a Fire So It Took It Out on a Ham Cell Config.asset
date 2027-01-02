@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Would Not Let It Be a Fire So It Took It Out on a Ham Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Would Not Let It Be a Fire So It Took It Out on a Ham
+  Description: There was a shed and it was black, it was black right through like a boot. And there was some oak in there, it was all dust. And somebody had lit it. And it was going to be a fire. It had plans. And he came and he put more dust on. He said, no. He said, you just sit there and go like that. And it had sulked. And it went up in a big slow curl and it had gone in among the fish. There were six rows of them with a stick through their eyes. And they had been silver. And there were some hams, they had got string vests on. And it was three weeks. And it went in at one side of a ham and it stopped there. It had told the ham the whole story. It had been a tree. It had been four hundred years old and it had a king up it. And now look. And the ham had listened to it, there was nothing else on. And it went a sort of a brown. And there was a man came in with a knife and he had cut a bit off, it was so thin that you could read through it. And he had put it on his tongue. And he stood there with his eyes shut in the dark. He said, that is an oak. He said, there has been a king up that. And it was only a bit of smoke by then, it was going out at the top. It did a ring. Fly in at the door, between the hams, round the core, and mind your eyes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: da8bcf0690235cfdf3cb6718df8e9208, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c9c8d74d928cce71589888899f7b747b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 7500
+    FrenzyExit: 6900
+    RestlessEnterVolume: 38420200
+    RestlessExitVolume: 38417000
+    FrenzyEnterVolume: 38467600
+    FrenzyExitVolume: 38458000

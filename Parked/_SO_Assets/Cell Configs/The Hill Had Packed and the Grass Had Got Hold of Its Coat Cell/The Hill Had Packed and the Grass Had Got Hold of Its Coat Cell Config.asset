@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Hill Had Packed and the Grass Had Got Hold of Its Coat Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Hill Had Packed and the Grass Had Got Hold of Its Coat
+  Description: There was a hill, and it had been a hill for a long while. And there was rain in the night. And the hill had thought, I could go. It had always liked the look of the river. And it had begun, it had only got one foot out of the bed. And something had it by the coat. It was grass. It was only a row of grass, you would not have looked at it. And it was not much on top, it was up to your knee. And underneath it went down, and it went down, it was as thick as hair, and it went right down past where the hill kept its feet. And the hill had pulled. And the grass did not say a word. And they were at it until four in the morning, you could hear a sort of a creak. And there was a village at the bottom, and they were all of them in bed. And in the morning the sun was out. And there was the hill. It was a bit red. It said, I was only turning over. And a woman had come up with a basket. She had cut a bit, and she wove it. She had made a blind for the window, and she had wet it. And the wind came in through there, and it smelt of rain. It smelt of a hill that has thought better of it. Fly in under the turf, down between the roots, round the core, and do not pull.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0c1e043c2172cb7b8d97a8cd8734cdb2, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 94a88b33e194c107195f403b6a44ab73, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 952280059cb06407603bb26c32052c8e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8100
+    FrenzyExit: 7500
+    RestlessEnterVolume: 26179200
+    RestlessExitVolume: 26176000
+    FrenzyEnterVolume: 26226600
+    FrenzyExitVolume: 26217000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was One of Each and They Had All Got a Label On Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was One of Each and They Had All Got a Label On
+  Description: There was a duke and he had wanted one of everything. And there was a ship for each of them, and they had come in a pot with a man sat next to it to keep the salt off. And they were put in the ground in a ring round a pond. And they all had a label. And there was one from Chile and it was all knives, and there was one from the bottom of China. There was one that was the last there was. And there was nobody that they could talk to. They were like people in a lift. They had stood there for a hundred and forty years being polite. They would nod. And a lady came round with a brush for the labels. And she had got to that one, it said Origin Unknown. And she had bent down. And there was something next to it in the grass. It was about as long as a finger. It had come up in the night. It had a leaf like this one, and it had a leaf like that one from over the other side. And she had looked at the one. She had looked over the pond at the other. And they were neither of them looking at her. They were both of them looking at the sky, they had gone a bit red. It was not autumn. And she got her pencil out. She did not know what to put. She put, well well. Fly in round the pond, between the labels, round the core, and say something to somebody.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 644126f3e525f503003deee35ad4f32b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c9ab514470729716bf65962694a8f762, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d19306c9d1213af7ce0c17bff03f3937, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 17823200
+    RestlessExitVolume: 17820000
+    FrenzyEnterVolume: 17871600
+    FrenzyExitVolume: 17862000

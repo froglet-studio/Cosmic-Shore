@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Two Years as a Cushion and Then It Went Straight Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: Two Years as a Cushion and Then It Went Straight Up
+  Description: It is the top of a volcano. There is not a thing up there, there is the sun and there is a good deal of cinder, and the clouds are down below you like a floor. And there was a small grey cushion. It had fur on, it was that cold at night. And it sat. And there had been hundreds of them once. And then there were goats. And there was a man who went up with a stick, and he had counted. And there were seventeen. And it had been a cushion for a year, and nobody had asked it for anything. And there was a winter. It had held on to a stone. And then it had a sort of a feeling in the middle, it was like when you are going to sneeze. And up it went. It did not stop. It was as high as the man by the Friday, and he got off his mule. And it was red, it was all the way round and all the way up, there was a bee in every one. And you could see it from the sea. There was a ship and it said, what is that. And it had only got the one go. It could have done it small. It could have kept a bit by. And the man had sat on a rock, he had got his hat in his hands. And there was a bit of a wind and there was a rustle, and it let the lot go. They are up there now. There are some thousands. Fly in at the cushion, round and up, round the core, and do not keep any of it by.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9688de0b752f7cd4993db502b2b2cb6f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f49680439fd77a670f5ae77ace487baf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 64417200
+    RestlessExitVolume: 64414000
+    FrenzyEnterVolume: 64465600
+    FrenzyExitVolume: 64456000

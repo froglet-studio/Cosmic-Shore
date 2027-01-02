@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Could Not Hear It but It Was Saying Thank You Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Could Not Hear It but It Was Saying Thank You
+  Description: It had come down in the night, right over the lane, and nobody had been under it. And there was a man, and there was a yellow machine. And he had got the big things on his ears. And the tree had thought that it would be a table. It had an idea of a table, there would be a lamp on it, there would be a person doing sums. And he picked up the first bit and he put it in. And it made a noise like the end of the world. And it had shut its eyes. And it was all over in no time at all. And it was in the air. It had never been in the air. It had been stood in one place for ninety years, with the same view, and it was going up like a firework. There were a hundred thousand of it. They were all of them turning over and the sun was on them. And they came down on a path. It was a path by a school. And it had been all mud. And they were soft, and they smelled of a new pencil. And there was a very small boy with a red coat, and he got down on them, and he rolled. And it thought, well, I would never have got that from a sum. And the man had taken one ear off. He said, did somebody say something. Fly in at the wide end, round the core, up the spout, and come down all over the place.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cb42c39c9d0b9bed24a69cd5b1ffa64b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0853df59bddc974cf59a4d1b9039fe2b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 48613fa0876d96c62ec57a7eb9f757fa, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2700
+    RestlessExit: 2500
+    FrenzyEnter: 7200
+    FrenzyExit: 6600
+    RestlessEnterVolume: 21453200
+    RestlessExitVolume: 21450000
+    FrenzyEnterVolume: 21500600
+    FrenzyExitVolume: 21491000

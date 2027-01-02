@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: For One Hour There Was Nothing Sour in the World Cell Config
+  m_EditorClassIdentifier:
+  CellName: For One Hour There Was Nothing Sour in the World
+  Description: There was a great-aunt, and she was sour. She had been sour since a wedding in nineteen fifty two, it was not hers. She would find a hair in it. She had a mouth like a purse. And there was a dinner and she had been asked because you have to. And there was a nephew. He had been abroad, and he had got some red berries in a bit of damp cloth. And he said, you put that on your tongue and you roll it round. And she had said that it did not taste of anything. And he had cut up a lemon. And they all looked at her. And she had bitten it. And it was so quiet that you could hear the clock. And she had put her hand up to her face. She said, oh. And she had the vinegar out of the bottle. She had a whole gooseberry. And she was laughing, and none of them had seen her teeth. And she had turned to the lady that was next to her. It was the one from the wedding. And she said, that is a pretty frock. And there was the berry, it was only a stone now on the side of a plate. And it had an hour. It knew that. It had never been sweet itself, not once. It had said, well go on, eat up. And she had got her hat, it was ten to nine. And she gave it back. Fly in under the teeth, along the tongue, round the core, and have a lemon.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f85075db715950241e98dba5950db029, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 538d3f8353085909d51f3fefe79db450, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2800
+    RestlessExit: 2600
+    FrenzyEnter: 7200
+    FrenzyExit: 6600
+    RestlessEnterVolume: 28968200
+    RestlessExitVolume: 28965000
+    FrenzyEnterVolume: 29015600
+    FrenzyExitVolume: 29006000

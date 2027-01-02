@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was a Very Nice House and They Had Eaten the Shed Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was a Very Nice House and They Had Eaten the Shed
+  Description: There was a wood and there was a house in it made of gingerbread. It had a roof of biscuit, and it had icing where the gutters go, and there were sweets all up the front. And there was an old lady and she had built it herself. And she could not have it nice. There had been a boy and a girl come, and they were only little, and they had not knocked. And they had started at the shed. And she had come out. And she had said, you will spoil your tea. And they had looked at her with their mouths full. And they said that she was a witch. And she had said, I am a retired baker. And they ate the gate. And it had got about. There were deer now. There was an owl had a bit of the chimney every night, it could not help itself. And it rained and the front step went. And she was out there with a bag of icing at five in the morning. And there was a day she had sat down on the wall. And it was a finger of nougat and she had looked at it. And she had never. Not in forty years. And there was nobody about. And she had bitten the end off. And she sat there. She said, oh. And she had got up and she did the whole of the porch. Fly in at the front, under the icing, round the core, and leave her the chimney.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 74837cc74585db7e0cc15b241850e0a0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3a90745b92e4d49aa8e859abc72cf2f0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 7900
+    FrenzyExit: 7300
+    RestlessEnterVolume: 53240200
+    RestlessExitVolume: 53237000
+    FrenzyEnterVolume: 53288600
+    FrenzyExitVolume: 53279000

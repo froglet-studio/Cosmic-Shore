@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Ten Past Four and the Wren Has Come in Early Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Ten Past Four and the Wren Has Come in Early
+  Description: There was a wood and it was as black as your hat, and there was a blackbird on a post with a bit of a twig. And he had tapped it. And they had all shuffled along. There were the thrushes at the top, and there were the robins, they were in the middle, they always got a cold. And there were great tits in the front with their hats on. And there was a wren. She was the size of a walnut. And he had looked at her. He had held up a wing. He had said, wait for it. And there was not a sound. It was that bit when it is not dark, and you could not call it anything else. And he had gone, one. And there she was. She had gone off like a kettle. And it was so loud that a man had sat up in a house. And they all came in then, they had to, they came in all over the place. The pigeon had come in with last week. And the cuckoo had only got the two. And he was waving his arms. And they had their heads back, and there was not one of them on the same page. And it had come up. It was over the hill, it was all red. And it had stopped there to listen. And he had put his stick down. He said, every morning. And he had joined in himself. Fly in along the boughs, past the open beaks, round the core, and you may as well get up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0260ecd54cf28639e17b5f110925babf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 89dac2fb064a9227a6411e96cb3e236f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2800
+    RestlessExit: 2600
+    FrenzyEnter: 7200
+    FrenzyExit: 6600
+    RestlessEnterVolume: 32360200
+    RestlessExitVolume: 32357000
+    FrenzyEnterVolume: 32406600
+    FrenzyExitVolume: 32397000

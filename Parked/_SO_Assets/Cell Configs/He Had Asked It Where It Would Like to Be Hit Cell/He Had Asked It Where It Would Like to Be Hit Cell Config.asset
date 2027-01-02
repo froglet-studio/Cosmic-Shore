@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Asked It Where It Would Like to Be Hit Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Asked It Where It Would Like to Be Hit
+  Description: There was a young man, and he had got a very big axe. He was red. He had been at it since breakfast and he had hit it nineteen times. And it was looking at him. And there were some chips. And his grandad had come out in his slippers. And he did not say a word, he had got a cup of tea. And he walked round it. He went all the way round, and he put his hand flat on the top. And there was a crack in it, it was as thin as a hair, it went from the middle to one side. And he turned it a bit. He said, you do not hit it, son. You ask it. And he put the tea down. And up it went. And he did not even seem to push, he only let go of it. And there was a noise like one word. And there it was, it was in two. It was all pink, and it was wet, and it smelled of vinegar and apples. And nobody had ever seen that. There had been no one in the whole world who had seen in there, it had not itself. It had been shut for a hundred years. And it had always thought that it would hurt. And it was like when you take off a tight boot. And it lay there, and it had got the sun on its insides. It said, oh. Is that me. Fly in down the split, along the grain, round the core, and mind your toes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26e4d89ddf064c3b865375f1e20fe8c2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5a26db7a082a9eaeb0d09c89f95c7b26, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0169432e6a7bffd7f357f4b873d1d60c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 22024200
+    RestlessExitVolume: 22021000
+    FrenzyEnterVolume: 22071600
+    FrenzyExitVolume: 22062000

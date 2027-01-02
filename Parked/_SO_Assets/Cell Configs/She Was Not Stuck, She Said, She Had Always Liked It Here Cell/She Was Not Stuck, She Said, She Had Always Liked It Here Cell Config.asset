@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Was Not Stuck, She Said, She Had Always Liked It Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Was Not Stuck, She Said, She Had Always Liked It Here
+  Description: There had been a dog. It was not even much of a dog. And she had gone up it like a zip. And there she was, and she had a look at the view, she did a bit of washing. And then she had looked down. It had all gone very small. And she thought, well, I shall stop here for the present. And somebody had seen her. And they said, oh, the poor thing, she is stuck. And she was not stuck. And there was a man got a ladder, and it did not reach, and he was stuck. And there was a lady with a saucer. There were some boys. There was a policeman, he had taken his hat off to it. And they were all looking up with their mouths open. They said, puss, puss, puss. And she looked at a different bit of the sky. And the tree could feel her. She had got every one of her claws in, right through to the quick. She was going like a sewing machine. And it did not say anything about it. And it had a bough, and it was a big one, and there was no wind at all. And it let it down. It did it an inch at a time, so that you would not know. And it got dark. And they had all gone in to their teas. And there was the ground, it was just there. And she got off, and she had a stretch. She said that she had been going anyway. Fly in up the ladder, along the bough, round the core, and do not make a fuss.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c2656d314f41ccb1dc4b27b8201e4218, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c9c14c86edf105cba9a713ae700a0ba8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2917c2012100e23a156fafbdf124020d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2500
+    RestlessExit: 2300
+    FrenzyEnter: 7400
+    FrenzyExit: 6800
+    RestlessEnterVolume: 26870200
+    RestlessExitVolume: 26867000
+    FrenzyEnterVolume: 26917600
+    FrenzyExitVolume: 26908000

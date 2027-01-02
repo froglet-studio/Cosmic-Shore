@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was a Stool on a Stick and It Had Danced Every Monday Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was a Stool on a Stick and It Had Danced Every Monday
+  Description: There was a yard and there was a tub in it, and it was a Monday. And there was a thing in the tub like a milking stool that has had a stick put through it. It was ash. And there was a lady had it by the handle. She went half a turn this way and she went half a turn that way. And everything in the tub went with it. It was the sheets and it was his shirts. It was some very large drawers. And they had gone round, and they came back, and they had all got hold of each other by the sleeves. And there was steam, and there was a smell of soap that took the end off your nose. And it was every Monday, and it was fifty years. And the stool had thought it was a dance. It had only got the one step. And there was a man with a van had come up the lane, and he had a white box. And it had a window in the front. And he put a plug on it. And she had put the sheets in there and she had shut the door. And it went round by itself. And she had sat and looked at it, and she did not know what to do with her arms. And it was the Monday after. And she went out in the yard. There was nothing in the tub. And she had got hold of it by the handle. She went half a turn this way. Fly in over the rim, between the legs, round the core, and mind the drawers.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a071a49f98b5562c08090191dbc855ec, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: caea85e57661ffadbc8d7cbce3332b48, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 8200
+    FrenzyExit: 7600
+    RestlessEnterVolume: 39591200
+    RestlessExitVolume: 39588000
+    FrenzyEnterVolume: 39638600
+    FrenzyExitVolume: 39629000

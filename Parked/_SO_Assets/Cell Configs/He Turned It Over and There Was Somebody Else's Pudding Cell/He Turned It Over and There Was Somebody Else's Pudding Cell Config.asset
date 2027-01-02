@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Turned It Over and There Was Somebody Else's Pudding Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Turned It Over and There Was Somebody Else's Pudding
+  Description: There was a ship and there was a long table in it that went up and down. And there was a board for each man, it was square so that it would not roll. It had a round bit scooped out of the middle and it had a small bit in the corner for the salt. And it was three times a day. And that was a square meal, that is where it is from. And it was beef, they had said that it was beef. You could have made a button out of it. And there was a rim on it, and you were not to go over the rim, that was called being on the fiddle. And there was a man at the end who was new. He had eaten all of it. And they had said, turn it over. And he had turned it over. And there it was. It was a dip on the back, it was just the same, it was for the pudding. And it was not empty. It was currants. And it was somebody's from the voyage before. It had been waiting very quietly under there since Lisbon. And he looked down the table. And there were forty men looking at him with their spoons up. And he had picked up his spoon. And there was a weevil in there and it had sat up. It had said, do you mind. And the ship went up, and the ship went down. He had a very good job in the end. He was a lord. He still turned them over. Fly in over the rim, round the dip, round the core, and turn it over.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c6867af46081d9df0c9ebffd9f52a537, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dcce27a85cf7518087921c85220aa0bf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 52fc0cd3f622b0b47da3e2a08876af2b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2300
+    RestlessExit: 2100
+    FrenzyEnter: 6200
+    FrenzyExit: 5600
+    RestlessEnterVolume: 38869200
+    RestlessExitVolume: 38866000
+    FrenzyEnterVolume: 38915600
+    FrenzyExitVolume: 38906000

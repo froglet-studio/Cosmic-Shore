@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Tasted of Something and Nobody Has Ever Said What Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Tasted of Something and Nobody Has Ever Said What
+  Description: There was a garden and there was something in it that was made out of green lace. And you could see your hand through it. And there was a cook, and he had shouted at everybody. He had shouted at the fish and he had shouted at the boy, and there was a duke for lunch. And it was twelve. And there was an egg. And he had gone out in the garden in his hat so as to have a wall to shout at. And it was very quiet. And there were some bees about. And he had got a bit of it off without thinking, and he had put it in his mouth. And he had stood there. It was not mint. It was a bit like when you had been ill, and you woke up, and it was the afternoon and somebody was running a bath. And he had put in another bit. And they had come out one after another to look for him. There was the boy, and there was the lady who did the glasses. And he had held some out. And they had all stood there in a row by the wall chewing. And somebody said, is it Sunday. And he said, it is like Sunday. And there was the duke had come out. He was so hungry. And they had given him some. And nobody had shouted since. And there was an egg. Fly in through the lace, round between the fronds, round the core, and it is nearly aniseed.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0ce4380399d92b189011e035e0a35e7, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f3992fe8adb69d0d246d6da2430d1469, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e03d455899a6df6fe2d453b2d153ef5f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 23906200
+    RestlessExitVolume: 23903000
+    FrenzyEnterVolume: 23953600
+    FrenzyExitVolume: 23944000

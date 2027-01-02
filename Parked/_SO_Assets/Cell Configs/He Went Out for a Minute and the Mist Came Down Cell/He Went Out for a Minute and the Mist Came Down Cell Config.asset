@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Went Out for a Minute and the Mist Came Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Went Out for a Minute and the Mist Came Down
+  Description: There was an emperor, and he had gone for a swim. And he had gone in after a green girl who lived in the river, and she held on to him. And that was the end of him, and where he was there is this. That is one way that they tell it. And there is another. There was a woman, and she lived by a marsh. And there was a man. He had gone out for a minute, he had not even got his coat. He said, I will just see to the gate. And it had come down. It was like a wall. And she went to the door and she called. And it took the name off her and it did not do a thing with it. And she had lit a lamp, and she stood there. She had stood until it was light. And there was nothing there. There was a gate. And there was a flower by it, she had never seen it before. And it was the blue of his shirt. And it had got it all round it, it was all thin and green and you could not see in. And it was holding on to it as hard as it could. And every year it lets go of some small black seeds. They smell of nutmeg, and they rattle. And it is still out there, it has got hold of a bit of the mist. It is looking through it a thread at a time. Fly in through the threads, over the blue, round the core, and call out, somebody might.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1b9ac59f561aca0ca6013129f35c286, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0c3416bbbc452a80cbf62baaa75c3e39, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0c4d13253c3ba572feb6614cf7d987a2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2700
+    RestlessExit: 2500
+    FrenzyEnter: 6300
+    FrenzyExit: 5700
+    RestlessEnterVolume: 22833200
+    RestlessExitVolume: 22830000
+    FrenzyEnterVolume: 22880600
+    FrenzyExitVolume: 22871000

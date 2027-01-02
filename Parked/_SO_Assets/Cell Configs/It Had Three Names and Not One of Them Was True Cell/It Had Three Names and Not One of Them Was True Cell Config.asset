@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Three Names and Not One of Them Was True Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Three Names and Not One of Them Was True
+  Description: There was a compost heap and it was warm, and there was somebody in it who was made of brass. And there was a man with a fork, and he had said, there is a worm. And it had looked at him. And then he said that it was a snake, and it had shut its eyes at him, and a snake can not do that. It has got lids. And it had thought, shall I tell him. And there was a book, and it said slow. And there was a day with a cat. And the cat had come over the wall and it had put a foot on it. And there was nothing in the book about that. And it had got a very good trick, but you could only do it the once. And it had thought about it. And it had taken its tail off. And it had left it there on the path, and the tail was doing all of it, it was going round and round and over and it was having the time of its life. And the cat had stood there. And the other end had gone. It was under the shed. And it was fifty four years old, that is as old as they get, and it had never been so quick. And there was the man come out. And he had said, what have you got there. And the cat did not know either. Fly in at the nose, round and under and over, round the core, and do not say worm.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f3255e5d1283fbb6f0bc17e9fe077c06, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 141eb9bd826742d9b9df6a073e9aec8c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 7000
+    FrenzyExit: 6400
+    RestlessEnterVolume: 14161200
+    RestlessExitVolume: 14158000
+    FrenzyEnterVolume: 14208600
+    FrenzyExitVolume: 14199000
