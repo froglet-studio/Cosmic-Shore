@@ -305,10 +305,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Railway", "membrane": "Mindthecarpet", "cytoplasm": ("Ring", "even"), "sky": "Topfloor"}
 FLORA = [
-    {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
-    {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
-    {"species": "SeaHolly", "element": "Mass", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.26},
+    {"species": "Coneflower", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.46},
+    {"species": "Chestnut", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "Daffodil", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.48},
+    {"species": "Nigella", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
-    ("Silkmoth", "Charge", 4), ("Swallow", "Space", 4), ("Hare", "Time", 3), ("Beetle", "Mass", 3))]
+    ("OrchidMantis", "Charge", 4), ("Alucita", "Time", 4), ("Equus", "Mass", 2), ("Dynastes", "Space", 4), ("Weevil", "Charge", 5))]
 HIVES = []

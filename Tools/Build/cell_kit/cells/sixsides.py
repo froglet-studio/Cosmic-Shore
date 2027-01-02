@@ -210,10 +210,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Satellites", "membrane": "Weatherworks", "cytoplasm": ("Spaceflight", "streams"), "sky": "Giantrise"}
 FLORA = [
-    {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
-    {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
-    {"species": "SeaHolly", "element": "Mass", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.26},
+    {"species": "Milkweed", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.44},
+    {"species": "Teasel", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.55},
+    {"species": "Birch", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.5},
+    {"species": "PampasGrass", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
-    ("Silkmoth", "Charge", 4), ("Swallow", "Space", 4), ("Hare", "Time", 3), ("Beetle", "Mass", 3))]
+    ("Spoonwing", "Mass", 4), ("Owlfly", "Charge", 4), ("Tipula", "Time", 4), ("Microraptor", "Space", 4), ("Rhamphorhynchus", "Space", 4))]
 HIVES = []

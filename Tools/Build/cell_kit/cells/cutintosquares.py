@@ -301,10 +301,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Bismuth", "membrane": "Biggestsnowman", "cytoplasm": ("Snowday", "layers"), "sky": "Whatisleft"}
 FLORA = [
-    {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
-    {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
-    {"species": "SeaHolly", "element": "Mass", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.26},
+    {"species": "Boojum", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "DevilsClaw", "element": "Charge", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.35},
+    {"species": "Hoodia", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.3},
+    {"species": "DragonTree", "element": "Charge", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.8},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
-    ("Silkmoth", "Charge", 4), ("Swallow", "Space", 4), ("Hare", "Time", 3), ("Beetle", "Mass", 3))]
+    ("Solifuge", "Mass", 4), ("Deathstalker", "Time", 4), ("Bactrianus", "Charge", 2), ("Myrmecocystus", "Space", 4), ("Cordylus", "Time", 4))]
 HIVES = []

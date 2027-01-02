@@ -14195,6 +14195,69 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is About Nine Miles if You Pull It, He Has Gone Up for the Milk, Has Anybody Seen the Big Pole, It Is Always Ten to Two Over There, It Goes With the Lake, The Ones on the South Side Are First** (2026-12-25), six cells:
+
+- **It Is About Nine Miles if You Pull It**: A country as wide as a road, wound nine times round a cotton reel, with one end loose and everybody walking along it to the needle.
+- **He Has Gone Up for the Milk**: Thirteen steps up each side of the world, a field and a village on every one, and a ball that has been coming down since dinner time.
+- **Has Anybody Seen the Big Pole**: A range of mountains that is a tent: snow on top, hollow inside, a pole up every peak, and a band on under it for as long as they hold.
+- **It Is Always Ten to Two Over There**: A clock face on each side of the world with a country between every hour: breakfast in one, asleep in another, and both hands at ten to two.
+- **It Goes With the Lake**: Fifteen hills threaded on a string round the world, biggest in the middle, a village on every one, and two people at the clasp.
+- **The Ones on the South Side Are First**: A trellis round the sky with six streets climbing it out of their pots, houses coming out along them, and her up a ladder with the string.
+
+**You Get Used to It by the Post Office, Whoever Is on the Bottom, Do Not Sneeze, It Is Colder in the Next One, I Will Just Have the Lake, It Was for the Jubilee, It Is Only Ever in One Place** (2026-12-25), six cells:
+
+- **You Get Used to It by the Post Office**: A street round the inside of one great hoop, houses and cars and lamps and all, with everybody's feet on the road and a jelly on its way down.
+- **Whoever Is on the Bottom, Do Not Sneeze**: Seven islands balanced on one another round the world, each with a beach, a wood and a ladder to the next, and one at the top who would like a lighthouse.
+- **It Is Colder in the Next One**: Three countries one inside the other, summer and autumn and always January, with a great door stood open in each and a slice left out to see in by.
+- **I Will Just Have the Lake**: A cake stand round the world with a country on each of its four plates: sandwiches, fields, a moor with a lake and a bite out of it, and snow.
+- **It Was for the Jubilee**: A ravine over the top of the world with a village along each cliff and three layers of flags between them, a river underneath that you can only hear.
+- **It Is Only Ever in One Place**: Two boxes of sea on one rope over a great wheel, one up and one down, with a boat in each and a chess board half way.
+
+**They Can See What We Are Having, You Wanted the Green One, It Was Coming Off the Bed, Can You Do It a Bit More, They Have Sent for a Bun, It Is a Nice Day, I Can See Some of It** (2026-12-25), six cells:
+
+- **They Can See What We Are Having**: The moon opened in two halves like a box, with a street of houses round each edge and washing strung across from one to the other.
+- **You Wanted the Green One**: A motorway junction made of rainbows, bent over the top of the world: two roads, four loops, and forty cars in the wrong colour.
+- **It Was Coming Off the Bed**: The sea sewn down with a button every mile, fat in between, with a hem at the bottom and boats that cannot get over into the next bit.
+- **Can You Do It a Bit More**: Fifteen fields one over another on strings, all the way round the world like a blind: flat open on one side, tipped shut on the other, and stuck at one end.
+- **They Have Sent for a Bun**: A pair of scales as big as the sky, with a town in one pan and a hill in the other, and a bun on the hill that somebody has bitten.
+- **It Is a Nice Day, I Can See Some of It**: A country up the inside of a well: five shelves of houses and gardens, ladders between them, a bucket going by, and a small round bit of sky.
+
+**Has It Stopped, You Were Told to Bend Your Knees, We Were a Dozen, Not All on the One Leaf, It Went Quite Well, Considering, Mind Your Fingers** (2026-12-25), six cells:
+
+- **Has It Stopped**: A whole country stood up on its edge like a coin, with towns on both faces and people who hold on to the furniture when it rolls.
+- **You Were Told to Bend Your Knees**: A flock of islands coming down on parachutes, each with its houses, its trees and somebody looking over the side for a place to land.
+- **We Were a Dozen**: A country shaped like an egg box: a round valley for everybody, a village in the bottom of each, and nobody touching.
+- **Not All on the One Leaf**: A town on seventeen water lilies as big as fields, a house to each leaf. One has everybody on it and has gone down on that side; one has a flower that opens at six.
+- **It Went Quite Well, Considering**: A land that has been folded into a paper dart and thrown, with its fields, its church and everybody in it still on the wings.
+- **Mind Your Fingers**: A range of hills going in at one side of a great mangle and coming out flat on the other, with her on the handle.
+
+**It Has Got a Loop at the Back, Do Not Take One from the Bottom, Ring the Bell, We're Going Under, What Is That One Standing On, You've Got It, No, I've Got It, It Is Only the One Peg** (2026-12-25), six cells:
+
+- **It Has Got a Loop at the Back**: A wet mountain hung up by its loop on a hook, swinging a bit and dripping, with a river scarf and an umbrella on the pegs beside it.
+- **Do Not Take One from the Bottom**: Five seas in a pile like plates, each one going over its edge into the next, yachts on all of them and everybody's hats in the last.
+- **Ring the Bell, We're Going Under**: A water wheel as big as the sky with a village in each of its twelve buckets, a river for them to go through, and a bell to say when.
+- **What Is That One Standing On**: Three bridges one inside the next, each stood on the piers of the smaller one, and two brothers underneath holding up the last.
+- **You've Got It, No, I've Got It**: A river on the shoulders of sixty-eight people, bends and banks and all, with a boat on it that has not noticed and a road going by underneath.
+- **It Is Only the One Peg**: The sky as a striped tent on one pole, with ropes and pegs all the way round, and the one corner that has blown up and shows what is out there.
+
+**You Can Hear the Boats Going Over, Do You Want the End Piece, It Is Uphill Both Ways, The Fluffy Ones Are on Two, This Is Half, Yours Is the Next One Up, Mind Your Heads** (2026-12-25), six cells:
+
+- **You Can Hear the Boats Going Over**: A lake up on thirty thin stilts with grass round it and boats out, and a dry street underneath with the washing on the line.
+- **Do You Want the End Piece**: A country cut into seven slices like a loaf, with a crust, planks over the gaps, and one house that has been shared between two of them.
+- **It Is Uphill Both Ways**: The sea going three times round the core and up, one lane for the ships that are going up and one for those that are coming down, with a cafe half way.
+- **The Fluffy Ones Are on Two**: Three floors of clouds for sale round the inside of the sky, with balconies, moving stairs, rain in the basement, and him on a bench with the bags.
+- **This Is Half, Yours Is the Next One Up**: One staircase three times round the inside of the night, with a landing for every moon from the thinnest to the full one.
+- **Mind Your Heads**: A valley that opens and shuts like a book: a town on each page, a church each side that will just miss the other, and the river in the fold.
+
+**They Are Very Quiet Up There, It Is Gone Eight, Mind the Edge, It Is Only a Table, I Know It Is in Here Somewhere, It Has Got a Little One in It, Did We Not Just Pass Us** (2026-12-25), six cells:
+
+- **They Are Very Quiet Up There**: A second country hangs over this one the other way up, with its houses pointing down and a river across it. They let down baskets, and somebody puts eggs in.
+- **It Is Gone Eight**: A range of mountains on a rail, drawn back like curtains to let the morning in. One end is all bunched up, and everybody in bed has a hand over their eyes.
+- **Mind the Edge, It Is Only a Table**: All of the land laid flat on a round table that stands over the core: hills, a lake and a church, a rope round the edge and a stair up every leg.
+- **I Know It Is in Here Somewhere**: A cliff in eight layers that pull out like drawers, all the way round, with sheep in one and shells in another. She is up a ladder with her head in the chalk.
+- **It Has Got a Little One in It**: A hill cut open with a hill in it, and that one cut open too. Every hill has its own fields and a road, and he is stood on the smallest, looking up.
+- **Did We Not Just Pass Us**: One road tied in a great knot round the core, over and under, with kerbs, cars and houses that nobody would move.
+
 **He Was Waving at His Wife, Are You Still On, It Will All Come Out at Once, And That Is the Hotel From the Back, He Did Ask When He Moved In, It Is Doing the Limit** (2026-12-25), six cells:
 
 - **He Was Waving at His Wife**: A wave has come in and a man on the beach has put his hand up. So it waved back. He was waving at his wife. It has turned round and it is pretending that it was only stretching.
