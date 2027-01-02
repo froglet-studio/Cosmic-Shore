@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Asked If You Could Do the Beans With a Jug Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Asked If You Could Do the Beans With a Jug
+  Description: You've gone to do the beans, and you've looked in the can, and there's a toad's face looking up at you, right across, with the core in its mouth. It's been in there since April. It's cool, and it's got an inch of water, and there's a leaf. And it's blinked at you, one and then the other. You've put it down. You've said, sorry. And you've gone and got a jug. It takes nineteen goes, with a jug. And your neighbour's looked over, and there's the can stood there. You've said, it's a long story. And every night when it gets cool there's a hand comes over the edge, and then another one, and it goes off down the row. And it does the slugs. It does every one of them. You've never had beans like it. You've won a cup. It says on it, for watering.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 6ed987d91ee85494aa41556671fe7f4f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b0d79afce6f4aee96f06217491279a70, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 79cd7a8536ea5fccd9ad7391b6709654, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 15000
+    FrenzyExit: 14400
+    RestlessEnterVolume: 42238200
+    RestlessExitVolume: 42235000
+    FrenzyEnterVolume: 42286600
+    FrenzyExitVolume: 42277000

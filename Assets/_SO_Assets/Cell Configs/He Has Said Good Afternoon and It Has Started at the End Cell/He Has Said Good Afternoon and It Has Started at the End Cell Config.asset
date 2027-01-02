@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Said Good Afternoon and It Has Started at the End Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Said Good Afternoon and It Has Started at the End
+  Description: A goat's face, right up close, with a tie going in at the mouth, and the core for its nose. It's a silk one. He's from the council, he's come about a drain. He's leaned over the wall to say good afternoon. And it's thought, oh, that's nice, he's brought something. It started at the pointed end. It's got those eyes, they go sideways, so it can see the drain, and the car, and the whole of the road, and it's not once looked at him. He's carried on. He's got a form. He's asked it how many people are living at the address. And he's getting nearer. He's down to the pattern now. He's got one of his hands on the wall. They're about a foot off, and it's got very bad breath, and he's said, sign there. And it's had the pen. It was nice of him to come. He does it with an elastic one now, he says it's safer, but it goes further.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 55c253e7bf03f70b66c44e3680abd3f8, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 46b14e47afb2328b67bbdb87814b8a5f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2919102417ed5ba0c83d801e9bde6f98, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 16200
+    FrenzyExit: 15600
+    RestlessEnterVolume: 34337200
+    RestlessExitVolume: 34334000
+    FrenzyEnterVolume: 34385600
+    FrenzyExitVolume: 34376000
