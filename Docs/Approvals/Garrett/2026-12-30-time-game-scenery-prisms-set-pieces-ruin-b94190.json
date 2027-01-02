@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-30-time-game-scenery-prisms-set-pieces-ruin-b94190",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-30T00:07:58+00:00",
+  "area": "colour and the pilots' sights",
+  "summary": "Time-game scenery prisms (set pieces, ruins, flora, fauna) are painted from the worn set's Blue with a 22% tint of their owner's Jade, Ruby or Gold (a blend of colour-set fields, no new pigment; ownership unchanged); in Skim Race and Scarab Rally the local seat flies the first pilot whose sight is NEEDLE, which now lights rings and switches, instead of the Hangar pilot",
+  "why": "Yash could not tell the rings and switches from the scenery",
+  "branch": "claude/skim-race-env-colour-pilot",
+  "commit": "8c817a6c9",
+  "paths": [
+    "Assets/_Scripts/Controller/Managers/ThemeManager.cs",
+    "Assets/_Scripts/Controller/PilotSight/PilotSightProviders.cs",
+    "Assets/_Scripts/Controller/Vessel/VesselPilotLoadout.cs",
+    "Assets/_Scripts/ScriptableObjects/CallsignSetSO.cs"
+  ]
+}

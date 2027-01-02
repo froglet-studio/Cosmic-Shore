@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Cannot Hear You Under There Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Cannot Hear You Under There
+  Description: They come in at nine and they go under at ten past, and after that you can say what you like. The core is the mirror ball. Doreen got it from the dance hall when that closed. They sit all down both sides, and every one of them has got a magazine from last March. Mrs Pike has told Mrs Lamb about her knee, twice, at the top of her voice, and Mrs Lamb has said yes, isn't it, and with cream. The first one on the left came in at half past nine. It was raining, and there was a helmet, and it looked like a good one. The astronaut has been sitting there ever since, with a magazine, waiting for somebody to count backwards from ten. It is the best rocket yet. It is nice and warm, there are ladies, and there has been a biscuit. Doreen has looked at the appointments and has put down one shampoo and set.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e2aa5cb2f95e0d95bc86ef11999c0c49, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b0772c238225ce31d025a3a790ee9d75, type: 3}
+  Sky: {fileID: 2100000, guid: cdf1e3f16521e0ae28c3506fcfc51e93, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b871af2c1af0db9aa91536ba68bfddf3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 17c5f7cd30f3de5b44d8eb5037ef387d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 23500
+    FrenzyExit: 22900
+    RestlessEnterVolume: 125898200
+    RestlessExitVolume: 125895000
+    FrenzyEnterVolume: 125960600
+    FrenzyExitVolume: 125951000

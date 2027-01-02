@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Come to Have a Look at Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Come to Have a Look at Them
+  Description: There's a town in Canada and you can go on a bus to see the polar bears. It's a big one, it's on wheels as high as you are, so they can't reach. And they've been out since seven, and they've not seen one. They've seen a fox. They've had their soup. And somebody's said, there. And it's a rock. And there's a feller got his flask out, and he's looked up and there's a face. It's at the window. It's right there, it's breathing on it. It's stood up. And it's got its paws either side, as if it's looking in a shop. And nobody's got their camera. And it's looked at the first one, and it's looked at the next one, all along. And there's a little lad with a sandwich. And it's stopped at him. And he's held it up, so it can see. It's egg. And it's thought about it. And it's got down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3fc328110dd838f11ae0840f7efb78ff, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3433ebfc30a6ff575304b9776e4c1080, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 5a5d2f10a29ac90c19409f52147bb2fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8e7d6718e040af211d339d2c5f30cd30, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b9d7d41111a658a4faeebfb845490ac9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 20300
+    FrenzyExit: 19700
+    RestlessEnterVolume: 56724200
+    RestlessExitVolume: 56721000
+    FrenzyEnterVolume: 56774600
+    FrenzyExitVolume: 56765000

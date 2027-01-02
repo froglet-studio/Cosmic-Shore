@@ -700,8 +700,11 @@ namespace CosmicShore.Gameplay
             Feel.Reset();
         }
 
+        static readonly Unity.Profiling.ProfilerMarker s_lateUpdateMarker = new("CustomCameraController.LateUpdate");
+
         private void LateUpdate()
         {
+            using var stallScope = s_lateUpdateMarker.Auto();
             if (!UseFixedUpdate)
                 UpdateCamera();
         }

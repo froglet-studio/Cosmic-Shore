@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was a Road under the Road Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was a Road under the Road
+  Description: The core is the board. It says STOP on this side. They only came to do a pipe. They took up the road, and there was a road under it, a perfectly good one, and there was a man in a car. He wound the window down, and he said, is it clear yet. It had been eleven weeks in 1954 that they told him. So they had a look under that one. There is a cart, with cabbages, and the horse gave them such a look. And under that there are some Romans. They are in twos. The one at the front has had his hand up the whole time and he would like to speak to whoever is in charge. And right down at the bottom there are only some footprints, but they are very big, and they come up as far as the line and they stop. It says GO on the other side. Nobody can remember who has got the other side.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c63830ae9715dffa5f1dd7db5bfd490c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a3c6f34a97f579b3c7a788d773a3315e, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 70b6f8b393ed6e1c3c44ae719293bc24, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 99cc927288408387a7b1883fcfeea46e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11200
+    RestlessExit: 11000
+    FrenzyEnter: 22100
+    FrenzyExit: 21500
+    RestlessEnterVolume: 354958200
+    RestlessExitVolume: 354955000
+    FrenzyEnterVolume: 355013600
+    FrenzyExitVolume: 355004000

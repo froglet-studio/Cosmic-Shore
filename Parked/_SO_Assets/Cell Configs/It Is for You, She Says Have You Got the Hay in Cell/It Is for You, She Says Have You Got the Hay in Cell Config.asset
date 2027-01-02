@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is for You, She Says Have You Got the Hay in Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is for You, She Says Have You Got the Hay in
+  Description: A horse with its head in a telephone box, by a field, and the core's in there with it. It rang. It was ringing for ages, and there was nobody about. So it's gone in as far as it goes, that's the shoulders, and it's knocked it off the hook. And there's somebody on it. She's not stopped. She's been on about her hip, and she's been on about Janet, and it's gone hm, now and then, down its nose. And she's said you're a very good listener. And there's a man outside with a wet hat on. He's got the right money. He's tapped on the glass, and it's put one ear round to him. And it's not come out. It's not that it's interested. It's just that nobody's ever rung before.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 55c253e7bf03f70b66c44e3680abd3f8, type: 3}
+  Sky: {fileID: 2100000, guid: c476947d9f6a02603b8cb26a3843845e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3ca3cad1f2e5cc64b81d77d094c26a18, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1a51d988922f9f3837ad3f50c3bc8d83, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 19700
+    FrenzyExit: 19100
+    RestlessEnterVolume: 86251200
+    RestlessExitVolume: 86248000
+    FrenzyEnterVolume: 86299600
+    FrenzyExitVolume: 86290000

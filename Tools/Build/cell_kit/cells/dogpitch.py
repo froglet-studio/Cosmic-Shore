@@ -17,7 +17,7 @@ SEED = 1770
 NAME = "He Would Like to Know What You Are Going to Do About It"
 DESCRIPTION = "There's a cricket match on, it's Ireland, it's a cup game. And she's hit it, it's gone down to the boundary, and they're running. And a girl's gone to pick it up. And there's a dog on the pitch. It's a little one, it's got its lead on, it's got away from somebody. And it's got there first. And it's picked it up and it's looked round at them all. Well, there's thirteen of them now, there's two umpires. And it's gone straight down the middle, it's gone round the wicket, it's been all over. They've put their arms out. And it's gone up to the one who hit it, and it's let her have a look, and it's gone off again. And they've given it player of the month. He's called Dazzle. He's the best fielder they've ever had. He only won't throw."
 SUBJECT = "Dazzle, a small dog who stole the ball during a women's cricket match in Ireland"
-PARTS = {"nucleus": "Armillary", "membrane": "Cilia", "cytoplasm": ("Ladybird", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Hemeanttodothat", "membrane": "Thiswonthurt", "cytoplasm": ("Ladybird", "even"), "sky": "Heisverygoodreally"}
 ORIGIN = {
     "maker": "a living dog called Dazzle",
     "today": "a girl who nearly had it",

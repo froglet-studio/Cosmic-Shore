@@ -17,7 +17,7 @@ SEED = 1400
 NAME = "He Was on My Side of the Path"
 DESCRIPTION = "There's a path through the long grass, and it's his, he does it every evening, he's sprayed all the trees. And there on the path is another one. They've both sat down for a bit. They looked at something else. One of them yawned, to show how little he minded, and all his teeth were in it. Now they've gone up on their back legs like two people trying to get the same coat on, and they're slapping. There's an enormous noise. You could hear it in the village. It'll be over in four seconds, and nobody will be bleeding, and one of them is going to lie down on his back and say all right. They'll still both use the path. It'll be Tuesdays and Thursdays."
 SUBJECT = "Two male tigers standing up on their hind legs and fighting with their paws."
-PARTS = {"nucleus": "Ark", "membrane": "Astride", "cytoplasm": ("Highkicks", "even"), "sky": "Pagodas"}
+PARTS = {"nucleus": "Ark", "membrane": "Astride", "cytoplasm": ("Highkicks", "even"), "sky": "Backbackhesaid"}
 ORIGIN = {
     "maker": "living tigers, and long grass with a path in it",
     "today": "two very large people who can't both go first",

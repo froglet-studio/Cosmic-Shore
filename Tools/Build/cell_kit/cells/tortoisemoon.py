@@ -17,7 +17,7 @@ SEED = 1636
 NAME = "They Said It Would Be About a Week"
 DESCRIPTION = "Everybody knows who went round the moon first, and it's not them. It was September, it was the other lot, they'd got a thing like a dustbin with a heat shield, and they put in some flies, and some seeds, and there's two tortoises. Somebody'd thought it out. They don't get upset, they don't want much. They were strapped in so they couldn't walk off. And off they went. So there's two tortoises, and there's a window, and there's the moon goes by, all of it, the round the back that nobody'd ever seen. Nobody told them it was the moon. One of them had a look. And then there's the whole of the earth comes up, blue, with everybody on it. They came down in the wrong sea, and there was a ship had to go and look, and they opened the lid. And they'd lost a bit of weight. And they were hungry. They gave them a lettuce. They'd been further than anybody in the world, and they started at the edge and went along."
 SUBJECT = "Two living tortoises, first animals round the moon, on the Soviet spacecraft Zond 5."
-PARTS = {"nucleus": "Worldturtle", "membrane": "Viaduct", "cytoplasm": ("Star", "even"), "sky": "Moonwalkers"}
+PARTS = {"nucleus": "Worldturtle", "membrane": "Viaduct", "cytoplasm": ("Star", "even"), "sky": "Ithoughtitwasfifty"}
 ORIGIN = {
     "maker": "living tortoises, and somebody in a hurry",
     "today": "somebody at the other end with a lettuce",

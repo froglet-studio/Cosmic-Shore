@@ -533,7 +533,7 @@ SHOTS = {
     "deck": look(G(-330, 310, 200), G(-60, 180, 0), 104, UP),
     "far": look(-F * 860 - S * 640 + UP * 640, UP * 460, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Zoogarden", "cytoplasm": ("Stiffbreeze", "even"), "sky": "Borrowedcow"}
+PARTS = {"nucleus": "Peel", "membrane": "Zoogarden", "cytoplasm": ("Stiffbreeze", "even"), "sky": "Justtheonemore"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

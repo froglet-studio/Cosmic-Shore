@@ -1,0 +1,116 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5512260000000001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5512260000000002}
+  - component: {fileID: 5512260000000003}
+  m_Layer: 0
+  m_Name: SpawnableSkimRaceLifeformSites
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5512260000000002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5512260000000001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5512260000000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5512260000000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8fce3005949be44f61e9e11fd8efcf3, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  seed: 0
+  domain: 3
+  children: []
+  leafPrefab: {fileID: 0}
+  layAcrossFrames: 0
+  layBudgetMsPerFrame: 6
+  intensityLevel: 1
+  prism: {fileID: 4563009547826722997, guid: ed9defc56162b4b4588e61c20984b6d9, type: 3}
+  density: 1
+  spawnClearRadius: 200
+  spawnClearPoints:
+  - {x: 700, y: 0, z: -200}
+  track: {fileID: 919132148000000003, guid: aff5d951bc8541f99b3364ab41350897, type: 3}
+  faunaCorridorStandoff: 50
+  laySetPieces: 1
+  ringAnchors:
+  - positions: []
+  - positions:
+    - {x: 662, y: -49, z: 65}
+    - {x: 408, y: -367, z: 410}
+    - {x: 139, y: -610, z: 196}
+    - {x: -235, y: -567, z: -303}
+    - {x: -483, y: -275, z: -368}
+    - {x: -662, y: 49, z: 65}
+    - {x: -408, y: 367, z: 410}
+    - {x: -139, y: 610, z: 196}
+    - {x: 235, y: 567, z: -303}
+    - {x: 483, y: 275, z: -368}
+  - positions:
+    - {x: 700, y: 0, z: 0}
+    - {x: 370.11, y: 0, z: 358.74}
+    - {x: -361.22, y: 20, z: 60}
+    - {x: -1053.74, y: -20, z: 60}
+    - {x: -1746.26, y: 20, z: 60}
+    - {x: -2438.78, y: -20, z: 60}
+    - {x: -3170.11, y: 0, z: 358.74}
+    - {x: -3500, y: 0, z: 0}
+    - {x: -3170.11, y: 0, z: -358.74}
+    - {x: -2438.78, y: 20, z: -60}
+    - {x: -1746.26, y: -20, z: -60}
+    - {x: -1053.74, y: 20, z: -60}
+    - {x: -361.22, y: -20, z: -60}
+    - {x: 370.11, y: 0, z: -358.74}
+  - positions:
+    - {x: 693, y: -0.51, z: 68.34}
+    - {x: 350.79, y: -41.29, z: 337.46}
+    - {x: -20.99, y: -160.39, z: 90.82}
+    - {x: -349.14, y: -309.09, z: -216.41}
+    - {x: -402.91, y: -678.45, z: -466.77}
+    - {x: -74.41, y: -980.16, z: -418.73}
+    - {x: 271.98, y: -847.98, z: -159.73}
+    - {x: 287.48, y: -415.84, z: -32.07}
+    - {x: 94.69, y: 2.28, z: -146.21}
+    - {x: -82.63, y: 399.23, z: -282.55}
+    - {x: -23.78, y: 592.87, z: -655.73}
+    - {x: 193.98, y: 316.72, z: -904.39}
+    - {x: 285.98, y: -90.96, z: -762.44}
+    - {x: 145.43, y: -245.26, z: -384.88}
+    - {x: -118.78, y: -58.36, z: -63.29}
+    - {x: -396.49, y: 131.93, z: 242.83}
+    - {x: -803.08, y: 132.71, z: 172.11}
+    - {x: -761.58, y: 21.46, z: -233.37}
+    - {x: -352.09, y: 31.34, z: -311.73}
+    - {x: -79.88, y: 206.23, z: 2.55}
+    - {x: 373.87, y: 306.78, z: 208.54}
+    - {x: 404.26, y: 411.92, z: 666.63}
+    - {x: -40.54, y: 344.71, z: 838.26}
+    - {x: -236.12, y: 186.7, z: 444.23}
+    - {x: 83.64, y: 81.03, z: 58.02}
+    - {x: 436.66, y: 0.8, z: -231.07}

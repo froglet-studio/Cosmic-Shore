@@ -17,7 +17,7 @@ SEED = 1816
 NAME = "I Have Not Run Off, I Am Having My Walk"
 DESCRIPTION = "There's an old horse in Frankfurt and she lets herself out. She used to go round with a feller, every day, the same way, and he got too old to do it. So she does it. He opens the gate for her in the morning and off she goes. She goes past the flats, and she has a stop where the tram stops, and she does the baker's. And she stands at the crossing. And people kept ringing up. They'd say, there's a horse loose. And they'd say, is she a white one? Has she got as far as the baker's? So they've wrote her a card and hung it on her. It says, I'm called Jenny, I have not run off, I'm only having my walk. She's done it about fourteen years. And there's people in them flats haven't got anybody, and they come down for her. She's never been late. She's back for her tea, and he shuts the gate."
 SUBJECT = "Jenny, an old white horse in Frankfurt who walks her daily round through the city by herself with a note round her neck"
-PARTS = {"nucleus": "Orrery", "membrane": "Veins", "cytoplasm": ("Leaf", "even"), "sky": "Streetlamps"}
+PARTS = {"nucleus": "Andtheyreoff", "membrane": "Veins", "cytoplasm": ("Leaf", "even"), "sky": "Streetlamps"}
 ORIGIN = {
     "maker": "a living mare who has done it about fourteen years",
     "today": "a feller who opens the gate for her",

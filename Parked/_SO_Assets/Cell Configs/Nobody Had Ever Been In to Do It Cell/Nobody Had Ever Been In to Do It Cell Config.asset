@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Had Ever Been In to Do It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Had Ever Been In to Do It
+  Description: There were three thousand cows, and nobody had cleaned it out for thirty years. Not once. And you could smell it from the other side of the hill. And the king said to him, you have got one day. And he only said it because he thought that it was funny. He thought that he would have a shovel. And he did not go and look for a shovel. He went and he looked at the river. There were two of them. And he knocked a hole in the wall at one end, and he knocked a hole in the wall at the other end, and he dug a ditch, and he let them in. And it all went. It went whoosh, it went right out over the fields, and all the cows were stood up on the hill looking. And he had not got any on him. And then he went and mended the wall. And the king said that he never promised anything, and his own son said, dad, you did. And my mum says that my room is like that. And I said, well how many rivers have we got. And she said that is not the point of the story.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 02c6e521461acd15da2247839ae0587f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5bc049e75f39a94cecdc249182a286d6, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79c46152bac201ae1e101aa494c6fcff, type: 3}
+  Sky: {fileID: 2100000, guid: 99ae55a72e93cfa2575e2c8a399a8024, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3e17b26123bcad3229b8a118522f0419, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 761e208624b7e9b8195899c7750df730, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 44618200
+    RestlessExitVolume: 44615000
+    FrenzyEnterVolume: 44665600
+    FrenzyExitVolume: 44656000

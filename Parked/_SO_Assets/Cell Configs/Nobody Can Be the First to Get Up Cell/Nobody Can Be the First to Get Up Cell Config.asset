@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Can Be the First to Get Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Can Be the First to Get Up
+  Description: The core is the chairs. They were meant to be here for two o'clock. And Mrs. Amory said that it did not matter. She said that if everybody stood in a ring, one behind the other, and they all sat down at the same time, then everybody would be sat on somebody. And it works. There are forty four of them, and it is very comfy, and there is not a chair in it. And the chairs came at ten past. The man has put them all in the middle, in a heap, and he has gone. They can see them. But if one of them gets up then the next one goes down on the grass, and the next one, all the way round, and there is a lady of ninety. So they have had the raffle like that. They have had the band. Two of them are engaged. At about six a man came by with a dog, and he put his head in, and he said, can I do anything to help. And they all said, oh, yes, please. And he had a look at it, and he came in, and he sat down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 52666acbbdf7b4e0b885ec537cd3f47d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 551c3f22cd80735bf77b634db1bc896a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 25e5938288ef0c1fbcd3c0d2a57cc246, type: 3}
+  Sky: {fileID: 2100000, guid: 1ac03e7f0a1b4d1939ecde1292af612a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 727378d2c974e202d802800ccd3e417c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 190912be952d15148bd82cbe289f09f8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11400
+    RestlessExit: 11200
+    FrenzyEnter: 24400
+    FrenzyExit: 23800
+    RestlessEnterVolume: 398032200
+    RestlessExitVolume: 398029000
+    FrenzyEnterVolume: 398086600
+    FrenzyExitVolume: 398077000

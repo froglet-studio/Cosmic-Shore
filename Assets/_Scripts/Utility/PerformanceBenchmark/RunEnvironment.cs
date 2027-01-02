@@ -36,6 +36,11 @@ namespace CosmicShore.Utility.PerformanceBenchmark
         public string resolution;
         public string fullScreenMode;
         public string qualityLevel;
+        /// <summary>How finely the picture is drawn: "79% Linear, MSAA 1x". A GPU number means nothing without it: the
+        /// Dec 2026 laptop captures said 1920x1080 and only their render target names told that nothing was scaled.</summary>
+        public string renderScale;
+        /// <summary>"live" (procedural, every frame), "drawn once" (<c>SkyCubeBake</c>), or the material's name.</summary>
+        public string sky;
         /// <summary>Burst compilation switched on. Off makes every Burst job ~20× slower.</summary>
         public bool burstEnabled;
         /// <summary>What the tester said the run was for (the Play-time picker; empty when nobody was asked).</summary>
@@ -78,6 +83,20 @@ namespace CosmicShore.Utility.PerformanceBenchmark
             return status != null ? status.VesselType.ToString() : t.root.name;
         }
 
+        static string RenderScale()
+        {
+            var urp = UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline as UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset;
+            return urp ? $"{Mathf.RoundToInt(urp.renderScale * 100f)}% {urp.upscalingFilter}, MSAA {urp.msaaSampleCount}x" : "";
+        }
+
+        static string Sky()
+        {
+            var sky = RenderSettings.skybox;
+            if (!sky) return "none";
+            if (CosmicShore.Core.SkyCubeBake.IsShown(sky)) return "drawn once";
+            return sky.shader && sky.shader.name == CosmicShore.Core.SkyCubeBake.LiveShaderName ? "live" : sky.name;
+        }
+
         public static RunEnvironment Capture()
         {
             var env = new RunEnvironment
@@ -118,13 +137,15 @@ namespace CosmicShore.Utility.PerformanceBenchmark
             int level = QualitySettings.GetQualityLevel();
             var names = QualitySettings.names;
             env.qualityLevel = level >= 0 && level < names.Length ? names[level] : level.ToString();
+            env.renderScale = RenderScale();
+            env.sky = Sky();
             return env;
         }
 
         /// <summary>One line for the report's .txt twin.</summary>
         public string Describe() =>
             $"{runtime} ({scriptingBackend}, code {codeOptimization}, {platform}, Unity {unityVersion}) · " +
-            $"{resolution} {fullScreenMode} · quality {qualityLevel} · Burst {(burstEnabled ? "on" : "OFF")}" +
+            $"{resolution} {fullScreenMode} · quality {qualityLevel} · scale {renderScale} · sky {sky} · Burst {(burstEnabled ? "on" : "OFF")}" +
             $"{(jobCompilerEnabled ? "" : " (job compiler OFF)")}{(debuggerAttached ? " · DEBUGGER ATTACHED" : "")} · " +
             $"Profiler {(profilerRecording ? "RECORDING" : "off")} · {(focused ? "focused" : "NOT FOCUSED")} · " +
             $"{gpu} ({graphicsApi}) · {cpu} ×{cpuCores} · {systemMemoryMB} MB" +

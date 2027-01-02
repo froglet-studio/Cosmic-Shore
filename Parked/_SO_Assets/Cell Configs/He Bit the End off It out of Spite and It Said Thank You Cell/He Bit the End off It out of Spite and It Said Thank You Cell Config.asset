@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Bit the End off It out of Spite and It Said Thank You Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Bit the End off It out of Spite and It Said Thank You
+  Description: It was good for everything. It was good for coughs and for scabs and for bites, it was good for the plague. And there was somebody who did not like that. He lives underneath. And he heard them all up there, getting better. And he could see the root of it coming down through his ceiling. And he thought, right. And he got on a chair, and he bit it off. And he waited. And it stopped where it was for a bit, up there in the field. And then it put out some small roots at the sides. And it said down the hole, was that you. He did not say anything. He had got his mouth full. And it said, only I have been meaning to have that seen to. It said, it was getting in the way. And it went on flowering, it was as blue as anything, and it still did for coughs. And he sat there in the hot. And he had had a sore throat since about Easter. And he noticed that it had gone. Fly up past the end of the root, go in over the frills, and mind the pins.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5558c098d9f07e3dcd12db047de8b4c7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: 55ba648034cfb8bf596e59dfb7280597, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 375100696a0e78d3c95d695e78eae8a1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f3d0c5023d8bae74dc67e7e667783599, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 13062200
+    RestlessExitVolume: 13059000
+    FrenzyEnterVolume: 13108600
+    FrenzyExitVolume: 13099000

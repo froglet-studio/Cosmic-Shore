@@ -239,7 +239,7 @@ SHOTS = {
     "holding on": eye([-1000, 720, -1300], [-140, 160, 0], 70),
     "whale": eye([820, 60, -1650], [240, -140, 0], 72),
 }
-PARTS = {"nucleus": "Barrels", "membrane": "Whales", "cytoplasm": ("Bubbles", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Barrels", "membrane": "Whales", "cytoplasm": ("Bubbles", "even"), "sky": "Alwaysasurprise"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

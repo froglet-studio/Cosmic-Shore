@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Going Round Again Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: dc52c94a5cfa1836531cae83154abd90, type: 2}
+  - {fileID: 11400000, guid: 46bd8c6b6b1b48f0fb03dfcf0872a16b, type: 2}
+  - {fileID: 11400000, guid: f5c307f1ba431a5c6fa9c37be1ec0beb, type: 2}
+  - {fileID: 11400000, guid: 18dc23291aa2d1692f2c4a5dff6d2c63, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 798ec3a92fe309adf48daacfa8d38c53, type: 2}
+  - {fileID: 11400000, guid: f6a43343cf4f42e374ba324901357fa1, type: 2}
+  - {fileID: 11400000, guid: 89b0e8d8cee42d3b250c831f519d69c8, type: 2}
+  - {fileID: 11400000, guid: 96f14885c7daad69be882fe647d82baa, type: 2}
+  - {fileID: 11400000, guid: 9e3e39a6e8faf13bd9f2fd4ba1baaf09, type: 2}

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Been Reduced to the Ranks Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Been Reduced to the Ranks
+  Description: He's on the strength. He's got a number, he's got a rank, he's got a man to do his hooves. He gets two cigarettes a day, he eats them. And it's the Queen's birthday, it's Cyprus, it's ninety in the shade. There's all the ambassadors sat there. And he's out in front. He's got the green coat on with the badge, he's got gold on his horns, he's been told. And the band's struck up, and off they go, left, right, left, right, and he's looked round. And he's gone right. He's gone in and out of the drummers. He's got his head down, there's a drummer, he's got a leopard skin on, and he can see him coming. Well. There was an inquiry. Lack of decorum, they put, and disobeying a direct order, and he was a fusilier for three months. The other fusiliers didn't have to stand up for him any more. And then it was the next one, and he never put a foot wrong, and he got it back. He had his picture took. He ate it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 80801857493933d0ed9a122efbd17eb1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 78d835d9615300c1f0dc06fc183ff0ab, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 77f1ac529691b6801164a63576e74b8a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a5527689a8c19711fbdce4d26d259c75, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 91527fd2f015eb0f94e408ff95a32dec, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 18200
+    FrenzyExit: 17600
+    RestlessEnterVolume: 40880200
+    RestlessExitVolume: 40877000
+    FrenzyEnterVolume: 40928600
+    FrenzyExitVolume: 40919000

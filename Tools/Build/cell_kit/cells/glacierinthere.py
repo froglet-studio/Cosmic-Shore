@@ -559,7 +559,7 @@ SHOTS = {
     "crater": look(P(200, 150, 560), P(120, 0, 330), 104, F),
     "over": look(P(-120, 330, 560), P(-100, 40, 200), 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Zellige", "cytoplasm": ("Puddle", "streams"), "sky": "Pencil"}
+PARTS = {"nucleus": "Peel", "membrane": "Neverputmuchin", "cytoplasm": ("Puddle", "streams"), "sky": "Pencil"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

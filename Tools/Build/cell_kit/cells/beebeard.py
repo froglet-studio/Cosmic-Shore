@@ -17,7 +17,7 @@ SEED = 1373
 NAME = "He Is Trying Not to Laugh"
 DESCRIPTION = "You put the queen in a little cage and hang it under your chin on a string. Then you stand very still. They come one at a time, and then a few, and then it goes dark on that side, and it's warm, he said, like somebody breathing on you, and heavy. There's about a stone of them. There are sixty thousand feet. They don't mean anything by it, they only want to be where she is. He's got cotton wool up his nose. His wife's standing over there with a camera and she's told him that he looks like his grandfather. He mustn't laugh. He's got something very small walking along his top lip, with its hands out, feeling for the edge."
 SUBJECT = "Bee bearding, a beekeeper wearing a beard of honeybees on his face with the queen caged under his chin."
-PARTS = {"nucleus": "Gnome", "membrane": "Beehivecut", "cytoplasm": ("Orchard", "even"), "sky": "Wildflowers"}
+PARTS = {"nucleus": "Buzzhesaid", "membrane": "Beehivecut", "cytoplasm": ("Orchard", "even"), "sky": "Wildflowers"}
 ORIGIN = {
     "maker": "living bees, following their queen",
     "today": "a crowd that hangs on to itself",

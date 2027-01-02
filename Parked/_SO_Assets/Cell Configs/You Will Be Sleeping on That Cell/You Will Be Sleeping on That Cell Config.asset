@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Will Be Sleeping on That Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Will Be Sleeping on That
+  Description: The hill has had its supper in bed. The crumbs have gone everywhere and they have all come on. You will be sleeping on that, says the moon.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0d327f97e3bb08352b182348decc5fdd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e1ef6082efdd2fcf843358a5a832d944, type: 3}
+  Sky: {fileID: 2100000, guid: e13523de815331c012243dfaf0f3bb75, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ba6bbe9d2def9649a540268c54e3a88e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2914202888a5a81e2ac44f611526000f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11200
+    RestlessExit: 11000
+    FrenzyEnter: 20700
+    FrenzyExit: 20100
+    RestlessEnterVolume: 65938200
+    RestlessExitVolume: 65935000
+    FrenzyEnterVolume: 65984600
+    FrenzyExitVolume: 65975000

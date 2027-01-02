@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Must Not Say the Word for Bees Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Must Not Say the Word for Bees
+  Description: You wait until there is not a moon. And you do not say what it is that you have come for. You say, I have come to see the ladies. And you do not say honey, you say, is there anything in the cupboard. And there is an old man at the bottom who is singing, and it is all manners, it is about how lovely the house is and how he is only passing. And his grandson has gone up. It is as high as a church. There is not a branch on it until you get there, so there are pegs, and he knocks each one in and then he stands on it and then he knocks in the one after that. He has not got any shoes. He has got a bundle on fire. And when he gets up there he does not hit anybody with it. He just gives the bough a tap, and all of the sparks come down, there are thousands, it goes down through the dark like a whole town. And the bees all go, oh, look at that. And off they go after it, every single one, right down to the bottom. And there he is. He has got a bucket and a knife that is made out of a bone, because they can not abide iron. He always leaves one. Fly down with the sparks, right round the light, and mind your language.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c35a355036c63cd4a24072f128c64105, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fdf2850688e41d58e7a58c76267d8d1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 457097988f68aaf8fcbf6d9dfb396f9f, type: 3}
+  Sky: {fileID: 2100000, guid: 9190096bf9667a5b2ee028a2a5a79fe2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b682c03b853630c0af12e5bfcd8ffd5f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e19a2e308183f4a5a998ed00f4cde73b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 8293200
+    RestlessExitVolume: 8290000
+    FrenzyEnterVolume: 8339600
+    FrenzyExitVolume: 8330000

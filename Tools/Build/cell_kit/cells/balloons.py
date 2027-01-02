@@ -192,7 +192,7 @@ SHOTS = {
     "inside": by(5, 0.1, 0.05, -1.0, 1.2, 96),
     "down": by(8, 1.6, 0.9, 1.0, -1.2, 92),
 }
-PARTS = {"nucleus": "Biplanes", "membrane": "Balloonrace", "cytoplasm": ("Overthehills", "streams"), "sky": "Balloons"}
+PARTS = {"nucleus": "Twolefttofind", "membrane": "Balloonrace", "cytoplasm": ("Overthehills", "streams"), "sky": "Balloons"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.9},
     {"species": "Marram", "element": "Time", "count": 7, "cap": 10, "sites": W.WATER, "scale": 0.6},

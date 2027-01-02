@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Saves Getting the Mower Up There Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Saves Getting the Mower Up There
+  Description: He came from Norway and he built it like they do at home, with a lawn on. And then it grew. That's lawns. And his son-in-law'd had some wine, and he said, what you want up there is goats. So they borrowed some for the weekend for a laugh. That's fifty years ago. There's lorries stop. There's a coach stops from Japan. They come for the pancakes, they've got two hundred sorts of cheese in there, they've got a clock with a trout in it, and nobody's looking at any of that, they're all out in the car park with their heads back. And there's a goat looks over the edge. It's got a daisy. It's looking at you like you're the one on the roof. They come down at night, there's a little bridge. One doesn't like it when it rains. You're in there trying to choose a jam, and over your head there's somebody walking about in clogs. They've got a rule that there's to be no goats on anybody else's roof, they had it written down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a08df73cd0afdf5351c073a9532a427e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 90dfdbc7eb1a3cf308364d2a5ff1d012, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 44531573fe44142a603d9049224796a8, type: 3}
+  Sky: {fileID: 2100000, guid: bc6050314794d9f595a8ef9b0a028cb8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2afc577a10bad5887f5f76cbbf2a0bd0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ec47bed4d6f488a19f9d238038a55e14, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6900
+    RestlessExit: 6700
+    FrenzyEnter: 17000
+    FrenzyExit: 16400
+    RestlessEnterVolume: 35224200
+    RestlessExitVolume: 35221000
+    FrenzyEnterVolume: 35272600
+    FrenzyExitVolume: 35263000

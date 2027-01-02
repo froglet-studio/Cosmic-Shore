@@ -2,8 +2,8 @@
 
 **One line:** the gameplay camera flips to the mirror of its own follow offset — the same
 distance *ahead* of the vessel that it normally sits behind it — and keeps looking at the ship,
-so the pilot sees their own nose against whatever is chasing them. Toggled by **C** on the
-keyboard or **D-pad down** on a pad (LB + RB together until 2026-10-27, §5). It replaces the picture-in-picture rear view.
+so the pilot sees their own nose against whatever is chasing them. Up while **C** on the
+keyboard or **D-pad down** on a pad is held (LB + RB together until 2026-10-27, §5). It replaces the picture-in-picture rear view.
 
 ---
 
@@ -217,7 +217,7 @@ Several systems legitimately write that offset while the player is flying:
 - a mid-flight vessel swap re-applies the new hull's `CameraSettingsSO` through
   `VesselCameraCustomizer.Configure`.
 
-Had the toggle written a mirrored offset instead, **the first of those to fire would have written
+Had the flip written a mirrored offset instead, **the first of those to fire would have written
 a negative z back and silently dropped the pilot out of the rear view**, with nothing on screen or
 in the console to explain it. With the mirror at the point of use, every one of them keeps working
 and the rear view tracks them live — a look-back during a Rhino zoom-out is 120 units ahead if the
@@ -236,13 +236,13 @@ must be exactly one thing to read when asking what it is bound to.
 
 ```
 keyboard : C
-gamepad  : D-pad down, the frame it goes down
+gamepad  : D-pad down, for as long as either is held
 ```
 
-**It fires on the press edge and carries no state.** `wasPressedThisFrame` cannot re-fire while the
-button is held, and — unlike a remembered `wasHeldLastFrame` flag — it carries nothing that could
-survive a scene load, a device swap or an editor play-mode exit and desynchronise the toggle from
-what the player is holding.
+**It is held, not toggled (2026-12-31; a toggle before), and the hold is a one-frame lease.**
+`InputController` calls `VesselRearView.Hold()` each frame the button is down; the driver drops the
+view on the first frame nobody does. So a release during a pause, a focus loss or paused input, when
+nothing polls, still ends it. `PilotSwapGesture` ignores D-pad left / right while down is held.
 
 **Why D-pad down (Garrett, 2026-10-27).** The pad binding was LB + RB together. The shoulders now
 belong to the pilot: LB opens the pilot's sight and RB is proposed for the payload
@@ -256,8 +256,8 @@ that reads RB as `Throttle`.
 **It is polled by `InputController`, and only by `InputController`.** That is the one per-frame
 pump already gated on exactly the conditions this needs: local *human* pilot only (an AI hull and
 a remote replica both carry an `InputController` and must not move the local camera), and below
-both pause gates, so the camera cannot be flipped from the overview or a modal. A second poller is
-how one press comes to toggle twice and appear to do nothing;
+both pause gates, so the camera cannot be flipped from the overview or a modal. A second poller
+could hold the view up past those gates;
 `RearViewLawTests.OnlyInputControllerPollsTheGesture` forbids it.
 
 It is deliberately **not** an `InputEvents` member and not in any `ElementalAbilityMapSO`: this
@@ -346,8 +346,8 @@ it; the camera looks back down the ship's forward axis; x and y survive the mirr
 flips; a live `SetCameraDistance` is tracked rather than fought; and with `RearView` off the pose
 is bit-for-bit what it always was.
 
-**Source laws** — the half you cannot detect by calling the code: one gesture bound to C and both
-shoulders, stateless and edge-triggered; `InputController` the sole poller, below both gates;
+**Source laws** — the half you cannot detect by calling the code: one gesture bound to C and
+D-pad down, stateless and held, lapsing when nobody renews it; `InputController` the sole poller, below both gates;
 `VesselRearView` bound at both ownership sites and released at both teardown sites; the driver
 never writing the follow offset; both camera pose sites reading `EffectiveOffset`; nothing
 granting the retired Pip; and the HUD never putting its panel back on screen.
@@ -355,9 +355,9 @@ granting the retired Pip; and the HUD never putting its panel back on screen.
 ### In the editor
 
 1. Play any scene with a Squirrel (or any vessel). Fly forward.
-2. Press **C** — the camera cuts to 17 units ahead, looking back at your own nose with your trail
-   receding behind you. Press **C** again to cut back.
-3. On a pad, press **LB and RB together**. Expect the throttle/flip overlap noted in §5.
+2. Hold **C** — the camera cuts to 17 units ahead, looking back at your own nose with your trail
+   receding behind you. Let go to cut back.
+3. On a pad, hold **D-pad down**: the same. Pause while holding, let go, resume: facing forward.
 4. Confirm the **PIP panel is gone** — no corner view, no navy rectangle.
 5. In a Rhino or Manta, hold the zoom-out ability while in rear view: the rear camera should pull
    *ahead* as the forward camera would have pulled back.

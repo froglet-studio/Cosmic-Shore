@@ -17,7 +17,7 @@ SEED = 1971
 NAME = "It Has Got a Fortnight and It Is Not Wasting Any"
 DESCRIPTION = "There's a pit and there's ponies down it, and they live there. They've got a stable with their names up. And it's the last week in July, and the pit's shut, and everybody's going to Blackpool. And they've put him in the cage. And they've put a cloth over his eyes, because he's not seen it since last year. And it's gone up, it's a long way, it's half a mile. And it's gone from black, to brown, and there's a smell. It's grass. And they've opened the gate and they've took the cloth off. And he's stood there. And then he's gone. He's gone right round that field with his legs all going different ways, and he's lay down and he's got up again and he's gone round the other way. And the lad's sat on the wall. He's not going to Blackpool. He's all right there."
 SUBJECT = "A pit pony brought up in the cage from a coal mine for its two weeks of summer holiday in a field."
-PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Ash", "even"), "sky": "Well"}
+PARTS = {"nucleus": "Druse", "membrane": "Veins", "cytoplasm": ("Ash", "even"), "sky": "Tophalfopen"}
 ORIGIN = {
     "maker": "a living pony with a fortnight off",
     "today": "a lad sat on a wall",

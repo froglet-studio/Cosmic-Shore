@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Got Off at the Right One Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Got Off at the Right One
+  Description: There was a circus in Bordeaux and it wasn't doing a lot. And there's five lads been out, and it's four in the morning, and they've gone past and there's a llama. And they've said, are you coming? And it's come. And they walked about a bit, and they got tired, so they've got the tram. And it's got on. It's stood in the middle where you stand if you've a pushchair. And nobody's said a word. There's a woman going to work and she's moved her bag. And it's looked out of the window all the way. And the inspector's got on, and he's gone down the tram, tickets please, and he's got to it. And he's looked in his book. And they put them off at the next one, and tied it to a lamp post. And the man from the circus said he'd never known it go out on its own. He said it had been asking.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 90ba7bf524e2421fb46e5874adaa93d7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 35adfe33e107eee7ac88cc038b7f722e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 168cb2c3d4a8a48d1f08d4c60c2acb2f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 22600
+    FrenzyExit: 22000
+    RestlessEnterVolume: 41608200
+    RestlessExitVolume: 41605000
+    FrenzyEnterVolume: 41658600
+    FrenzyExitVolume: 41649000

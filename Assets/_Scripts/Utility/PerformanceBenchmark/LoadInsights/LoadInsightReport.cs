@@ -73,6 +73,8 @@ namespace CosmicShore.Utility.PerformanceBenchmark
         public bool isHumanWait;       // waiting on a human (e.g. Ready click) — reported separately
         public bool truncated;         // still open when the load completed
         public bool offMainThread;     // began off the main thread (UGS/Netcode continuation)
+        public bool holdsFrame;        // the main thread is busy in one frame: takes the time from a WAIT open over it
+        public bool background;        // names time nothing else claims: any other open span wins over it
     }
 
     /// <summary>Per-category rollup of exclusive (attributed) wall-clock — the pie chart data.</summary>
@@ -108,6 +110,7 @@ namespace CosmicShore.Utility.PerformanceBenchmark
         public float atMs;             // offset from load start (frame end)
         public float durationMs;       // frame time
         public string during;          // innermost active span label ("—" if none)
+        public string work = "";       // the profiler markers the frame spent its time in (StallFrameMarkers); empty in older reports
     }
 
     /// <summary>An instant event on the load timeline.</summary>
@@ -357,7 +360,10 @@ namespace CosmicShore.Utility.PerformanceBenchmark
                 sb.AppendLine(light);
                 sb.AppendLine($"  FRAME STALLS during load ({stalls.Count} frames over threshold)");
                 foreach (var st in stalls.OrderByDescending(s => s.durationMs).Take(12))
+                {
                     sb.AppendLine($"  at {Sec(st.atMs),8} — {st.durationMs,6:F0} ms frame — during \"{st.during}\"");
+                    if (!string.IsNullOrEmpty(st.work)) sb.AppendLine($"              {st.work}");
+                }
             }
 
             // Errors.

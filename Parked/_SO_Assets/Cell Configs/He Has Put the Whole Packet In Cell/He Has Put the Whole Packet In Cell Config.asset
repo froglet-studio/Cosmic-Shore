@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Put the Whole Packet In Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Put the Whole Packet In
+  Description: The core is the loaf. It was only going to be a small one. It said on the back, one spoon. He had not got his glasses on, and he could not find the spoon. He put a cloth over it, and he went to sit down, and when he came back the cloth was on the ceiling. It went out by the window, and it went out by the chimney. It has gone up the High Street, ever so softly, and it has got under things. The church has gone up, and the vicar is in it, and he says that it is very comfortable. The doctor opened his front door and it said, pff. They have rung for the butter. It is coming by train. Everybody is to start where they are and eat towards the middle. The baker has been out to have a look at it. He has tapped it on the bottom. He says that it wants another ten minutes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 25d3c8e7c2c596bbd983f68fa00a75fd, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cb04b35caba91de167a51a0e1379d04e, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a932aea51324132383d967aeb2ea646f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b515140018845fd5a527e1f078764f0c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 284670200
+    RestlessExitVolume: 284667000
+    FrenzyEnterVolume: 284725600
+    FrenzyExitVolume: 284716000

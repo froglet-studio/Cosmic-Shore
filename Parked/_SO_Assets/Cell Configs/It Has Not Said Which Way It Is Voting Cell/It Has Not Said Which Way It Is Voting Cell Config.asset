@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Not Said Which Way It Is Voting Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Not Said Which Way It Is Voting
+  Description: It's the big room, where they do the laws. And it's gone eleven at night. There's a man on his feet, he's been on his feet since nine, it's about drains. And there's one asleep, and there's one doing a crossword under the desk. And there's something gone past the lamp. And it's come round again. It's a bat. And they've all gone like that, with their papers on their heads. And the man in the big chair's said, order. Well, it doesn't know. It's gone all along the one side having a look at them, and then it's gone all along the other side, very fair. And the man with the drains has kept going. He's waited eleven weeks to do this. And it's gone out through the door that says yes, and they've had to count it all again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 999b9a964b10f100861380af85b9ce1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: e026cd37b55781045d5836b7bacf6295, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b2d67b1fe2e64d5db50cb195fd8c3a35, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 82bff796070f8a4505fdbe90dd8efa6e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 15400
+    FrenzyExit: 14800
+    RestlessEnterVolume: 44518200
+    RestlessExitVolume: 44515000
+    FrenzyEnterVolume: 44566600
+    FrenzyExitVolume: 44557000

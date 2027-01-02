@@ -17,7 +17,7 @@ SEED = 1832
 NAME = "They Have Asked Him If They Can Come Past"
 DESCRIPTION = "There's a swan on a river in Cambridge, and he doesn't like rowing. He'll have a duck go past, he'll have a dog. But he sees a boat and he's up on his feet and he's coming down the water like a jet. And there's eight great big lads in it, they're six foot four. And there's a little girl at the end with a megaphone, and she's saying, keep going, he's all noise. And he isn't. He's had a lad's hat off. And there's people rowing the wrong way. There's one jumped in. And they put a sign up, and they wrote him letters, and in the end they've got him a van and moved him sixty miles. And it's gone lovely and quiet. And he'd left a son. And they've all come round the bend, they're going like the clappers, and there he is. He's only little. He's stood up."
 SUBJECT = "swan attacking rowers on a river in Cambridge, an aggressive swan and a rowing eight with a cox"
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Feather", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Otherwayround", "membrane": "Veins", "cytoplasm": ("Feather", "even"), "sky": "Afterglow"}
 ORIGIN = {
     "maker": "a living swan who'll have a duck go past",
     "today": "eight big lads and somebody with a megaphone",

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Got a Pass with His Photo On Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Got a Pass with His Photo On
+  Description: It's the tennis, it's the posh one, and it's five in the morning. There's nobody there. There's just the grass. And the pigeons love it, because there's seed in it. And they'll walk on when there's a man serving, they're not bothered who he is. So they've got a hawk. He's called Rufus. He comes to work at five, before the people. And he goes round the top of the roof, and then he comes down the middle, over the net. He doesn't get one. He's just got to be seen. And they've gone, they've all gone up at once. He's got a pass, for the gate. It's got his picture on it, and it says his job, it says bird scarer. And somebody pinched him once, out of a car. And he was in the papers, and they brought him back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8e1d6026a65968a2a0ff2d325361d54a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 55ba648034cfb8bf596e59dfb7280597, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3168172bc8c05d2534f28c3b8c4e78e4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 22082b53c24655080308ef3e49857259, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 15200
+    FrenzyExit: 14600
+    RestlessEnterVolume: 21380200
+    RestlessExitVolume: 21377000
+    FrenzyEnterVolume: 21427600
+    FrenzyExitVolume: 21418000

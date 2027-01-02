@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-27-i3-becomes-a-rung-between-i2-and-the-i4-07e1ca",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-27T12:59:23+00:00",
+  "area": "Switchback's intensity ladder (the Dolphin's Time game he signed as fun at I2)",
+  "summary": "I3 becomes a rung between I2 and the I4 gauntlet: its field is one step denser (bore 22 to 18 u, 7 to 9 cells deep, fill 50 to 60 %) and it carves a hairpin every second corner. I1, I2 and I4 are untouched; Scarab Rally keeps the old I3 field; the Dolphin is unchanged.",
+  "why": "I3 raced faster than I2 for both AIs (0.98x), so the ladder had no third rung. Offline simulator on the same 12 courses: I3 now 1.06-1.07x over I2. Yash asked for the held 2026-11-17 change to land.",
+  "branch": "claude/ys-dolphin-1227-98674d",
+  "commit": "9362caef7",
+  "paths": [
+    "Assets/_Scripts/Controller/Arcade/Switchback/SwitchbackBlastRun.cs",
+    "Assets/_Scripts/Controller/Arcade/Switchback/SwitchbackCourse.cs"
+  ],
+  "loop": {
+    "vessels": [
+      "Dolphin"
+    ],
+    "elements": [
+      "Time"
+    ],
+    "step": "2"
+  }
+}

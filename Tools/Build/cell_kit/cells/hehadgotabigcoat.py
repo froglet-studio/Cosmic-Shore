@@ -272,7 +272,7 @@ SHOTS = {
     "hole": eye([500, -420, -1220], [420, -640, -300], 86),
     "corner": eye([1060, 60, -760], [560, -300, 0], 96),
 }
-PARTS = {"nucleus": "Gargoyle", "membrane": "Blossom", "cytoplasm": ("Greenfingers", "even"), "sky": "Winterroom"}
+PARTS = {"nucleus": "Gargoyle", "membrane": "Onetallgentleman", "cytoplasm": ("Greenfingers", "even"), "sky": "Winterroom"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

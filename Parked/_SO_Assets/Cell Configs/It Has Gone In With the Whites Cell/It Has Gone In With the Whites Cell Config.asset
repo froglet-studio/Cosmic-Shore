@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Gone In With the Whites Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Gone In With the Whites
+  Description: The core is a red sock. It is brand new. It is rolled up in a ball, right at the bottom of the basket, in with the whites, and nobody has seen it. There are six white shirts in here, and the christening robe, and a vest. They have seen it. They are all up against the sides. The robe has been in the family for a hundred and forty years. A sleeve has got hold of the edge, and it has nearly got out. The cat is asleep on the lot of them and he is no help at all. There is a hand on the lid now. It is Uncle Desmond, and he is doing the washing for once, to be nice. By four o'clock it will all be pink. The rugby club will be very good about it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ae401285ee58a2bdc1af189a1d214e07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dbbcdf533ddea3d3acf19fc2bc1277c5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0dda2a8e4a62cda9729efa62df12ffe1, type: 3}
+  Sky: {fileID: 2100000, guid: d4ca32718edf1e6bcda87bbff253c2c4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 131ce5dac77c112848630f43dc50026c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dacc736facd5a801d3dc4a215ab46f05, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 22600
+    FrenzyExit: 22000
+    RestlessEnterVolume: 46142200
+    RestlessExitVolume: 46139000
+    FrenzyEnterVolume: 46194600
+    FrenzyExitVolume: 46185000

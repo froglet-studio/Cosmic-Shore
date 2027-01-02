@@ -521,7 +521,7 @@ SHOTS = {
     "west": look(q_(3, 1.42, -0.3, 180)[0], q_(3, 0.8, 0.0, 130)[0], 106, q_(3, 1.1, 0)[1]),
     "lady": look(W.unit(-UP + F * 0.75) * (R + 230), W.unit(-UP + F * 0.22) * (R + 130), 104, W.unit(-UP + F * 0.5)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Swirl", "cytoplasm": ("Oakfall", "streams"), "sky": "Drifters"}
+PARTS = {"nucleus": "Peel", "membrane": "Dryingweather", "cytoplasm": ("Oakfall", "streams"), "sky": "Drifters"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

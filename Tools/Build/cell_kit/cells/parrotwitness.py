@@ -17,7 +17,7 @@ SEED = 1691
 NAME = "It Has Been Asked to Leave Out the Language"
 DESCRIPTION = "There's been a burglary, and there's nobody saw it. There was only the parrot. So they've had it in. They've stood it in the box, on the rail, and there's a man with a bit of paper, and he's said, where were you on the night of the fourteenth. And it's gone, pretty boy. And he's written it down. And he's said, I put it to you that you were in the kitchen. And it's looked at him, and it's done the doorbell. It does a very good doorbell. Two of them got up. And then it's done the fridge. And then it's gone quiet, and it's put its head on one side, and it's said, in a voice, it wasn't its own voice, it was a man's, it said, mind the step, Dennis. And there was a man at the back, and he went ever so white. And the judge said, is your name Dennis. And he said, no. And the parrot said, yes it is."
 SUBJECT = "An African grey parrot, Psittacus erithacus, giving evidence as a witness in a burglary trial by repeating voices, a judge in a wig, a witness box."
-PARTS = {"nucleus": "Iris", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Otherwayround", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Hush"}
 ORIGIN = {
     "maker": "a living grey parrot, and a burglary",
     "today": "a man at the back called Dennis",

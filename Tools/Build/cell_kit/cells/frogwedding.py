@@ -17,7 +17,7 @@ SEED = 1857
 NAME = "It Came On to Rain at the Reception"
 DESCRIPTION = "There's villages in India and if it doesn't rain, they get two frogs, and they marry them. You've got to do it right. She's to come from one village and he's to come from another, and there's a band. And they've put her a little red thing on, and he's got a garland. And there's a man reads it all out, and they've to go round the fire. Well somebody carries them. And there's three hundred people come and they've all had their dinner. And he's looking at her. And she's looking at a fly. And they've put them back in the pond, the both of them together. And that night it rained. And it rained and it rained. And they had it six weeks, it was up to the windows. So they've had to go down to the pond with a torch, and they've found the two of them, and they've got them divorced. It's true, that. It was in the paper. He kept the garland."
 SUBJECT = "two frogs married to each other in an Indian village to bring rain, garlands, turban, veil and canopy"
-PARTS = {"nucleus": "Kusudama", "membrane": "Fronds", "cytoplasm": ("Rain", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Itsaysitonthemenu", "membrane": "Agoodlikeness", "cytoplasm": ("Rain", "even"), "sky": "Donotletgo"}
 ORIGIN = {
     "maker": "two living frogs, one of them looking at a fly",
     "today": "a man who reads it all out",

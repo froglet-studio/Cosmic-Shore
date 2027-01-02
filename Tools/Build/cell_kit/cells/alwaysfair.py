@@ -193,7 +193,7 @@ SHOTS = {
     "side": eye([880, 420, -640], [200, -40, 0], 104),
     "behind": eye([330, 330, 1080], [-320, -60, 200], 104),
 }
-PARTS = {"nucleus": "Fortuneteller", "membrane": "Clockwork", "cytoplasm": ("Cog", "even"), "sky": "Spooks"}
+PARTS = {"nucleus": "Sixgoesforapenny", "membrane": "Hehasgotoff", "cytoplasm": ("Cog", "even"), "sky": "Spooks"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Ocotillo", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

@@ -17,7 +17,7 @@ SEED = 1966
 NAME = "It Weighs the Same as a Pound and It Stopped a Motorway"
 DESCRIPTION = "There's going to be a road. It's took them eleven years and there's a man come with a hat on and he's cut a ribbon. And there's forty lorries. And there's a fellow with a net, he's down by a puddle, and he's gone, hang on. And it's a newt. It's about that long. It's got a frill on. And they've all had to turn their engines off. And the man with the hat's come over and he's had a look at it, and he's said, can't you move it. And the fellow's said, no. You can't touch it. You've got to have a licence to touch it. So there's forty lorries. And they've put a little fence round and they've dug it another pond, a nice one, with steps. And they've waited till March. And it's gone over the road to the first one."
 SUBJECT = "A great crested newt, a protected species, stopping the building of a road and its bulldozers."
-PARTS = {"nucleus": "Splash", "membrane": "Cilia", "cytoplasm": ("Tadpole", "even"), "sky": "Murk"}
+PARTS = {"nucleus": "Onlylooking", "membrane": "Cilia", "cytoplasm": ("Tadpole", "even"), "sky": "Murk"}
 ORIGIN = {
     "maker": "a living newt with a frill on",
     "today": "a man with a hat on",

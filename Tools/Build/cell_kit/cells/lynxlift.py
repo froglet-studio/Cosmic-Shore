@@ -17,7 +17,7 @@ SEED = 1905
 NAME = "Nobody Has Liked to Ask It for Its Pass"
 DESCRIPTION = "There's a ski lift in Austria and it goes round all day whether there's anybody on it or not. And it's early. And there's a lad at the bottom and he's got a cup of tea, and he's watching the chairs come round. Empty, empty, empty, lynx. And it's sat there. It's got its feet over the edge, and they're enormous. It's got tufts on. And he's put the bar down for it, he didn't think, he does it for everybody. And it's gone up. And he's rung the lad at the top and he's said, there's one coming. And he's said, one what. And it's got off at the top, and had a look at the view, and walked down."
 SUBJECT = "lynx riding up on a ski chairlift"
-PARTS = {"nucleus": "Swings", "membrane": "Cilia", "cytoplasm": ("Snowflake", "even"), "sky": "Frost"}
+PARTS = {"nucleus": "Roomforonemore", "membrane": "Cilia", "cytoplasm": ("Snowflake", "even"), "sky": "Notinservice"}
 ORIGIN = {
     "maker": "a living lynx who wanted to see the view",
     "today": "a lad at the bottom with a cup of tea",

@@ -16,12 +16,18 @@ namespace CosmicShore.Gameplay
     //     fewer - so the same body, at the same place, with the same census, on every screen;
     //   - a member a guest's weapon kills dies on the guest at once (its proxy is the guest's), the guest's own kill
     //     credit runs there (Fauna.ReportKill is not gated on a local proxy), and the host is told (FaunaVirtualLoss): it
-    //     sheds its member nearest the point, of that element, WITHOUT credit, so the kill counts once.
+    //     sheds its member nearest the point, of that element, WITHOUT credit, so the kill counts once. Until the
+    //     census shows that loss the puppet does not lay to replace it (PendingVirtualLosses);
+    //   - only a KILL is reported: a member a puppet sheds to match the census is the host's own decision coming back.
     // Members per swarm are unchanged (Performance never changes the design, LOCKED).
     public partial class SwarmFauna : IReplicatedVirtualBody
     {
         /// <summary>A changed census is re-published at most this often (seconds).</summary>
         const float CensusPublishInterval = 0.5f;
+
+        /// <summary>How long a puppet waits for the census to show a loss it reported before it lays the member back
+        /// (seconds): a slow round trip, a publish interval and the host's shed, with room. A confirmed loss never waits this long.</summary>
+        const float LossConfirmSeconds = 4f;
 
         static readonly byte[] s_censusBytes = new byte[VirtualBodyCensus.Size];
 
@@ -31,6 +37,7 @@ namespace CosmicShore.Gameplay
 
         VirtualBodyCensus _hostCensus;
         bool _hasHostCensus;
+        readonly PendingVirtualLosses _pendingLosses = new();
 
         /// <summary>The count a swarm hatches with: a puppet that already holds the host's census hatches that many.</summary>
         int PuppetSeedCount(int authored) => !IsSimAuthority && _hasHostCensus ? _hostCensus.Live : authored;
@@ -82,6 +89,7 @@ namespace CosmicShore.Gameplay
         void FollowCensus()
         {
             int local = LiveNotDying;
+            _pendingLosses.Expire(Time.unscaledTime, LossConfirmSeconds);
             // Too many: shed one a tick through the ordinary victim path (the core picks who, next tick; Starvation()
             // gives it a proxy and starves it once the proxy is ready). No credit: StarvationKiller scores for nobody.
             if (VirtualCensusRules.Excess(local, _hostCensus.Live) > 0)
@@ -90,13 +98,14 @@ namespace CosmicShore.Gameplay
                 return;
             }
             // Too few: bank exactly what the core needs to lay the missing members of each element (funded laying, the
-            // cores' own rule) - never more, so a puppet never lays past the host.
-            if (local < _hostCensus.Live)
+            // cores' own rule) - never more, so a puppet never lays past the host. A member this guest killed and the
+            // census still counts is not missing: the host is about to shed it too.
+            if (local < _hostCensus.Live - _pendingLosses.Live)
             {
                 for (int e = 0; e < 4; e++)
                 {
                     float cost = SwarmFaunaConfigSO.Of(config.EggVolume, SwarmFaunaConfigSO.ToElement(e));
-                    float fund = VirtualCensusRules.Funding(_hostCensus[e], _job.HeartCount[e], cost, _job.Stomach[e]);
+                    float fund = VirtualCensusRules.Funding(_hostCensus[e] - _pendingLosses.Of(e), _job.HeartCount[e], cost, _job.Stomach[e]);
                     if (fund > 0f) _job.QueueDeposit(e, fund);
                 }
             }
@@ -119,11 +128,24 @@ namespace CosmicShore.Gameplay
         {
             if (channel == FaunaExtraChannel.VirtualBody && VirtualBodyCensus.TryRead(payload, out var census))
             {
+                if (_hasHostCensus) _pendingLosses.Confirm(_hostCensus, census);
                 _hostCensus = census;
                 _hasHostCensus = true;
                 return;
             }
             base.OnReplicatedExtraState(channel, payload);
+        }
+
+        /// <summary>
+        /// The swarm itself lets proxy <paramref name="m"/> of slot <paramref name="i"/> go (starvation, the census, a
+        /// member the core dropped). The slot stays marked while it dies: HandleMemberDeath reads the mark to tell this
+        /// from a kill, and clears it. Cleared before the death (until 2026-12-30), every member a guest shed to match
+        /// the host was reported as a kill and cost the host a real one, which the guest then shed and reported in turn.
+        /// </summary>
+        void ShedProxy(int i, SwarmTadpoleFauna m)
+        {
+            _starving[i] = true;
+            m.Starve();
         }
 
         /// <summary>A puppet's member died on THIS peer (a guest's weapon, a guest's local predator): tell the host,
@@ -132,7 +154,8 @@ namespace CosmicShore.Gameplay
         {
             if (IsSimAuthority || !Stream || !member) return;
             int e = SwarmFaunaConfigSO.ToIndex(member.HeartElement);
-            Stream.ClientReportVirtualLoss(this, (byte)Mathf.Max(0, e), member.transform.position, string.Empty);
+            if (Stream.ClientReportVirtualLoss(this, (byte)Mathf.Max(0, e), member.transform.position, string.Empty))
+                _pendingLosses.Report(Mathf.Max(0, e), Time.unscaledTime);
         }
 
         /// <summary>

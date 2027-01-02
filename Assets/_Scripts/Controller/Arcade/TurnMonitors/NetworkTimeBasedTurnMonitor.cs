@@ -15,8 +15,16 @@ namespace CosmicShore.Gameplay
 
         protected override void UpdateTimerUI()
         {
+            // Not on the network: there is no peer to tell, and Netcode refuses the RPC with an error.
+            // This machine's clock is the only one, as CheckForEndOfTurn has it, so it shows its own time.
+            if (!IsSpawned)
+            {
+                base.UpdateTimerUI();
+                return;
+            }
+
             // Only the server may invoke a ClientRpc; a client's display arrives through it.
-            if (IsSpawned && !IsServer) return;
+            if (!IsServer) return;
 
             FixedString32Bytes message = GetTimeToDisplay(); 
             UpdateTimerUI_ClientRpc(message);

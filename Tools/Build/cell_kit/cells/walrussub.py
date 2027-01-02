@@ -17,7 +17,7 @@ SEED = 1911
 NAME = "Permission to Come Aboard Was Not Asked For"
 DESCRIPTION = "There's a submarine come up. It's come up for some air, it's ever so secret, it's been under there since August. And there's a man in a hat and he's gone up the ladder and he's pushed the lid. It's not opened. And he's pushed it again and it's gone, hhhmph. There's a walrus on it. She was swimming past and there was suddenly an island. So he's gone back down and he's told the captain. And the captain's had a look through the periscope and it's just whiskers. And he's got to send a message, and he's written it out. He's written, delayed. And they've said, by whom. And he's looked at that for a long time."
 SUBJECT = "walrus hauled out asleep on the deck of a submarine"
-PARTS = {"nucleus": "Tumblers", "membrane": "Fronds", "cytoplasm": ("Bubbles", "even"), "sky": "Frost"}
+PARTS = {"nucleus": "Tumblers", "membrane": "Straightfromthesheep", "cytoplasm": ("Bubbles", "even"), "sky": "Frost"}
 ORIGIN = {
     "maker": "a living walrus who found an island",
     "today": "a captain who has to write it down",

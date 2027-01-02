@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Gone Behind a Cloud Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Gone Behind a Cloud
+  Description: The core is the sun. There are eleven corners between the door and the end. You can not have a lamp, because of the smoke, and it would spoil the blue. So there is a boy outside with a mirror. He has got the sun in it. He gives it to a boy on the first corner, and that boy gives it to a girl on the second, and it goes all the way down like that, corner after corner, from one bit of polished bronze to the next, and it gets to the end and it lands on the wall. It is a bit wobbly. It is a very good light. He is doing an eye. He has been doing the eye since the morning, you only get one go at an eye, and he has got his brush up, and his tongue out. And it goes dark. Nobody says anything. And then very faint, a long way off, one after the other, getting nearer, round eleven corners, you can hear them passing it down. It has gone behind a cloud.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18cc1c4a367ec22f20de7b658d77233d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 97121e98216bd05ba9174f20e087b331, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cf5ee72445ad4091ffdc02172b7363c7, type: 3}
+  Sky: {fileID: 2100000, guid: a47ca08adf8a05f6c1c81c1b60b6d302, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e6003eef58f387dab1614590d6da9f25, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c5577a46b95ff2fd30070f074b7e0131, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 24200
+    FrenzyExit: 23600
+    RestlessEnterVolume: 148529200
+    RestlessExitVolume: 148526000
+    FrenzyEnterVolume: 148587600
+    FrenzyExitVolume: 148578000

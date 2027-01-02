@@ -471,7 +471,7 @@ SHOTS = {
     "airer": look(at_(1.02, 330, 250)[0], at_(1.42, 60, 110)[0], 106, at_(1.3)[1]),
     "top": look(P(-330, -330, 600), P(20, 30, 350), 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Drizzle", "cytoplasm": ("Puddle", "layers"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Peel", "membrane": "Drizzle", "cytoplasm": ("Puddle", "layers"), "sky": "Hornsforeverything"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

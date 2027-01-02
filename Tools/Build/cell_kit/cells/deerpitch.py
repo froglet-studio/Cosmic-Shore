@@ -17,7 +17,7 @@ SEED = 1847
 NAME = "It Has Been Given Offside"
 DESCRIPTION = "There was a match on, it was nil nil, and there's a deer come on. It's come out of the tunnel. And it's gone straight down the middle, and they've all stood still. And it's gone round one and it's gone round another one, and there's five thousand people stood up. And there's a big defender put his arms out, and it's gone over him. And it's got the whole goal in front of it. And it's jumped it. It's gone right over the top, net and everything. And the crowd's gone mad. And the man on the thing said, and that's a substitution. And it's looked back at them from the car park. And they've started again, and it was nil nil. And they gave it man of the match. And there's a little lad had his face painted, he'd come to see the striker. And he's gone home, and he's had them paint him again."
 SUBJECT = "deer that ran onto a football pitch in the middle of a match and jumped the goal"
-PARTS = {"nucleus": "PuzzleBall", "membrane": "Veins", "cytoplasm": ("Grain", "even"), "sky": "Beacon"}
+PARTS = {"nucleus": "Whoturnsthemoff", "membrane": "Threemoretogo", "cytoplasm": ("Grain", "even"), "sky": "Notinservice"}
 ORIGIN = {
     "maker": "a living deer who has come on as a substitute",
     "today": "a big defender with his arms out",

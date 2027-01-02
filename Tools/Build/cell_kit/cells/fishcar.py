@@ -17,7 +17,7 @@ SEED = 1676
 NAME = "It Has Got as Far as the Skirting Board"
 DESCRIPTION = "There's some people at a university, and they've had a think, and they've built a car for a fish. It's a tank, it's on four wheels, there's a camera on a stick looking down, and if he swims to the front it goes forwards. If he goes to the side, it goes that way. And they've put him in it. And he's gone along, and he's gone, hello. And the wall's moved. They'd put a pink card on the far wall, and if he bumped it he got a pellet. It took him about ten goes. And there was one of them, he was called Mr Darcy, he was very good. He could do it from anywhere. They'd put him in the corner, they'd put other coloured ones up to be mean. He's there. He'd had to back up. He's a fish, he's never seen a wall from this side. And he's doing about as fast as you'd push a trolley. And the cleaner's come in, and it's half past six, and it's gone past her down the corridor with its indicator on."
 SUBJECT = "goldfish driving a wheeled fish tank, fish operated vehicle experiment, spatial navigation"
-PARTS = {"nucleus": "Gears", "membrane": "Foam", "cytoplasm": ("Bubbles", "even"), "sky": "Lattice"}
+PARTS = {"nucleus": "Gears", "membrane": "Foam", "cytoplasm": ("Bubbles", "even"), "sky": "Notrealatall"}
 ORIGIN = {
     "maker": "a living goldfish, and a grant",
     "today": "the cleaner",

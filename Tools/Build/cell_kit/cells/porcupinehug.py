@@ -17,7 +17,7 @@ SEED = 1997
 NAME = "Left a Bit, and Down, and Stop There"
 DESCRIPTION = "Two porcupines having a cuddle over the core, very slowly, in the snow. It's minus nine. And you'd want to get close, wouldn't you. But there's thirty thousand of them, each. So they've got as near as they can, and one's gone ow, and they've gone back a bit. And then they've got cold. And they've come in again. And they've been at it since teatime. And they've worked it out now. If they both keep them flat, and it's noses first, and nobody sneezes. And there's a robin watching. And it's gone very quiet. And they're touching, just the noses. And one's said, is this all right. And it is, it's lovely. It's a bit sharp."
 SUBJECT = "The porcupine's dilemma: two porcupines moving close to keep warm in winter and pricking each other."
-PARTS = {"nucleus": "Agate", "membrane": "Roots", "cytoplasm": ("Snowflake", "even"), "sky": "Vigil"}
+PARTS = {"nucleus": "Agate", "membrane": "Fiveminutesmore", "cytoplasm": ("Snowflake", "even"), "sky": "Vigil"}
 ORIGIN = {
     "maker": "two living porcupines who are being careful",
     "today": "a robin who has stopped to watch",

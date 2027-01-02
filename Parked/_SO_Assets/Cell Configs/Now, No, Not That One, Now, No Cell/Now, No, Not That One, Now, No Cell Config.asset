@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Now, No, Not That One, Now, No Cell Config
+  m_EditorClassIdentifier:
+  CellName: Now, No, Not That One, Now, No
+  Description: You just step on. It is quite easy, you just step on. Everybody says that. It is coming, here it comes, it is coming up out of the floor, and there is a tree in it already and he says, morning. And up he goes. And you think, I could have got on that one. And here is another one, now, no, his roots were in the way. Now. No. And there is a lime who does it every day, he does it with a cup of tea. And there is one who got on at the ground floor and wanted the second, and he had a bit of a think about it, and he has been over the top. They say that you must not go over the top. They say that it comes down upside down. And he went up into the dark with his eyes shut, holding on to his hat, and there was some clanking, and it was all right. It was just the other side. He was a bit sorry. And he has been over eleven times since then. And there is a snail who has got on, it took all day, and he is in the gap. Fly up with them, over the top, and down the other side, right round the light, and get ready, wait for it, and step off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2128aee771a54ad055d946c7d2a450de, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: 05eed8448df39f921f0998b55b0a4f9e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e9e4a29d1fcb60fa6cae6709c079a421, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c9c0222fb8b22ef9804a5c9acfa1689a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 7700
+    FrenzyExit: 7100
+    RestlessEnterVolume: 5867200
+    RestlessExitVolume: 5864000
+    FrenzyEnterVolume: 5913600
+    FrenzyExitVolume: 5904000

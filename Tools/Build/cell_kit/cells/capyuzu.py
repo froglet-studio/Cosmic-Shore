@@ -17,7 +17,7 @@ SEED = 1923
 NAME = "They Get In in November and That Is That Till March"
 DESCRIPTION = "There's a zoo in Japan and it's cold, and they've got capybaras. And there was a man hosing down the yard, years ago, with hot water, and he turned round and they were all stood in the puddle. So they've built them a bath. And they get in it. And then somebody puts lemons in, only they're not lemons, they're yuzu, and they bob about. And one comes past and sits on your head and you leave it there. They don't talk. They don't splash. There's one's asleep and it's chin's on another one's back. And at three o'clock a man says, time to get out. And there's not one of them's looked round. And he's got his sleeves rolled up. And you can see him thinking."
 SUBJECT = "capybaras bathing in a hot bath full of yuzu fruit at a zoo in Japan"
-PARTS = {"nucleus": "Segments", "membrane": "Foam", "cytoplasm": ("Bubbles", "even"), "sky": "Smoke"}
+PARTS = {"nucleus": "Bigwednesday", "membrane": "Foam", "cytoplasm": ("Bubbles", "even"), "sky": "Everyothersunday"}
 ORIGIN = {
     "maker": "three living capybaras who are staying where they are",
     "today": "a keeper with a bucket of yuzu",

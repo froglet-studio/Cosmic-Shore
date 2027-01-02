@@ -17,7 +17,7 @@ SEED = 1677
 NAME = "Whoever Gets It Past Him Gets a Bean"
 DESCRIPTION = "He's at Harvard, he's a professor, and he's got some pigeons. And he thinks you could teach anybody anything if you had enough beans. So he's got a little table, it's about that long, there's no legs to stand behind so they stand on a bar. And there's a ball. And the one pecks it, and it goes, and the other one pecks it, and back it comes. And if it goes off your end then the other one gets a bean. So they're ever so keen. They're leaning right out. They've got their necks out like that, they've got one eye on it and then the other eye. They can keep it going six or seven. Somebody's filmed it. And everybody's laughing, and he's not, he's writing it down. He'd had one that could steer a bomb. He'd had them doing a figure of eight. He taught his daughter to play the piano and there wasn't a bean in it. And there's one pigeon, he's four nil up, and he's looked at the ball, and he's just eaten it."
 SUBJECT = "B. F. Skinner's pigeons playing ping pong, operant conditioning"
-PARTS = {"nucleus": "Kusudama", "membrane": "Veins", "cytoplasm": ("Grain", "even"), "sky": "Pencil"}
+PARTS = {"nucleus": "Hemeanttodothat", "membrane": "Veins", "cytoplasm": ("Grain", "even"), "sky": "Fifteenlove"}
 ORIGIN = {
     "maker": "two living pigeons, and a great many beans",
     "today": "a professor with a pencil",

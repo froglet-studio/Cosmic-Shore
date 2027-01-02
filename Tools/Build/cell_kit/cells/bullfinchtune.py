@@ -17,7 +17,7 @@ SEED = 1838
 NAME = "He Has Put in a Bit of His Own"
 DESCRIPTION = "In Germany they used to teach a bullfinch a song. And a bullfinch hasn't got one, it only goes, eugh. It's like a gate. But if you get one young, and you sit in the dark with it, and you play it a tune on a flute, it'll get it. And you've to play it the same tune every morning for nine months. And your wife's gone to her sister's. And one day you've stopped in the middle to have a cough, and it's gone on. It's done the end. And they were worth a fortune, the Tsar had one. And there was a cobbler, and he'd learnt his a hymn, and he'd always gone wrong in the same place. So it goes wrong there. And there's a man bought it, and he's played it to his bishop. And the bishop said, that's lovely, what does it say at the end? It was the cobbler. He'd hit his thumb."
 SUBJECT = "bullfinch taught to whistle a tune by a cobbler with a flute, a piping bullfinch singing a hymn"
-PARTS = {"nucleus": "MusicBox", "membrane": "Roots", "cytoplasm": ("Petal", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Itwaspeckish", "membrane": "Roots", "cytoplasm": ("Petal", "even"), "sky": "Hush"}
 ORIGIN = {
     "maker": "a living bullfinch who's got the hymn off by heart",
     "today": "a cobbler with a flute and a sore thumb",

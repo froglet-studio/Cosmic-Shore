@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was All Spots When He Went Out Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was All Spots When He Went Out
+  Description: The council had been round and painted the bench. It was green. And there was a sign on it, but it'd blown off, it was in the flower bed. And there's a lady come along with her dalmatian and she's stopped to talk to somebody. And he's had enough, he's leaned on it. He's leaned on it the whole length of him, and he's had a good rub. And she's got him home and her husband's looked up from his paper. And he said, what have you done with ours? Because it's a spotty dog as far as the middle, and then it's a zebra. And they've had him in the bath. It was gloss. He'd to grow out of it. He had it about eleven weeks and he got quite a lot of attention, and he was a bit flat when it went. And if you go and look at the bench, there's a patch in the middle, and it's covered in hair, and it's got spots.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4d2506310fc2f5efdd3c46874bcfd51f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: d3c3414ca6a56559e2adc831a60a356a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3c5489488eb6b4f91526cb8258f2eb16, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0bf6dc0e5128760d34a577cc698c5915, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11300
+    RestlessExit: 11100
+    FrenzyEnter: 22600
+    FrenzyExit: 22000
+    RestlessEnterVolume: 72640200
+    RestlessExitVolume: 72637000
+    FrenzyEnterVolume: 72690600
+    FrenzyExitVolume: 72681000

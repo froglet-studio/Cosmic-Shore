@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Think That It Is Called That Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Think That It Is Called That
+  Description: The core is the island. He was the only one who got off the ship, and he did what you are meant to do. He got all the biggest stones that there were, and he wrote it out, so that you could see it from a long way off. It took him until June. And the next boat that went by, they all stood up and they waved. They have put it on the map. It is called Help. There is a ferry to Help on Sundays, and it does a good tea. He runs down the beach, and he shouts, and they say that he is very good. They have had their photograph taken with him. A lady asked him if he was here all the year round. He said, yes, I am, and she said, oh, you lucky thing. He did try to get on the ferry once. He got as far as the rope, and the man asked to see his ticket. He said that he had not got one. And the man said, well, how did you get here, then. And he told him. And the man laughed, and he gave him fifty pence.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5c650e50e6b35d23314d8bebe0da1921, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef14449657cf659822d7d1dd8db02b00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2e3a14f85b9e3f4d8986a7409e11dce8, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 42b9d4cdf78f3888d0fa1d79df74019a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2d4311cbf8399d0ff6ab88d312085470, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 20500
+    FrenzyExit: 19900
+    RestlessEnterVolume: 322740200
+    RestlessExitVolume: 322737000
+    FrenzyEnterVolume: 322801600
+    FrenzyExitVolume: 322792000

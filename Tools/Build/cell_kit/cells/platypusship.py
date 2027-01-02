@@ -17,7 +17,7 @@ SEED = 1684
 NAME = "He Was Supposed to Be a Surprise"
 DESCRIPTION = "It's 1943, there's a war on, he's got a lot to do. And he's sent a telegram to Australia, he'd like a platypus. He'd like six. And they've gone, does he know about the worms. They eat twice what they weigh in worms. So they've got him one. They've called him Winston. They've built him a house, it's got a burrow in it with hay, it's got a little swimming bath, and there's a man goes with him. He's got fifty thousand worms. He's got a teaspoon for the egg custard. And they've put him on a ship, behind a door, and nobody's to say. And he's got all the way across, he's got through Panama, he's four days off Liverpool. And there's a submarine. So they've had to drop some things over the side to see to it. And he's got that nose, he can feel a shrimp's leg move with it. It was very loud, for him. They wrote him a letter, the Prime Minister did. He said he'd been so looking forward to it."
 SUBJECT = "Winston the platypus sent by ship from Australia to Churchill in 1943, a secret wartime gift, killed by depth charges four days from Liverpool, a platypusary with a keeper and fifty thousand worms."
-PARTS = {"nucleus": "Shields", "membrane": "Cilia", "cytoplasm": ("Bubbles", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Shields", "membrane": "Cilia", "cytoplasm": ("Bubbles", "streams"), "sky": "Hornsforeverything"}
 ORIGIN = {
     "maker": "a living platypus, and a Prime Minister",
     "today": "a man with fifty thousand worms",

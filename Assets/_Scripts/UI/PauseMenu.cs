@@ -370,6 +370,8 @@ namespace CosmicShore.UI
         /// </summary>
         public void OnClickPauseGameButton()
         {
+            if (PauseSystem.HeldForLoad) return;   // still loading: the panel would open unseen behind the loading screen
+
             // Start toggles: pressing it again while paused resumes (the board's "Resume (Start)").
             if (Panel != null && Panel.activeInHierarchy)
             {

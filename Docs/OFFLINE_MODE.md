@@ -391,6 +391,12 @@ and with none the save loop uploads it. `HoldsSignedInPlayer` is false until tha
 for it (`PlayerDataService.HoldsSignedInProfile`), so an existing pilot is not asked for a name. If the cloud gives no
 answer, the name step is left for the next launch (`NeedsDisplayName`).
 
+**The device stores at a first sign-in (2026-12-24).** The galaxy, the painting counters and the favourites live on the
+device and roam by "the newer side wins" (`RoamingRule`). A device that has never met an account keeps offline changes
+WITHOUT a stamp (`RoamingRule.AwaitsFirstMeeting`), so at the sign-in they are a first meeting and never look newer than
+the account's: the account's galaxy replaces the offline one, painting counters and favourites are joined, and an account
+with no record takes the device's. A device that has met its account is unchanged: its newer offline voyage is still sent.
+
 `AuthenticationServiceFacade.ResetForReconnect()` is the load-bearing detail: the pre-existing
 `ResetStartupState()` re-arms the startup guard but leaves `_successNotified` latched, so a
 *successful* reconnect would not re-raise `OnSignedIn` — the trunk that starts

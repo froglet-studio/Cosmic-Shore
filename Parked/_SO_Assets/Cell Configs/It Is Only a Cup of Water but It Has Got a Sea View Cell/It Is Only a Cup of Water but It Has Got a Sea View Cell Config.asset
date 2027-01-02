@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only a Cup of Water but It Has Got a Sea View Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only a Cup of Water but It Has Got a Sea View
+  Description: It is forty metres up. There is no water up there, that is what everybody will tell you. And there is a leaf, and another leaf, and they are all held round together tight at the bottom like two hands, and it rained. And there it is. It is about a pint. And somebody put in a tadpole. It was a mother, she had come up the tree with him on her back, it took her all day, and she had a look in every one. She said, no. She said, there is somebody in there. And she got to the seventh. And he has got it all to himself, he goes round it, and he thinks that is the sea. And he has got a crab. There is a crab on the next floor, it is a very small one, and he has carried in a snail shell for the walls. And there is a beetle who only wants it for the weekends. And every one of them has got a red flower stuck up in the middle like a flag on a hotel. And when it rains it fills up, and it goes over the edge, and it goes down into the next one, and he says, hello, that is somebody else his bath. And she comes back every day. She comes all the way up. Fly along the bough from cup to cup, over the rim and round the water, up past the red flag, down with the drips to the next, and right round the light, and wipe your feet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 33a5f575f2ff3ff3181085d44b5a40e2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5558c098d9f07e3dcd12db047de8b4c7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0c1e043c2172cb7b8d97a8cd8734cdb2, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0fb6348423b9219eb4b320f52672d053, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cabdf1ce0ea722268c0af8c28babd680, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 6346200
+    RestlessExitVolume: 6343000
+    FrenzyEnterVolume: 6393600
+    FrenzyExitVolume: 6384000

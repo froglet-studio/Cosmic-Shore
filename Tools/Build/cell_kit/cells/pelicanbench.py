@@ -17,7 +17,7 @@ SEED = 1757
 NAME = "There Is Plenty of Room, I Will Budge Up"
 DESCRIPTION = "There's a park in London, with a lake, and there's been pelicans in it since 1664. A Russian gave them. And there's a man come out with his sandwich, he's got twenty minutes, and there's a bench with nobody on it. And he's sat down, he's got it open on his knee. And a pelican's come out of the water. It's had a shake. And it's walked over, it's got feet like it's borrowed them, and it's got up on the other end. It's sat down. It's looking straight ahead. And he's looked straight ahead. You don't like to say. And it's moved up a bit. He's had a bite. It's moved up a bit more, it's got its shoulder against him. And they've been there quarter of an hour now, the two of them. And he's told it something he's not told his wife. And it's opened its mouth, and he thought, here we go. It was a yawn."
 SUBJECT = "a pelican sitting beside a man on a bench in St James's Park, London"
-PARTS = {"nucleus": "Gyroid", "membrane": "Fronds", "cytoplasm": ("Feather", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Meetinthemiddle", "membrane": "Fronds", "cytoplasm": ("Feather", "even"), "sky": "Afterglow"}
 ORIGIN = {
     "maker": "a living pelican on a bench",
     "today": "a man with twenty minutes and a sandwich",

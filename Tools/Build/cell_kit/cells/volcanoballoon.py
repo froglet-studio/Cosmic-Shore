@@ -515,7 +515,7 @@ SHOTS = {
     "cake": look(at_(0.45, -190, 260)[0], at_(0.95, 20, 70)[0], 106, at_(0.7)[1]),
     "hills": look(P(-520, -360, 330), P(-330, 60, 20), 108, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Bunting", "cytoplasm": ("Parade", "even"), "sky": "Beacon"}
+PARTS = {"nucleus": "Peel", "membrane": "Bunting", "cytoplasm": ("Parade", "even"), "sky": "Fifteenlove"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

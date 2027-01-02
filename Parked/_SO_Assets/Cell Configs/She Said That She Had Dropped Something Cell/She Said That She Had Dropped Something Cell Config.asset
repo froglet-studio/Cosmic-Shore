@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Said That She Had Dropped Something Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Said That She Had Dropped Something
+  Description: The core is the hole. It is the way in to the biggest cave in the country. There are nine miles of it so far, and it has got a river and a hall that you could put the town in, and it is on the stamps. A girl called Pauline found it, in the summer of 1961, when she was eleven. There is a statue. There is a school named after it and a bus. And the professor came, and the man from the wireless, and they all said, now Pauline, tell us how you came to be behind that particular bush. She looked at her shoes. She said that she had dropped something. What was it, they said. And she said, a ribbon. So there is a ribbon on the statue, and it is on the badge of the football team. She is seventy six now. She cuts the ribbon every year, and every year somebody very nice says, and did you ever find it, dear.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1e0d3a50a6b59450458e09e2e5b80a06, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a1eb27528318d3a0db2ca1a031e84cb8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cbc0c4485d58514ac98a39b483de6fec, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 20200
+    FrenzyExit: 19600
+    RestlessEnterVolume: 133636200
+    RestlessExitVolume: 133633000
+    FrenzyEnterVolume: 133689600
+    FrenzyExitVolume: 133680000

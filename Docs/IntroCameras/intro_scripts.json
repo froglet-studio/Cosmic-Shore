@@ -3922,6 +3922,52 @@
      "callout": "Every prism it plows is yours. First to 650"
     }
    ]
+  },
+  {
+   "mode": "Hotseat",
+   "name": "Hotseat",
+   "list": "Arena",
+   "kind": "Party",
+   "vessels": [
+    "Grizzly",
+    "Sparrow",
+    "Scarab",
+    "Orca",
+    "Jewel Wasp"
+   ],
+   "element": "Mass",
+   "goal": "Most points after 3 minutes wins",
+   "description": "One moving nucleus, up to three pilots, no teams. Whoever is inside and closest to its center scores a point every second.",
+   "beats": [
+    {
+     "dur": 2.1,
+     "camera": "reveal",
+     "focus": "Center",
+     "callout": "Hotseat",
+     "subtitle": "One moving nucleus. Every pilot for themselves",
+     "needsAnchor": "Nucleus"
+    },
+    {
+     "dur": 1.3,
+     "camera": "push-in",
+     "focus": "Center",
+     "callout": "Get inside the nucleus",
+     "needsAnchor": "Nucleus"
+    },
+    {
+     "dur": 1.7,
+     "camera": "orbit",
+     "focus": "Center",
+     "callout": "Closest to the white plant scores",
+     "needsAnchor": "Nucleus"
+    },
+    {
+     "dur": 1.6,
+     "camera": "hero",
+     "focus": "Player",
+     "callout": "Most points after 3 minutes wins"
+    }
+   ]
   }
  ]
 }

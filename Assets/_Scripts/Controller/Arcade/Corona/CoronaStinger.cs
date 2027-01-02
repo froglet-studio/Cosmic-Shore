@@ -6,8 +6,9 @@ using UnityEngine;
 namespace CosmicShore.Gameplay
 {
     /// <summary>
-    /// The AI pilot of Corona: a STINGER that skims the shells for energy, grazes rival Mantas to plant bombs, and
-    /// dives to the heart to cash them in on an omni crystal. Server-only.
+    /// The AI pilot of Corona: a STINGER that runs the heart. It comes in through the shells, touches an omni crystal,
+    /// runs out far enough to turn, and comes in again, grazing a bomb onto any rival it can really meet on the way.
+    /// Server-only.
     ///
     /// <para><b>Steering only - the Manta's kit is untouched, and it presses nothing.</b> Every one of the Manta's
     /// Charge verbs is passive: the skimmer arms a bomb from any prism it brushes, a graze plants it, an omni crystal
@@ -15,25 +16,46 @@ namespace CosmicShore.Gameplay
     /// (<c>MantaAnalogTurnBoostExecutor</c>). So the stinger only answers <see cref="AIPilot.SetExternalTargetProvider"/>
     /// with where to fly, and reads the bomb bay (<see cref="MantaStingActionExecutor"/>) to decide it.</para>
     ///
-    /// <para><b>The loop.</b></para>
+    /// <para><b>Why it never chases.</b> Every seat flies the same hull at the same speed, so a rival flying away is
+    /// never caught, and at cruise the hull turns in a circle wider than the heart. Rivals come to the crystals, so the
+    /// stinger does too, and takes only the passes <see cref="CoronaStingerPlan.TryIntercept"/> says it will
+    /// meet.</para>
+    ///
+    /// <para><b>The loop</b> (<see cref="CoronaStingerGoal"/>; the decisions are <see cref="CoronaStingerPlan"/>'s).</para>
     /// <list type="number">
-    /// <item><b>Silenced and breaking off</b> (the rung's chance): to the heart's nearest omni crystal.</item>
-    /// <item><b>Bombs out and time to cash</b> (as many as the rung waits for, or the fuse short): to the nearest omni
-    /// crystal. Every planted bomb blooms at once, and the bigger board blooms bigger.</item>
-    /// <item><b>A bomb of energy</b>: pass the cheapest rival not already carrying a bomb, led by its velocity, off its
-    /// hull by the rung's graze offset (a plant needs the skimmer on the rival and the hull off it).</item>
-    /// <item><b>No energy</b>: fly along the nearest shell at the rung's standoff - inside skimmer reach, outside hull
-    /// reach - so the tiles pay energy.</item>
+    /// <item><b>Heart / Cash</b>: at the omni crystal it can reach soonest, one a team-mate is not nearer to. The touch
+    /// blooms round its own hull and sets off every bomb it has planted.</item>
+    /// <item><b>Plant</b>: with a bomb held and room on the board, a pass off a rival's hull by the rung's graze offset,
+    /// inside the leash round the heart.</item>
+    /// <item><b>RunOut / Arm</b>: once the crystal is behind, straight out until there is a run-up to turn in; with no
+    /// bomb, along the nearest shell at the rung's standoff so its tiles pay energy.</item>
     /// </list>
     ///
-    /// <para><b>Routing.</b> A straight line through a shell meets tiles, and a Manta's hull touching a tile sets off
-    /// every bomb. Every goal is reached through the arena's own gates (<see cref="SpawnableCorona.GateDirection"/>):
-    /// line up on a gate's axis outside it, fly through, and bend round the inner shell when a chord would cut it.</para>
+    /// <para><b>Shells.</b> A hull touching a tile sets off every bomb small. Coming in, the stinger takes one of the
+    /// arena's own gates (<see cref="SpawnableCorona.GateDirection"/>) when one lies close to its line.</para>
     ///
-    /// <para><b>Difficulty is the seat's AI level, never the intensity</b> (<c>AIDifficulty.cs</c>).</para>
+    /// <para><b>Difficulty is the seat's AI level, never the intensity</b> (<c>AIDifficulty.cs</c>), and it changes what
+    /// the pilot believes (where the crystal is, how far it notices a rival, how well it judges a lead), never how the
+    /// stick is flown.</para>
     /// </summary>
     public sealed class CoronaStinger
     {
+        /// <summary>What a stinger is doing, for a readout or a test. Read only.</summary>
+        public readonly struct Diagnostics
+        {
+            public readonly CoronaStingerGoal Goal;
+            public readonly Vector3 Aim;
+            public readonly int Runs, Passes;
+
+            public Diagnostics(CoronaStingerGoal goal, Vector3 aim, int runs, int passes)
+            {
+                Goal = goal;
+                Aim = aim;
+                Runs = runs;
+                Passes = passes;
+            }
+        }
+
         sealed class Stinger
         {
             public IPlayer Player;
@@ -42,12 +64,22 @@ namespace CosmicShore.Gameplay
             public AIPilot Autopilot;
             public MantaStingActionExecutor Bay;
             public System.Random Rng;
+            public float NoseLeadBefore;
+
+            public Crystal Crystal;
+            public Vector3 CrystalSeenAt;
+            public Vector3 CrystalError;
 
             public IPlayer Rival;
+            public int LiveRivals;
             public float NextRetargetAt;
             public Vector3 PassSide;
             public Vector2 GateJitter;
+
+            public CoronaStingerGoal Goal;
             public Vector3 Steer;
+            public bool RunningOut;
+            public int Runs, Passes;
 
             public bool WasSilenced;
             public bool BreakingOff;
@@ -60,16 +92,25 @@ namespace CosmicShore.Gameplay
         Transform _frame;
 
         public bool IsArmed => _stingers.Count > 0;
+        public int Count => _stingers.Count;
 
-        /// <summary>Arms every AI Manta on the roster round <paramref name="arena"/>.</summary>
-        public void Arm(GameDataSO gameData, CoronaSettingsSO settings, SpawnableCorona arena)
+        public Diagnostics DiagnosticsOf(int index)
+        {
+            var h = _stingers[index];
+            return new Diagnostics(h.Goal, h.Steer, h.Runs, h.Passes);
+        }
+
+        /// <summary>Arms every AI Manta on the roster round <paramref name="arena"/> (its geometry), whose shells
+        /// stand in <paramref name="frame"/>: the cell's transform when the arena is the cell config's prefab asset
+        /// (the cell lays the shells from the prefab, with no instance in the scene).</summary>
+        public void Arm(GameDataSO gameData, CoronaSettingsSO settings, SpawnableCorona arena, Transform frame)
         {
             Disarm();
-            if (gameData == null || settings == null || !arena) return;
+            if (gameData == null || settings == null || !arena || !frame) return;
             _gameData = gameData;
             _settings = settings;
             _arena = arena;
-            _frame = arena.transform;
+            _frame = frame;
 
             var players = gameData.Players;
             for (int i = 0; i < players.Count; i++)
@@ -91,11 +132,18 @@ namespace CosmicShore.Gameplay
                     Autopilot = autopilot,
                     Bay = bay,
                     Rng = new System.Random(unchecked((int)p.PlayerNetId * 7919 + 87)),
+                    NoseLeadBefore = autopilot.NoseLeadGain,
                     Steer = _frame.position,
                 };
                 _stingers.Add(stinger);
+                autopilot.NoseLeadGain = settings.aiNoseLeadGain;
                 var captured = stinger;
-                autopilot.SetExternalTargetProvider(() => captured.Steer);
+                autopilot.SetExternalTargetProvider(() =>
+                {
+                    // The stinger flies its own run-outs, so the autopilot's orbit break must not add another.
+                    captured.Autopilot.MarkAimAsPathLead();
+                    return captured.Steer;
+                });
             }
         }
 
@@ -103,7 +151,12 @@ namespace CosmicShore.Gameplay
         public void Disarm()
         {
             for (int i = 0; i < _stingers.Count; i++)
-                if (_stingers[i].Autopilot) _stingers[i].Autopilot.ClearExternalTargetProvider();
+            {
+                var h = _stingers[i];
+                if (!h.Autopilot) continue;
+                h.Autopilot.ClearExternalTargetProvider();
+                h.Autopilot.NoseLeadGain = h.NoseLeadBefore;
+            }
             _stingers.Clear();
         }
 
@@ -125,61 +178,148 @@ namespace CosmicShore.Gameplay
                 h.WasSilenced = silenced;
 
                 if (now >= h.NextRetargetAt || !IsLiveRival(h.Rival, h.Player)) Retarget(h, self, now);
-
-                Vector3 local = ToLocal(self.position);
-                h.Steer = ToWorld(Route(h, local, ToLocal(Goal(h, self, local))));
+                Fly(h, self.position);
             }
         }
 
         // ── What to fly at ──
 
-        Vector3 Goal(Stinger h, Transform self, Vector3 local)
+        void Fly(Stinger h, Vector3 position)
         {
-            if (h.BreakingOff && NearestOmniCrystal(self.position) is Vector3 refuge) return refuge;
+            Vector3 heading = h.Status.Course.sqrMagnitude > 1e-4f ? h.Status.Course : h.Status.Transform.forward;
+            float speed = h.Status.Speed;
+            var transformer = h.Status.VesselTransformer;
+            float turnRadius = transformer ? transformer.MinTurnRadius : 0f;
 
-            int planted = h.Bay.PlantedBombs.Count;
-            float fuse = h.Bay.FuseRemaining;
-            bool cash = planted > 0 &&
-                        (planted >= CoronaSettingsSO.Rung(_settings.aiCashAtBombs, h.Level) ||
-                         (fuse >= 0f && fuse <= CoronaSettingsSO.Rung(_settings.aiCashAtFuseSeconds, h.Level)));
-            if (cash && NearestOmniCrystal(self.position) is Vector3 crystal) return crystal;
+            SeeCrystal(h, position, heading, turnRadius);
+            Vector3 crystal = h.CrystalSeenAt + h.CrystalError;
+            Vector3 toCrystal = crystal - position;
 
-            if (h.Bay.ArmedBombs > 0 && h.Rival?.Vessel?.Transform is Transform rivalTf)
+            if (h.RunningOut)
             {
-                var status = h.Rival.Vessel.VesselStatus;
-                float lead = CoronaSettingsSO.Rung(_settings.aiLeadSeconds, h.Level);
-                Vector3 led = rivalTf.position + (status != null ? status.Course * status.Speed * lead : Vector3.zero);
-                return led + h.PassSide * CoronaSettingsSO.Rung(_settings.aiGrazeOffset, h.Level);
+                float silenced = h.BreakingOff ? VesselSilence.RemainingSeconds(h.Status.PlayerName) : 0f;
+                if (CoronaStingerPlan.ShouldComeIn(toCrystal.magnitude, _settings.aiRunwayTurns * turnRadius,
+                                                   _settings.aiFurthestTurns * turnRadius, turnRadius, speed, silenced))
+                {
+                    h.RunningOut = false;
+                    h.Runs++;
+                }
+            }
+            else if (CoronaStingerPlan.ShouldRunOut(toCrystal, heading, turnRadius, _settings.aiTouchRadius))
+                h.RunningOut = true;
+
+            if (TryPass(h, position, heading, speed, turnRadius, out Vector3 pass))
+            {
+                if (h.Goal != CoronaStingerGoal.Plant) h.Passes++;
+                Set(h, CoronaStingerGoal.Plant, pass);
+                return;
             }
 
-            return ToWorld(SkimPoint(h, self, local));
+            if (h.RunningOut)
+            {
+                if (h.Bay.ArmedBombs > 0)
+                    Set(h, CoronaStingerGoal.RunOut, position + heading.normalized * _settings.aiSkimLookahead);
+                else
+                    Set(h, CoronaStingerGoal.Arm, SkimPoint(h, position, heading));
+                return;
+            }
+
+            var goal = h.Bay.PlantedBombs.Count > 0 ? CoronaStingerGoal.Cash : CoronaStingerGoal.Heart;
+            bool gated = TryGate(h, position, crystal, out Vector3 gate);
+            Set(h, goal, gated ? gate : crystal);
+        }
+
+        static void Set(Stinger h, CoronaStingerGoal goal, Vector3 aim)
+        {
+            h.Goal = goal;
+            h.Steer = aim;
+        }
+
+        /// <summary>
+        /// Keeps the held crystal while it stands where it was; otherwise takes the omni crystal this hull reaches
+        /// soonest. Elemental crystals - every creature's heart included - are skipped.
+        /// </summary>
+        void SeeCrystal(Stinger h, Vector3 position, Vector3 heading, float turnRadius)
+        {
+            if (h.Crystal && !h.Crystal.IsEmbedded &&
+                (h.Crystal.transform.position - h.CrystalSeenAt).sqrMagnitude < 1f && !h.RunningOut) return;
+
+            Crystal best = null;
+            float bestCost = float.MaxValue;
+            var active = Crystal.Active;
+            for (int i = 0; i < active.Count; i++)
+            {
+                var c = active[i];
+                if (!c || c.IsEmbedded || c.crystalProperties.IsElemental) continue;
+                Vector3 to = c.transform.position - position;
+                float cost = to.magnitude;
+                if (PursuitReachability.IsInsideTurningCircle(to, heading, turnRadius, _settings.aiTouchRadius))
+                    cost += 2f * Mathf.PI * turnRadius;   // out and round again
+                if (TeamMateIsNearer(h, c, cost)) cost += turnRadius;
+                if (cost >= bestCost) continue;
+                bestCost = cost;
+                best = c;
+            }
+
+            bool moved = best && (best != h.Crystal || (best.transform.position - h.CrystalSeenAt).sqrMagnitude >= 1f);
+            h.Crystal = best;
+            h.CrystalSeenAt = best ? best.transform.position : _frame.position;
+            if (moved)
+                h.CrystalError = RandomDirection(h.Rng) * CoronaSettingsSO.Rung(_settings.aiCrystalError, h.Level);
+        }
+
+        bool TeamMateIsNearer(Stinger h, Crystal crystal, float distance)
+        {
+            for (int i = 0; i < _stingers.Count; i++)
+            {
+                var o = _stingers[i];
+                if (o == h || o.RunningOut || o.Crystal != crystal || o.Player.Domain != h.Player.Domain) continue;
+                var tf = o.Player.Vessel?.Transform;
+                if (tf && (tf.position - crystal.transform.position).magnitude < distance) return true;
+            }
+            return false;
+        }
+
+        /// <summary>The point to fly through to graze the chosen rival, when it can really be met.</summary>
+        bool TryPass(Stinger h, Vector3 position, Vector3 heading, float speed, float turnRadius, out Vector3 aim)
+        {
+            aim = default;
+            if (!CoronaStingerPlan.MayPlant(h.Bay.ArmedBombs, h.Bay.PlantedBombs.Count, h.LiveRivals,
+                                            CoronaSettingsSO.Rung(_settings.aiCashAtBombs, h.Level), h.Bay.FuseRemaining,
+                                            CoronaSettingsSO.Rung(_settings.aiCashAtFuseSeconds, h.Level), h.BreakingOff))
+                return false;
+            var rivalTf = h.Rival?.Vessel?.Transform;
+            var status = h.Rival?.Vessel?.VesselStatus;
+            if (!rivalTf || status == null || MantaBomb.IsBombed(rivalTf.gameObject)) return false;
+
+            Vector3 velocity = status.Course * status.Speed;
+            Vector3 to = rivalTf.position - position;
+            if (!CoronaStingerPlan.TryIntercept(to, velocity, speed, _settings.aiPassSeconds, out float seconds)) return false;
+
+            // How well it judges the lead is the rung's; whether the pass is on is judged with the same belief.
+            Vector3 met = rivalTf.position + velocity * (seconds * CoronaSettingsSO.Rung(_settings.aiLeadFraction, h.Level));
+            Vector3 toMet = met - position;
+            if ((met - _frame.position).magnitude > _settings.aiLeashRadius) return false;
+            if (Vector3.Angle(heading, toMet) > _settings.aiPassConeDegrees) return false;
+            if (PursuitReachability.IsInsideTurningCircle(toMet, heading, turnRadius)) return false;
+
+            Vector3 side = Vector3.ProjectOnPlane(h.PassSide, toMet);
+            if (side.sqrMagnitude < 1e-4f) side = Vector3.Cross(toMet, Vector3.up);
+            aim = met + side.normalized * CoronaSettingsSO.Rung(_settings.aiGrazeOffset, h.Level);
+            return true;
         }
 
         /// <summary>A point on the nearest shell's near side, at the rung's standoff, a little ahead of the hull.</summary>
-        Vector3 SkimPoint(Stinger h, Transform self, Vector3 local)
+        Vector3 SkimPoint(Stinger h, Vector3 position, Vector3 heading)
         {
+            Vector3 local = _frame.InverseTransformPoint(position);
             float r = local.magnitude;
-            int shell = NearestShell(r);
-            float radius = _arena.ShellRadius(shell);
+            float radius = _arena.ShellRadius(NearestShell(r));
             float standoff = CoronaSettingsSO.Rung(_settings.aiSkimStandoff, h.Level) + SpawnableCorona.TileThickness * 0.5f;
             float side = r < radius ? -1f : 1f;
-            Vector3 ahead = local + _frame.InverseTransformDirection(self.forward) * _settings.aiSkimLookahead;
-            if (ahead.sqrMagnitude < 1e-4f) ahead = local;
-            return ahead.normalized * (radius + side * standoff);
-        }
-
-        // ── How to get there: through the gates ──
-
-        /// <summary>
-        /// The band a radius lies in: 0 inside the innermost shell (the heart), k between shell k-1 and shell k,
-        /// ShellCount outside the outer shell.
-        /// </summary>
-        int Band(float r)
-        {
-            int b = 0;
-            for (int s = 0; s < _arena.ShellCount; s++)
-                if (r > _arena.ShellRadius(s)) b = s + 1;
-            return b;
+            Vector3 ahead = local + _frame.InverseTransformDirection(heading.normalized) * _settings.aiSkimLookahead;
+            if (ahead.sqrMagnitude < 1e-4f) ahead = Vector3.forward;
+            return _frame.TransformPoint(ahead.normalized * (radius + side * standoff));
         }
 
         int NearestShell(float r)
@@ -196,48 +336,42 @@ namespace CosmicShore.Gameplay
             return best;
         }
 
-        Vector3 Route(Stinger h, Vector3 from, Vector3 to)
+        // ── In through a gate, when one lies on the way ──
+
+        /// <summary>
+        /// The centre of a gate in the next shell on the straight line to <paramref name="goal"/>, off by the rung's
+        /// gate error, when one lies within <c>aiGateDetourDegrees</c> of where that line goes through.
+        /// </summary>
+        bool TryGate(Stinger h, Vector3 position, Vector3 goal, out Vector3 aim)
         {
-            int bandFrom = Band(from.magnitude), bandTo = Band(to.magnitude);
-            if (bandFrom == bandTo) return InBand(bandFrom, from, to);
-
-            // Cross the one shell between this band and the next one toward the goal.
-            bool outward = bandTo > bandFrom;
-            int shell = outward ? bandFrom : bandFrom - 1;
-            float radius = _arena.ShellRadius(shell);
-            Vector3 gate = BestGate(shell, from, to);
-            Vector3 jittered = Jitter(h, gate, radius);
-
-            // Inside the gate's mouth already: aim through it. Otherwise line up on its axis first.
-            float mouth = radius * Mathf.Sin(_arena.GateHalfAngle * Mathf.Deg2Rad);
-            Vector3 offAxis = from - jittered * Vector3.Dot(from, jittered);   // how far the hull is off the gate's axis
-            bool lined = Vector3.Dot(from, jittered) > 0f && offAxis.magnitude < mouth * 0.6f &&
-                         Mathf.Abs(from.magnitude - radius) < _settings.aiGateApproach * 1.5f;
-            float through = outward ? _settings.aiGateApproach : -_settings.aiGateApproach;
-            if (lined) return jittered * (radius + through);
-            return InBand(bandFrom, from, jittered * (radius - through));
-        }
-
-        /// <summary>The gate of <paramref name="shell"/> that costs least: near the hull, then near the goal.</summary>
-        Vector3 BestGate(int shell, Vector3 from, Vector3 to)
-        {
-            Vector3 df = from.sqrMagnitude > 1e-4f ? from.normalized : Vector3.forward;
-            Vector3 dt = to.sqrMagnitude > 1e-4f ? to.normalized : df;
-            Vector3 best = df;
-            float bestScore = float.MinValue;
-            for (int g = 0; g < _arena.GatesPerShell; g++)
+            aim = default;
+            Vector3 from = _frame.InverseTransformPoint(position), to = _frame.InverseTransformPoint(goal);
+            for (int s = _arena.ShellCount - 1; s >= 0; s--)
             {
-                Vector3 d = _arena.GateDirection(shell, g);
-                float score = 0.6f * Vector3.Dot(d, df) + 0.4f * Vector3.Dot(d, dt);
-                if (score <= bestScore) continue;
-                bestScore = score;
-                best = d;
+                float radius = _arena.ShellRadius(s);
+                if (!CoronaStingerPlan.TryEntryPoint(from, to, radius, out Vector3 entry)) continue;
+                Vector3 through = entry / radius;
+                float bestDot = Mathf.Cos(_settings.aiGateDetourDegrees * Mathf.Deg2Rad);
+                bool found = false;
+                Vector3 gate = default;
+                for (int g = 0; g < _arena.GatesPerShell; g++)
+                {
+                    Vector3 d = _arena.GateDirection(s, g);
+                    float dot = Vector3.Dot(d, through);
+                    if (dot < bestDot) continue;
+                    bestDot = dot;
+                    gate = d;
+                    found = true;
+                }
+                if (!found) return false;
+                aim = _frame.TransformPoint(Jitter(h, gate) * radius);
+                return true;
             }
-            return best;
+            return false;
         }
 
         /// <summary>The gate direction moved off centre by this run's gate error, still inside the mouth.</summary>
-        Vector3 Jitter(Stinger h, Vector3 gate, float radius)
+        Vector3 Jitter(Stinger h, Vector3 gate)
         {
             float err = CoronaSettingsSO.Rung(_settings.aiGateError, h.Level) *
                         Mathf.Tan(_arena.GateHalfAngle * Mathf.Deg2Rad);
@@ -246,35 +380,14 @@ namespace CosmicShore.Gameplay
             return (gate + (u * h.GateJitter.x + v * h.GateJitter.y) * err).normalized;
         }
 
-        /// <summary>
-        /// A straight line inside one band, bent round the band's inner shell when the chord would dip into it (two
-        /// points on a sphere are joined by a chord that sinks toward the centre).
-        /// </summary>
-        Vector3 InBand(int band, Vector3 from, Vector3 to)
-        {
-            if (band == 0) return to;   // the heart has nothing inside it
-            float inner = _arena.ShellRadius(band - 1) + _settings.aiBandClearance;
-            Vector3 ab = to - from;
-            float len2 = ab.sqrMagnitude;
-            if (len2 < 1e-4f) return to;
-            float t = Mathf.Clamp01(-Vector3.Dot(from, ab) / len2);
-            if ((from + ab * t).magnitude >= inner) return to;
-            // Bend: a third of the way round, at the middle of the band.
-            float outer = band < _arena.ShellCount ? _arena.ShellRadius(band) : inner + 2f * _settings.aiGateApproach;
-            float mid = 0.5f * (inner - _settings.aiBandClearance + outer);
-            Vector3 dir = Vector3.Slerp(from.normalized, to.sqrMagnitude > 1e-4f ? to.normalized : from.normalized, 0.35f);
-            return dir.normalized * mid;
-        }
-
         // ── Rivals ──
 
         void Retarget(Stinger h, Transform self, float now)
         {
-            h.NextRetargetAt = now + Mathf.Max(0.1f, CoronaSettingsSO.Rung(_settings.aiRetargetSeconds, h.Level));
+            float wait = CoronaSettingsSO.Rung(_settings.aiRetargetSeconds, h.Level);
+            h.NextRetargetAt = now + (wait > 0.1f ? wait : 0.1f);
             h.Rival = ChooseRival(h, self);
-            var d = new Vector3((float)(h.Rng.NextDouble() * 2 - 1), (float)(h.Rng.NextDouble() * 2 - 1),
-                                (float)(h.Rng.NextDouble() * 2 - 1));
-            h.PassSide = d.sqrMagnitude > 1e-6f ? d.normalized : Vector3.right;
+            h.PassSide = RandomDirection(h.Rng);
             float a = (float)(h.Rng.NextDouble() * 2 * System.Math.PI);
             h.GateJitter = new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * (float)h.Rng.NextDouble();
         }
@@ -283,23 +396,23 @@ namespace CosmicShore.Gameplay
         {
             float huntRange = CoronaSettingsSO.Rung(_settings.aiHuntRange, h.Level);
             float silencedFocus = Mathf.Max(1f, CoronaSettingsSO.Rung(_settings.aiSilencedPreyFocus, h.Level));
-            int selfBand = Band(ToLocal(self.position).magnitude);
             IPlayer best = null;
             float bestCost = float.MaxValue;
+            h.LiveRivals = 0;
             var players = _gameData.Players;
             for (int i = 0; i < players.Count; i++)
             {
                 var candidate = players[i];
                 if (!IsLiveRival(candidate, h.Player)) continue;
+                h.LiveRivals++;
                 var tf = candidate.Vessel.Transform;
                 if (MantaBomb.IsBombed(tf.gameObject)) continue;   // one bomb per target: a bombed rival is denied
                 Vector3 to = tf.position - self.position;
                 float distance = to.magnitude;
                 if (distance > huntRange) continue;
-                // A rival dead ahead costs its distance; one straight behind ~3x it; each shell between costs half again.
+                // A rival dead ahead costs its distance; one straight behind about three times it.
                 float facing = distance > 1e-3f ? Vector3.Dot(self.forward, to / distance) : 1f;
                 float cost = distance / Mathf.Lerp(0.35f, 1f, 0.5f * (facing + 1f));
-                cost *= 1f + 0.5f * Mathf.Abs(Band(ToLocal(tf.position).magnitude) - selfBand);
                 if (!candidate.IsInitializedAsAI) cost /= _settings.aiHumanFocus;
                 if (VesselSilence.IsSilenced(candidate.Vessel.VesselStatus)) cost /= silencedFocus;
                 if (cost >= bestCost) continue;
@@ -316,26 +429,11 @@ namespace CosmicShore.Gameplay
             return candidate.Vessel?.Transform != null;
         }
 
-        Vector3 ToLocal(Vector3 world) => _frame.InverseTransformPoint(world);
-        Vector3 ToWorld(Vector3 local) => _frame.TransformPoint(local);
-
-        /// <summary>The nearest live OMNI crystal (the Manta's cash-out), or null. Elemental crystals - every creature's
-        /// heart included - are skipped.</summary>
-        static Vector3? NearestOmniCrystal(Vector3 from)
+        static Vector3 RandomDirection(System.Random rng)
         {
-            Vector3? best = null;
-            float bestSqr = float.MaxValue;
-            var active = Crystal.Active;
-            for (int i = 0; i < active.Count; i++)
-            {
-                var c = active[i];
-                if (!c || c.IsEmbedded || c.crystalProperties.IsElemental) continue;
-                float d = (c.transform.position - from).sqrMagnitude;
-                if (d >= bestSqr) continue;
-                bestSqr = d;
-                best = c.transform.position;
-            }
-            return best;
+            var d = new Vector3((float)(rng.NextDouble() * 2 - 1), (float)(rng.NextDouble() * 2 - 1),
+                                (float)(rng.NextDouble() * 2 - 1));
+            return d.sqrMagnitude > 1e-6f ? d.normalized : Vector3.right;
         }
     }
 }

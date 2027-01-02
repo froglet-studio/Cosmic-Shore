@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Came Down by the Stairs Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Came Down by the Stairs
+  Description: The core is the top room. There are sixty of them on the way up. It was in the paper. They have all brought a ladder, and they have all brought a horse, and there is a man who does the nosebags. It has been going on since Monday, because they are all very polite, and nobody will be the one to go in front. The top ones can see in now. The rest have got a tent and a number. There is a candle, and there is a note, and it is for the milkman. She came down by the stairs. There have always been stairs. They are at the front. She had her breakfast, and she came out to see what the noise was, and she has got a bun. She has been looking up for some time. She has asked a man with a bucket who it is that they are all waiting for.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4a17f5c204e17568157b25f3b27f2917, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c02ca24b48bd9056b3d14ff4d13ea1f0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e0a3b7820d20e0cf2b8e77f4cc5e30d6, type: 3}
+  Sky: {fileID: 2100000, guid: 9e480a544232303944ba6d6f6977a968, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 03c2732b529f5e8cf20711b451cfa753, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 232863e56a356495fbebeadc8c18e340, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13100
+    RestlessExit: 12900
+    FrenzyEnter: 24700
+    FrenzyExit: 24100
+    RestlessEnterVolume: 355596200
+    RestlessExitVolume: 355593000
+    FrenzyEnterVolume: 355656600
+    FrenzyExitVolume: 355647000

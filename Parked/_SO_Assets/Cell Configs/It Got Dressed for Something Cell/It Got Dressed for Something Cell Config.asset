@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Got Dressed for Something Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Got Dressed for Something
+  Description: It lives at the bottom of the sea round the Galapagos, in the sand, in the gloom, and it has bright red lipstick on. Nobody knows who for. It has given up swimming and it walks, on its fins, on its elbows, very slowly, like somebody crossing a room in new shoes. It's got a horn on its forehead with a little light on it that it lets down in front, to make small things curious. It has a beard. It looks at you as if you'd said something, and you're about to say sorry, and then it goes on past. There was obviously a party. It was a long time ago or it's a long way off. It's going anyway.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 999b9a964b10f100861380af85b9ce1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a0e0c488fd3222144a71e9956236f688, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f396e53c67dcb2e69a02f88f8c2e761, type: 3}
+  Sky: {fileID: 2100000, guid: 8a769cd3050a797192b6f1d1154d38d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 47eac7eb540d22a4814ac760b2a9527d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b6090bf6829855cb4f6e7e81420f65df, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 11900
+    FrenzyExit: 11300
+    RestlessEnterVolume: 37247200
+    RestlessExitVolume: 37244000
+    FrenzyEnterVolume: 37296600
+    FrenzyExitVolume: 37287000

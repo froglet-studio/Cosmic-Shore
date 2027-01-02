@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Only Says the One Thing but It Does Mean It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Only Says the One Thing but It Does Mean It
+  Description: She sewed it into the lining. She did it at night, by the fire, when he was asleep. He was going a long way, he was going to go on a boat. And she could not think of what to say, she had not said anything all week, she had only washed things. And there was that small blue one that grows in the grass outside of the back door, you walk on it. And she picked a bit. And he did not find it until the winter. He was somewhere that did not have any grass. He had got his hand in his pocket and there was a hole, and he went down through the hole, and there was something in there. It was as dry as paper. It had only got the three petals. And he held it up. It had got its arms out. And it said, speed well. It had been saying it since October, in the dark, against his side. He sat down on a box. Fly in between its two arms, go round the white part, and go after the petal if you can catch it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b1bf707c35440bb0b02ef60fe19ee01c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7cdd6c3033ed0751ec6c2bd46d131ec3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5db834230c10b4265f1bd3c15d705003, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1c8e43130d4b91c8402b525059f22638, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 7700
+    FrenzyExit: 7100
+    RestlessEnterVolume: 10874200
+    RestlessExitVolume: 10871000
+    FrenzyEnterVolume: 10921600
+    FrenzyExitVolume: 10912000

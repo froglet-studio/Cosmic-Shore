@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only Snowing in Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only Snowing in Here
+  Description: The core is a snowball. It has been getting bigger. There was an ice age, and then it stopped, and somebody went round and told all of the mountains and the lakes, and nobody thought of the cave. So it is still going. It has been snowing in here for twelve thousand years, very gently, straight down, and it does not know that there is anything odd about it. It is forty-nine degrees outside. A camel called Fatima was going past, and she felt something cold on her nose. She put her head in. She stood there for some time. Then she went all the way back to the well, and that is two days, and she did not say what it was, because they would not have believed her. She only said that they had better come. There are thirty-one of them. They have all got it on their eyelashes. One of them has made an angel, and it has got four legs and a hump. A man has come in to look for them, and he is very cross, and he has got a stick. He has stopped being cross. He has picked some of it up. He is looking at the back of his brother's neck.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4264abaff65291103a7c8fe480b36eab, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 538794c67392390926d3ba8dd7f58ad1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 307f5114d9de9294b9bb1031a28d6055, type: 3}
+  Sky: {fileID: 2100000, guid: c6c881fe592709ac127aecda9c63ffd0, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ec231b2c610539f19158900bb1d02816, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3ee5200ececc6c8c752bb3b516e3c7f9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 22800
+    FrenzyExit: 22200
+    RestlessEnterVolume: 72482200
+    RestlessExitVolume: 72479000
+    FrenzyEnterVolume: 72535600
+    FrenzyExitVolume: 72526000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Is What That Noise Is Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Is What That Noise Is
+  Description: The core is the waterfall, and it has stopped. It was coming down as usual. It had got over the edge, and it had got half way, and it looked. You are not supposed to look. And it got hold of the sides, and it shut its eyes, and there it is. It is a very long way. It is all backing up behind. There are forty fish up there, and there is a duck, and there is a Mr Lamb, in a boat, with the paper. He has said that there is no hurry. They have come out from the village with a blanket. They have each got hold of a bit of it, and they shout, one, two, three, and it says, in a minute. The salmon had a word. He goes up it every year. He said that it was only the other way that hurt. And it said, in a minute. It has been in a minute since Thursday. And there was a very small frog. She lives at the bottom, behind the stone. And she came out in her night things, and she looked up. She said, excuse me, are you the one who does the noise. And it said that it was, as a rule. And she said that she could not get off to sleep without it. And it opened one eye. And it had a look at her, and not at anything else. And it let go. It went right through the blanket. Mr Lamb went by with the paper and he never lost his place. It has not stopped since. It has still got its eyes shut. You can hear it from the road. It is going, aaah, all the way down. That is what that noise is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: 1ac03e7f0a1b4d1939ecde1292af612a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ec741d1c64bfe8859a1f2858571580cb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 83f1c5f6f17e2a2bda0d98db2d7ad2a1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 18900
+    FrenzyExit: 18300
+    RestlessEnterVolume: 307500200
+    RestlessExitVolume: 307497000
+    FrenzyEnterVolume: 307564600
+    FrenzyExitVolume: 307555000

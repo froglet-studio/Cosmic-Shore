@@ -457,7 +457,7 @@ SHOTS = {
     "high": look(HUB - V * 700 + O * 60 + F * 260, HUB - V * 420 + O * 50, 104, UP),
     "down": look(HUB - V * 330 + O * 330, HUB + V * 380, 106, O),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Bunting", "cytoplasm": ("Meadow", "even"), "sky": "Tissue"}
+PARTS = {"nucleus": "Peel", "membrane": "Oneofyoumustgetout", "cytoplasm": ("Meadow", "even"), "sky": "Itsnottheweight"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

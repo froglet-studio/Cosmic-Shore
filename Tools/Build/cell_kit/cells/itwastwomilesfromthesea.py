@@ -235,7 +235,7 @@ SHOTS = {
     "funnel": eye([-420, 940, -1200], [0, 520, 0], 70),
     "bank": eye([480, -480, -1500], [0, -260, 0], 76),
 }
-PARTS = {"nucleus": "Pillarbox", "membrane": "Monkeyvines", "cytoplasm": ("Froglet", "even"), "sky": "Rushes"}
+PARTS = {"nucleus": "Pillarbox", "membrane": "Monkeyvines", "cytoplasm": ("Froglet", "even"), "sky": "Hornsforeverything"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

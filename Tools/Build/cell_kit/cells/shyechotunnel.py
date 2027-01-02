@@ -499,7 +499,7 @@ SHOTS = {
     "train": look(at_(1.10, -170, 150)[0], at_(1.7, 10, 60)[0], 106, at_(1.4)[1]),
     "back": look(at_(-1.75, 130, 220)[0], P(-200, 0, 130), 104, at_(-1.2)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Rails", "cytoplasm": ("Hedgerow", "streams"), "sky": "Gauze"}
+PARTS = {"nucleus": "Peel", "membrane": "Thiswonthurt", "cytoplasm": ("Hedgerow", "streams"), "sky": "Gauze"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

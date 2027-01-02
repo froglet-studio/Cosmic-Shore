@@ -164,7 +164,7 @@ SHOTS = {
     "wards": eye([0, 240, 1120], [0, -200, 200], 112),
     "above": eye([60, 1080, -400], [0, -220, -60], 108),
 }
-PARTS = {"nucleus": "Hands", "membrane": "Hospital", "cytoplasm": ("Bubbles", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Hands", "membrane": "Hewashesyoudry", "cytoplasm": ("Bubbles", "even"), "sky": "Shallows"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

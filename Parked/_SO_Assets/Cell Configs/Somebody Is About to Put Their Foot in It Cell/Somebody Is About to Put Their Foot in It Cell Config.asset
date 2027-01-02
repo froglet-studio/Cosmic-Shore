@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Is About to Put Their Foot in It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Is About to Put Their Foot in It
+  Description: It has been a good winter. It is dark in here, and damp, and it smells of feet, and she could not have asked for more. The core is a toad. She moved in at the end of October, and she has got it just how she likes it. She has a snail in the toe, and he pays. There is a spider at the top who tells her about the weather. There is a marble. And now it has gone dark up there, and there is a sock coming down. It has got a hole in it, and one toe is out. She is not going to move. She has got very wide, and she has shut nothing. She has done this before, to a man called Alan, and he went over the wheelbarrow and through the beans, and he has worn shoes ever since.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e69db768d1177cbf9530716b71300f70, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 55185312d35cd46aad23347ff2bb96e7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f8e033c53c49c1e862c66729d7ac5f23, type: 3}
+  Sky: {fileID: 2100000, guid: 89cadaf75308858ed42dc030e31ee9f9, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 472f4e4c210308408b16a988629ef625, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3e9c38533d41334ce4575d0a71e592b0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 17700
+    FrenzyExit: 17100
+    RestlessEnterVolume: 54192200
+    RestlessExitVolume: 54189000
+    FrenzyEnterVolume: 54245600
+    FrenzyExitVolume: 54236000

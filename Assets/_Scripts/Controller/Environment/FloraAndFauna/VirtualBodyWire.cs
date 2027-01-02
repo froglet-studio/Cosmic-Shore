@@ -321,4 +321,63 @@ namespace CosmicShore.Gameplay
         public static bool ShouldPublish(bool changed, float now, float lastPublishedAt, float minInterval) =>
             changed && now - lastPublishedAt >= minInterval;
     }
+
+    /// <summary>
+    /// The losses a guest dealt to its own copy of a population and reported, which the host's census does not show yet.
+    /// The guest's count drops at once; the host's census follows a round trip and up to a publish interval later. Until
+    /// then the guest holds fewer than the census for a reason it knows, and must not lay a member to make up for it.
+    ///
+    /// <para>Kept per element and for the whole body, because the census's two halves move apart (a member on its way
+    /// out leaves <see cref="VirtualBodyCensus.Live"/> at once and its element's count only once its body is ready).
+    /// It only ever HOLDS BACK laying, never adds a shed, and every loss lets go by itself:</para>
+    /// <list type="bullet">
+    /// <item>confirmed (alone, late, or several together): a census that dropped by n lets go of the oldest n;</item>
+    /// <item>rejected, lost, or hidden by a birth in the same census: let go after the wait given to
+    /// <see cref="Expire"/>, and the guest then lays back to the host's count. No member is lost for good.</item>
+    /// </list>
+    /// Pure (time is passed in); held by VirtualBodyWireTests.
+    /// </summary>
+    public sealed class PendingVirtualLosses
+    {
+        const int Elements = 4;
+        // when each unconfirmed loss was reported, oldest first: one list an element, and the last for the whole body
+        readonly System.Collections.Generic.List<float>[] _reportedAt =
+            { new(), new(), new(), new(), new() };
+
+        /// <summary>Losses of the whole body still waiting for the host's census.</summary>
+        public int Live => _reportedAt[Elements].Count;
+
+        /// <summary>Losses of one research element (0-3) still waiting.</summary>
+        public int Of(int element) => element >= 0 && element < Elements ? _reportedAt[element].Count : 0;
+
+        /// <summary>A member of <paramref name="element"/> died here and the host was told.</summary>
+        public void Report(int element, float now)
+        {
+            if (element >= 0 && element < Elements) _reportedAt[element].Add(now);
+            _reportedAt[Elements].Add(now);
+        }
+
+        /// <summary>The host's census moved from <paramref name="was"/> to <paramref name="now"/>.</summary>
+        public void Confirm(in VirtualBodyCensus was, in VirtualBodyCensus now)
+        {
+            for (int e = 0; e < Elements; e++) LetGo(_reportedAt[e], was[e] - now[e]);
+            LetGo(_reportedAt[Elements], was.Live - now.Live);
+        }
+
+        /// <summary>Lets go of every loss reported <paramref name="wait"/> seconds ago or more.</summary>
+        public void Expire(float now, float wait)
+        {
+            for (int l = 0; l < _reportedAt.Length; l++)
+            {
+                int old = 0;
+                while (old < _reportedAt[l].Count && now - _reportedAt[l][old] >= wait) old++;
+                LetGo(_reportedAt[l], old);
+            }
+        }
+
+        static void LetGo(System.Collections.Generic.List<float> losses, int oldest)
+        {
+            if (oldest > 0) losses.RemoveRange(0, Mathf.Min(oldest, losses.Count));
+        }
+    }
 }

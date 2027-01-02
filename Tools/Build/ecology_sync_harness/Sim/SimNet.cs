@@ -244,7 +244,7 @@ namespace EcologySyncHarness
             Cactus = P("Cactus"); Gyroid = P("Gyroid"); Toy = P("ToyPlant");
 
             Catalog = new EcologySpeciesCatalog { name = "catalog" };
-            Set(Catalog, "faunas", new List<FaunaConfigurationSO>(FaunaSpecies));
+            Catalog.SetFaunas(FaunaSpecies);   // named by key in the shipped asset; a list built here is already in memory
             Set(Catalog, "floras", new List<FloraConfigurationSO>(FloraSpecies));
 
             // Two worlds whose profiles list the SAME species at DIFFERENT indices, and neither lists the toy plant.

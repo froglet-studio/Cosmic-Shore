@@ -23,6 +23,22 @@ namespace CosmicShore.UI
         [Header("Trigger bombs")]
         [SerializeField, Tooltip("Fill bar for the Ammo pool the LT/RT bombs spend (GRIZZLY_TRIGGER_BOMBS.md).")]
         Image ammoFill;
+        [SerializeField, Tooltip("LT's bomb pip: dim with no bomb out, lit in the bomb's colour while one is out, beating while it waits for its pop (planted or frozen).")]
+        Image leftBombPip;
+        [SerializeField, Tooltip("RT's bomb pip, as LT's.")]
+        Image rightBombPip;
+        [SerializeField, Tooltip("A bomb pip's alpha with no bomb out.")]
+        [Range(0f, 1f)] float bombPipIdleAlpha = 0.25f;
+        [SerializeField, Tooltip("A bomb pip's alpha while its trigger is held to arm a bomb.")]
+        [Range(0f, 1f)] float bombPipArmingAlpha = 0.6f;
+        [SerializeField, Tooltip("Beats a second while a bomb waits for its pop.")]
+        float bombPipBeatHz = 3f;
+        [SerializeField, Tooltip("How far a waiting pip swells on each beat (1 = no beat).")]
+        float bombPipBeatScale = 1.35f;
+        [SerializeField, Tooltip("How far a pip jumps on a clean pop (1 = no jump).")]
+        float bombPipCleanPopScale = 1.9f;
+        [SerializeField, Tooltip("Seconds a clean pop's jump takes to settle.")]
+        float bombPipCleanPopSeconds = 0.3f;
 
         [Header("Rush pips")]
         [SerializeField] List<Image> rushPips = new();
@@ -83,12 +99,16 @@ namespace CosmicShore.UI
         bool _scopeRestCaptured;
         float _reticleSizeVelocity;
         Domains _ownDomain = Domains.Blue;
+        readonly bool[] _bombWaiting = new bool[2];
+        readonly float[] _bombCleanPopAt = { float.NegativeInfinity, float.NegativeInfinity };
 
         public override void Initialize()
         {
             SetEnergy(0f);
             SetCharge(0f);
             SetAmmo(1f);
+            SetBombState(GrizzlyBombActionSO.TriggerSide.Left, GrizzlyTriggerBombExecutor.BombState.Idle, Color.white);
+            SetBombState(GrizzlyBombActionSO.TriggerSide.Right, GrizzlyTriggerBombExecutor.BombState.Idle, Color.white);
             SetDugIn(false);
             SetWeaponMode(GrizzlyWeaponModeExecutor.WeaponMode.Explosives);
             SetScope(false);
@@ -102,6 +122,48 @@ namespace CosmicShore.UI
         public void SetAmmo(float ammo01)
         {
             if (ammoFill) ammoFill.fillAmount = Mathf.Clamp01(ammo01);
+        }
+
+        Image BombPip(GrizzlyBombActionSO.TriggerSide side) =>
+            side == GrizzlyBombActionSO.TriggerSide.Left ? leftBombPip : rightBombPip;
+
+        /// <summary>
+        /// One trigger's bomb, as its pip: dim with none out, half lit while the trigger arms one, lit while it
+        /// flies, and lit and beating while it waits for its pop (planted or frozen). <paramref name="bombColor"/>
+        /// is the bomb's own colour (the colour set's danger shade for that trigger).
+        /// </summary>
+        public void SetBombState(GrizzlyBombActionSO.TriggerSide side, GrizzlyTriggerBombExecutor.BombState state, Color bombColor)
+        {
+            _bombWaiting[(int)side] = state is GrizzlyTriggerBombExecutor.BombState.Planted
+                or GrizzlyTriggerBombExecutor.BombState.Frozen;
+            var pip = BombPip(side);
+            if (!pip) return;
+            bombColor.a = state switch
+            {
+                GrizzlyTriggerBombExecutor.BombState.Idle => bombPipIdleAlpha,
+                GrizzlyTriggerBombExecutor.BombState.Arming => bombPipArmingAlpha,
+                _ => 1f,
+            };
+            pip.color = bombColor;
+        }
+
+        /// <summary>A clean pop: that trigger's pip jumps, so the pilot sees the powder come back.</summary>
+        public void PlayCleanPop(GrizzlyBombActionSO.TriggerSide side) => _bombCleanPopAt[(int)side] = Time.unscaledTime;
+
+        void TickBombPips()
+        {
+            for (int i = 0; i < 2; i++)
+            {
+                var pip = i == 0 ? leftBombPip : rightBombPip;
+                if (!pip) continue;
+                float scale = 1f;
+                if (_bombWaiting[i] && bombPipBeatHz > 0f)
+                    scale = Mathf.Lerp(1f, bombPipBeatScale, 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * bombPipBeatHz * 2f * Mathf.PI));
+                float since = Time.unscaledTime - _bombCleanPopAt[i];
+                if (bombPipCleanPopSeconds > 0f && since < bombPipCleanPopSeconds)
+                    scale = Mathf.Max(scale, Mathf.Lerp(bombPipCleanPopScale, 1f, since / bombPipCleanPopSeconds));
+                pip.rectTransform.localScale = Vector3.one * scale;
+            }
         }
 
         public void SetCharge(float charge01)
@@ -170,6 +232,7 @@ namespace CosmicShore.UI
 
         void Update()
         {
+            TickBombPips();
             if (_chasedRound != null) return;   // riding a round - not aiming
             if (!_scoped || !reticle || !scopeCamera) return;
 

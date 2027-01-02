@@ -496,7 +496,7 @@ SHOTS = {
     "kink": look(at_(1.32, -60, 330)[0], at_(2.2, 40, 0)[0], 108, at_(1.7)[1]),
     "bridge": look(at_(1.18, 20, 100)[0], at_(1.75, 20, 60)[0], 110, at_(1.4)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Lilypads", "cytoplasm": ("Pond", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Peel", "membrane": "Lilypads", "cytoplasm": ("Pond", "streams"), "sky": "Firstprizeagain"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

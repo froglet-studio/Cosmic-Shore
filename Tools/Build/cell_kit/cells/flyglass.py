@@ -17,7 +17,7 @@ SEED = 1933
 NAME = "The Other Half of the Window Is Open"
 DESCRIPTION = "There's a bluebottle on the window. And it's going, bzzz, donk. And it's gone back, and it's had a run at it. Bzzz, donk. And there's the garden. You can see it. It can see it, it's got four thousand eyes, and it can see it in every one. And the window next to it's open. It's wide open, it's on the latch, the curtain's blowing out of it. And there's a man with a newspaper. And he's said, look, there. There. And it's thought, no, I've nearly done this one. And he's got a glass and he's got a postcard. And it's walked round the glass. And it's flown out, right over the garden. And it's a beautiful day. And it's come back in through the kitchen."
 SUBJECT = "housefly bluebottle on a window pane beside an open window, fly bumping against glass"
-PARTS = {"nucleus": "Turbine", "membrane": "Veins", "cytoplasm": ("Fly", "even"), "sky": "Shafts"}
+PARTS = {"nucleus": "Turbine", "membrane": "Youmissedthecorner", "cytoplasm": ("Fly", "even"), "sky": "Shafts"}
 ORIGIN = {
     "maker": "a living bluebottle who has nearly done this one",
     "today": "a man with a newspaper",

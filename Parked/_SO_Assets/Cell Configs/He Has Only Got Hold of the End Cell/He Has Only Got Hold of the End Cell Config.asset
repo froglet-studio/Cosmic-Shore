@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Only Got Hold of the End Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Only Got Hold of the End
+  Description: The core is the pompom. It is all that there is left of his hat. There was a bit of thread that hung down at the back, and he does not like things that hang down, so he gave it a pull. That was on Monday. It came very easily. He is a tidy man and he has put it in a heap. The hat went, and then the scarf, and then the one sleeve, and then the other one, and then it turned out that it was joined on to the chair. The rug went. He was in his vest by then, and he thought, well, it must be nearly finished. The post office had gone by four o'clock, with somebody in the queue. It has started on the church. His wife is up at the other end. She has been knitting since Tuesday. She has done yards and yards, and she can not think why it does not get any longer.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 417ffd1a3002c0349a75010044ccd80b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 299d5817dd1ebc54edffd222ea63a745, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5e4ebd32184d8cd3764d2c380e49da69, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 02733b1750a5dc55d684d7baed89a56e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 17100
+    RestlessExit: 16900
+    FrenzyEnter: 30500
+    FrenzyExit: 29900
+    RestlessEnterVolume: 263580200
+    RestlessExitVolume: 263577000
+    FrenzyEnterVolume: 263632600
+    FrenzyExitVolume: 263623000

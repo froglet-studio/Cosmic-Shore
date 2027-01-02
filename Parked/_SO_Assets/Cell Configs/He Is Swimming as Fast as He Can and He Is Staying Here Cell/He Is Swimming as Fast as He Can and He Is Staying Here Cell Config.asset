@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Swimming as Fast as He Can and He Is Staying Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Swimming as Fast as He Can and He Is Staying Here
+  Description: Everything in the river is going past. That is what a river is. There was a leaf, and a bit of a boat, and a hat. And there is a green place in the middle, where it is all long hair, and it is waving, and it is not going anywhere. It has got hold. It is only a buttercup. It fell in, it was a long time ago, and it thought, well. And it has got one hand on the bottom. And it has put up its flowers on the top, all in a white sheet, so that everybody would know where it was. And there is a trout in there. He has got his nose up the stream and he is going like anything, his tail is going, he has been swimming all day. And he is just where he was. And he is so happy. And somebody on the bridge said to somebody else, he is not getting very far. And the other one had been going to say something, about work, and she did not say it. She put her elbows on the wall. And they watched him. And it was about an hour. And the hat came past again, no it was a different hat. Fly in at the roots with the river behind you, along the long green hair, over the light and under it, up through the flowers for a breath, and turn round, and stay where you are.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: cf49ba6ceb0157632dd2c8447ad34188, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: b5d095dda8d681634d04bc7d7ae80f8c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: be08869e41b97bb5771f7c838e8e369f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a9c66fbfba306e777cae1a5a04de7099, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 13500
+    FrenzyExit: 12900
+    RestlessEnterVolume: 31414200
+    RestlessExitVolume: 31411000
+    FrenzyEnterVolume: 31462600
+    FrenzyExitVolume: 31453000

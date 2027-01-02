@@ -17,7 +17,7 @@ SEED = 1918
 NAME = "They Have Asked It Nicely and It Has Zipped It Up"
 DESCRIPTION = "There's two people and they've gone camping. And it's come on to rain, and they've been to fill the kettle. And they've come back, and there's a kangaroo in the tent. It's sat right up in it. Its ears have gone through the roof. And it's got the lamp on. And he's said, excuse me. And it's looked at him. And it's got a biscuit. And she's said, tell it it's our tent. And he's said, you tell it. So she's rattled the bag, and it's put a hand out for the bag. And it's gone back in. And there's a zip, and it goes, zzzip. And they're stood there with the kettle. And he's said, well, it's good to know it's waterproof."
 SUBJECT = "kangaroo sitting inside a camper's tent in the rain"
-PARTS = {"nucleus": "Parasols", "membrane": "Cilia", "cytoplasm": ("Rain", "even"), "sky": "Twilight"}
+PARTS = {"nucleus": "Parasols", "membrane": "Cilia", "cytoplasm": ("Rain", "even"), "sky": "Nobodyelsesturn"}
 ORIGIN = {
     "maker": "a living kangaroo who has found it very comfortable",
     "today": "two people with a kettle",

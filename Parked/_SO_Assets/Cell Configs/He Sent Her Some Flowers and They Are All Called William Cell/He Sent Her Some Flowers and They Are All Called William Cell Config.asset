@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Sent Her Some Flowers and They Are All Called William Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Sent Her Some Flowers and They Are All Called William
+  Description: He is not a man who says things. He is a very good plumber. And he thinks about her, he thinks about her under sinks. And he went in the shop. And the girl said, can I help you. And he went red. And she said, what is her favourite. And he did not know. He looked round. And there was this bucket, and they were all in there with their faces up, they were pink ones and red ones and stripy ones, they were like a lot of children at a window. And he said, what are those. And she told him. And he thought, well. That would be one way to do it. He would not have to say anything at all. And he took the whole bucket. And he went to her house, and he rang the bell, and he ran. He is a big man. He got as far as the hedge. And she came out. And she counted them. She said, William, William, William, William. And the hedge was shaking. And she said, and William. Fly in at the ribbon, come up through the stalks, and out in the middle of all of the faces.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 846b3612961ecac6a4aed1d3767ea2a8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24971a4b3455e6e07e77f35635bb1130, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 27142371bfbce34a8411a8013e3ef0a8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0b74933574111d78c7b02af9113093c0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 36186200
+    RestlessExitVolume: 36183000
+    FrenzyEnterVolume: 36233600
+    FrenzyExitVolume: 36224000

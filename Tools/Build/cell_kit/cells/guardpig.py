@@ -17,7 +17,7 @@ SEED = 1833
 NAME = "It Does Say on the Gate"
 DESCRIPTION = "There was a farm and they'd had things took. It was a drill, and then it was a trailer. So he's put a sign up. It says beware of the dog. And they hadn't got a dog. They'd got a pig. And she'd grown up next door to an Alsatian, and she'd picked it up. She barks. It's a very good bark, it's only a bit damp. And a feller's come over the wall at two in the morning and he's heard her. And he's thought, that's a big dog. And he's stopped still. And she's come round the corner of the barn, she's forty stone. And he's shone his torch on her. And he didn't know what to do, he'd brought a sausage. And he's gone back up the wall, and that's where they've found him. He asked for a policeman. And she'd had the sausage. She'd not looked into it."
 SUBJECT = "guard pig that barks behind a beware of the dog sign, a pig keeping a burglar out of a farmyard"
-PARTS = {"nucleus": "Meander", "membrane": "Roots", "cytoplasm": ("Spore", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Goodboy", "membrane": "Roots", "cytoplasm": ("Spore", "even"), "sky": "Moonrise"}
 ORIGIN = {
     "maker": "a living pig who grew up next to an Alsatian",
     "today": "a feller with a torch and a sausage",

@@ -26,6 +26,14 @@ namespace CosmicShore.Core
             return cloudTicks == 0 && localHasValue ? Direction.PushLocal : Direction.None;
         }
 
+        /// <summary>
+        /// True while this device has never settled a store with an account and the cloud has not said what the account
+        /// holds (offline, not signed in, or a failed load). A change made now is kept on the device WITHOUT a stamp: a
+        /// stamp would read as newer than the account's copy at sign-in and replace it, though the two never met. The
+        /// store attaches again with an answer (the sign-in, or the next launch) and <see cref="Decide"/> settles it.
+        /// </summary>
+        public static bool AwaitsFirstMeeting(long localTicks, bool cloudAnswered) => localTicks == 0 && !cloudAnswered;
+
         public static long Now() => DateTime.UtcNow.Ticks;
 
         /// <summary>This device's stamp for a store (PlayerPrefs, as a string: a long does not fit an int pref).</summary>

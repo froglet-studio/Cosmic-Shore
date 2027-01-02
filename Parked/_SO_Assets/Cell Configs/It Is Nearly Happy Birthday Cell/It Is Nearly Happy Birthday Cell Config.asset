@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Nearly Happy Birthday Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Nearly Happy Birthday
+  Description: A sea lion playing the horns over the core, with its nose, and a man holding up a fish. There's nine of them in a row, and they're off old cars, and you squeeze the end and it goes parp. And it can do the first bit of Happy Birthday. And then it gets to the high one. And it always goes for the wrong one, and it knows, you can see it knows. And it's looked at him. And he's looked at the crowd. And everybody's sung the high one for it, all four hundred of them, and it's clapped them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 86eab7269b1da05a31084fd577237c9f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2626556e6eaadb28d07fc9a7704c2e3a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3367e1a22fcdc0b10060460f0080d937, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 82d4abf2446e8a30ea069b8077d1e5f5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 17300
+    FrenzyExit: 16700
+    RestlessEnterVolume: 47150200
+    RestlessExitVolume: 47147000
+    FrenzyEnterVolume: 47198600
+    FrenzyExitVolume: 47189000

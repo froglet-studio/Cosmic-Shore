@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Came With the Tree Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Came With the Tree
+  Description: It was asleep. That's all it did. It'd found a nice tree, it was seventy-five foot, it was a Norway spruce, and it got in next to the trunk where it's dark and shut its eyes. And it woke up on a lorry. They'd wrapped it up, branches and all, it was three days, it'd gone a hundred and seventy miles with nothing to eat. And there's a man up a ladder in the middle of New York undoing the string and there's a face. It's about as big as a cup of tea. He thought it was a baby. It's not a baby, that's how big they come. So he put it in a box with his jumper, and his wife knew a lady. It had mice. It had a lot of mice. And after a week they took it out at dusk where there's some proper trees and they opened the box, and off it went, and it didn't look round. They've got the tree up now with fifty thousand lights on it. It's a good tree. There's a hole by the trunk about as big as a cup of tea.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f25aecaf697d6ee6a01b778576ae7ad4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 3b4fd5e4fe7292b468626da993be52cc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2842500d2de5a39bbc29bc8542e98f18, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 455a7fd2681edfca98409b1e63f09d6e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6900
+    RestlessExit: 6700
+    FrenzyEnter: 16100
+    FrenzyExit: 15500
+    RestlessEnterVolume: 16231200
+    RestlessExitVolume: 16228000
+    FrenzyEnterVolume: 16279600
+    FrenzyExitVolume: 16270000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Dog Says It Is All Right Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Dog Says It Is All Right
+  Description: It can do seventy miles an hour and it's frightened of a bucket. They're all like that, cheetahs, they're a bundle of nerves. They've got to be, everything out there's bigger than they are, they spend their whole life about to run away. And you put one in a zoo and there's a lorry goes past, and there's a man with a balloon. So they get it a dog. They get them both at eight weeks old and they put them in together, and they fall over each other, and that's that. It goes everywhere with it. And when there's a noise the cheetah looks at the dog. The dog's wagging. It's a lorry, it's brilliant, it might have sausages in. And so it's all right then. It lies down. It puts its chin on the dog's back. It's the fastest thing there is on legs and it's got somebody. They have their dinner separately, mind. The dog eats both.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f6d380cbfd92ccab0ee90ab03598bdde, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a991b3163d4b974c8bc8750aabc50b66, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c2656d314f41ccb1dc4b27b8201e4218, type: 3}
+  Sky: {fileID: 2100000, guid: 7e6c22a7a54be1be8518bd85aecfa631, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5b2313f64a0e5649f84f0a28f6e4faed, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ca52af834e26b52b965fc5feecac5f04, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 19300
+    FrenzyExit: 18700
+    RestlessEnterVolume: 35960200
+    RestlessExitVolume: 35957000
+    FrenzyEnterVolume: 36008600
+    FrenzyExitVolume: 35999000

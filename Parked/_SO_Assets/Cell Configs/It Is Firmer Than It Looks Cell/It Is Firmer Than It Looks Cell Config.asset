@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Firmer Than It Looks Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Firmer Than It Looks
+  Description: The core is a giant. He has got the quilt on, to see. He has been in since half past nine. All the beds are stone, because giants like a firm one, and there are fifty-one of them, and he has tried every one. He lies down on his back, and then he lies down on his side, and then he thinks about it. And then he bounces. The salesman has been in beds for twenty-six years. He has got a very quiet voice. He would like to say something about the roof. The mountain has come down about a foot since this morning, and there are people having their lunch on it. But the gentleman did say that he might want two. His wife is coming at four, and she is a lot bigger. She likes to do it with a run up. He has asked for the first one again. He thinks that it was the first one. He thinks that it might be a bit soft. He is going to have just one more go, a proper one, with both feet, and the salesman has gone and stood in the doorway, and he is holding a small pillow.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0d327f97e3bb08352b182348decc5fdd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 551c3f22cd80735bf77b634db1bc896a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 179970d32c7ea310afaa57ae2b2b8d4a, type: 3}
+  Sky: {fileID: 2100000, guid: 6a6b6ecea528a7f575b7743348db3786, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 54f662f9d49c8e7042a614d4d7c4d12d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ef81e0933c85ebaa747f6ec0528226a8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 19700
+    FrenzyExit: 19100
+    RestlessEnterVolume: 127426200
+    RestlessExitVolume: 127423000
+    FrenzyEnterVolume: 127481600
+    FrenzyExitVolume: 127472000

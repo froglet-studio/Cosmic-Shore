@@ -17,7 +17,7 @@ SEED = 1871
 NAME = "It Goes Quiet if You Do It Up Tight"
 DESCRIPTION = "There's a place in Queensland and it's got forty baby bats in it. They've come off their mums in a storm. And they're upside down animals and there's nothing to hold on to. And they shout. And there's a woman worked it out, she'd had four children, and she's got a tea towel. And she's put it round one, and she's tucked its wings in, and she's done the bottom up. And it's stopped. It's looked at her. It's all eyes. So she's done all of them. And there's a shelf with forty on it, like loaves, all in different tea towels. And they've got a bottle each with a bit of rubber on. And they go down the line. And by the time you've got to the end the first one's hungry. And they hang them up on the clothes horse after, to get used to it. And there's one that's got to have the one with the lighthouse on. It's tried the others."
 SUBJECT = "orphan baby flying fox bats swaddled in blankets with bottles of milk at a bat hospital in Queensland"
-PARTS = {"nucleus": "Pollen", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Pollen", "membrane": "Onemorechapter", "cytoplasm": ("Drop", "even"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living baby bat who wants the one with the lighthouse on",
     "today": "a woman with a great many tea towels",

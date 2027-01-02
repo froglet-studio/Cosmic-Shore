@@ -511,7 +511,7 @@ SHOTS = {
     "path": look(P(200, 210, 520), P(20, 0, 380), 104, UP),
     "back": look(P(-620, 90, 150), P(-200, 0, 170), 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Contours", "cytoplasm": ("Meadow", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Peel", "membrane": "Contours", "cytoplasm": ("Meadow", "even"), "sky": "Thelastoneup"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

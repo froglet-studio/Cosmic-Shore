@@ -11,13 +11,13 @@ scenery, old worlds included. That gap is the engine's (`EngineCompat.CloneHiera
 
 ## What a new cell has to do
 
-Nothing. `python3 Tools/Build/cell_kit/cell.py write <key>` makes the cell and `cell.py list` offers it in every place below, and `cell.py --check`
-fails if one of them lost it.
+Nothing. `python3 Tools/Build/cell_kit/cell.py write <key>` makes the cell, which then waits in `Parked/` (outside what Unity imports),
+and `cell.py list <key>` moves it into `Assets/` and offers it in every place below; `cell.py --check` fails if one of them lost it.
 
 | Place | Where it is listed | Who chooses it |
 |---|---|---|
-| Toy Box Cell Selector, Arkway | `Menu_Main`'s `Cell.CellConfigs` | the pilot |
-| Voyages, open sea | `Voyage`'s `Cell.CellConfigs`, appended at the end | the day and the lane, by `VoyageRules.Corridor` |
+| Toy Box Cell Selector, Arkway | `Assets/_SO_Assets/Cell Catalogs/Menu Cell Catalog.asset`, which `Menu_Main`'s Cell reads | the pilot |
+| Voyages, open sea | `Assets/_SO_Assets/Cell Catalogs/Voyage Cell Catalog.asset`, appended at the end | the day and the lane, by `VoyageRules.Corridor` |
 | Voyages, a location's own world | `"world": "<CellName>"` on the location in `Docs/Voyages/voyage_slice.json` (optional) | the author |
 | Arena and arcade | `Assets/Resources/WorldLibrary.asset` (`WorldLibrarySO`) | the host, on the launch panel |
 
@@ -42,7 +42,10 @@ own arena, "Surprise me" (the server draws one as the match starts) and every wo
 - The server settles the world once (`GameDataSO.DrawWorld`) and sends it with the game config (protocol 58). A guest's
   cell waits for it before building. "Play again" keeps the pick, and draws again under "Surprise me".
 - A guest's launch panel does not show the pick yet: the guest finds out as the world loads.
-- A replay records the config's name and stands the same world.
+- A guest forgets the last match's world when a new match's controller spawns (`ForgetHostConfig`), so a rematch
+  waits for the host's pick like a first match.
+- A replay records the config's name and stands the same world: in the menu's picture (`ReplayArenaStage`) and in WATCH, which
+  pins it for the launch (`WorldOverride`).
 
 ### Which modes
 

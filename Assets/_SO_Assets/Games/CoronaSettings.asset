@@ -18,15 +18,15 @@ MonoBehaviour:
   - 0.6
   - 0.4
   aiHuntRange:
-  - 350
-  - 500
-  - 650
-  - 850
-  aiLeadSeconds:
-  - 0
-  - 0.15
-  - 0.3
-  - 0.45
+  - 150
+  - 220
+  - 300
+  - 380
+  aiLeadFraction:
+  - 0.4
+  - 0.6
+  - 0.8
+  - 1
   aiGrazeOffset:
   - 9
   - 7
@@ -42,11 +42,16 @@ MonoBehaviour:
   - 0.35
   - 0.2
   - 0.1
+  aiCrystalError:
+  - 24
+  - 14
+  - 6
+  - 0
   aiCashAtBombs:
   - 1
+  - 1
   - 2
-  - 3
-  - 3
+  - 2
   aiCashAtFuseSeconds:
   - 11
   - 9
@@ -63,6 +68,12 @@ MonoBehaviour:
   - 1.5
   - 2
   aiHumanFocus: 2
-  aiGateApproach: 45
+  aiNoseLeadGain: 2.5
+  aiRunwayTurns: 1.9
+  aiFurthestTurns: 2.8
+  aiTouchRadius: 18
+  aiPassSeconds: 1.5
+  aiPassConeDegrees: 30
+  aiLeashRadius: 260
+  aiGateDetourDegrees: 12
   aiSkimLookahead: 60
-  aiBandClearance: 25

@@ -520,7 +520,7 @@ SHOTS = {
     "presents": look(P(-300, -400, 460), P(-400, -230, -120), 108, UP),
     "label": look(P(-480, -300, 330), P(-60, -40, 260), 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "PaperChains", "cytoplasm": ("Parade", "clumps"), "sky": "Shallows"}
+PARTS = {"nucleus": "Peel", "membrane": "Signforhim", "cytoplasm": ("Parade", "clumps"), "sky": "Alwaysasurprise"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

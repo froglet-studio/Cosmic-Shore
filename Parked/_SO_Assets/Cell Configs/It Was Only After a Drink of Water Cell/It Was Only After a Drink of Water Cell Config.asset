@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only After a Drink of Water Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only After a Drink of Water
+  Description: There's somebody gone in to have a bath and there's one in it. And it's a big one, you can see its knees. And it's gone up the side and it's got halfway and it's slid down again. It's been doing that since about two in the morning. Everybody thinks they come up the plug. They don't, there's a bend. It was on the ceiling and it was thirsty and it came down for a drink. And you can't get out, it's like glass, for them. So she's stood on the toilet in a towel and she's said, right. And it's said nothing. And she's got the other towel, and she's hung it over the side, at arm's length, and she's gone and shut the door. And she's given it ten minutes. And it's gone, it's used it like a ladder. And now she doesn't know where it is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c33e2d0f4493b8661bfa5b0f21923b7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5330c1ca9bf4f6d420c80ca9198964a0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: c8be0370283a5b415e4771066121566a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c881d8105f70e392517643ca17a3b7a1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c6fa9131c250e801561e6b186dd6a4bb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 33394200
+    RestlessExitVolume: 33391000
+    FrenzyEnterVolume: 33444600
+    FrenzyExitVolume: 33435000

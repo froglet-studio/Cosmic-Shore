@@ -11,6 +11,8 @@ It looks at every ring arenas.py would try, picks the ones that cost the fewest 
 counts, and takes out only the prisms in the way. What is left looks like a few small windows. If it takes more than a
 percent or two of the cell, leave a gap in the design instead.
 """
+import functools
+
 import numpy as np
 from scipy.spatial import cKDTree
 
@@ -21,10 +23,21 @@ REACH = arenas.CLEAR + 3.2 * arenas.VOXEL       # arenas.Room.grid errs on the s
 FIELDS = ("c", "R", "s", "dom", "kind", "tag")
 
 
-def _gaps(C, R, H, p):
-    """Distance from one point to every box."""
-    d = np.abs(np.einsum("nji,nj->ni", R, p - C)) - H
+def _gaps(C, R, H, P):
+    """Distance from each point to the box beside it in the list."""
+    d = np.abs(np.einsum("nji,nj->ni", R, P - C)) - H
     return np.linalg.norm(np.maximum(0, d), axis=1)
+
+
+@functools.lru_cache(1)
+def _spots():
+    """(how many spots there are, and for 1..PILOTS pilots each ring's spot numbers). Points a tenth of a unit apart are one
+    spot. The rings are the same for every cell, so this is worked out once a process."""
+    points = [p for _pairs, p in arenas.rings()]
+    keys = np.rint(np.concatenate([p.reshape(-1, 3) for p in points]).round(1) * 10).astype(int)
+    unique, number = np.unique(keys, axis=0, return_inverse=True)
+    parts = np.split(number.reshape(-1), np.cumsum([p.shape[0] * p.shape[1] for p in points])[:-1])
+    return len(unique), [part.reshape(p.shape[:2]) for part, p in zip(parts, points)]
 
 
 def open_starts(w, most=0.03):
@@ -34,28 +47,49 @@ def open_starts(w, most=0.03):
     ball = np.linalg.norm(H, axis=1)
     tree, reach = cKDTree(C), REACH + ball.max() + 0.01         # only the prisms that could matter are measured
     gone = np.zeros(len(C), bool)
-    seen = {}
+    count, rings_of = _spots()
+    seen = [None] * count                                       # the prisms in the way at each spot
+    at = np.full((count, 3), np.nan)                            # where a spot is measured: the first of its points looked at
 
-    def hit(p):
-        key = tuple(np.round(p, 1))
-        if key not in seen:
-            near = np.array(sorted(tree.query_ball_point(p, reach)), int)
-            near = near[((C[near] - p) ** 2).sum(1) < (REACH + ball[near]) ** 2]
-            seen[key] = near[_gaps(C[near], R[near], H[near], p) < REACH] if len(near) else near
-        return seen[key]
+    def visit(spots, points):
+        new = np.isnan(at[spots, 0])
+        if new.any():
+            first, i = np.unique(spots[new], return_index=True)
+            at[first] = points[new][i]
+
+    def hits(spots):
+        new = [k for k in dict.fromkeys(spots.tolist()) if seen[k] is None]
+        if new:
+            P = at[new]
+            found = tree.query_ball_point(P, reach)
+            size = np.fromiter(map(len, found), int, len(new))
+            near = np.fromiter((i for f in found for i in f), int, size.sum())
+            who = np.repeat(np.arange(len(new)), size)
+            keep = ((C[near] - P[who]) ** 2).sum(1) < (REACH + ball[near]) ** 2
+            near, who = near[keep], who[keep]
+            keep = _gaps(C[near], R[near], H[near], P[who]) < REACH
+            near, who = near[keep], who[keep]
+            for k, ids in zip(new, np.split(near, np.searchsorted(who, np.arange(1, len(new))))):
+                seen[k] = ids
+        return [seen[k] for k in spots.tolist()]
 
     for n in range(arenas.PILOTS, 0, -1):                       # the fullest field first: the smaller ones may reuse its windows
         best = None
-        for r in arenas.RADII:
-            for t in arenas.TURNS:
-                way = [hit(p) for p in arenas.turned(arenas.formation(n), t) * r]
-                cost = sum(int((~gone[i]).sum()) for i in way)
-                if best is not None and cost >= best[0]:        # the first step already costs more than a whole ring
-                    continue
-                ids = np.unique(np.concatenate([hit(p) for p in arenas.track(arenas.turned(arenas.formation(n), t), r)]))
-                ids = ids[~gone[ids]] if len(ids) else ids.astype(int)
-                if best is None or (len(ids), abs(r - arenas.HOME)) < (best[0], best[1]):
-                    best = (len(ids), abs(r - arenas.HOME), ids)
+        pairs, points = arenas.rings()[n - 1]
+        spots = rings_of[n - 1]
+        for k, (r, _t) in enumerate(pairs):
+            if best is not None and best[0] == 0:               # nothing is cheaper than free; the rest only count as looked at
+                visit(spots[k:, :n].reshape(-1), points[k:, :n].reshape(-1, 3))
+                break
+            visit(spots[k, :n], points[k, :n])                  # a track's first n points are where its pilots stand
+            cost = np.count_nonzero(~gone[np.concatenate(hits(spots[k, :n]))])
+            if best is not None and cost >= best[0]:            # the first step already costs more than a whole ring
+                continue
+            visit(spots[k], points[k])
+            ids = np.unique(np.concatenate(hits(spots[k])))
+            ids = ids[~gone[ids]]
+            if best is None or (len(ids), abs(r - arenas.HOME)) < (best[0], best[1]):
+                best = (len(ids), abs(r - arenas.HOME), ids)
         gone[best[2]] = True
     if gone.mean() > most:
         raise SystemExit(f"clear starts would cost {gone.sum()} of {len(gone)} prisms: leave a gap in the design instead")

@@ -219,7 +219,7 @@ SHOTS = {
     "above": {"pos": P(300, 980, 420).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(560, -420, 860).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Narwhals", "membrane": "Museum", "cytoplasm": ("Plankton", "even"), "sky": "Flukes"}
+PARTS = {"nucleus": "Nobodybreatheout", "membrane": "Museum", "cytoplasm": ("Plankton", "even"), "sky": "Flukes"}
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Haircap", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

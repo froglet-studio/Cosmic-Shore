@@ -603,7 +603,9 @@ namespace CosmicShore.Gameplay
 
             if (clientId == networkManager.LocalClientId)
             {
-                CSDebug.LogVerbose(CSLogChannel.NetworkFlow, "[MultiplayerSetup] Host left/disconnected - bouncing to solo menu.");
+                string closed = PartyDropReasons.ForClosedLink(networkManager.ShutdownInProgress, networkManager.DisconnectReason);
+                NetSessionRecorder.Mark("linkClosed", closed);
+                CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"[MultiplayerSetup] Link to the host closed {closed} - bouncing to solo menu.");
                 // Host-loss recovery: re-establish our OWN solo host in Menu_Main (works
                 // from the lava-lamp menu AND any game scene). Routed through the proven
                 // self-rescue instead of gameData.InvokeOnSessionEnded() →

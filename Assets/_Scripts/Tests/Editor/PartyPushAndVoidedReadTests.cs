@@ -64,7 +64,8 @@ namespace CosmicShore.Tests
             var svc = new PartySessionService(NewData(), Track(ScriptableObject.CreateInstance<GameDataSO>()), null);
             var session = FakeSession.Create(out var fake);
             svc.Attach(session);
-            Assert.AreEqual(4, fake.HandlerCount, "PlayerLeaving, PlayerJoined, PlayerHasLeft, PlayerPropertiesChanged");
+            Assert.AreEqual(7, fake.HandlerCount,
+                "PlayerLeaving, PlayerJoined, PlayerHasLeft, PlayerPropertiesChanged, RemovedFromSession, Deleted, Changed");
 
             svc.Detach(session);
             Assert.AreEqual(0, fake.HandlerCount, "no handler outlives the session it was attached to");

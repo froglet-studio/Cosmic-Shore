@@ -218,7 +218,7 @@ SHOTS = {
     "soldiers": {"pos": P(1000, 160, -380).tolist(), "target": P(0, -60, 0).tolist(), "fov": 112},
     "cup": {"pos": P(-880, -420, 480).tolist(), "target": P(0, -40, 0).tolist(), "fov": 112},
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Restaurant", "cytoplasm": ("Sherd", "layers"), "sky": "Clockface"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Shelaiditherself", "cytoplasm": ("Sherd", "layers"), "sky": "Clockface"}
 FLORA = [
     {"species": "Haircap", "element": "Time", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

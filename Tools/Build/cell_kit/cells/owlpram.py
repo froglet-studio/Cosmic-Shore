@@ -17,7 +17,7 @@ SEED = 2004
 NAME = "That Is Not the One We Came Out With"
 DESCRIPTION = "A baby owl sat in a pram, with the core for its tummy. It's fallen out of the tree. They do, they climb out before they can fly, and they sit where they land. And it's landed in a pram. And it's got a blanket in, and it's got a rattle. And they'd only gone back for a hat. She had the baby, he had the hat, and they've come out, and it's sat up and looked at them. It's turned its head all the way round and looked at them again. And he's gone, has it always had those eyes."
 SUBJECT = "A tawny owl fledgling, fallen from its tree, found sitting up in a baby's pram."
-PARTS = {"nucleus": "Bud", "membrane": "Veins", "cytoplasm": ("Feather", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Bud", "membrane": "Onemorechapter", "cytoplasm": ("Feather", "even"), "sky": "Laidthismorning"}
 ORIGIN = {
     "maker": "a living owlet that has fallen in a pram",
     "today": "a dad with a very small hat",

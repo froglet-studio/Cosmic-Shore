@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Done the Stairs and It Wanted the Next Bit Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Done the Stairs and It Wanted the Next Bit
+  Description: There's a building site and there's a crane, and it's a hundred and ninety foot. And they've come back from their dinner and the driver's looked up. And he's said, what's that. And it's a goat. It's stood right out on the end of the arm. It's done the stairs. It's done the ladder, and there's no stairs after that, there's just a bit about as wide as your foot. And it likes that. And there's something on the hook, and it was going to go on the roof, and it's not going anywhere now. So they've sent for a man. And he's got to the top and he's held on to everything. And he's held a biscuit out. And it's come along the arm, trip trap, and it's had the biscuit. And it's gone back down past him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ac02dd275b1259a9ad37fddc9d6d79a9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4f1478757101072139d1dcf6a2772c36, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90ebb8a17b90206c4c488446c6d6d8ff, type: 3}
+  Sky: {fileID: 2100000, guid: a965bd137382d5bd070079d035b6b6c4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cb1ca5d7ff55cbb3a99bb64793675b08, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 34e507757a1b637c798f05f76ee63c8d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6400
+    RestlessExit: 6200
+    FrenzyEnter: 17100
+    FrenzyExit: 16500
+    RestlessEnterVolume: 40543200
+    RestlessExitVolume: 40540000
+    FrenzyEnterVolume: 40591600
+    FrenzyExitVolume: 40582000

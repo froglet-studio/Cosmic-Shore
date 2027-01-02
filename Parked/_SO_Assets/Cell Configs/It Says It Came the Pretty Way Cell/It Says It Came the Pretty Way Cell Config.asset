@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Says It Came the Pretty Way Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Says It Came the Pretty Way
+  Description: A racing pigeon come home, right over the core, and the man's still got the clock. They let them go in France, and it's five hours. And they'd all come back but one. And he'd stood out there while it was dark, with a tin of corn, rattling it. And that was ten years since. He's got a different kitchen now. And he's come out this morning with his tea, and it's sat on the board. And it's walked in, and it's gone to its own box, and there's another one in it, and it's just looked at it till it's got out. And he's put it down in the book. He's put, wind.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4f1478757101072139d1dcf6a2772c36, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 4f94dadf4ac850b505d4498aed6a4aee, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 50356e6a384dd81acd4bebd8333fac17, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 718b651aba78601cdcdfa5b52aee475c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6100
+    RestlessExit: 5900
+    FrenzyEnter: 16900
+    FrenzyExit: 16300
+    RestlessEnterVolume: 29480200
+    RestlessExitVolume: 29477000
+    FrenzyEnterVolume: 29528600
+    FrenzyExitVolume: 29519000

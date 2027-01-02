@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Been Behind Her Since the Shops Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Been Behind Her Since the Shops
+  Description: She's parked in the town, she's only gone for some cards. And she's come back, and there's bees on her car. There's twenty thousand of them. They're all over the back, it looks like it's got a coat on. So they've rung the beekeepers, and there's three of them come, and they've got them off with a box. And she's gone home. And the next day she's looked out. And they're there. They've followed her. It's the queen, they think, she's got in somewhere, she's gone in after something sticky. And they won't leave her. They'd rung up and asked, the whole twenty thousand of them. So the men have come out again and they've done it again. And they never found her. They'd had the seats out. She said, I'd have given her a lift, I'd only have liked to be asked.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1ad677136c2b248e5d8effe0fc8c651f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 01b7aae46aa9b941bc07d5652bd097dd, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f9e5777bcea4279abba99e6276496219, type: 3}
+  Sky: {fileID: 2100000, guid: 1880bfc53f6b3ac62c09005aebc83c32, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a116e3da0471771e388218f2b5bd1219, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4c5cc35e9deb40c8905f87d07cccfc3d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6900
+    RestlessExit: 6700
+    FrenzyEnter: 15800
+    FrenzyExit: 15200
+    RestlessEnterVolume: 43902200
+    RestlessExitVolume: 43899000
+    FrenzyEnterVolume: 43949600
+    FrenzyExitVolume: 43940000

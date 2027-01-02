@@ -482,7 +482,7 @@ SHOTS = {
     "bus": look(at_(1.12, lane(1.12), 95)[0], at_(1.5, lane(1.5), 85)[0], 104, at_(1.3)[1]),
     "up": look(at_(-0.3, 40, 180)[0], at_(0.2, 0, 480)[0], 108, F),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Drizzle", "cytoplasm": ("Puddle", "even"), "sky": "Murk"}
+PARTS = {"nucleus": "Peel", "membrane": "Whosturnisit", "cytoplasm": ("Puddle", "even"), "sky": "Murk"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
