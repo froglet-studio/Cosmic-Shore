@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: They Go Soft If You Lay Them Down Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: f0cc6bddcc02b017b8b025c3b9f1e8cd, type: 2}
+  - {fileID: 11400000, guid: 2fed4ceab7ddcb121ee1b9036b390ada, type: 2}
+  - {fileID: 11400000, guid: 449f3c9f43acefdb1b5915be9d3e453d, type: 2}
+  - {fileID: 11400000, guid: 6d8a7b31aa8fa4faae22e8ce36dbd6f4, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 5536a6234f21829d08b4560ecb0a14d4, type: 2}
+  - {fileID: 11400000, guid: ba4eed96f52468822a5ce9eff54b60c8, type: 2}
+  - {fileID: 11400000, guid: 0bf3009e271ba54aa7cf582f2723da93, type: 2}
+  - {fileID: 11400000, guid: fef47f1144016e702234f6911e355788, type: 2}
+  - {fileID: 11400000, guid: 41048780fc781a0394dde314d1e0af8d, type: 2}

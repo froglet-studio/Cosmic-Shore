@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Go Soft If You Lay Them Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Go Soft If You Lay Them Down
+  Description: The hills are in a rack, one to a slot, stood on their sides. The grass is on one side of them and it is brown on the other. If you lay them flat on top of each other then they go soft. There is a bridge from one to the next, over the wire. One of them has got a bite out of it and there is a line of them waiting to say sorry.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 304bbc0cccad85b693cb091282100be5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4348f823b02aa4aac0bcb7afc319c330, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 720373ff2c0c548398dfaca31fb149dd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3511c5ebb629c4b4cf6db5d643c7ba0a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11500
+    RestlessExit: 11300
+    FrenzyEnter: 22200
+    FrenzyExit: 21600
+    RestlessEnterVolume: 87236200
+    RestlessExitVolume: 87233000
+    FrenzyEnterVolume: 87291600
+    FrenzyExitVolume: 87282000

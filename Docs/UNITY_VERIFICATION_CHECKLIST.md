@@ -9526,6 +9526,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Go Soft If You Lay Them Down, Be Careful, That Side Is Hot, Stand on the Right, Move Along One, That One Is for Visitors, Do Not Walk on That One in the Morning (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Go Soft If You Lay Them Down, Be Careful, That Side Is Hot, Stand on the Right, Move Along One, That One Is for Visitors, Do Not Walk on That One in the Morning". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Go Soft If You Lay Them Down**: In at one slot and out at the next, over the bridges and under the wire
+2. **Be Careful, That Side Is Hot**: Through the hole of the handle, round it past the houses, then over the lip
+3. **Stand on the Right**: Up the stairs behind a hill, through the cloud and down the other side
+4. **Move Along One**: Along between two wires where the houses have gone, and through the gap to the cake
+5. **That One Is for Visitors**: Along the seams from one boat to the next, and round the best one
+6. **Do Not Walk on That One in the Morning**: Round over the keys and under the strings, in and out of the hills that are up
+7. Frame rate in each with the plants grown.
+
 ## 🔴 The Snow Falls Off It in the Spring, Feet First, Please, It Had a Bit of Snow on the Handle, The Ferry Comes Down at Ten, Wipe Your Feet, You Are a Cloud, We Do Not Know Who Lives Underneath (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "The Snow Falls Off It in the Spring, Feet First, Please, It Had a Bit of Snow on the Handle, The Ferry Comes Down at Ten, Wipe Your Feet, You Are a Cloud, We Do Not Know Who Lives Underneath". Never run in Unity. Toy Box, Cell Selector.

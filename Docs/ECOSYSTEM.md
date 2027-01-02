@@ -14195,6 +14195,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Go Soft If You Lay Them Down, Be Careful, That Side Is Hot, Stand on the Right, Move Along One, That One Is for Visitors, Do Not Walk on That One in the Morning** (2026-12-25), six cells:
+
+- **They Go Soft If You Lay Them Down**: Twelve hills stood on their sides in a toast rack round the world, grass on one side and brown on the other, with a bite out of one.
+- **Be Careful, That Side Is Hot**: A country in a mug, with a handle on the side of it and a village all the way round the handle.
+- **Stand on the Right**: Moving stairs right round the world, a hill to a step, going up into a cloud muddy and coming down clean.
+- **Move Along One**: A hundred and forty houses threaded on seven wires round the world like the beads of an abacus, and one slides along whenever somebody is born.
+- **That One Is for Visitors**: The sea in thirty plumped up cushions with buttons in, boats along the seams, and one with tassels that is only for visitors.
+- **Do Not Walk on That One in the Morning**: Twenty-eight fields in a ring that are the keys of a piano, with a hill on a stick for every one that jumps up and hits its string.
+
 **The Snow Falls Off It in the Spring, Feet First, Please, It Had a Bit of Snow on the Handle, The Ferry Comes Down at Ten, Wipe Your Feet, You Are a Cloud, We Do Not Know Who Lives Underneath** (2026-12-25), six cells:
 
 - **The Snow Falls Off It in the Spring**: Fifteen mountains hung upside down from the ceiling of the sky, snow on the points, with villages in between that let down very long ropes.
