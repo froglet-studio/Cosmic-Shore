@@ -1,7 +1,7 @@
 {
     "schemaVersion": 1,
-    "reportId": "ff4fe0ba303c",
-    "timestamp": "2027-01-02T17:19:55.3282573Z",
+    "reportId": "58977aefc515",
+    "timestamp": "2027-01-02T17:48:44.2228367Z",
     "source": {
         "origin": 0,
         "platform": "WindowsEditor",
@@ -24,15 +24,15 @@
     "isMultiplayer": true,
     "networkRole": "Host",
     "connectedClients": 1,
-    "totalMs": 6562.25244140625,
-    "visualReadyMs": 5454.37451171875,
-    "waitMs": 530.2066650390625,
+    "totalMs": 4861.4931640625,
+    "visualReadyMs": 3708.946044921875,
+    "waitMs": 329.16961669921877,
     "humanWaitMs": 0.0,
-    "workMs": 6032.0458984375,
-    "unattributedMs": 135.82579040527345,
-    "framesDuringLoad": 55,
-    "avgFpsDuringLoad": 8.381268501281739,
-    "worstFrameMs": 2531.474609375,
+    "workMs": 4532.32373046875,
+    "unattributedMs": 981.8257446289063,
+    "framesDuringLoad": 126,
+    "avgFpsDuringLoad": 25.9179630279541,
+    "worstFrameMs": 1614.7286376953125,
     "droppedSpans": 0,
     "spans": [
         {
@@ -42,10 +42,10 @@
             "label": "SceneLoader splash cover before load (0.1s)",
             "category": 2,
             "categoryName": "Scripted Delays",
-            "startMs": 78.40989685058594,
-            "endMs": 132.11300659179688,
-            "durationMs": 53.70310974121094,
-            "exclusiveMs": 53.70310974121094,
+            "startMs": 13.069999694824219,
+            "endMs": 40.184200286865237,
+            "durationMs": 27.114200592041017,
+            "exclusiveMs": 27.114200592041017,
             "isWait": true,
             "isHumanWait": false,
             "truncated": false,
@@ -60,10 +60,10 @@
             "label": "Scene exit drain behind the splash",
             "category": 2,
             "categoryName": "Scripted Delays",
-            "startMs": 132.13589477539063,
-            "endMs": 132.13890075683595,
-            "durationMs": 0.0030059814453125,
-            "exclusiveMs": 0.0030059814453125,
+            "startMs": 40.191200256347659,
+            "endMs": 40.19269943237305,
+            "durationMs": 0.001499176025390625,
+            "exclusiveMs": 0.001499176025390625,
             "isWait": true,
             "isHumanWait": false,
             "truncated": false,
@@ -78,10 +78,10 @@
             "label": "Trail release behind the splash",
             "category": 2,
             "categoryName": "Scripted Delays",
-            "startMs": 132.20449829101563,
-            "endMs": 133.53819274902345,
-            "durationMs": 1.3336944580078126,
-            "exclusiveMs": 1.3336944580078126,
+            "startMs": 40.193199157714847,
+            "endMs": 168.08770751953126,
+            "durationMs": 127.8945083618164,
+            "exclusiveMs": 127.8945083618164,
             "isWait": true,
             "isHumanWait": false,
             "truncated": false,
@@ -96,10 +96,10 @@
             "label": "Guest vessels' last writes landing before their despawn",
             "category": 2,
             "categoryName": "Scripted Delays",
-            "startMs": 133.5482940673828,
-            "endMs": 133.55209350585938,
-            "durationMs": 0.0037994384765625,
-            "exclusiveMs": 0.0037994384765625,
+            "startMs": 168.09060668945313,
+            "endMs": 168.09230041503907,
+            "durationMs": 0.0016937255859375,
+            "exclusiveMs": 0.0016937255859375,
             "isWait": true,
             "isHumanWait": false,
             "truncated": false,
@@ -114,10 +114,10 @@
             "label": "Scene load → activation (MinigameSlingshot)",
             "category": 0,
             "categoryName": "Scene Load",
-            "startMs": 133.56080627441407,
-            "endMs": 4344.765625,
-            "durationMs": 4211.20458984375,
-            "exclusiveMs": 4211.20458984375,
+            "startMs": 168.093505859375,
+            "endMs": 3245.7041015625,
+            "durationMs": 3077.610595703125,
+            "exclusiveMs": 3077.610595703125,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -132,10 +132,10 @@
             "label": "First frame after the scene load (MinigameSlingshot: Start calls, first layout and render)",
             "category": 0,
             "categoryName": "Scene Load",
-            "startMs": 4349.98974609375,
-            "endMs": 5489.67529296875,
-            "durationMs": 1139.685546875,
-            "exclusiveMs": 224.6806640625,
+            "startMs": 3245.813720703125,
+            "endMs": 3718.700927734375,
+            "durationMs": 472.88720703125,
+            "exclusiveMs": 44.9921875,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -150,9 +150,9 @@
             "label": "preSpawnDelayMs before vessel spawn (200ms)",
             "category": 2,
             "categoryName": "Scripted Delays",
-            "startMs": 4442.296875,
-            "endMs": 5277.73388671875,
-            "durationMs": 835.43701171875,
+            "startMs": 3267.92822265625,
+            "endMs": 3678.666748046875,
+            "durationMs": 410.738525390625,
             "exclusiveMs": 0.0,
             "isWait": true,
             "isHumanWait": false,
@@ -168,9 +168,9 @@
             "label": "InitDelayMs gate before InitializeGame (1000ms)",
             "category": 2,
             "categoryName": "Scripted Delays",
-            "startMs": 4490.185546875,
-            "endMs": 5273.83740234375,
-            "durationMs": 783.65185546875,
+            "startMs": 3280.077392578125,
+            "endMs": 3677.669921875,
+            "durationMs": 397.592529296875,
             "exclusiveMs": 0.0,
             "isWait": true,
             "isHumanWait": false,
@@ -186,10 +186,10 @@
             "label": "Spawnable node: SlingshotOrrery (SpawnableSwitchbackFeatures)",
             "category": 5,
             "categoryName": "Cell & Environment",
-            "startMs": 4544.6494140625,
-            "endMs": 4557.46142578125,
-            "durationMs": 12.81201171875,
-            "exclusiveMs": 11.2470703125,
+            "startMs": 3286.548095703125,
+            "endMs": 3286.825927734375,
+            "durationMs": 0.27783203125,
+            "exclusiveMs": 0.150634765625,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -201,13 +201,13 @@
             "id": 9,
             "parentId": 8,
             "depth": 4,
-            "label": "Streamed prism lay (SlingshotOrrery::BLOCK, 394 prisms)",
+            "label": "Streamed prism lay (SlingshotOrrery::BLOCK, 389 prisms)",
             "category": 5,
             "categoryName": "Cell & Environment",
-            "startMs": 4555.896484375,
-            "endMs": 5727.69140625,
-            "durationMs": 1171.794921875,
-            "exclusiveMs": 721.04931640625,
+            "startMs": 3286.69873046875,
+            "endMs": 3829.823486328125,
+            "durationMs": 543.124755859375,
+            "exclusiveMs": 391.35498046875,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -222,10 +222,10 @@
             "label": "InitializeGame raise (inline listeners: cell, spawn adapters, HUD…)",
             "category": 12,
             "categoryName": "Game Flow & Countdown",
-            "startMs": 5273.8681640625,
-            "endMs": 5275.86767578125,
-            "durationMs": 1.99951171875,
-            "exclusiveMs": 1.18994140625,
+            "startMs": 3677.677734375,
+            "endMs": 3678.471435546875,
+            "durationMs": 0.793701171875,
+            "exclusiveMs": 0.036376953125,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -240,10 +240,10 @@
             "label": "Cell membrane+nucleus instantiate (cell 0)",
             "category": 5,
             "categoryName": "Cell & Environment",
-            "startMs": 5275.0283203125,
-            "endMs": 5275.64990234375,
-            "durationMs": 0.62158203125,
-            "exclusiveMs": 0.62158203125,
+            "startMs": 3677.705810546875,
+            "endMs": 3678.1962890625,
+            "durationMs": 0.490478515625,
+            "exclusiveMs": 0.490478515625,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -258,10 +258,10 @@
             "label": "Cell density grid allocation (cell 0)",
             "category": 5,
             "categoryName": "Cell & Environment",
-            "startMs": 5275.65771484375,
-            "endMs": 5275.845703125,
-            "durationMs": 0.18798828125,
-            "exclusiveMs": 0.18798828125,
+            "startMs": 3678.198486328125,
+            "endMs": 3678.46533203125,
+            "durationMs": 0.266845703125,
+            "exclusiveMs": 0.266845703125,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -276,10 +276,10 @@
             "label": "Vessel instantiate+inject+spawn (Stoat)",
             "category": 3,
             "categoryName": "Vessels & Players",
-            "startMs": 5278.8251953125,
-            "endMs": 5327.025390625,
-            "durationMs": 48.2001953125,
-            "exclusiveMs": 48.2001953125,
+            "startMs": 3678.7919921875,
+            "endMs": 3685.813232421875,
+            "durationMs": 7.021240234375,
+            "exclusiveMs": 7.021240234375,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -294,10 +294,10 @@
             "label": "Pair init - inject + vessel.Initialize (Meshak)",
             "category": 3,
             "categoryName": "Vessels & Players",
-            "startMs": 5327.04443359375,
-            "endMs": 5454.365234375,
-            "durationMs": 127.32080078125,
-            "exclusiveMs": 127.32080078125,
+            "startMs": 3685.82177734375,
+            "endMs": 3708.944580078125,
+            "durationMs": 23.122802734375,
+            "exclusiveMs": 23.122802734375,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -312,10 +312,10 @@
             "label": "Reveal settle frames (the collect's frame ends)",
             "category": 2,
             "categoryName": "Scripted Delays",
-            "startMs": 5454.46630859375,
-            "endMs": 5964.83837890625,
-            "durationMs": 510.3720703125,
-            "exclusiveMs": 236.71533203125,
+            "startMs": 3708.991455078125,
+            "endMs": 3892.858642578125,
+            "durationMs": 183.8671875,
+            "exclusiveMs": 63.0107421875,
             "isWait": true,
             "isHumanWait": false,
             "truncated": false,
@@ -330,10 +330,10 @@
             "label": "Crystal spawn (Crystal)",
             "category": 9,
             "categoryName": "Crystals",
-            "startMs": 5456.5302734375,
-            "endMs": 5457.99951171875,
-            "durationMs": 1.46923828125,
-            "exclusiveMs": 1.46923828125,
+            "startMs": 3709.028076171875,
+            "endMs": 3710.147216796875,
+            "durationMs": 1.119140625,
+            "exclusiveMs": 1.119140625,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -348,10 +348,10 @@
             "label": "Cytoplasm (SnowChanger) instantiate+init (cell 0)",
             "category": 5,
             "categoryName": "Cell & Environment",
-            "startMs": 5458.0107421875,
-            "endMs": 5460.7607421875,
-            "durationMs": 2.75,
-            "exclusiveMs": 2.75,
+            "startMs": 3710.160400390625,
+            "endMs": 3713.031005859375,
+            "durationMs": 2.87060546875,
+            "exclusiveMs": 2.87060546875,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -366,10 +366,10 @@
             "label": "Crystal spawn (Crystal)",
             "category": 9,
             "categoryName": "Crystals",
-            "startMs": 5460.84130859375,
-            "endMs": 5461.81005859375,
-            "durationMs": 0.96875,
-            "exclusiveMs": 0.96875,
+            "startMs": 3713.161865234375,
+            "endMs": 3714.623779296875,
+            "durationMs": 1.4619140625,
+            "exclusiveMs": 1.4619140625,
             "isWait": false,
             "isHumanWait": false,
             "truncated": false,
@@ -384,29 +384,11 @@
             "label": "postSpawnDelayMs before NotifyClients (200ms)",
             "category": 2,
             "categoryName": "Scripted Delays",
-            "startMs": 5484.88916015625,
-            "endMs": 5728.123046875,
-            "durationMs": 243.23388671875,
-            "exclusiveMs": 238.44775390625,
+            "startMs": 3715.704833984375,
+            "endMs": 3829.847900390625,
+            "durationMs": 114.14306640625,
+            "exclusiveMs": 111.14697265625,
             "isWait": true,
-            "isHumanWait": false,
-            "truncated": false,
-            "offMainThread": false,
-            "holdsFrame": false,
-            "background": false
-        },
-        {
-            "id": 20,
-            "parentId": -1,
-            "depth": 0,
-            "label": "Arena settle: creation queue + grow-in (behind connecting screen)",
-            "category": 5,
-            "categoryName": "Cell & Environment",
-            "startMs": 5967.9267578125,
-            "endMs": 6513.25634765625,
-            "durationMs": 545.32958984375,
-            "exclusiveMs": 545.32958984375,
-            "isWait": false,
             "isHumanWait": false,
             "truncated": false,
             "offMainThread": false,
@@ -418,56 +400,56 @@
         {
             "category": 0,
             "name": "Scene Load",
-            "attributedMs": 4435.88525390625,
-            "percent": 67.59699249267578,
-            "spanCount": 2,
-            "waitMs": 0.0
-        },
-        {
-            "category": 5,
-            "name": "Cell & Environment",
-            "attributedMs": 1281.185546875,
-            "percent": 19.523563385009767,
-            "spanCount": 6,
-            "waitMs": 0.0
-        },
-        {
-            "category": 2,
-            "name": "Scripted Delays",
-            "attributedMs": 530.2066650390625,
-            "percent": 8.079644203186036,
-            "spanCount": 6,
-            "waitMs": 530.2066650390625
-        },
-        {
-            "category": 3,
-            "name": "Vessels & Players",
-            "attributedMs": 175.52099609375,
-            "percent": 2.67470645904541,
+            "attributedMs": 3122.602783203125,
+            "percent": 64.23135375976563,
             "spanCount": 2,
             "waitMs": 0.0
         },
         {
             "category": -1,
             "name": "Unattributed (engine & other)",
-            "attributedMs": 135.82579040527345,
-            "percent": 2.0698044300079347,
+            "attributedMs": 981.8257446289063,
+            "percent": 20.19597053527832,
             "spanCount": 0,
+            "waitMs": 0.0
+        },
+        {
+            "category": 5,
+            "name": "Cell & Environment",
+            "attributedMs": 395.133544921875,
+            "percent": 8.127822875976563,
+            "spanCount": 5,
+            "waitMs": 0.0
+        },
+        {
+            "category": 2,
+            "name": "Scripted Delays",
+            "attributedMs": 329.16961669921877,
+            "percent": 6.770956993103027,
+            "spanCount": 6,
+            "waitMs": 329.16961669921877
+        },
+        {
+            "category": 3,
+            "name": "Vessels & Players",
+            "attributedMs": 30.14404296875,
+            "percent": 0.6200572848320007,
+            "spanCount": 2,
             "waitMs": 0.0
         },
         {
             "category": 9,
             "name": "Crystals",
-            "attributedMs": 2.43798828125,
-            "percent": 0.037151698023080829,
+            "attributedMs": 2.5810546875,
+            "percent": 0.053091809153556827,
             "spanCount": 2,
             "waitMs": 0.0
         },
         {
             "category": 12,
             "name": "Game Flow & Countdown",
-            "attributedMs": 1.18994140625,
-            "percent": 0.018133124336600305,
+            "attributedMs": 0.036376953125,
+            "percent": 0.0007482671062462032,
             "spanCount": 1,
             "waitMs": 0.0
         }
@@ -478,119 +460,19 @@
             "category": 0,
             "categoryName": "Scene Load",
             "count": 1,
-            "totalMs": 4211.20458984375,
-            "exclusiveMs": 4211.20458984375,
-            "maxSingleMs": 4211.20458984375,
+            "totalMs": 3077.610595703125,
+            "exclusiveMs": 3077.610595703125,
+            "maxSingleMs": 3077.610595703125,
             "isWait": false
         },
         {
-            "label": "Streamed prism lay (SlingshotOrrery::BLOCK, 394 prisms)",
+            "label": "Streamed prism lay (SlingshotOrrery::BLOCK, 389 prisms)",
             "category": 5,
             "categoryName": "Cell & Environment",
             "count": 1,
-            "totalMs": 1171.794921875,
-            "exclusiveMs": 721.04931640625,
-            "maxSingleMs": 1171.794921875,
-            "isWait": false
-        },
-        {
-            "label": "Arena settle: creation queue + grow-in (behind connecting screen)",
-            "category": 5,
-            "categoryName": "Cell & Environment",
-            "count": 1,
-            "totalMs": 545.32958984375,
-            "exclusiveMs": 545.32958984375,
-            "maxSingleMs": 545.32958984375,
-            "isWait": false
-        },
-        {
-            "label": "postSpawnDelayMs before NotifyClients (200ms)",
-            "category": 2,
-            "categoryName": "Scripted Delays",
-            "count": 1,
-            "totalMs": 243.23388671875,
-            "exclusiveMs": 238.44775390625,
-            "maxSingleMs": 243.23388671875,
-            "isWait": true
-        },
-        {
-            "label": "Reveal settle frames (the collect's frame ends)",
-            "category": 2,
-            "categoryName": "Scripted Delays",
-            "count": 1,
-            "totalMs": 510.3720703125,
-            "exclusiveMs": 236.71533203125,
-            "maxSingleMs": 510.3720703125,
-            "isWait": true
-        },
-        {
-            "label": "First frame after the scene load (MinigameSlingshot: Start calls, first layout and render)",
-            "category": 0,
-            "categoryName": "Scene Load",
-            "count": 1,
-            "totalMs": 1139.685546875,
-            "exclusiveMs": 224.6806640625,
-            "maxSingleMs": 1139.685546875,
-            "isWait": false
-        },
-        {
-            "label": "Pair init - inject + vessel.Initialize (Meshak)",
-            "category": 3,
-            "categoryName": "Vessels & Players",
-            "count": 1,
-            "totalMs": 127.32080078125,
-            "exclusiveMs": 127.32080078125,
-            "maxSingleMs": 127.32080078125,
-            "isWait": false
-        },
-        {
-            "label": "SceneLoader splash cover before load (0.1s)",
-            "category": 2,
-            "categoryName": "Scripted Delays",
-            "count": 1,
-            "totalMs": 53.70310974121094,
-            "exclusiveMs": 53.70310974121094,
-            "maxSingleMs": 53.70310974121094,
-            "isWait": true
-        },
-        {
-            "label": "Vessel instantiate+inject+spawn (Stoat)",
-            "category": 3,
-            "categoryName": "Vessels & Players",
-            "count": 1,
-            "totalMs": 48.2001953125,
-            "exclusiveMs": 48.2001953125,
-            "maxSingleMs": 48.2001953125,
-            "isWait": false
-        },
-        {
-            "label": "Spawnable node: SlingshotOrrery (SpawnableSwitchbackFeatures)",
-            "category": 5,
-            "categoryName": "Cell & Environment",
-            "count": 1,
-            "totalMs": 12.81201171875,
-            "exclusiveMs": 11.2470703125,
-            "maxSingleMs": 12.81201171875,
-            "isWait": false
-        },
-        {
-            "label": "Cytoplasm (SnowChanger) instantiate+init (cell 0)",
-            "category": 5,
-            "categoryName": "Cell & Environment",
-            "count": 1,
-            "totalMs": 2.75,
-            "exclusiveMs": 2.75,
-            "maxSingleMs": 2.75,
-            "isWait": false
-        },
-        {
-            "label": "Crystal spawn (Crystal)",
-            "category": 9,
-            "categoryName": "Crystals",
-            "count": 2,
-            "totalMs": 2.43798828125,
-            "exclusiveMs": 2.43798828125,
-            "maxSingleMs": 1.46923828125,
+            "totalMs": 543.124755859375,
+            "exclusiveMs": 391.35498046875,
+            "maxSingleMs": 543.124755859375,
             "isWait": false
         },
         {
@@ -598,19 +480,89 @@
             "category": 2,
             "categoryName": "Scripted Delays",
             "count": 1,
-            "totalMs": 1.3336944580078126,
-            "exclusiveMs": 1.3336944580078126,
-            "maxSingleMs": 1.3336944580078126,
+            "totalMs": 127.8945083618164,
+            "exclusiveMs": 127.8945083618164,
+            "maxSingleMs": 127.8945083618164,
             "isWait": true
         },
         {
-            "label": "InitializeGame raise (inline listeners: cell, spawn adapters, HUD…)",
-            "category": 12,
-            "categoryName": "Game Flow & Countdown",
+            "label": "postSpawnDelayMs before NotifyClients (200ms)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
             "count": 1,
-            "totalMs": 1.99951171875,
-            "exclusiveMs": 1.18994140625,
-            "maxSingleMs": 1.99951171875,
+            "totalMs": 114.14306640625,
+            "exclusiveMs": 111.14697265625,
+            "maxSingleMs": 114.14306640625,
+            "isWait": true
+        },
+        {
+            "label": "Reveal settle frames (the collect's frame ends)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 183.8671875,
+            "exclusiveMs": 63.0107421875,
+            "maxSingleMs": 183.8671875,
+            "isWait": true
+        },
+        {
+            "label": "First frame after the scene load (MinigameSlingshot: Start calls, first layout and render)",
+            "category": 0,
+            "categoryName": "Scene Load",
+            "count": 1,
+            "totalMs": 472.88720703125,
+            "exclusiveMs": 44.9921875,
+            "maxSingleMs": 472.88720703125,
+            "isWait": false
+        },
+        {
+            "label": "SceneLoader splash cover before load (0.1s)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 27.114200592041017,
+            "exclusiveMs": 27.114200592041017,
+            "maxSingleMs": 27.114200592041017,
+            "isWait": true
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (Meshak)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 23.122802734375,
+            "exclusiveMs": 23.122802734375,
+            "maxSingleMs": 23.122802734375,
+            "isWait": false
+        },
+        {
+            "label": "Vessel instantiate+inject+spawn (Stoat)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 7.021240234375,
+            "exclusiveMs": 7.021240234375,
+            "maxSingleMs": 7.021240234375,
+            "isWait": false
+        },
+        {
+            "label": "Cytoplasm (SnowChanger) instantiate+init (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 2.87060546875,
+            "exclusiveMs": 2.87060546875,
+            "maxSingleMs": 2.87060546875,
+            "isWait": false
+        },
+        {
+            "label": "Crystal spawn (Crystal)",
+            "category": 9,
+            "categoryName": "Crystals",
+            "count": 2,
+            "totalMs": 2.5810546875,
+            "exclusiveMs": 2.5810546875,
+            "maxSingleMs": 1.4619140625,
             "isWait": false
         },
         {
@@ -618,9 +570,9 @@
             "category": 5,
             "categoryName": "Cell & Environment",
             "count": 1,
-            "totalMs": 0.62158203125,
-            "exclusiveMs": 0.62158203125,
-            "maxSingleMs": 0.62158203125,
+            "totalMs": 0.490478515625,
+            "exclusiveMs": 0.490478515625,
+            "maxSingleMs": 0.490478515625,
             "isWait": false
         },
         {
@@ -628,9 +580,29 @@
             "category": 5,
             "categoryName": "Cell & Environment",
             "count": 1,
-            "totalMs": 0.18798828125,
-            "exclusiveMs": 0.18798828125,
-            "maxSingleMs": 0.18798828125,
+            "totalMs": 0.266845703125,
+            "exclusiveMs": 0.266845703125,
+            "maxSingleMs": 0.266845703125,
+            "isWait": false
+        },
+        {
+            "label": "Spawnable node: SlingshotOrrery (SpawnableSwitchbackFeatures)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 0.27783203125,
+            "exclusiveMs": 0.150634765625,
+            "maxSingleMs": 0.27783203125,
+            "isWait": false
+        },
+        {
+            "label": "InitializeGame raise (inline listeners: cell, spawn adapters, HUD…)",
+            "category": 12,
+            "categoryName": "Game Flow & Countdown",
+            "count": 1,
+            "totalMs": 0.793701171875,
+            "exclusiveMs": 0.036376953125,
+            "maxSingleMs": 0.793701171875,
             "isWait": false
         },
         {
@@ -638,9 +610,9 @@
             "category": 2,
             "categoryName": "Scripted Delays",
             "count": 1,
-            "totalMs": 0.0037994384765625,
-            "exclusiveMs": 0.0037994384765625,
-            "maxSingleMs": 0.0037994384765625,
+            "totalMs": 0.0016937255859375,
+            "exclusiveMs": 0.0016937255859375,
+            "maxSingleMs": 0.0016937255859375,
             "isWait": true
         },
         {
@@ -648,9 +620,9 @@
             "category": 2,
             "categoryName": "Scripted Delays",
             "count": 1,
-            "totalMs": 0.0030059814453125,
-            "exclusiveMs": 0.0030059814453125,
-            "maxSingleMs": 0.0030059814453125,
+            "totalMs": 0.001499176025390625,
+            "exclusiveMs": 0.001499176025390625,
+            "maxSingleMs": 0.001499176025390625,
             "isWait": true
         },
         {
@@ -658,9 +630,9 @@
             "category": 2,
             "categoryName": "Scripted Delays",
             "count": 1,
-            "totalMs": 835.43701171875,
+            "totalMs": 410.738525390625,
             "exclusiveMs": 0.0,
-            "maxSingleMs": 835.43701171875,
+            "maxSingleMs": 410.738525390625,
             "isWait": true
         },
         {
@@ -668,42 +640,36 @@
             "category": 2,
             "categoryName": "Scripted Delays",
             "count": 1,
-            "totalMs": 783.65185546875,
+            "totalMs": 397.592529296875,
             "exclusiveMs": 0.0,
-            "maxSingleMs": 783.65185546875,
+            "maxSingleMs": 397.592529296875,
             "isWait": true
         }
     ],
     "stalls": [
         {
-            "atMs": 5489.6806640625,
-            "durationMs": 2531.474609375,
+            "atMs": 3718.703369140625,
+            "durationMs": 1614.7286376953125,
             "during": "Scene load → activation (MinigameSlingshot)",
-            "work": "PlayerLoop 2498 ms; EarlyUpdate.UpdatePreloading 2393 ms; Loading.UpdatePreloading 2393 ms; Application.Integrate Assets in Background 2393 ms; Application.LoadLevelAsync Integrate 2049 ms; GC.Collect 1019 ms; Destroy 740 ms; UnloadScene 736 ms; GameObject.ActivateAwakeRecursively 349 ms; GameObject.Deactivate 347 ms | scripts: KitRectMask2D.UnparkText 25 ms; GameObject.AddComponent 14 ms; Slingshot.Orrery.Spawn 14 ms"
+            "work": "PlayerLoop 1595 ms; EarlyUpdate.UpdatePreloading 1557 ms; Loading.UpdatePreloading 1557 ms; Application.Integrate Assets in Background 1557 ms; Application.LoadLevelAsync Integrate 1474 ms; GC.Collect 754 ms; Destroy 554 ms; UnloadScene 549 ms; GameObject.ActivateAwakeRecursively 244 ms; GameObject.Deactivate 241 ms | scripts: KitRectMask2D.UnparkText 19 ms"
         },
         {
-            "atMs": 1673.7476806640625,
-            "durationMs": 1988.47802734375,
+            "atMs": 1525.617431640625,
+            "durationMs": 1362.928466796875,
             "during": "Scene load → activation (MinigameSlingshot)",
+            "work": "PlayerLoop 1129 ms; GC.Collect 864 ms; Loading.LockPersistentManager 227 ms | scripts: UIElementsUtility.DoDispatch(Repaint Event) 232 ms; GameView.Render 232 ms; IMGUIContainer 232 ms"
+        },
+        {
+            "atMs": 42.95349884033203,
+            "durationMs": 708.02880859375,
+            "during": "SceneLoader splash cover before load (0.1s)",
             "work": "no recorded marker held the frame (the time was outside the player loop)"
         },
         {
-            "atMs": 1968.0179443359375,
-            "durationMs": 1874.1903076171875,
-            "during": "Scene load → activation (MinigameSlingshot)",
-            "work": "PlayerLoop 1862 ms; GC.Collect 973 ms; Update.ScriptRunBehaviourUpdate 735 ms; Loading.LockPersistentManager 481 ms | scripts: ThemeManager.Update 481 ms; LOD.Sweep 55 ms"
-        },
-        {
-            "atMs": 5784.6083984375,
-            "durationMs": 981.8214721679688,
-            "during": "Streamed prism lay (SlingshotOrrery::BLOCK, 394 prisms)",
-            "work": "PlayerLoop 973 ms; EarlyUpdate.UpdatePreloading 470 ms; Loading.UpdatePreloading 470 ms; Application.Integrate Assets in Background 470 ms; GarbageCollectAssetsProfile 470 ms; Update.ScriptRunBehaviourUpdate 108 ms; GameObject.ActivateAwakeRecursively 53 ms | scripts: GameObject.Activate 52 ms; GameObject.AddComponent 30 ms; CrystalHullFusion.Prewarm 25 ms; UIElementsUtility.DoDispatch(Repaint Event) 24 ms; IMGUIContainer 23 ms; OnGUI 23 ms"
-        },
-        {
-            "atMs": 5976.5693359375,
-            "durationMs": 254.46400451660157,
-            "during": "Reveal settle frames (the collect's frame ends)",
-            "work": "Semaphore.WaitForSignal 143 ms; PlayerLoop 103 ms; Update.ScriptRunBehaviourUpdate 65 ms | scripts: ThemeManager.Update 55 ms"
+            "atMs": 3865.90087890625,
+            "durationMs": 475.80059814453127,
+            "during": "Streamed prism lay (SlingshotOrrery::BLOCK, 389 prisms)",
+            "work": "PlayerLoop 470 ms; EarlyUpdate.UpdatePreloading 295 ms; Loading.UpdatePreloading 295 ms; Application.Integrate Assets in Background 295 ms; GarbageCollectAssetsProfile 295 ms; Update.ScriptRunBehaviourUpdate 63 ms; PostLateUpdate.PlayerUpdateCanvases 28 ms; UGUI.Rendering.UpdateBatches 28 ms | scripts: GameObject.Activate 22 ms; GameObject.AddComponent 18 ms"
         }
     ],
     "marks": [
@@ -712,39 +678,39 @@
             "label": "Load started — Game launch — Slingshot → MinigameSlingshot"
         },
         {
-            "atMs": 1189.095947265625,
+            "atMs": 1248.8140869140625,
             "label": "Netcode scene load begins: MinigameSlingshot"
         },
         {
-            "atMs": 4349.66552734375,
+            "atMs": 3245.809326171875,
             "label": "Unity scene loaded: MinigameSlingshot (Single)"
         },
         {
-            "atMs": 4444.20556640625,
+            "atMs": 3267.94140625,
             "label": "Game controller spawned (SlingshotController, IsServer=True)"
         },
         {
-            "atMs": 4575.80078125,
+            "atMs": 3287.917724609375,
             "label": "Netcode scene load complete: MinigameSlingshot (client 0)"
         },
         {
-            "atMs": 4585.767578125,
+            "atMs": 3287.968505859375,
             "label": "Netcode scene load completed on ALL clients: MinigameSlingshot"
         },
         {
-            "atMs": 5276.04736328125,
+            "atMs": 3678.478515625,
             "label": "Session started (app state → InGame)"
         },
         {
-            "atMs": 5454.37841796875,
+            "atMs": 3708.947509765625,
             "label": "Client ready — splash cleared, vessel visible"
         },
         {
-            "atMs": 5460.79833984375,
+            "atMs": 3713.10546875,
             "label": "Flora/fauna spawner started (cell 0, RandomLifeSpawner)"
         },
         {
-            "atMs": 5467.994140625,
+            "atMs": 3714.74658203125,
             "label": "Connecting panel shown (holding for arena build)"
         }
     ],
@@ -755,7 +721,7 @@
         },
         {
             "name": "Prisms cloned by InstantiateAsync",
-            "value": 394
+            "value": 389
         },
         {
             "name": "Frames an async clone batch waited to integrate",
@@ -763,7 +729,7 @@
         },
         {
             "name": "Prisms laid during load",
-            "value": 394
+            "value": 389
         },
         {
             "name": "Vessels spawned during load",
@@ -775,70 +741,54 @@
         },
         {
             "name": "Active prisms when load ended",
-            "value": 394
+            "value": 389
         }
     ],
     "accumulators": [
         {
             "label": "Prism clone: InstantiateAsync batch, call to integrated (wall time)",
             "count": 2,
-            "totalMs": 1160.6875,
-            "maxSingleMs": 655.5189819335938
+            "totalMs": 537.3970947265625,
+            "maxSingleMs": 364.9844055175781
         },
         {
             "label": "Prism creation completion (visibility, collider, grow stamp, SOAP, spatial bind)",
-            "count": 405,
-            "totalMs": 16.062700271606447,
-            "maxSingleMs": 0.4821000099182129
+            "count": 406,
+            "totalMs": 15.00220012664795,
+            "maxSingleMs": 0.520799994468689
         },
         {
             "label": "Prism lay: Initialize (reset + grow coroutine start)",
-            "count": 394,
-            "totalMs": 5.511499881744385,
-            "maxSingleMs": 0.6021999716758728
+            "count": 389,
+            "totalMs": 2.6387999057769777,
+            "maxSingleMs": 0.06419999897480011
         },
         {
             "label": "Prism lay: team + pose",
-            "count": 394,
-            "totalMs": 1.2060999870300294,
-            "maxSingleMs": 0.04520000144839287
+            "count": 389,
+            "totalMs": 0.7825999855995178,
+            "maxSingleMs": 0.015599999576807022
         },
         {
             "label": "Prism lay: kind + trail.Add",
-            "count": 394,
-            "totalMs": 0.35179999470710757,
-            "maxSingleMs": 0.022299999371170999
+            "count": 389,
+            "totalMs": 0.1914999932050705,
+            "maxSingleMs": 0.00930000003427267
         },
         {
             "label": "Prism lay: TargetScale (scale-manager registration)",
-            "count": 394,
-            "totalMs": 0.2709999978542328,
-            "maxSingleMs": 0.0035000001080334188
+            "count": 389,
+            "totalMs": 0.17470000684261323,
+            "maxSingleMs": 0.0017000000225380064
         }
     ],
     "errors": [],
     "hints": [
         {
-            "id": "scripted-delays",
-            "severity": 1,
-            "title": "Hardcoded delays are on the critical path",
-            "finding": "0.5s (8%) of this load is fixed UniTask.Delay-style gates.",
-            "fixAdvice": "These are free wins — replace fixed delays with event-driven readiness (SOAP events / NetworkVariable callbacks) or shrink the constants.",
-            "matchedMarker": ""
-        },
-        {
-            "id": "single-dominator",
-            "severity": 1,
-            "title": "One cost dominates this load",
-            "finding": "\"Scene load → activation (MinigameSlingshot)\" alone is 64% of the load (4.2s).",
-            "fixAdvice": "See the hot-path breakdown for its per-stage costs. Cut its workload (content/intensity tuning), pool or pre-instantiate its prefabs, or spread the work across frames.",
-            "matchedMarker": ""
-        },
-        {
             "id": "giant-stall",
             "severity": 1,
             "title": "A single frame froze for over a second",
-            "finding": "Worst frame: 2.5s during \"Scene load → activation (MinigameSlingshot)\".",
+            "finding": "Worst frame: 1.6s during \"Scene load → activation (MinigameSlingshot)\".",
             "fixAdvice": "That work runs synchronously in one frame — spread it across frames (coroutine/UniTask batches) or pool/preload the assets.",
             "matchedMarker": ""
         }
