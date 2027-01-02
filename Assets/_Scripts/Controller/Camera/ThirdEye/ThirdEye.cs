@@ -384,8 +384,11 @@ namespace CosmicShore.Gameplay
             _cam = null;
         }
 
+        static readonly Unity.Profiling.ProfilerMarker s_lateUpdateMarker = new("ThirdEye.LateUpdate");
+
         void LateUpdate()
         {
+            using var stallScope = s_lateUpdateMarker.Auto();
             if (_driving) Drive();
 
             var lines = ThirdEyeLines.Instance;

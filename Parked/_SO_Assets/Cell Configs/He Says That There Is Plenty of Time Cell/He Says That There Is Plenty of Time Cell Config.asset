@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Says That There Is Plenty of Time Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Says That There Is Plenty of Time
+  Description: The core is the glass. The captain has had a good long look, and he says that there is another ship, and it is a very long way off. It is about as big as a pea. He has told everybody to finish their breakfast. And he has got it the wrong way round. She is right there. You could lean over and borrow some sugar, and they did. They came across on a plank at about nine, with their swords in their teeth, and they had to take them out again to say thank you for the toast. They have been in and out ever since. They have got the silver, and they have got the piano. One of them has been holding his hat for him. The captain has asked him to stand a bit to the left. And he has had another look, and he says that they have hardly moved. He is going to go and have a lie down. He says to wake him up if they get any nearer.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5c650e50e6b35d23314d8bebe0da1921, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e14a0931a4ded76b4926811d92e7d636, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 89fedabd079aa7025dd938f9f9c22329, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 940aa000ff28b6081f90401ea2064bb1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0597a7338f72f4a8e4cc7c45636b7ca7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 19800
+    FrenzyExit: 19200
+    RestlessEnterVolume: 365954200
+    RestlessExitVolume: 365951000
+    FrenzyEnterVolume: 366015600
+    FrenzyExitVolume: 366006000

@@ -87,6 +87,15 @@ namespace CosmicShore.Gameplay
             string display = inOvertime
                 ? "OT"
                 : $"{Mathf.Max(0, (int)remainingSeconds) / 60}:{Mathf.Max(0, (int)remainingSeconds) % 60:00}";
+
+            // Not on the network: no peer to tell, and Netcode refuses the RPC with an error. IsServer does not
+            // cover this: it keeps its last value after a network shutdown.
+            if (!IsSpawned)
+            {
+                onUpdateTurnMonitorDisplay?.Raise(display);
+                return;
+            }
+
             UpdateDisplay_ClientRpc(display);
         }
 

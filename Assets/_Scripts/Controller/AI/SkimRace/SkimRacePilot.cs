@@ -327,8 +327,11 @@ namespace CosmicShore.Gameplay
             }
         }
 
+        static readonly Unity.Profiling.ProfilerMarker s_lateUpdateMarker = new("SkimRacePilot.LateUpdate");
+
         void LateUpdate()
         {
+            using var stallScope = s_lateUpdateMarker.Auto();
             if (_bound) SuppressOtherPilots();
         }
 

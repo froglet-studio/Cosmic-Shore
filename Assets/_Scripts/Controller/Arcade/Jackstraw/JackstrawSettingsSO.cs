@@ -44,7 +44,7 @@ namespace CosmicShore.Gameplay
         public float[] aiHuntRange = { 600f, 800f, 1000f, 1400f };
 
         [Tooltip("Seconds of the rival's own velocity the AI leads its run by.")]
-        public float[] aiLeadSeconds = { 0f, 0.15f, 0.3f, 0.45f };
+        public float[] aiLeadSeconds = { 0f, 0.15f, 0.3f, 2f };
 
         [Tooltip("How far (u) off the rival the AI's run is aimed, in a direction re-rolled each retarget. The ball " +
                  "trails up to a chain behind the ship, so a near miss by the hull can still be a strike; a wide one " +
@@ -86,6 +86,25 @@ namespace CosmicShore.Gameplay
         [Tooltip("How strongly the AI prefers HUMAN rivals: an AI rival must be this many times cheaper to steal " +
                  "the hunt. 1 = no preference.")]
         [Min(1f)] public float aiHumanFocus = 2f;
+
+        [Header("AI hunters - throttle (only a hull with a set-and-hold throttle: the Rhino in Bullrush)")]
+        [Tooltip("ON: the hunter sets the hull's throttle as well as its steering - slow to turn and line up, open for " +
+                 "the charge. OFF (Jackstraw, Riposte): the hunter only steers and the throttle is never written.")]
+        public bool aiGovernsThrottle;
+
+        [Tooltip("Throttle (0-1 of the hull's top speed) while turning, running out, refuelling or without a rival.")]
+        [Range(0.01f, 1f)] public float aiTurnThrottle = 0.2f;
+
+        [Tooltip("Throttle (0-1) on the charge, once the nose is lined up on the run point.")]
+        [Range(0.01f, 1f)] public float aiChargeThrottle = 1f;
+
+        [Tooltip("The charge opens the throttle once the nose is within this many degrees of the run point.")]
+        [Range(1f, 90f)] public float aiChargeAlignDegrees = 15f;
+
+        /// <summary>The throttle a hunter sets: <see cref="aiChargeThrottle"/> on a charge with the nose within
+        /// <see cref="aiChargeAlignDegrees"/> of its run point, else <see cref="aiTurnThrottle"/>.</summary>
+        public float ThrottleFor(bool charging, float degreesOffRunPoint) =>
+            charging && degreesOffRunPoint < aiChargeAlignDegrees ? aiChargeThrottle : aiTurnThrottle;
 
         /// <summary>The rung for AI level <paramref name="level"/> (1 Easy - 4 Legendary, clamped) of a ladder.</summary>
         public static float Rung(float[] ladder, int level)

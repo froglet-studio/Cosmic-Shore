@@ -25,6 +25,16 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void AnAIThatSetsNoThrottleIsNotRead_AndASetOneNeverReadsAsUnset()
+        {
+            Assert.IsFalse(RhinoThrottleMath.AIHasSet(RhinoThrottleMath.AIThrottleUnset), "the channel at rest: flat out");
+            Assert.IsTrue(RhinoThrottleMath.AIHasSet(RhinoThrottleMath.AISet(0f)), "a set stop is still a set throttle");
+            Assert.AreEqual(RhinoThrottleMath.AIThrottleFloor, RhinoThrottleMath.AISet(0f), Eps);
+            Assert.AreEqual(0.2f, RhinoThrottleMath.AISet(0.2f), Eps);
+            Assert.AreEqual(1f, RhinoThrottleMath.AISet(3f), Eps);
+        }
+
+        [Test]
         public void TheThrottleStaysBetweenEmptyAndFull()
         {
             Assert.AreEqual(1f, RhinoThrottleMath.Hold(0.99f, 1f, 0.8f, 1f), Eps);

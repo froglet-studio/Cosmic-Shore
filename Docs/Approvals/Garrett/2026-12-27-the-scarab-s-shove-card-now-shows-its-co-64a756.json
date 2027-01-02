@@ -1,0 +1,26 @@
+{
+  "id": "2026-12-27-the-scarab-s-shove-card-now-shows-its-co-64a756",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-27T14:53:31+00:00",
+  "area": "the Scarab's HUD and the Undertow and Wrecking Ball cards",
+  "summary": "The Scarab's Shove card now shows its control (RS on a pad, P L ; ' on a keyboard); it drew no control before. The Undertow and Wrecking Ball card descriptions say 'the shove plate' where they said 'the cavitation plate'.",
+  "why": "The shove rides the right-stick dash, which no input event names, so the chip was blank on every device. The card wording follows your 2026-10-29 ruling that the name cavitation goes. No mechanic, control or number changed.",
+  "branch": "claude/ys-scarab-1227-ece149",
+  "commit": "205d7e0b6",
+  "paths": [
+    "Assets/Resources/ControlGlyphSet.asset",
+    "Assets/_SO_Assets/Games/ArcadeGameUndertow.asset",
+    "Assets/_SO_Assets/Games/ArcadeGameWreckingBall.asset",
+    "Assets/_Scripts/UI/Controller/ScarabHUDController.cs"
+  ],
+  "loop": {
+    "vessels": [
+      "Scarab"
+    ],
+    "elements": [
+      "Charge"
+    ],
+    "step": "1"
+  }
+}

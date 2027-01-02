@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Else Had Put Any In Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Else Had Put Any In
+  Description: The core is the pot. It is leek, and it is for tomorrow. The head cook called out that somebody was to put some salt in, and he went to see about the eggs. There are nine cooks. And every one of them thought, I bet that nobody has. So they all put a good handful in, on the quiet, and they all did it again at four, to be sure. The spoon stands up by itself now. There is a duck on it, and it floats very high up, and it looks surprised. The kitchen boy has got his trousers rolled up, and he has a small boat. It has started to have a tide. It goes out at about six, and there is a bit of a beach by the handle, and somebody has left a chair there. They have all had a taste this morning, one after the other, and they have all gone and had a sit down. And then the head cook came in, and he took the big spoon, and he shut his eyes for a long time. They held on to each other. He says that it wants pepper.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: deeb31c205de14f443b39515387ede69, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d26477aa0919d5b781f2fe8d44f31712, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b3e510cf186b5f5e9f5a77749b539318, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0250d57a5b595e1e4ff6da633d976fb9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12200
+    RestlessExit: 12000
+    FrenzyEnter: 25600
+    FrenzyExit: 25000
+    RestlessEnterVolume: 342007200
+    RestlessExitVolume: 342004000
+    FrenzyEnterVolume: 342061600
+    FrenzyExitVolume: 342052000

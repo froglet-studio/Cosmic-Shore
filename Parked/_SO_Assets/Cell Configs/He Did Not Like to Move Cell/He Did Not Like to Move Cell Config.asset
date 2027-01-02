@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did Not Like to Move Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did Not Like to Move
+  Description: The core is Mr Lamb. He got on at ten past five, and he wanted Elm Road, and that is the second stop. And a lady went to sleep on his shoulder. Well, he did not like to move. Then the man on the other side of her went, and he went on her, and it went along the seat like that, and round the end, and it has come back up the other side. It is the whole carriage now. They have been past Elm Road, and they have been to the end of the line, and then the line stopped and the train has gone on for a bit. The driver is on the end there, he is on the guard. There are cows looking in. He has got his hat in his hand, he has been about to say excuse me since a quarter past. She did wake up just now, and she said that she was so sorry, and had he got far to go. And he said no, no, not really.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cb42c39c9d0b9bed24a69cd5b1ffa64b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e156e3691224213c729889e78392ce22, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2aa96588b5182d8360ecd689d041b5cf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1ad5158670228b6b55ff4e0a499f2051, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12200
+    RestlessExit: 12000
+    FrenzyEnter: 25500
+    FrenzyExit: 24900
+    RestlessEnterVolume: 311211200
+    RestlessExitVolume: 311208000
+    FrenzyEnterVolume: 311263600
+    FrenzyExitVolume: 311254000

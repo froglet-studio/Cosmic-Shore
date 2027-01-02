@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Said That It Was Better Than Last Year Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Said That It Was Better Than Last Year
+  Description: The core is Mr. Purdy, behind his paper. This is not the zoo. The zoo is the next on the left. But there were fifty two of them, and they had come all the way from Leeds, and the door was open. They have been very quiet. They have done the stairs. There was a lady in the bath, and she was wonderful, she threw a sponge. Then they came in here for the feeding. The little one had an egg, and it got it nearly all in. Somebody said that they did not seem to have a lot of room, poor things. And a man said that they do not know any different. He has read out the card, and it was about the gas. They wanted the big one to come out from behind his paper, and they waited, and one of them tapped on the table. And then somebody threw him a bun. There was a hand, and it went round the side of the paper, and it took the bun. They all clapped. They are going to write to somebody.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 309b428a34f51c34a28ce71786daab3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5d7c34c522b7805e2c4a5fdcd99b2ec1, type: 3}
+  Sky: {fileID: 2100000, guid: c407b7c53d5cb977d5a740b2d5e3e33b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9a9ad3e4fb7ca92783cde6ef4db38d63, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 04cdc72e53a2aa48575ff961f852f0f8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 22600
+    FrenzyExit: 22000
+    RestlessEnterVolume: 354649200
+    RestlessExitVolume: 354646000
+    FrenzyEnterVolume: 354707600
+    FrenzyExitVolume: 354698000

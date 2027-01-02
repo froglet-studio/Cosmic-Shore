@@ -63,6 +63,11 @@ namespace CosmicShore.Gameplay
                  "or the Serpent's sniper can remove one, so on a recycling belt it is permanent " +
                  "furniture. Not a collider cost.")]
         public int MaxSuperShielded = 1;
+        [Min(0f), Tooltip("Longest side a shielded or supershielded prism may have, in world units, after " +
+                          "the scale moods below. The drawn shell is 3x the prism, so 11 here is a shell " +
+                          "about 33 units across. A longer one is shrunk whole, keeping its proportions; " +
+                          "plain and danger prisms are never touched. 0 = no limit.")]
+        public float MaxShieldedSize = 11f;
 
         [Header("Scale moods (grand / delicate / elongated / tapered scenes)")]
         [Range(0f, 1f), Tooltip("Chance a scene rolls a uniform size mood (grand vs. delicate).")]

@@ -48,6 +48,8 @@ namespace CosmicShore.UI
             public int Teams;
             public int[] Counts;
             public bool CanChangeTeam;
+            /// <summary>True while a weekly challenge pins the terms: the card says so and dims the teams not flown.</summary>
+            public bool SetByChallenge;
             public bool ShowDifficulty;
             /// <summary>True when the picked seat's hull has crew seats: the crew stage shows, the rows sit under it.</summary>
             public bool ShowCrew;
@@ -81,6 +83,12 @@ namespace CosmicShore.UI
         [SerializeField] private CanvasGroup crewStageGroup;
         [Tooltip("How far the rows under the crew stage move up while it is hidden (its height and the gap under it).")]
         [SerializeField] private float crewShift;
+
+        [Header("Weekly challenge")]
+        [Tooltip("The line in the role's place while the weekly challenge sets the terms. Empty: the role shows as usual.")]
+        [SerializeField] private string setByChallengeLine = "Set by challenge";
+        [Tooltip("The opacity of the team tiles the challenge does not fly (the picked one stays lit).")]
+        [SerializeField, Range(0f, 1f)] private float lockedTeamAlpha = 0.4f;
 
         [Header("Colour")]
         [Tooltip("The domain palette: the dots and the picked plate take the team's colour.")]
@@ -127,7 +135,9 @@ namespace CosmicShore.UI
             if (seatDot) seatDot.color = palette ? palette.GetDomainSignalColor(state.Domain) : lit;
             if (seatText) seatText.text = TemplateText.Fill(seatLine, "n", state.SeatNumber.ToString());
             if (nameText) nameText.text = state.Name ?? string.Empty;
-            if (roleText) roleText.text = state.Role ?? string.Empty;
+            if (roleText)
+                roleText.text = state.SetByChallenge && !string.IsNullOrEmpty(setByChallengeLine)
+                    ? setByChallengeLine : state.Role ?? string.Empty;
 
             bool crew = state.ShowCrew && crewStage;
             KitVisibility.SetShown(crewStageGroup, crew);
@@ -153,6 +163,7 @@ namespace CosmicShore.UI
                 bool offered = i < state.Teams && state.Teams > 1;
                 bool picked = offered && tile.Domain == state.Domain;
                 KitVisibility.SetShown(tile.Group, offered);
+                if (tile.Group && offered && state.SetByChallenge && !picked) tile.Group.alpha = lockedTeamAlpha;
                 var colour = palette ? palette.GetDomainSignalColor(tile.Domain) : lit;
                 if (tile.Dot) tile.Dot.color = colour;
                 if (tile.Picked)

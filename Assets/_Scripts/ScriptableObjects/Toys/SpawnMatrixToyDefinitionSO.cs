@@ -29,10 +29,37 @@ namespace CosmicShore.ScriptableObjects
         {
             [Tooltip("Species name, shown in the Toy Box menu.")]
             public string Name = "Tadpole";
-            [Tooltip("The per-element configs of this species (one per element it can express). " +
-                     "The variant row reads each config's Element; a release runs off a runtime " +
-                     "clone, so the assets are never mutated.")]
-            public FaunaConfigurationSO[] ElementConfigs;
+            [Tooltip("The per-element configs of this species (one per element it can express), each named " +
+                     "by its KEY (the config's guid) so the roster loads no creature until its row is opened " +
+                     "(Docs/ON_DEMAND_ASSETS.md). Written by Tools/Build/author_spawn_matrix_roster.py.")]
+            [SerializeField] string[] ElementKeys;
+
+            [NonSerialized] FaunaConfigurationSO[] _configs;
+            [NonSerialized] int _generation = -1;
+
+            /// <summary>True when the row names any config. Loads nothing: what a list of rows asks.</summary>
+            public bool HasConfigs => ElementKeys is { Length: > 0 };
+
+            /// <summary>
+            /// The per-element configs, loaded the first time the row is opened, previewed or released. The
+            /// variant row reads each config's Element; a release runs off a runtime clone, so the assets are
+            /// never mutated. A key with no asset reads as null in its slot.
+            /// </summary>
+            public FaunaConfigurationSO[] ElementConfigs
+            {
+                get
+                {
+                    if (_configs != null && _generation == OnDemandAssets.Generation) return _configs;
+
+                    int count = ElementKeys?.Length ?? 0;
+                    var configs = new FaunaConfigurationSO[count];
+                    for (int i = 0; i < count; i++)
+                        configs[i] = OnDemandAssets.Load<FaunaConfigurationSO>(ElementKeys[i]);
+                    _configs = configs;
+                    _generation = OnDemandAssets.Generation;
+                    return configs;
+                }
+            }
         }
 
         [Serializable]

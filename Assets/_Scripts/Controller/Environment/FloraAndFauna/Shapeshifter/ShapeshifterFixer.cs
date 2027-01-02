@@ -1,4 +1,5 @@
 using System;
+using CosmicShore.Data;
 using CosmicShore.Utility;
 using UnityEngine;
 
@@ -9,7 +10,7 @@ namespace CosmicShore.Gameplay
     /// (Garrett, 2026-12-13: "make a conversion in game artifact now so that conversion is not a stub").
     /// A vessel that carries the FIXING ARTIFACT (<see cref="artifactId"/>, a loose <see cref="ArtifactPickup"/> taken
     /// with RB) and stays within <see cref="fixReach"/> of a shapeshifter while it holds the form of a real species
-    /// (<see cref="ShapeshifterFauna.ConvertibleTo"/>: at rest, match at least the library's bar) for
+    /// (<see cref="ShapeshifterFauna.IsConvertible"/>: at rest, match at least the library's bar) for
     /// <see cref="fixSeconds"/> makes it that species. If the shapeshifter starts a change, or the vessel leaves, the
     /// fix starts again from nothing.
     ///
@@ -52,15 +53,17 @@ namespace CosmicShore.Gameplay
         /// <summary>How far the current fix is, 0 to 1 (0 when no vessel holds it in a species' form).</summary>
         public float Progress => _held / fixSeconds;
 
-        /// <summary>The species the current fix will make, or null.</summary>
-        public FaunaConfigurationSO FixingTo { get; private set; }
+        /// <summary>The species the current fix will make, or null. Reading it loads that species
+        /// (<see cref="ShapeshifterFauna.ConvertibleTo"/>): read it for a fix under way, not every frame.</summary>
+        public FaunaConfigurationSO FixingTo => _fixable && _fauna ? _fauna.ConvertibleTo : null;
 
         static readonly Collider[] s_Sense = new Collider[64];
 
         ShapeshifterFauna _fauna;
         float _held, _nextSense;
         int _form = -1;
-        bool _vesselNear;
+        Element _element;
+        bool _fixable, _vesselNear;
 
         void Awake() => _fauna = GetComponent<ShapeshifterFauna>();
 
@@ -68,14 +71,16 @@ namespace CosmicShore.Gameplay
         {
             if (!_fauna || !_fauna.IsSimAuthority) return;
 
-            var species = _fauna.ConvertibleTo;
-            if (!species || _fauna.Form != _form || species != FixingTo)
+            // every shapeshifter asks this every frame, so it must not load the species (IsConvertible does not)
+            bool fixable = _fauna.IsConvertible;
+            if (!fixable || !_fixable || _fauna.Form != _form || _fauna.Element != _element)
             {
-                // nothing to fix, or the form moved under the fix: start again
+                // nothing to fix, or the form or element moved under the fix: start again
                 _form = _fauna.Form;
-                FixingTo = species;
+                _element = _fauna.Element;
+                _fixable = fixable;
                 Lose();
-                if (!species) return;
+                if (!fixable) return;
             }
 
             if (Time.time >= _nextSense)
@@ -94,7 +99,7 @@ namespace CosmicShore.Gameplay
             FixProgressed?.Invoke(this, Mathf.Clamp01(Progress));
             if (_held < fixSeconds) return;
 
-            var became = FixingTo;
+            var became = FixingTo;    // the one species this fix makes is loaded here, once
             _held = 0f;
             if (_fauna.TryConvert())
             {

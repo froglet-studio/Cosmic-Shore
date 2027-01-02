@@ -52,6 +52,7 @@ namespace CosmicShore.Gameplay
         public LifeformDeathStyle DeathStyleForReplication => DeathStyle;
 
         bool _applyingColonyLoss;
+        bool _limbLongGone;     // carried since before this peer joined: there is no limb left to wither here
 
         ShapeshifterBody _body;
         ShapeshifterLibrary _lib;
@@ -213,6 +214,20 @@ namespace CosmicShore.Gameplay
             Die();
         }
 
+        /// <summary>
+        /// A puppet just born for a member the host's body only CARRIES (a guest that joined after the joust): be what
+        /// the joust left. Its crystal was taken before this peer was here, so none is freed; its limb had withered, so
+        /// none is shown; its prisms ride the station. The rest is the ordinary jousted death. Its colony must hold it
+        /// already (<see cref="ShapeshifterColony.HandleMemberDeath"/> is what takes it up as carried).
+        /// </summary>
+        public void ArriveCarried()
+        {
+            if (_dead || IsSimAuthority) return;
+            _limbLongGone = true;
+            PassHeartOn();      // a death frees only a heart that is still active
+            ApplyReplicatedDeath(LifeformDeathStyle.Jousted);
+        }
+
         void LateUpdate()
         {
             if (_body == null || _dead) return;
@@ -305,7 +320,13 @@ namespace CosmicShore.Gameplay
                 hp.transform.SetParent(transform, true);
                 PrismSway.Clear(hp);
             }
-            body.ForceWither();
+            if (!_limbLongGone)
+            {
+                body.ForceWither();
+                return;
+            }
+            body.gameObject.SetActive(false);
+            Destroy(body.gameObject);
         }
 
         /// <summary>The body it was part of has stopped, or has taken another shape: its prisms stay where they are as

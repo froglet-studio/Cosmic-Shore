@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-30-the-i1-i3-obstacles-beautifulb628-built-9e915d",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-30T01:08:42+00:00",
+  "area": "Scarab Rally obstacles at I1-I3",
+  "summary": "The I1-I3 obstacles beautifulb628 built beside the open course (2026-12-29) are switched off: the race is now four closed circuits whose berms and juke walls are the obstacles. Code and tests stay (layObstacles).",
+  "why": "Yash asked for Scarab Rally's intensities reworked with a well-defined track; the old stones would stand on the new road",
+  "branch": "Ys-work",
+  "lane": "scarabrally",
+  "commit": "53af919e6",
+  "paths": [
+    "Assets/_Scripts/Controller/Arcade/ScarabRally/ScarabRallyController.cs"
+  ]
+}

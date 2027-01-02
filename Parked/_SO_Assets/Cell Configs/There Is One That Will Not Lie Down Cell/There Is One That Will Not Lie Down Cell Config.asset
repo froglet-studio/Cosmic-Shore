@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is One That Will Not Lie Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is One That Will Not Lie Down
+  Description: The core is Mr Fairley. He has his photograph done every March, for his mother. He has got a good suit. He has got plenty of hair, and it does as it is told, and there is one that will not lie down. He has had water on it. He has had butter on it. This year they started on the Monday. There are eight ropes, and there are four men on every rope. They get it flat, and everybody holds their breath, and the lady goes under the cloth and says, big smile, and it goes up. You can hear it. It took two of them with it on Wednesday. All of the others are up on the walls. There are fifty-one of him, and it is in every one. And his mother has just rung up. She says to leave it. She says that she would not know which one he was.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: abdfdfa39df9bfcadc810a945413db5f, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b0b872bb72e00c5343036ff747bfa26f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 553501fb0d556e3ae29e05e0ef564af4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11800
+    RestlessExit: 11600
+    FrenzyEnter: 25500
+    FrenzyExit: 24900
+    RestlessEnterVolume: 312516200
+    RestlessExitVolume: 312513000
+    FrenzyEnterVolume: 312571600
+    FrenzyExitVolume: 312562000

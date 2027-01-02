@@ -32,7 +32,7 @@ WHAT IT CHECKS (per changed asset; modified files report only findings their bas
     override  PrefabInstance modifications: the target exists in the source prefab and the
               propertyPath's first segment is a field of the target's class
     deleted   no asset references the guid of a file deleted since the base
-    swarm     the Swarm cell is in the Cell Selector's CellConfigs, its config points at its spawn
+    swarm     the Swarm cell is in the Cell Selector's catalog, its config points at its spawn
               profile, and every new fauna/flora config-data asset is listed by a spawn profile
               or a Spawn Matrix row (the bench-only configs spawn nowhere else)
 
@@ -128,8 +128,9 @@ class Tree:
 
 
 def git(*args):
+    # utf-8, said: with -z git sends a path's raw bytes, and Windows would read them in its own code page
     return subprocess.run(["git"] + list(args), cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-                          text=True).stdout
+                          text=True, encoding="utf-8", errors="replace").stdout
 
 
 # --------------------------------------------------------------------------------------------
@@ -615,6 +616,9 @@ WILDLIFE_STANDARDS = ("Assets/Resources/ChargeWildlife.asset", "Assets/Resources
 # The shapeshifters' library asset (ShapeshifterLibraryAsset) names the configs its own code spawns in play: the colony
 # a swarm merges into or a mother buds (colonyConfig) and the free shapeshifter a colony member becomes (freeConfigs).
 SHAPESHIFTER_SHAPES = "Assets/_SO_Assets/Shapeshifters/Shapeshifter Shapes.asset"
+# The Cell Selector offers the menu Cell's worlds, which are this catalog's keys (author_cell_catalog.py): until
+# 2026-12-28 they were a list of references in Menu_Main, which loaded every world with the menu.
+CELL_SELECTOR_CATALOG = "Assets/_SO_Assets/Cell Catalogs/Menu Cell Catalog.asset"
 CELL_SELECTOR_SCENE = "Assets/_Scenes/Menu_Main.unity"
 
 
@@ -630,18 +634,12 @@ def check_swarm(audit, changed):
     cell, prof = meta_guid(tree, SWARM_CELL), meta_guid(tree, SWARM_PROFILE)
     if not cell or not prof:
         return [("swarm", SWARM_CELL, "Swarm cell config or spawn profile is missing")]
-    # 1. the Cell Selector lists the Swarm cell (scene override on CellConfigs)
-    text = tree.read(CELL_SELECTOR_SCENE)
-    size = re.findall(r"propertyPath: CellConfigs\.Array\.size\s*\n\s*value: (\d+)", text)
-    slots = re.findall(r"propertyPath: '?CellConfigs\.Array\.data\[(\d+)\]'?\s*\n\s*value:[^\n]*\n\s*objectReference: "
-                       r"\{fileID: 11400000, guid: ([0-9a-f]{32})", text)
-    hit = [int(i) for i, g in slots if g == cell]
-    if not hit:
-        out.append(("swarm", CELL_SELECTOR_SCENE, "no CellConfigs.Array.data[i] override references the Swarm cell "
-                    "config (%s) - the Cell Selector cannot reach it" % cell))
-    elif not size or max(hit) >= max(int(s) for s in size):
-        out.append(("swarm", CELL_SELECTOR_SCENE, "the Swarm cell sits in CellConfigs[%d] but CellConfigs.Array.size is %s"
-                    % (max(hit), size or "not overridden")))
+    # 1. the Cell Selector lists the Swarm cell (a key of the menu Cell's catalog)
+    text = tree.read(CELL_SELECTOR_CATALOG) if tree.exists(CELL_SELECTOR_CATALOG) else ""
+    keys = re.search(r"(?m)^  cells:\n    keys:\n((?:    - .*\n)*)", text)
+    if not keys or ("    - %s\n" % cell) not in keys.group(1):
+        out.append(("swarm", CELL_SELECTOR_CATALOG, "no key of the menu Cell's catalog is the Swarm cell config (%s) - "
+                    "the Cell Selector cannot reach it" % cell))
     # 2. the cell config points at its spawn profile
     if prof not in tree.read(SWARM_CELL):
         out.append(("swarm", SWARM_CELL, "does not reference the Swarm Cell Spawn Profile"))
@@ -687,6 +685,8 @@ def check_swarm(audit, changed):
     if tree.exists(SPAWN_MATRIX_TOY):
         listed.update(re.findall(r"^    - \{fileID: 11400000, guid: ([0-9a-f]{32}), type: 2\}$",
                                  tree.read(SPAWN_MATRIX_TOY), re.M))
+        # A creature row names its configs by KEY (the config's guid, loaded on demand: Tools/Build/on_demand.py).
+        listed.update(re.findall(r"^    - ([0-9a-f]{32})$", tree.read(SPAWN_MATRIX_TOY), re.M))
     # ...and a wildlife standard's Species list releases its configs into every arcade game it lists.
     for std in WILDLIFE_STANDARDS:
         if tree.exists(std) and "Species:" in tree.read(std):
@@ -725,19 +725,39 @@ def check_swarm(audit, changed):
 # --------------------------------------------------------------------------------------------
 # driver
 # --------------------------------------------------------------------------------------------
+PARKED = "Parked/"      # where a WAITING cell's files are kept, outside what Unity imports (Tools/Build/cell_kit/parked.py)
+
+
 def changed_assets(base):
-    """(added, modified, deleted, renames). A RENAME (git's -M) is a modification of the file at its old path, judged
-    against that base copy: `git mv` keeps the guid, so a renamed scene is not a new asset, and auditing it as added
+    """(added, modified, deleted, renames, parked). A RENAME (git's -M) is a modification of the file at its old path,
+    judged against that base copy: `git mv` keeps the guid, so a renamed scene is not a new asset, and auditing it as added
     reported every reference it already had (the Input System's UI actions on every arena scene) as new (2026-11-09,
-    Serpent Gulag renamed to Hood). `renames` maps each new path to its old one, for the base read."""
-    rows = git("diff", "--name-status", "-M", base + "...HEAD", "--", "Assets", ":!*.cs").splitlines()
-    added, modified, deleted, renames = [], [], [], {}
-    for r in rows:
-        st, path = r.split("\t", 1)
+    Serpent Gulag renamed to Hood). `renames` maps each new path to its old one, for the base read.
+
+    Parked/ is not part of the project: Unity imports nothing there. A file that moved from Assets/ into it has left the
+    project with its guid (`parked`: the .meta paths as they were on the base, for the reference check), and a file that
+    moved out of it into Assets/ is audited as ADDED, because this is the first time the project holds it."""
+    # -z: without it git quotes a path that holds a non-ASCII letter, a quote or a backslash, and such a row was then
+    # read as a file that does not exist and skipped (a cell called "Café" left the parked-reference check unseen).
+    cols = iter(git("diff", "--name-status", "-M", "-z", base + "...HEAD", "--", "Assets", PARKED.rstrip("/"), ":!*.cs").split("\0"))
+    added, modified, deleted, renames, parked = [], [], [], {}, []
+    for st in cols:
+        if not st:
+            continue
+        path = next(cols)
         if st.startswith("R"):
-            old, path = path.split("\t", 1)
-            renames[path] = old
-            st = "M"
+            old, path = path, next(cols)
+            if path.startswith(PARKED):
+                if old.startswith("Assets/") and old.endswith(".meta"):
+                    parked.append(old)
+                continue
+            if old.startswith(PARKED):
+                st = "A"
+            else:
+                renames[path] = old
+                st = "M"
+        if path.startswith(PARKED):
+            continue
         # Unity never imports a folder/file whose name ends in "~" or starts with "." (no .meta needed)
         if any(seg.endswith("~") or seg.startswith(".") for seg in path.split("/")):
             continue
@@ -746,7 +766,54 @@ def changed_assets(base):
                 deleted.append(path)
             continue
         (added if st == "A" else modified if st == "M" else deleted if st == "D" else added).append(path)
-    return added, modified, deleted, renames
+    return added, modified, deleted, renames, parked
+
+
+def base_guids(base, metas):
+    """[(meta, guid)] of .meta files as the base holds them, read in one git process: a move of a hundred thousand
+    files is a hundred thousand of these."""
+    if not metas:
+        return []
+    out = subprocess.run(["git", "cat-file", "--batch"], cwd=ROOT, input="".join("%s:%s\n" % (base, m) for m in metas).encode(),
+                         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL).stdout
+    found, at = [], 0
+    for m in metas:
+        end = out.index(b"\n", at)
+        head = out[at:end].split()
+        at = end + 1
+        if head[-1:] == [b"missing"] or len(head) != 3:
+            continue
+        size = int(head[2])
+        g = META_GUID.search(out[at:at + size].decode("utf-8", "replace"))
+        at += size + 1
+        if g:
+            found.append((m, g.group(1)))
+    return found
+
+
+def parked_references(tree, parked_metas):
+    """Findings for every file under Assets/ that still names the guid of a file now kept in Parked/. Unity does not
+    import Parked/, so in the editor and in a build such a reference is Missing.
+
+    One pass reads every guid-sized token the project's text files hold, with the file that holds it (27 s on 130,000
+    files, however many guids moved). Searching for each moved guid, or for all of them as fixed strings in one
+    `git grep`, does not finish: the first move was 67,567 guids, at half a CPU second each."""
+    if not parked_metas:
+        return []
+    owner = {guid: meta[:-5] for meta, guid in parked_metas}
+    # -w: without it the long hex blobs in YAML give 104 million tokens. -z: `path NUL guid` a line, and no quoted path.
+    held = subprocess.run(["git", "grep", "-z", "-o", "-I", "-w", "-E", "[0-9a-f]{32}", "--", "Assets"], cwd=tree.root,
+                          stdout=subprocess.PIPE, text=True, encoding="utf-8", errors="replace").stdout
+    hits = {row.rsplit("\0", 1)[0] for row in held.split("\n") if row[-32:] in owner}
+    hits |= {k for k in tree.overlay if k.startswith("Assets/")}
+    findings = []
+    for h in sorted(hits):
+        if not tree.exists(h):
+            continue
+        for guid in sorted(set(re.findall(r"[0-9a-f]{32}", tree.read(h))) & set(owner)):
+            findings.append(("parked", h, "references %s (guid %s), which is kept in %s where Unity imports nothing: "
+                             "list the cell (cell.py list <key>) or drop the reference" % (owner[guid], guid, PARKED)))
+    return findings
 
 
 def external_script_guids(base, guids):
@@ -766,7 +833,7 @@ def external_script_guids(base, guids):
     return frozenset(referenced - in_base_assets - set(guids))
 
 
-def run_audit(tree, schema, base, added, modified, deleted_metas, base_text):
+def run_audit(tree, schema, base, added, modified, deleted_metas, base_text, parked_metas=()):
     guids, dups = build_guid_index(tree)
     external = external_script_guids(base, guids)
     audit = Audit(tree, schema, guids, external)
@@ -800,12 +867,15 @@ def run_audit(tree, schema, base, added, modified, deleted_metas, base_text):
         # to it still resolves. Without this the moved file's own .meta was reported as referencing itself.
         if guids.get(guid):
             continue
-        hits = subprocess.run(["git", "grep", "-l", guid, "--", "Assets"], cwd=tree.root, stdout=subprocess.PIPE,
-                              text=True).stdout.split()
+        # -z and a split on NUL: split on spaces, this lost every file with a space in its path, and so both cell
+        # catalogs and every cell's folder (2026-12-30: 1,353 files name one prefab; none of them was ever reported).
+        hits = [h for h in subprocess.run(["git", "grep", "-l", "-z", guid, "--", "Assets"], cwd=tree.root, stdout=subprocess.PIPE,
+                                          text=True, encoding="utf-8", errors="replace").stdout.split("\0") if h]
         hits += [k for k, v in tree.overlay.items() if guid in v]
         for h in sorted(set(hits)):
             if h != meta and tree.exists(h) and guid in tree.read(h):
                 findings.append(("deleted", h, "references %s (guid %s), deleted since the base" % (meta[:-5], guid)))
+    findings += parked_references(tree, parked_metas)
     findings += check_swarm(audit, added + modified)
     return findings, audit
 
@@ -853,13 +923,9 @@ def main():
     schema = setup(args)
     if args.self_test:
         return self_test(schema, args.base)
-    added, modified, deleted, renames = changed_assets(args.base)
-    deleted_metas = []
-    for m in deleted:
-        if m.endswith(".meta"):
-            g = META_GUID.search(git("show", "%s:%s" % (args.base, m)))
-            if g:
-                deleted_metas.append((m, g.group(1)))
+    added, modified, deleted, renames, parked = changed_assets(args.base)
+    deleted_metas = base_guids(args.base, [m for m in deleted if m.endswith(".meta")])
+    parked_metas = base_guids(args.base, parked)
 
     def base_text(rel):
         r = subprocess.run(["git", "show", "%s:%s" % (args.base, renames.get(rel, rel))], cwd=ROOT, stdout=subprocess.PIPE,
@@ -867,9 +933,9 @@ def main():
         return r.stdout.decode("utf-8-sig", "replace") if r.returncode == 0 else None
 
     tree = Tree(ROOT)
-    findings, audit = run_audit(tree, schema, args.base, added, modified, deleted_metas, base_text)
-    print("audited %d added + %d modified assets, %d deleted file(s), since %s"
-          % (len(added), len(modified), len(deleted_metas), args.base))
+    findings, audit = run_audit(tree, schema, args.base, added, modified, deleted_metas, base_text, parked_metas)
+    print("audited %d added + %d modified assets, %d deleted file(s), %d file(s) moved to %s, since %s"
+          % (len(added), len(modified), len(deleted_metas), len(parked_metas), PARKED, args.base))
     report(findings, audit, "generated-asset audit")
     return 1 if findings else 0
 
@@ -914,8 +980,9 @@ def self_test(schema, base):
         if row in block:
             unlisted[rel] = head + "SupportedFaunas:" + block.replace(row, "", 1) + rest[len(block):]
     assert SWARM_PROFILE in unlisted, "self-test fixture drifted: %s does not list %s" % (SWARM_PROFILE, species)
-    if ("  " + member) in tree0.read(SPAWN_MATRIX_TOY):
-        unlisted[SPAWN_MATRIX_TOY] = tree0.read(SPAWN_MATRIX_TOY).replace("  " + member, "")
+    key_row = "    - %s\n" % meta_guid(tree0, species)
+    if ("  " + member) in tree0.read(SPAWN_MATRIX_TOY) or key_row in tree0.read(SPAWN_MATRIX_TOY):
+        unlisted[SPAWN_MATRIX_TOY] = tree0.read(SPAWN_MATRIX_TOY).replace("  " + member, "").replace(key_row, "")
 
     controls = [
         ("field", "renamed serialized key", sub(cfg, "  TickHz:", "  TickHertz:")),
@@ -932,7 +999,7 @@ def self_test(schema, base):
         ("meta", "duplicate guid", {"Assets/_SO_Assets/Swarm Fauna/Dup.asset.meta": tree0.read(cfg + ".meta")}),
         # Dropped from every spawn profile AND the Spawn Matrix: a matrix row is a spawn path too.
         ("swarm", "species config dropped from the spawn profile and the Spawn Matrix", unlisted),
-        ("swarm", "Swarm cell removed from the Cell Selector", sub(CELL_SELECTOR_SCENE, "guid: " + cell_guid, "guid: " + "f" * 32)),
+        ("swarm", "Swarm cell removed from the Cell Selector", sub(CELL_SELECTOR_CATALOG, "    - " + cell_guid, "    - " + "f" * 32)),
     ]
     ok = True
     clean, _ = run_audit(Tree(ROOT), schema, base, added, [], [], lambda r: None)
@@ -959,7 +1026,7 @@ def self_test(schema, base):
     def base_scene(rel):
         r = subprocess.run(["git", "show", "%s:%s" % (base, rel)], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
         return r.stdout.decode("utf-8-sig", "replace") if r.returncode == 0 else None
-    ov = sub(CELL_SELECTOR_SCENE, "propertyPath: 'CellConfigs.Array.data[12]'", "propertyPath: 'CellConfig.Array.data[12]'")
+    ov = sub(CELL_SELECTOR_SCENE, "propertyPath: cellCatalog\n", "propertyPath: cellCatalogue\n")
     found, _ = run_audit(Tree(ROOT, ov), schema, base, [], [CELL_SELECTOR_SCENE], [], base_scene)
     hit = [f for f in found if f[0] == "override"]
     print("  [%s] %-60s %s" % ("ok" if hit else "MISSED", "scene override naming no field (modified file)", hit[0][2][:110] if hit else ""))
@@ -1074,6 +1141,15 @@ def self_test(schema, base):
     hit = [f for f in found if f[0] == "deleted"]
     print("  [%s] %-60s %s" % ("ok" if hit else "MISSED", "reference to a deleted asset", hit[0][2][:110] if hit else ""))
     ok &= bool(hit)
+    # a file moved to Parked/ that the project still names: Unity would show it Missing
+    found, _ = run_audit(Tree(ROOT), schema, base, [], [], [], lambda r: None, [(cfg + ".meta", meta_guid(tree0, cfg))])
+    hit = [f for f in found if f[0] == "parked"]
+    print("  [%s] %-60s %s" % ("ok" if hit else "MISSED", "reference to a file kept in Parked/", hit[0][2][:110] if hit else ""))
+    ok &= bool(hit)
+    found, _ = run_audit(Tree(ROOT), schema, base, [], [], [], lambda r: None, [("Assets/Nowhere.asset.meta", "0f" * 16)])
+    hit = [f for f in found if f[0] == "parked"]
+    print("  [%s] %-60s %s" % ("FALSE HIT" if hit else "ok", "a parked file nothing names", hit[0][2][:110] if hit else ""))
+    ok &= not hit
     # an object a variant inherits without writing it out: its derived id must resolve, and a
     # neighbouring id must not (BigCrystalVariant -> Crystal.prefab; root Transform 5535990081244205889)
     audit = Audit(Tree(ROOT), schema, build_guid_index(Tree(ROOT))[0])

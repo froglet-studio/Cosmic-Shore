@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Compile the SHIPPED Scarab Rally ruins code (ScarabRallyRuins, Spearline's SpearlineRuins it calls, Switchback's course
-# and Blast Run layout it is cut round) and its SHIPPED edit-mode tests (ScarabRallyRuinsTests) against the Skim Race
-# harness's Unity shim and the Switchback harness's NUnit shim and test runner with Roslyn, and RUN every [Test] - no Unity.
+# Compile the SHIPPED Scarab Rally course furniture (ScarabRallyObstacles for I1-I3; ScarabRallyRuins for I4, Spearline's
+# SpearlineRuins it calls, Switchback's course and Blast Run layout it is cut round) and its SHIPPED edit-mode tests
+# (ScarabRallyCourseTests, ScarabRallyObstaclesTests, ScarabRallyRuinsTests) against the Skim Race harness's Unity shim
+# and the Switchback harness's NUnit shim and test runner with Roslyn, and RUN every [Test] - no Unity.
 #
 #   bash Tools/Build/scarab_rally_ruins_harness/run.sh              # every test; exit 0 = all passed
 #   bash Tools/Build/scarab_rally_ruins_harness/run.sh --self-test  # ...plus negative controls that must FAIL
@@ -28,6 +29,7 @@ OUT="${TMPDIR:-/tmp}/scarab_rally_ruins_harness"
 mkdir -p "$OUT"
 
 RUINS="$A/ScarabRally/ScarabRallyRuins.cs"
+OBSTACLES="$A/ScarabRally/ScarabRallyObstacles.cs"
 
 native() { if command -v cygpath >/dev/null 2>&1; then cygpath -m "$1"; else printf '%s' "$1"; fi; }
 
@@ -40,7 +42,12 @@ build() {   # $1 = Scarab Rally ruins source, $2 = output name
     "$A/Switchback/SwitchbackCourse.cs" "$A/Switchback/SwitchbackBlastRun.cs" "$A/Switchback/SwitchbackFeatures.cs" \
     "$A/Breakwater/BreakwaterStationBuilder.cs" "$A/Breakwater/BreakwaterCourse.cs" \
     "$A/Spearline/SpearlineSeals.cs" "$A/Spearline/SpearlineRuins.cs" \
-    "$A/ScarabRally/ScarabRallyCourse.cs" "$1" "$ROOT/Assets/_Scripts/Tests/Editor/ScarabRallyRuinsTests.cs"; do
+    "$HERE/Shim.cs" "$A/ScarabRally/ScarabRallyCircuit.cs" "$A/ScarabRally/ScarabRallyCourseSource.cs" \
+    "$A/ScarabRally/ScarabRallyTrackForge.cs" "$A/ScarabRally/ScarabRallyTrackForgeData.cs" \
+    "$A/ScarabRally/ScarabRallyCourse.cs" "$OBSTACLES" "$1" \
+    "$ROOT/Assets/_Scripts/Tests/Editor/ScarabRallyRuinsTests.cs" \
+    "$ROOT/Assets/_Scripts/Tests/Editor/ScarabRallyObstaclesTests.cs" \
+    "$ROOT/Assets/_Scripts/Tests/Editor/ScarabRallyCourseTests.cs"; do
     printf '"%s"\n' "$(native "$f")" >> "$OUT/files.rsp"
   done
   "$DOTNET" "$(native "$CSC")" -nologo -langversion:latest -nostdlib -noconfig -optimize+ "@$(native "$OUT/refs.rsp")" \

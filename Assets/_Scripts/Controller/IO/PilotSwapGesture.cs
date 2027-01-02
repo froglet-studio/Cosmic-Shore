@@ -51,7 +51,9 @@ namespace CosmicShore.Gameplay
             }
 
             var pad = Gamepad.current;
-            if (pad != null)
+            // Not while D-pad down is held: that is the look-back (RearViewGesture), and a thumb rolling
+            // onto a diagonal mid-look must not throw the person into another seat.
+            if (pad != null && !pad.dpad.down.isPressed)
             {
                 if (pad.dpad.left.wasPressedThisFrame) return -1;
                 if (pad.dpad.right.wasPressedThisFrame) return +1;

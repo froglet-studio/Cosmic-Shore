@@ -115,6 +115,18 @@ namespace CosmicShore.Editor
                     settings.SaveNow();
                 }
             }
+            using (new EditorGUI.DisabledScope(!settings.RecordVideoWhilePlaying))
+            {
+                EditorGUI.BeginChangeCheck();
+                int floor = EditorGUILayout.IntSlider(new GUIContent("Stop live video under (fps)",
+                    "While a match is filmed, stop the film when the game runs under this many frames a second for 3 seconds; the replay is rendered after Play instead. A slow match that is filmed can freeze in the GPU read-back and lose its online session. 0: never stop."),
+                    settings.LiveVideoMinFps, 0, 60);
+                if (EditorGUI.EndChangeCheck())
+                {
+                    settings.LiveVideoMinFps = floor;
+                    settings.SaveNow();
+                }
+            }
         }
 
         static void DrawCounts(System.Collections.Generic.List<ReplayUploadItem> items)

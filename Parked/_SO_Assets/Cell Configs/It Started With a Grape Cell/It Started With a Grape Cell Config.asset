@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Started With a Grape Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Started With a Grape
+  Description: The core is Grandad. He is only resting his eyes. It started with a grape. He did not move, so Joan put a paper hat on him, and then somebody did a walnut. They have got the tea set on him now, and there is tea in it. They have done the good vase, and nine puddings, and there is a goose. The vicar only came in to say good afternoon, and he has put his bicycle on. Nobody is allowed to laugh. If you want to laugh you have to go and do it in the hall, and it is quite full. There is a man gone next door to see about a piano. And he is as steady as a rock, he has not so much as twitched. He has been awake since the grape. He has got seven pounds on it with Joan that they will get as far as the cat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 309b428a34f51c34a28ce71786daab3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 98ed6da6ee446f34deca3989686d0408, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e1bf2d8252044fdeefe7906367122964, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e6b3918aa4c2ac3d6f30cbb6ee50db5f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 21300
+    FrenzyExit: 20700
+    RestlessEnterVolume: 336087200
+    RestlessExitVolume: 336084000
+    FrenzyEnterVolume: 336150600
+    FrenzyExitVolume: 336141000

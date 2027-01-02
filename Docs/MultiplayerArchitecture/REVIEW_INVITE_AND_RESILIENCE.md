@@ -418,7 +418,7 @@ Rules the helper enforces, so no call site can get them wrong again:
 |---|---|---|---|
 | UTP `MaxConnectAttempts` × `ConnectTimeoutMS` | 60 × 1 000 = 60 s | 10 × 1 000 = **10 s** (8a0eaa0d) | transport window must end *before* the app gives up |
 | PIC `connectionTimeout` | 10 s (30 s via the Bootstrap override) | kept | already ≥ the 10 s transport window; `WaitForClientConnectionAsync` now returns the moment the client stops listening instead of sitting out the remainder (8a0eaa0d) |
-| UTP `DisconnectTimeoutMS` | 30 000 | **10 000** (8a0eaa0d) | 8–12 s is the norm; heartbeat 500 ms already supports it. Trade-off until Phase 3's grace: a phone backgrounded > 10 s is now dropped where 30 s used to survive |
+| UTP `DisconnectTimeoutMS` | 30 000 | **10 000** (8a0eaa0d); **20 000** since 2026-12-30: 10 s dropped a party member frozen 11.8-17.9 s whom Relay had kept (`Docs/PartySystem/BUGS.md` B36) | 8–12 s is the norm; heartbeat 500 ms already supports it. Trade-off until Phase 3's grace: a phone backgrounded > 10 s is now dropped where 30 s used to survive |
 | UTP `HeartbeatTimeoutMS` | 500 | 500 | fine |
 | PIC `joinReadyTimeout` | 30 s | kept | already outside NGO `ClientConnectionBufferTimeout 10` + `SpawnTimeout 10` worst case |
 | Reconnect grace (new, §5.6) | — | **45 s** in match · 30 s pre-match | deliberately *longer* than detection, *shorter* than lobby removal (120 s) |

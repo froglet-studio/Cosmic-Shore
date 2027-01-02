@@ -180,6 +180,20 @@ namespace CosmicShore.Editor
                 if (byGuid.TryGetValue(m.Groups[1].Value, out var cfg)) wired.Add(cfg);
             }
 
+            // A freestyle scene's Cell names a catalog instead (Cell.ConfigList.cs): every world it lists can be
+            // assigned there. Reading a slot loads its config, which an audit may do.
+            foreach (var m in System.Text.RegularExpressions.Regex.Matches(
+                         text, @"propertyPath: cellCatalog\s*\n\s*value:.*\n\s*objectReference: \{fileID: \d+, guid: ([0-9a-f]{32})")
+                     .Cast<System.Text.RegularExpressions.Match>())
+            {
+                var catalog = AssetDatabase.LoadAssetAtPath<CellCatalogSO>(AssetDatabase.GUIDToAssetPath(m.Groups[1].Value));
+                for (int i = 0; catalog && i < catalog.Count; i++)
+                {
+                    var cfg = catalog.ConfigAt(i);
+                    if (cfg) wired.Add(cfg);
+                }
+            }
+
             // A Cell prefab that ships configs in the asset itself contributes them to every scene
             // that instances it without overriding the list.
             return wired;

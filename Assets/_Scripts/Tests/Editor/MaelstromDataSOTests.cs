@@ -655,6 +655,27 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void GamesForThisField_LeavesOutAGameWithTooFewSeats()
+        {
+            var big = MakeGame("Big", ArcadeCategory.Party);
+            var three = MakeGame("Three", ArcadeCategory.Party);
+            big.MaxPlayersAllowed = 4;
+            three.MaxPlayersAllowed = 3;
+            _data.GameQueue = new List<CosmicShore.ScriptableObjects.SO_ArcadeGame> { big, three };
+            UseCategories();
+            _data.Deal(MaelstromGameSet.All, 4, new System.Random(1));
+
+            _data.FieldSize = 4;
+            CollectionAssert.AreEqual(new[] { big }, _data.GamesForThisField(4));
+            _data.FieldSize = 3;
+            CollectionAssert.AreEquivalent(new[] { big, three }, _data.GamesForThisField(4));
+
+            big.MaxPlayersAllowed = 3;
+            _data.FieldSize = 4;
+            Assert.AreEqual(2, _data.GamesForThisField(4).Count, "Nothing fits: a round must still be drawn.");
+        }
+
+        [Test]
         public void Deal_KeepsItsSet_AcrossResetRuntime()
         {
             var queue = new List<CosmicShore.ScriptableObjects.SO_ArcadeGame>();

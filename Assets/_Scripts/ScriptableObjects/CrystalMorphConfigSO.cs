@@ -87,11 +87,12 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField, Min(0.05f)] float targetGraceSeconds = 1.5f;
         public float TargetGraceSeconds => targetGraceSeconds;
 
-        [Tooltip("How far (world units) a laid ring's centre may sit from where the crystal was " +
-                 "collected and still be THIS pickup's ring. Guards a peer that lays two rings of " +
-                 "one domain inside the grace window (two Squirrels on a team). The Dolphin reads " +
-                 "it for its blast cone's APEX, so a morph still waiting out a swallowed blast " +
-                 "cannot claim the next pickup's cone.")]
+        [Tooltip("How far (world units) a target may sit from where the crystal was collected and " +
+                 "still be THIS pickup's. The Dolphin reads it for its blast cone's APEX, so a morph " +
+                 "still waiting out a swallowed blast cannot claim the next pickup's cone; the other " +
+                 "waiting morphs read it for their own targets. The Squirrel does not read it: its " +
+                 "ring is matched by pickup (PickupRingMatch), because a guest's ring is laid a round " +
+                 "trip after the collect.")]
         [SerializeField, Min(1f)] float ringCaptureRadius = 60f;
         public float RingCaptureRadius => ringCaptureRadius;
 

@@ -214,16 +214,16 @@ namespace CosmicShore.Utility
             CSDebug.LogVerbose(CSLogChannel.PrismRuntime, $"[PoolManager] Cleaned up {processed} items gracefully.");
         }
 
-        /// <summary>Objects a <see cref="ReleaseAllActiveBudgetedAsync"/> still has to hand back.</summary>
+        /// <summary>Objects a <see cref="ReleaseAllActivePacedAsync"/> still has to hand back.</summary>
         public int PendingReleaseCount { get; private set; }
 
         /// <summary>
-        /// Returns all active objects to the pool, as many a frame as fit in <paramref name="msPerFrame"/>.
-        /// <see cref="ReleaseAllActiveAsync"/> hands back a fixed 100 a frame, which for a long trail (a menu
-        /// vessel lays about 2,500 prisms a minute, with no ceiling) is hundreds of frames: the scene load
-        /// arrived first and its frame carried every prism still active (Docs/PartySystem/BUGS.md B45).
+        /// Empties the pool's active set for a scene exit, as many a frame as <paramref name="pacer"/> allows. The pool
+        /// is filled up to its size first; what does not fit is destroyed, as <see cref="ObjectPool{T}"/> does with
+        /// overflow, but without parking each object on the way: a long menu trail is over 100,000 prisms and the
+        /// pool keeps 300, so nearly all of it is overflow (Docs/PartySystem/BUGS.md B45).
         /// </summary>
-        public async UniTask ReleaseAllActiveBudgetedAsync(float msPerFrame)
+        public async UniTask ReleaseAllActivePacedAsync(SceneExitReleasePacer pacer)
         {
             if (_activeObjects.Count == 0) return;
             var itemsToRelease = new List<T>(_activeObjects);
@@ -231,27 +231,40 @@ namespace CosmicShore.Utility
 
             int left = itemsToRelease.Count;
             PendingReleaseCount += left;
-            var clock = System.Diagnostics.Stopwatch.StartNew();
+            var overflow = new List<T>();
             try
             {
-                for (int i = 0; i < itemsToRelease.Count; i++)
+                while (left > 0)
                 {
-                    var item = itemsToRelease[i];
-                    if (item)
+                    int slice = pacer.Take(Time.frameCount, Time.unscaledDeltaTime * 1000f, left);
+                    overflow.Clear();
+                    for (int n = 0; n < slice; n++)
                     {
-                        OnReturnedToPool(item);
-                        item.transform.SetParent(transform);
-                        pool.Release(item);
-                    }
-                    left--;
-                    PendingReleaseCount--;
+                        // Newest first: they are the last children of the pool's transform, so each one leaves
+                        // the end of a very long child list instead of its front.
+                        var item = itemsToRelease[--left];
+                        PendingReleaseCount--;
+                        if (!item) continue;
 
-                    if ((i & 31) == 31 && clock.Elapsed.TotalMilliseconds >= msPerFrame)
-                    {
-                        await UniTask.Yield(PlayerLoopTiming.Update);
-                        if (!this) return;   // the pool went with its scene
-                        clock.Restart();
+                        OnReturnedToPool(item);
+                        if (pool.CountInactive < maxSize)
+                        {
+                            item.transform.SetParent(transform);
+                            pool.Release(item);
+                        }
+                        else overflow.Add(item);
                     }
+
+                    if (overflow.Count > 0)
+                    {
+                        OnDiscardingOverflow(overflow);
+                        for (int i = 0; i < overflow.Count; i++)
+                            OnDestroyPoolObject(overflow[i]);
+                    }
+
+                    if (left == 0) break;
+                    await UniTask.Yield(PlayerLoopTiming.Update);
+                    if (!this) return;   // the pool went with its scene
                 }
             }
             finally
@@ -259,6 +272,10 @@ namespace CosmicShore.Utility
                 PendingReleaseCount -= left;   // an exception or a destroyed pool leaves nothing counted
             }
         }
+
+        /// <summary>One slice of <see cref="ReleaseAllActivePacedAsync"/>'s overflow, just before each is destroyed:
+        /// release here, in one call, what every object would otherwise release alone in its OnDestroy.</summary>
+        protected virtual void OnDiscardingOverflow(List<T> items) { }
 
         /// <summary>
         /// Synchronously returns all active objects to the pool.

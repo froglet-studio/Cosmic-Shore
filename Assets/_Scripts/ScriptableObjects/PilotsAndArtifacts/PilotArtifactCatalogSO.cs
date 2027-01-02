@@ -150,6 +150,16 @@ namespace CosmicShore.ScriptableObjects
             return null;
         }
 
+        /// <summary>The first pilot, in authored order, that carries <paramref name="sight"/> and a
+        /// <paramref name="vesselClass"/> hull can fly; null when none (or the sight is None).</summary>
+        public PilotSO FirstPilotWithSight(PilotVision sight, VesselClassType vesselClass, IReadOnlyList<VesselKeyword> keywords)
+        {
+            if (pilots == null || sight == PilotVision.None) return null;
+            foreach (var pilot in pilots)
+                if (pilot && pilot.Vision == sight && IsOffered(pilot, vesselClass, keywords)) return pilot;
+            return null;
+        }
+
         /// <summary>
         /// The artifact <paramref name="slot"/> carries: its chosen artifact when that artifact still
         /// exists and the slot's vessel can still carry it, otherwise none.

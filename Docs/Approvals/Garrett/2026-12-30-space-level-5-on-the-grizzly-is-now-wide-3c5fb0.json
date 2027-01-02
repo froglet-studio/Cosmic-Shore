@@ -1,0 +1,26 @@
+{
+  "id": "2026-12-30-space-level-5-on-the-grizzly-is-now-wide-3c5fb0",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-30T12:50:31+00:00",
+  "area": "the Grizzly's Space level 5",
+  "summary": "Space level 5 on the Grizzly is now Wide Pop: while the upgrade is live a clean pop of a trigger bomb counts from 25 u behind the hull instead of 15 u. It replaces Safe Detonation (friendly fire off), which was gated only on the retired charged cannon and did nothing on the bombs because they already spare your own domain.",
+  "why": "Yash chose it on 2026-12-30 so that reaching Space 5 does something for a player. Space is the bombs' reach, and the clean pop is the new skill of plant and pop. One number, widePopRadius on GrizzlyTriggerBombConfig.asset. The card's upgraded icon still shows the old shield art. An older idea for this slot, Cluster Bomb, is still listed as proposed in the Loop Atlas.",
+  "branch": "claude/ys-grizzly-1230-335a7f",
+  "commit": "6c53a1b33",
+  "paths": [
+    "Assets/Resources/ElementalAbilityMaps/Grizzly.asset",
+    "Assets/_SO_Assets/VesselActions/Grizzly/GrizzlyTriggerBombConfig.asset",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Data Containers/GrizzlyTriggerBombConfigSO.cs",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/GrizzlyTriggerBombExecutor.cs"
+  ],
+  "loop": {
+    "vessels": [
+      "Grizzly"
+    ],
+    "elements": [
+      "Space"
+    ],
+    "step": "1"
+  }
+}

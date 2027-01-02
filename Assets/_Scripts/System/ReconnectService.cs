@@ -205,6 +205,11 @@ namespace CosmicShore.Core
                 //    put us straight back offline when it is set.
                 OfflineModeService.EndOfflineSession(_gameData);
 
+                //    The match, if there was one, ended with the shutdown too. The disconnect notice offers
+                //    Reconnect inside a match, and that sign-in comes BEFORE Menu_Main can clear the flag
+                //    (MainMenuController): left set, it would start a match setup in the auth scene.
+                _gameData.IsMultiplayerMode = false;
+
                 // 4. Re-arm auth. Without clearing the success latch a successful sign-in
                 //    would not re-raise OnSignedIn, and nothing downstream would start.
                 _authFacade?.ResetForReconnect();

@@ -156,7 +156,11 @@ namespace CosmicShore.Gameplay
         public void TakeDepartures(System.Collections.Generic.ISet<string> into) => _departures.TakeInto(into);
 
         /// <inheritdoc/>
-        public bool ConsumeRosterChanged() => System.Threading.Interlocked.Exchange(ref _rosterChanged, 0) == 1;
+        public bool ConsumeRosterChanged()
+        {
+            MarkLoss();   // polled on the main thread while a session is held, so the mark lands within a frame or so
+            return System.Threading.Interlocked.Exchange(ref _rosterChanged, 0) == 1;
+        }
 
         private void MarkRosterChanged() => System.Threading.Interlocked.Exchange(ref _rosterChanged, 1);
         private void OnSessionPlayerJoined(string playerId) => MarkRosterChanged();
@@ -167,6 +171,19 @@ namespace CosmicShore.Gameplay
         }
         private void OnSessionPlayerPropertiesChanged() => MarkRosterChanged();
 
+        // B68: the service's own word that this machine is out of the session. The Sessions SDK then closes the Netcode
+        // link itself, and without this the log said only "Host disconnected". ClearSession marks it too, in case the
+        // recovery gets there first; Take makes it one mark.
+        private readonly SessionLossReport _loss = new();
+        private void OnSessionRemovedUs() => _loss.Note(PartyDropReasons.RemovedByOthers);
+        private void OnSessionDeleted()   => _loss.Note(PartyDropReasons.SessionDeleted);
+
+        private void MarkLoss()
+        {
+            string why = _loss.Take();
+            if (why != null) NetSessionRecorder.Mark("sessionLost", why);
+        }
+
         /// <summary>Wires every session event this service listens to; called right after each assignment.</summary>
         internal void Attach(ISession session)
         {
@@ -174,6 +191,8 @@ namespace CosmicShore.Gameplay
             session.PlayerJoined            += OnSessionPlayerJoined;
             session.PlayerHasLeft           += OnSessionPlayerHasLeft;
             session.PlayerPropertiesChanged += OnSessionPlayerPropertiesChanged;
+            session.RemovedFromSession      += OnSessionRemovedUs;
+            session.Deleted                 += OnSessionDeleted;
             session.Changed                 += LobbyReadPacer.NoteSdkSessionChanged;   // B54: the SDK may have just read it
         }
 
@@ -183,6 +202,8 @@ namespace CosmicShore.Gameplay
             session.PlayerJoined            -= OnSessionPlayerJoined;
             session.PlayerHasLeft           -= OnSessionPlayerHasLeft;
             session.PlayerPropertiesChanged -= OnSessionPlayerPropertiesChanged;
+            session.RemovedFromSession      -= OnSessionRemovedUs;
+            session.Deleted                 -= OnSessionDeleted;
             session.Changed                 -= LobbyReadPacer.NoteSdkSessionChanged;
         }
 
@@ -382,6 +403,7 @@ namespace CosmicShore.Gameplay
             var session = ActiveSession;
             bool wasHost = session.IsHost;
             ClearSession();
+            NetSessionRecorder.Mark("sessionLeft", wasHost ? "host" : "guest");
             try
             {
                 if (wasHost)
@@ -484,6 +506,7 @@ namespace CosmicShore.Gameplay
             if (ActiveSession == null) return;
             CSDebug.LogVerbose(CSLogChannel.Party, $"[PartySessionService] Clearing session reference {ActiveSession.Id}.");
             Detach(ActiveSession);
+            MarkLoss();
             ActiveSession         = null;
             System.Threading.Interlocked.Exchange(ref _rosterChanged, 0);
             _departures.Clear();
