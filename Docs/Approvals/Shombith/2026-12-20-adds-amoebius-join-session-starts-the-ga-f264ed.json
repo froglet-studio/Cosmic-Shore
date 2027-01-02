@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-20-adds-amoebius-join-session-starts-the-ga-f264ed",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-20T01:48:43+00:00",
+  "area": "Amoebius launcher and player (amoebius:// links, control port)",
+  "summary": "Adds amoebius://join/SESSION (starts the game online and presses the game's own Join or Spectate), the control verbs join and presence, and a presence.json the game writes for a host app. Link-started games can now start online (join only). For Yash's ask: teammates join his running game from the Hub.",
+  "branch": "claude/gifted-moore-4246b3",
+  "commit": "81810de31"
+}
