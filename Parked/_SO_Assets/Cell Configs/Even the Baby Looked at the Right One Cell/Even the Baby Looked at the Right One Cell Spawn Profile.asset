@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Even the Baby Looked at the Right One Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: a45bad4885508eda1c75be13eaacdada, type: 2}
+  - {fileID: 11400000, guid: 0661ab535ca2aca1451c5f92a72b514e, type: 2}
+  - {fileID: 11400000, guid: f5a065ef16f2d691b212831d4898bb91, type: 2}
+  - {fileID: 11400000, guid: 991cdef0105662d4ee371a32ac0568a8, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 9e4cbdfde76de3fa86cfd144971cdada, type: 2}
+  - {fileID: 11400000, guid: 240626452fd67561e88a6463d9d8760f, type: 2}
+  - {fileID: 11400000, guid: 3827d81e50c089d387e630336836a622, type: 2}
+  - {fileID: 11400000, guid: 4fcbd661080ab693df034659e3d4ba0f, type: 2}
+  - {fileID: 11400000, guid: 4cacfff09733eda202612bd7ee1ec25c, type: 2}

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Went Past the Drawing Without Even Slowing Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Went Past the Drawing Without Even Slowing Down
+  Description: And they did not think that a bee knows who you are. Because a bee has got a brain like a grain of sand. And so they got photographs, and they were just men, with no hair on, the photographs that you do in a machine. And they put them up on a wheel. And there was one man, and if you went to him there was sugar. And if you went to the other men there was a drop of something horrid. And she went to the horrid one, and she wiped her feet. And then she got it. And they turned the wheel round so that he was in a different place. And they washed it, so that it was not the smell. And they took the sugar away. And she came in at the window, and she went along, no, no, no. And there you are! She went right up to his nose. And she stopped in the air and she looked at him. And they left it for two days, and she still knew. But if he was upside down she did not. And I would not either.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b8a56a20bbf3a3d09c2cff8de48f5495, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fee3d9b2a8d7067eb76a942fbb791be, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c3bde584b79e13ea5d082a62bea7244c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1cabf02360cb14e744ceb3b078fc3786, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 18200
+    FrenzyExit: 17600
+    RestlessEnterVolume: 40489200
+    RestlessExitVolume: 40486000
+    FrenzyEnterVolume: 40542600
+    FrenzyExitVolume: 40533000

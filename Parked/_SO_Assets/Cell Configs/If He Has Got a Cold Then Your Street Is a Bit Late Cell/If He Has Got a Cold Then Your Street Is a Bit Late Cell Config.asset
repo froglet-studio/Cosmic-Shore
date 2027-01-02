@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: If He Has Got a Cold Then Your Street Is a Bit Late Cell Config
+  m_EditorClassIdentifier:
+  CellName: If He Has Got a Cold Then Your Street Is a Bit Late
+  Description: It is a big city and it is all electric, and it is so bright that you cannot see any stars. And there are fifteen hundred lamps, and they are not electric. And they are gas, and there is a tiny clock in each one, and somebody has to wind it up. And there are five of them, five men, and that is all of the men there are. And one has got a ladder, and one has got a motorbike with a ladder on, and he goes round, and he leans it on the bar, that is what the bar is for, and up he goes. And he gives the little white sock a poke and it goes, pop. And it is not like the other light. It is like butter. And there is one that is in front of a palace, and there is one that runs on smells, and it is out of the drains, and it has never gone out. And there is one that a car keeps hitting. And in the war they put them all out, and then one night they lit them all again, and everybody stood in the street and did not say anything. And the moths like them the best. And they wanted to change them. And people said, no you do not. And there is a lady, and she waits at the window, and when hers comes on she says, there he is, and she draws the curtains.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4107e31935fb49172038f4bfdacc3159, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 60e102b6590139257ebb68e50bfdae33, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 20300
+    FrenzyExit: 19700
+    RestlessEnterVolume: 34997200
+    RestlessExitVolume: 34994000
+    FrenzyEnterVolume: 35052600
+    FrenzyExitVolume: 35043000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Broke In and They Did Not Take Any Money Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Broke In and They Did Not Take Any Money
+  Description: And there is a man who makes a cheese and it is as big as a car wheel. And you can not sell it yet. It has got to sit there for two years and think. And he has got to pay the milk lady now. And so he goes to the bank. And they say, what have you got. And he says, I have got a cheese. And they say, all right! And they take it, and they give him the money, and they put it in the safe. And it is a safe as big as a cathedral. And there are four hundred thousand of them, and they go up to the ceiling. And there is somebody who turns them over, and there is somebody who gives them a brush. And there is an old man with a little silver hammer, and he hits them and he listens. And if it says tock then it is good, and if it says tuck there is a hole in it. And he has done it for all his life and he can hear a hole as big as a pea. And there was a robber! And he had a lorry. And he dug a tunnel. And he had five hundred and seventy away before they stopped him. And they smelled him coming. And if the man does not pay it back then the bank has got a cheese. And I want to put my money in there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ebf0f2d461281e219502b3c9d05befdf, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3118f8282d8ccaea87a3c648bec92b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e63155a83614edc900fcaacf674f9d3f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a380d64ac17120326b217974878a7d97, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 20500
+    FrenzyExit: 19900
+    RestlessEnterVolume: 42206200
+    RestlessExitVolume: 42203000
+    FrenzyEnterVolume: 42269600
+    FrenzyExitVolume: 42260000

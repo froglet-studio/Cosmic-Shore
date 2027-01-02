@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The More There Was in It the More They Ran After You Cell Config
+  m_EditorClassIdentifier:
+  CellName: The More There Was in It the More They Ran After You
+  Description: There were some people and they lost their purses. And they did it on purpose, and they did it all over the world. And they went in a bank, and they went in a museum, and they went in a police station, and they said, I have found this, somebody must have dropped it, I have got to go. And they put it on the counter. And you could see through it. And there was a key in it, and there was a list that said milk and bread and bananas. And some had not got any money. And some had got a bit of money. And they thought, well, if there is money in it then they will keep it. And they asked all the professors and they said so too. And then they went home and they waited for the letters. And they came. And there were more for the ones with the money! And so they lost some with a great lot of money. And there were more again! And it was in Denmark and it was in Peru and it was everywhere. And it was because of the lady with the bananas. And they did not want to be a thief, not even in their own head. And there was a man in a post office and he ran all the way down the street in his slippers. And he was waving it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 73e306de6afd903441007595644b1555, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6292aa56bab308c551d4f583327434bb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 24300
+    FrenzyExit: 23700
+    RestlessEnterVolume: 47420200
+    RestlessExitVolume: 47417000
+    FrenzyEnterVolume: 47471600
+    FrenzyExitVolume: 47462000

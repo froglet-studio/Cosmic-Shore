@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Could Do Sit and It Could Do Stay and It Was a Stone Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Could Do Sit and It Could Do Stay and It Was a Stone
+  Description: It is a box and it has got a handle and some holes for air, and there is straw in it, and there is a stone. And there was a man and he was in a bar, and his friends were moaning about their dogs, and their cats, and their fish. And he said, I have got a stone. And he said, it never needs a walk, and it does not wee, and it will not die. And they laughed. And he went home and he did not go to sleep. And he wrote a book, it was thirty-two pages, and it was how to look after your stone. And it said how to teach it things. And sit was easy, and stay was easy. And play dead, it could do that better than a dog. And come was hard. And attack, for that you had to help it, you had to throw it. And he got the stones from a beach and they were a penny. And he put them in a shop. And everybody bought one for Christmas, there were more than a million, and he got a big car. And by February nobody wanted them. And there are still some of them on shelves. And my grandad has got his. And he takes it out of the box sometimes. And he says, good boy.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7a66941e1c49b2638c5ff714e81c5f3c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b24c9921a76b95103738ad29d50c9033, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ca189d7926047cf90c8ad3fc04e57ac3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bdf8f96d60ccc9d91be39c9cceeeeb4c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 16200
+    FrenzyExit: 15600
+    RestlessEnterVolume: 42873200
+    RestlessExitVolume: 42870000
+    FrenzyEnterVolume: 42929600
+    FrenzyExitVolume: 42920000

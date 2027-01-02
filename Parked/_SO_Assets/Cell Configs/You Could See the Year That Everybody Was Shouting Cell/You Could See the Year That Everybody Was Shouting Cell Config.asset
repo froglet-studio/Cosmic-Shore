@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Could See the Year That Everybody Was Shouting Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Could See the Year That Everybody Was Shouting
+  Description: And she does not have a finger to put in her ear, and so it has all been in there since she was born. And it is a stick! And it is as long as your arm. And it was in a museum, in a drawer, and there was a drawer next to it and that was the same. And it smells like a candle in a shoe. And a man cut one down the middle. And it was stripes. It was like a tree. There is a light one for when she was having her dinner, and there is a dark one for when she was going along. And that is one year. And you can count them, and she was twelve, and there was one who was a hundred. And he cut a tiny bit out of every stripe and he put it in a machine. And it said how worried she had been! And there was the year when she had her baby. And then there was a bit in the middle where they were all worried, every single one of them in all the drawers. And he looked it up. And it was the war. And nobody had been after them, they were left alone. It was only the noise. And then it went down again. And she had kept it all that time in her ear.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c2ec52d87b8cb902e399b7700c557b5d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3118f8282d8ccaea87a3c648bec92b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5ef03a4be18370a0d0c5f9ebb298a26f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 15e3ac0925af8235b54ddcd951bf90a3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 16100
+    FrenzyExit: 15500
+    RestlessEnterVolume: 54125200
+    RestlessExitVolume: 54122000
+    FrenzyEnterVolume: 54182600
+    FrenzyExitVolume: 54173000

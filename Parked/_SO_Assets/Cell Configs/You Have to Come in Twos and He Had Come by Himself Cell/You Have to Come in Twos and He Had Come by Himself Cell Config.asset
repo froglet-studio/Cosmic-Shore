@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have to Come in Twos and He Had Come by Himself Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have to Come in Twos and He Had Come by Himself
+  Description: There is a town and it is called Twinsburg. And it was two brothers who gave it the name, and they were twins, and they were so the same that they had the same coat, and they married two sisters, and they had one farm, and they even went on the same day. And now in the summer everybody comes. And there are two of him, and there are two of her, and there are two old ladies with two sticks. And there are two babies in one pram, and they are looking at two babies in one pram. And they have all got the same hat on. And there is a race, and nobody knows who won it. And there is a policeman, and he is telling a man to move his car, and then there is the man again. And he took off his hat and he rubbed his eyes. And there are two scientists, and they are not twins, and they have got a tent, and they say, will you smell this please, and will you, please. And there is a parade, and it is so long, and it looks like somebody has done it with a mirror. And there is a boy and he has come by himself, and he is just a one, and he has got an ice cream. And somebody said, where is your other one. And he thought about it. And he held up the ice cream to the window of the shop. And there he was, and he had got one as well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4780475129f17d4f62dc3a659957c1af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 66a340bb0d838f5e7532ebfdc906e2e2, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e0055d30cb1556d50a86d694d2647321, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ad94a212db457686bb34d8bd07d8f960, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 25200
+    FrenzyExit: 24600
+    RestlessEnterVolume: 54700200
+    RestlessExitVolume: 54697000
+    FrenzyEnterVolume: 54754600
+    FrenzyExitVolume: 54745000

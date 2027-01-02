@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: And Then One of Them Wanted to Come In Cell Config
+  m_EditorClassIdentifier:
+  CellName: And Then One of Them Wanted to Come In
+  Description: And there was a farm and it was all foxes and it was so cold that your eyes stuck. And they bit. And a man said, I want to know how you get a dog. And so he went along with a big glove, and he put it in. And if a fox bit the glove he said no thank you. And if a fox only looked at it he put a tick. And he let the ones with a tick have the babies. And then he did it again with the babies. And he did it again. And it was four goes and one of them wagged! And nobody had told him about wagging. And he did it again. And then there was one that licked. And then it all went funny. Their ears flopped down. And their tails went curly like a pig's. And they came out in patches, like a cow. And he had not asked for any of that. He only asked for nice. And they barked when a car came. And one of them went home with a lady and slept on the bed, and she sat on the step with her at night. And it had been fifty years and it was still cold. And they all come to the front now when they hear the boots.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4f29d7a73c1b73266038fb4ec6c42743, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0945ca709652e127e0a59f15d75b1b1e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 721ef2349229c0ed5849cc63618276b0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 18200
+    FrenzyExit: 17600
+    RestlessEnterVolume: 29894200
+    RestlessExitVolume: 29891000
+    FrenzyEnterVolume: 29945600
+    FrenzyExitVolume: 29936000

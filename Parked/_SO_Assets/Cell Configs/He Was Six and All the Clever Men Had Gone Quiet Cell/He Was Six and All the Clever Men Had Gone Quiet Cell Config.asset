@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Six and All the Clever Men Had Gone Quiet Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Six and All the Clever Men Had Gone Quiet
+  Description: Somebody gave the lord an elephant. And it was grey and it was as big as a gate house, and nobody had ever seen one. And the lord walked all round it. And he said, how heavy is that. And there was not a pair of scales in the whole of China that you could sit it on. And the clever men all looked at their shoes. And one of them said, we could cut it up. And the elephant looked at him. And there was a little boy, he was the lord's little boy, and he was six. And he said, put it on a boat. And so they did, and there was a plank and it did not like the plank. And it stood in the middle. And the boat went down and down, and the water came right up the side. And he leaned over and he made a mark, just where it was wet. And they got the elephant off, and the boat came up again. And then he said, now stones. And they put stones in, and they were all sorts, and they put in more and more until the water came up to the mark. And there you are! It is as heavy as that. And you can weigh a stone. And they did them one by one, and it took until it was dark. And all the clever men were carrying. And the elephant had a drink out of the river and the mark was wrong again. And his dad did not say anything. He just picked him up and put him on top of it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fac972ae68f34a75e7ff56e505fc6fae, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 28cbf735c638adc02a5c237353a284cb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 20600
+    FrenzyExit: 20000
+    RestlessEnterVolume: 41823200
+    RestlessExitVolume: 41820000
+    FrenzyEnterVolume: 41873600
+    FrenzyExitVolume: 41864000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Cow Knew the Way and So the Cow Took Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Cow Knew the Way and So the Cow Took Him
+  Description: It is a lane and it is late, and there is a man, and there is a cow, and one of them is walking straight. And there is a law from Queen Victoria, and it says that you must not be drunk when you are in charge of a cow. And it is a horse as well, and it is a steam engine, and it is a gun if it is loaded. And you can go to prison for a month. And he had only gone in for one. And he had tied her to the railing, and she had eaten the flowers in the window box, and somebody had put a hat on her. And he came out and he undid the wrong knot, and he undid it again. And he said, come on, Daisy. And her name is Margaret. And they went down the lane, and he went from one side to the other side, and she went down the middle. And there was a policeman with a bicycle. And he said, who is in charge of this cow? And they all thought about it. And the cow looked at him. And he wrote in his book, the cow is in charge. And you are allowed to be a sober cow in charge of a man. And so he went home on his bicycle. And she opened the gate with her nose. And she put him in the hay. And she shut it. And in the morning he had got such a headache, and she wanted to be milked.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8f114bd14cd59f8d0ca9fae1afd83e48, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2f06c2c0371730e722fb00697ea977d8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 18900
+    FrenzyExit: 18300
+    RestlessEnterVolume: 44046200
+    RestlessExitVolume: 44043000
+    FrenzyEnterVolume: 44101600
+    FrenzyExitVolume: 44092000

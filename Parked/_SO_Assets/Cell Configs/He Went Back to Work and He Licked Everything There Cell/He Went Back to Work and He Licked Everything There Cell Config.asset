@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Went Back to Work and He Licked Everything There Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Went Back to Work and He Licked Everything There
+  Description: He had been at work all day and he was making things out of coal. And he was late, and so he did not wash his hands. And he sat down, and there was a bread roll, and he had a bite. And it was sweet. And he said to his wife, is this a cake. And she said, it is a roll. And he had a drink of water, and that was sweet, and he wiped his moustache and the napkin was sweet. And he looked at his thumb. And she said, do not, Constantin. And he licked it. And his eyes went very big. And he got up, and he did not have his pudding, and he had his napkin on, and he ran all the way back in the dark. And there were a hundred little dishes. And there were bottles, and there were pots, and some of them were brown. And he started at one end. And he licked all of them. And nobody should ever do that. And there was one that had boiled over, and it was at the back. And it was three hundred times. And one bag of it is a whole ship of sugar. And there were some sugar men and they looked up. And there was a president with a big moustache and he had some every day, and somebody said that it was bad for you. And he banged on the table, and he said, anybody who says that is an idiot. And there is a tiny pink packet, and it is by the teapot. And it is still a bit coal.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7a66941e1c49b2638c5ff714e81c5f3c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0bd2b1a33bf973b0c88e1e3a103c8aed, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f151a072073c3fa2d3c87bfa63e50467, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 19300
+    FrenzyExit: 18700
+    RestlessEnterVolume: 60279200
+    RestlessExitVolume: 60276000
+    FrenzyEnterVolume: 60333600
+    FrenzyExitVolume: 60324000

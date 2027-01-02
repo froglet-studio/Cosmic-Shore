@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Came Up Through the Seat and It Was Late Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Came Up Through the Seat and It Was Late
+  Description: And there was a film and it was a murder. And there was a pipe under every seat, and it came up by your knee. And when somebody opened some bread, there was bread! It went pssst and it was in your nose. And there were thirty smells and they were all on a belt in little bottles, and there was a needle that went in. And there were roses and there was a barrel of wine falling down the stairs, and there was shoe polish and there was the sea. And that was how you did it, because the man who had done it had a pipe, and it was always the same tobacco, and you could smell him before he came in. And that is the best idea that there has ever been. But then. It hissed. And the people up at the top got it late, and so they had peaches when it was a train. And everybody was going, sniff, sniff, sniff, sniff, all of them together, and nobody could hear the words. And the smells did not go home, they stopped there, and they got mixed up. And it was roses and shoe polish. And a man who had a cold did not know what was going on at all. And somebody opened an orange, and it was a real one. And everybody looked at the screen.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6cd74c388aee1dc4f36f8715315b1e37, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dad15e814ca28ad2a65525857fc1ad29, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6700
+    RestlessExit: 6500
+    FrenzyEnter: 16600
+    FrenzyExit: 16000
+    RestlessEnterVolume: 39163200
+    RestlessExitVolume: 39160000
+    FrenzyEnterVolume: 39220600
+    FrenzyExitVolume: 39211000

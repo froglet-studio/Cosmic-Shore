@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were Going to Call It the Place of Friendship Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were Going to Call It the Place of Friendship
+  Description: It is a tiny country and it is shaped like a slice of cake, and it is because of a hill, and there is zinc in the hill. And there was a king on one side and a king on the other, and they both wanted it. And they could not agree. And so they drew two lines, and they said, the bit in the middle is nobody's, just for now. And just for now was a hundred years. And there were three thousand people in it. And there was one policeman, and he had a sword and a hat with a feather, and he played cards. And you did not have to be a soldier. And you did not pay much. And there were sixty places to have a drink, and it was one street. And then the zinc was all gone. And the doctor had an idea, and it was that everybody in the world should speak the same words, new ones, and it could begin here. And he taught them, in the pub, and they had a song and a flag. And there was a place where four countries met and you could stand on it and be in all of them. And then there was a big war and they took it away. And there are some of the stones left. And there is a cow and she stands in two.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b24c9921a76b95103738ad29d50c9033, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2d376440dcb682441df37552a9c29c5e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3650edbc9b51d4e74968fffd61f23bd7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 15900
+    FrenzyExit: 15300
+    RestlessEnterVolume: 51310200
+    RestlessExitVolume: 51307000
+    FrenzyEnterVolume: 51364600
+    FrenzyExitVolume: 51355000

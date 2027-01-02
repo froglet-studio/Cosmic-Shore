@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Four of Them Grew One and Nobody Would Sit Next to Them Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 9cf728c01bab32392e495f908ec8a819, type: 2}
+  - {fileID: 11400000, guid: 3e9f0fe87a974435b3ce9fa02b550d8a, type: 2}
+  - {fileID: 11400000, guid: 31bf80d25745cbb4dc61309d84f82e96, type: 2}
+  - {fileID: 11400000, guid: b1d2ff4d1dc26a7e2a2ca28defd75746, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 288bc92a143041374cbb294f17d8bfac, type: 2}
+  - {fileID: 11400000, guid: ddf27e916ae941fc879c26e73380e606, type: 2}
+  - {fileID: 11400000, guid: e0e9987bcf4ea541b0e6882ef5592321, type: 2}
+  - {fileID: 11400000, guid: 0db26f3810fc1e474f60ce0b03b406db, type: 2}
+  - {fileID: 11400000, guid: 4955645372236019919f0478401edc4b, type: 2}

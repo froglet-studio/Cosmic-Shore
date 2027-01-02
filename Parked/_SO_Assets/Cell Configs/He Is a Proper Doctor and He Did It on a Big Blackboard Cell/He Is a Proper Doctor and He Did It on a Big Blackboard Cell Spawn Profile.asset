@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: He Is a Proper Doctor and He Did It on a Big Blackboard Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: dff2ccf8ae91a2ade419805ddfaf924e, type: 2}
+  - {fileID: 11400000, guid: e7e8dde02d6843013c3c1cab154224b1, type: 2}
+  - {fileID: 11400000, guid: 4fd25d218b58dd0b6de3d197b374043a, type: 2}
+  - {fileID: 11400000, guid: 2a3b392b73519503e6dc43452a0a3e3b, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: ea1e4540c91e3d41bdabc7c9f0536dbf, type: 2}
+  - {fileID: 11400000, guid: 97b520e0681c6af920b30b3ed18e57f3, type: 2}
+  - {fileID: 11400000, guid: d46a7fa134bcc9dce6d73c3cf5484d76, type: 2}
+  - {fileID: 11400000, guid: 64e762e8228f12e65fa0e8403d9395b9, type: 2}
+  - {fileID: 11400000, guid: cd67513a725e346bec838de54793e58d, type: 2}

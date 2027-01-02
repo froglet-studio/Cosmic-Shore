@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was the Duke's and He Had Only Come to Watch Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was the Duke's and He Had Only Come to Watch
+  Description: What is a diamond? It is the hardest one, and it goes on for ever. And there was a man in Paris and he said, but does it. And he borrowed one. And there was a garden with a palace in it, and they put a cart there, and it was as big as a ship. And it had got two glass lenses on it, and the big one was taller than a man, and it was full of vinegar. And there was a seat and there were wheels, and you turned a handle and it followed the sun. And they all put on a wig and dark glasses. And they put the diamond in a little dish. And all of the sun went in at the big end, and it came out at the little end, and it was only as big as a pea. And it got on the diamond. And it began to glow! And it got smaller. And there was not any smoke and there was not any ash. And then the dish was empty! And everybody leaned over and they looked in it. And nobody said a word. And he said, it was only coal, ladies and gentlemen, it was a very tidy bit of coal. And the duke said, that was mine. And it had gone up in the air, and they had all been breathing it. And so there is a bit of diamond in the pigeons.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4e2233bf914e91c17d107c5e30b0734b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8665e5bb6042ff1a949c91efa3efb103, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 19700
+    FrenzyExit: 19100
+    RestlessEnterVolume: 35620200
+    RestlessExitVolume: 35617000
+    FrenzyEnterVolume: 35685600
+    FrenzyExitVolume: 35676000

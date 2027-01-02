@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Bubble Got It Right and the Man With the Ruler Did Not Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Bubble Got It Right and the Man With the Ruler Did Not
+  Description: And there are four towns and they want some roads. And there is not a lot of money. And you have to be able to get from all of them to all of them. And everybody does a cross. And the man with the ruler did a cross as well, and he was paid for it. And then there was a professor and he got two bits of glass, and he put four pegs in between them where the towns were. And he dipped it in a washing up bowl. And he pulled it out. And there was a bubble in there! And it was not round. It was all straight walls, standing up, and they went from peg to peg. And they jiggled. And then they stopped. And it was not a cross. It was like two letter Y's holding hands, and it is shorter. Because a bubble is lazy, and it always has as little as it can. And they always meet in threes, and they are always the same, like a slice when there are only three of you. And he did it with five towns and he did it with a whole country, and he blew on it and it thought again. And the man with the ruler came and had a look. And he put his ruler away. And then it popped.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fc7efb050b88b921aa7cc4ac88055abc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6bcb67fc474126ed0d96fafeec8ff50e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 803b2f1005471664ffcf17747dc8e97b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 19300
+    FrenzyExit: 18700
+    RestlessEnterVolume: 68218200
+    RestlessExitVolume: 68215000
+    FrenzyEnterVolume: 68270600
+    FrenzyExitVolume: 68261000

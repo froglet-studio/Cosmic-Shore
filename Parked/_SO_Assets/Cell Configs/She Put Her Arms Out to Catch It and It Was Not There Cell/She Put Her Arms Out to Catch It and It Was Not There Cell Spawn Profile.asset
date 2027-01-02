@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: She Put Her Arms Out to Catch It and It Was Not There Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 9600d8fb45296254cc70d2f0cd2c1766, type: 2}
+  - {fileID: 11400000, guid: b6e52823dbe5acf2e9c01362f95a207b, type: 2}
+  - {fileID: 11400000, guid: e2b4c3ba2747b11140882ab2a39e816b, type: 2}
+  - {fileID: 11400000, guid: f806965262bbeeedc4bb9b75e355b726, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 2f14f72d5bde369f10569db40ed41401, type: 2}
+  - {fileID: 11400000, guid: f8fbb135ce369d7efee94e19977fb4c7, type: 2}
+  - {fileID: 11400000, guid: 8ec79846158447607c9f7d9e9c301d2b, type: 2}
+  - {fileID: 11400000, guid: 61524ea0045693c9dbd3fa57c636adca, type: 2}
+  - {fileID: 11400000, guid: 3336bb56df15fccb0fd1ff352211bbab, type: 2}

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: The Higher the Bun Is the More Luck It Has Got in It Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 8eb869bf4d19ad801427da6521dee253, type: 2}
+  - {fileID: 11400000, guid: 05b620e5cdcefacfbcab7d0a5b2da64b, type: 2}
+  - {fileID: 11400000, guid: 3373237f22c59c652422059a8db473a8, type: 2}
+  - {fileID: 11400000, guid: e0106606b6b83e89b9ae8068d4650eae, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: dd08635af095b4e267d272b0c41a7ec3, type: 2}
+  - {fileID: 11400000, guid: 96840235aeff625e65b1d4b12cef50eb, type: 2}
+  - {fileID: 11400000, guid: ae09ce6811c02ccf4f9c45a137da3e59, type: 2}
+  - {fileID: 11400000, guid: 7b12d99a83351dffb85d300d4fc92e6d, type: 2}
+  - {fileID: 11400000, guid: 64312e1b2edc3d83b51126f57c0661bc, type: 2}

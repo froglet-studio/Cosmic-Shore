@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Is Going Away and It Is as Quick as Your Fingernails Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 4d8ed27da8ff95c44cd216b31ef02c6c, type: 2}
+  - {fileID: 11400000, guid: afdd1bb9b4623d56190f5264b51e5589, type: 2}
+  - {fileID: 11400000, guid: f8eb1584931f99cfd485fa06ed825c55, type: 2}
+  - {fileID: 11400000, guid: 3f0a84de488ea95327f976088f24b826, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 8ef5dbf8867c6b0ca0616aedbb3d96c3, type: 2}
+  - {fileID: 11400000, guid: c4506768778cb4d3cd804d37a18668c1, type: 2}
+  - {fileID: 11400000, guid: b2000e286308a799c7bcce17eee5fa7d, type: 2}
+  - {fileID: 11400000, guid: 6f64989c1715ff9a81c8750ccdfa9e94, type: 2}
+  - {fileID: 11400000, guid: a4c42cd631b8e55a6b082804b9d3712f, type: 2}

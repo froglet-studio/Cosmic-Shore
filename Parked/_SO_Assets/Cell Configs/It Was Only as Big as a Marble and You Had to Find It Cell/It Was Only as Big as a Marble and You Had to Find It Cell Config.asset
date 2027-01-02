@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only as Big as a Marble and You Had to Find It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only as Big as a Marble and You Had to Find It
+  Description: It is a stick and it is as bendy as a fishing rod and it is as long as a man, and there is a little white ball, and it is as big as a marble. And there is a thing on the ground and it is a trap, and it has got a spring, and you tap it and the ball jumps up. And then you hit it as hard as you can. And it goes for miles. And there were a lot of men and they were miners and weavers and they were in clogs, and they were on top of a hill in Yorkshire, and it was always windy. And there were thousands of people watching. And they had bets, and the ball was made of pot, and nobody could see it. And there were some men at the other end and that was their job, to see it land, and they had wooden pegs. And you measured it with a chain, and it went in scores, and a score is twenty yards. And they all had their own stick, and they had a different one for when it was windy, and they kept them in a drain so that they would not go dry. And your wife was not allowed to touch it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d7320c90ce944c1fb48d4122c5791054, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9db2bcbe64051b6667c9247cf645b338, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 18000
+    FrenzyExit: 17400
+    RestlessEnterVolume: 46351200
+    RestlessExitVolume: 46348000
+    FrenzyEnterVolume: 46402600
+    FrenzyExitVolume: 46393000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Went Five Miles and Back and He Had Moved On One Tooth Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Went Five Miles and Back and He Had Moved On One Tooth
+  Description: Light is so quick that you can not catch it. You turn it on and it is there already. And there was a man in Paris and he thought, well, I shall need something with teeth. And he had a cog and it had seven hundred and twenty teeth, and it went round if you wound it up. And he put a lamp behind it. And the light went through a gap, and it went out of his dad's window and it went over all the roofs and it went to a hill, and it was five miles away. And there was a mirror on the hill, and it came all the way back. And if the cog was slow then it came in at the same gap, and he saw a little star. And so he wound it up faster. And it went round and round and it hummed. And he had his eye on it. And the star went out! And that was because there was a tooth there now. The light had gone all the way to the hill and all the way back, and in that time the cog had moved on by one half of one tooth. And he had got it. He had got light with a tooth. And he did his sums and it was nearly right. And his dad came in and he said, what is that noise, and can I have my window back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 72c09090b78c67776fb39fa6b0b89801, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ce088c8e98f43fbeb05a33c4cae2be58, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6a21944ce5fdb62796f78197378d6f5f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 20800
+    FrenzyExit: 20200
+    RestlessEnterVolume: 49424200
+    RestlessExitVolume: 49421000
+    FrenzyEnterVolume: 49479600
+    FrenzyExitVolume: 49470000

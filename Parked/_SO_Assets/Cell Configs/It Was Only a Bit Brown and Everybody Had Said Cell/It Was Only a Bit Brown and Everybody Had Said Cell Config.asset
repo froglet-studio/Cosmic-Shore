@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only a Bit Brown and Everybody Had Said Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only a Bit Brown and Everybody Had Said
+  Description: And everybody says it. They say that if you put your tooth in it at night then there is not any tooth in the morning. And it was somebody's cousin who saw it. And so he had a tooth, because it had come out on a toffee. And he got a glass and he poured some in, and it fizzed all round it, and it was very frightened. And he wrote on the glass, do not drink. And he put a saucer on. And he went to bed and he did not sleep. And in the morning it was there! And it was sitting on the bottom and it looked just the same, only a bit cross. And he did an orange one in the next glass, and it was worse. And he did a nail, and it came up lovely. And he did a penny and you could see the Queen's nose. And then they went on holiday and he forgot. And when they came home there was a fur hat on the top of it. And he got it out with a fork. And it was brown and it was soft at the edges like a sweet, and it was still a tooth. And so it is not true, not in one night. And he put it under the pillow. And there was a note, and it said, no thank you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e5c9db924690895c33cae863fa02a29a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c14c63ff72197c6de9325dbbef090f2b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 913753e48e8bac085f8e9d236e4945a7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 17300
+    FrenzyExit: 16700
+    RestlessEnterVolume: 49935200
+    RestlessExitVolume: 49932000
+    FrenzyEnterVolume: 49983600
+    FrenzyExitVolume: 49974000

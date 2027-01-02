@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: And Then They Opened All the Baskets and Went Home Cell Config
+  m_EditorClassIdentifier:
+  CellName: And Then They Opened All the Baskets and Went Home
+  Description: It is a basket and it is full of snakes, and they are the bitey sort, and there are hundreds of baskets. And there were too many snakes in the town. And a man in a big hat said, I will give you a penny for every snake, a dead one. And everybody brought him snakes. And he was very pleased, and he wrote it in a book, and he had a chart, and the chart went up. And they kept on coming, and there were more, and more. And he said, that is funny, I can still see a lot of snakes. And he went for a walk, and he looked over a wall, and there was a lady, and she had got a snake farm. And she had them in rows, and she gave them milk, and they had got names. And everybody was doing it. And he was so cross, and he said, no more pennies, I have finished. And so all the people said, oh, well then. And they had all these snakes and they were not worth anything. And they opened the lids. And now there were three times as many as when he started. And a snake went in his hat. And my teacher says that it is what happens when you give people a sticker.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7a66941e1c49b2638c5ff714e81c5f3c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3118f8282d8ccaea87a3c648bec92b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5239c2b23bc0309433ecd1a4cfdfb482, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8f722b9a73400a5d0f974ef4d411a564, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 21500
+    FrenzyExit: 20900
+    RestlessEnterVolume: 58478200
+    RestlessExitVolume: 58475000
+    FrenzyEnterVolume: 58527600
+    FrenzyExitVolume: 58518000

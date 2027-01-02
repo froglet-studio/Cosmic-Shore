@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: And Then They Opened All the Baskets and Went Home Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: b1e074623a658ee3e92b4612ede1b96e, type: 2}
+  - {fileID: 11400000, guid: 202e0d75846362bd6bbe496b8eb2ca94, type: 2}
+  - {fileID: 11400000, guid: 4e893ef2e250cc46fe40b215e111ed8a, type: 2}
+  - {fileID: 11400000, guid: 8afb3130c0a277c3daafc28617ed4e67, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 227cb6382568dcd8ce2634655232804a, type: 2}
+  - {fileID: 11400000, guid: ae33a082dd50197efcd5ead3fccf5fef, type: 2}
+  - {fileID: 11400000, guid: 141eea5490e3e2b118d9db4a4669e1e5, type: 2}
+  - {fileID: 11400000, guid: 76672b9212aabd24deab4eba5f95bf47, type: 2}
+  - {fileID: 11400000, guid: 05a03871247b33f81df8a0e1fc035076, type: 2}

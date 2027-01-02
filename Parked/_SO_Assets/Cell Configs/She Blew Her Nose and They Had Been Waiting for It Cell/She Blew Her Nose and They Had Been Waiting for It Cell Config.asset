@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Blew Her Nose and They Had Been Waiting for It Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Blew Her Nose and They Had Been Waiting for It
+  Description: And they wanted to know if she had got a cold. And you cannot ask a whale to come in. And if you go up to her in a boat with a needle she goes down, and that is that. And so somebody thought about her nose, because it is on the top. And they got a toy helicopter, and they tied some little dishes on under it. And they stood on the boat and somebody had a box with two sticks. And everybody was looking. And there was nothing. And then she came up like an island! And she went PFFF and it was as high as a house. And the helicopter went right through the middle of it. And it wobbled. And it came back and it was all dripping and it smelled of the worst thing there is. And they were so pleased. And they put the lids on. And you can tell nearly everything from it, if she is poorly, and who her mother was. And they did it to a grey one and a blue one and one as big as three buses. And she never even looked up. And somebody had to wipe the helicopter, and it was the new boy.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 170a7d11b8a120877771c2fa104f60c8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cb29e2ece6d3f81c7159495072ac4eae, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5ded76a2176cd68e6760d8e36650fdf8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 15700
+    FrenzyExit: 15100
+    RestlessEnterVolume: 28445200
+    RestlessExitVolume: 28442000
+    FrenzyEnterVolume: 28501600
+    FrenzyExitVolume: 28492000

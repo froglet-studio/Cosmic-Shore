@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has to Be Cold and It Has to Shake and So We Went Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has to Be Cold and It Has to Shake and So We Went Up
+  Description: And they were on an island and it was so hot that you could not touch your own plane. And nobody had had an ice cream for a year. And there was a man there and he thought about it. You have to have it cold, and you have to shake it. And he looked up. And it is freezing up there! It is so cold that your eyes hurt. And it shakes. And so he got a big tin, and they put milk in it, and powder, and cocoa. And he tied it on the back, and there was a little propeller on it, off something else, and it went round in the wind and it stirred. And they went up. And they went up as high as you can go. And they flew round and round, and it was a very important test, that is what they wrote down. And there was somebody shooting at them, and they were too high up, it came nowhere near, and they were only waiting for it to set. And they came down very carefully. And there was a hundred people with a spoon! And it was lumpy. And somebody cried. And the next day they did it again and they said that the engine was making a funny noise. And the man in charge came to see what was going on. And he said, is there any left.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3fbf14c96342aeace447fceab8363387, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 65451046df0c651402ecb8c48167817b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 17000
+    FrenzyExit: 16400
+    RestlessEnterVolume: 29021200
+    RestlessExitVolume: 29018000
+    FrenzyEnterVolume: 29077600
+    FrenzyExitVolume: 29068000

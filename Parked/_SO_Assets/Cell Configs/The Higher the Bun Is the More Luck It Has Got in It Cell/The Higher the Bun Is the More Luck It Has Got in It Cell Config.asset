@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Higher the Bun Is the More Luck It Has Got in It Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Higher the Bun Is the More Luck It Has Got in It
+  Description: It is a tower and it is all buns. It is as high as a big house, and there are thousands of them, and they are white and round and each one has got a red word on. And it is on an island, and everybody has eaten no meat for three days, and the burger shop has only got mushroom ones. And at midnight somebody bangs a gong, and they all climb up. And they get as many buns as they can, and they put them in a sack on their back. And the ones at the top are worth more. And in the old days everybody went up at once, there were hundreds of them, and the tower fell over. And so they stopped it for twenty-six years. And then there was a cartoon about a pig and it was in it, and everybody said, oh, we miss that. And now there are only twelve and they have all got ropes on. And the buns are plastic on there now, because the rain made the other ones go to mush. And you can still get a real one in the morning, and there is sweet stuff in the middle, and you put it on the shelf and it keeps you well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99f77f1b25fb7727ec00dea93cebeb48, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f1d0cda74d814f3c85634ee469a049fd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bbb77471dc2e06aaedf2be51755b8c83, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6400
+    RestlessExit: 6200
+    FrenzyEnter: 14800
+    FrenzyExit: 14200
+    RestlessEnterVolume: 50692200
+    RestlessExitVolume: 50689000
+    FrenzyEnterVolume: 50740600
+    FrenzyExitVolume: 50731000

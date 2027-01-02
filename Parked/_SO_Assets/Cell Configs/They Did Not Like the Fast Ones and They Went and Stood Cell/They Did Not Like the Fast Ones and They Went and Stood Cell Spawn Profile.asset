@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: They Did Not Like the Fast Ones and They Went and Stood Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: b5ec4a8d05f397fc72716dd56f123641, type: 2}
+  - {fileID: 11400000, guid: 06c89500bbb8a0ef1a03a9ade743b239, type: 2}
+  - {fileID: 11400000, guid: 5d16f55bbba0123315d4cd726923cf6c, type: 2}
+  - {fileID: 11400000, guid: dd55ee712043ed8163c774a7536faf20, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: eefa0f18a8c03b053d4a0990173ca175, type: 2}
+  - {fileID: 11400000, guid: 46b882c2171b786d9bdfc46ddf3568d5, type: 2}
+  - {fileID: 11400000, guid: 2b48c19d0857219d2059376f3ea3beb1, type: 2}
+  - {fileID: 11400000, guid: 5cf5fccfc01982aa386230e9cc1d78cf, type: 2}
+  - {fileID: 11400000, guid: 354c0a44647cfbdf16efa67213bb486e, type: 2}

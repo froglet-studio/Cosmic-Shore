@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: And the Sheepdog Had Not Got One at All So He Was Rich Cell Config
+  m_EditorClassIdentifier:
+  CellName: And the Sheepdog Had Not Got One at All So He Was Rich
+  Description: It is a queue and it is all dogs, and at the end there is a man with a tape measure. And there was a tax and it was on dogs. And if you had a dog for fun then you had to pay for it. And if you had a dog that worked then you did not. And so how do you know? And they said, a dog that works has got a short tail, because we say so. And so everybody's dog went to have a short tail. And you could go down the road, and there were spaniels, and pointers, and one very cross dachshund, and none of them had got anything to wag. And there were some greyhounds and their tails went on for ever, and they were a pound. And there was a lady and she had a tiny white one and she said, it is a sheepdog. And it was asleep in a muff. And the man wrote it down. And there was one old dog, and he had a great big feathery one, and the farmer said, I am not doing it, he likes it. And so he paid. And he paid every year. And when that dog came down the street everybody knew who it was, and he had it right up in the air like a flag. And it knocked the cups off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ff65952544a45f52d3a1981c11139b07, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d4b9957619009a9c0da79d7a6f6e3449, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 20400
+    FrenzyExit: 19800
+    RestlessEnterVolume: 34962200
+    RestlessExitVolume: 34959000
+    FrenzyEnterVolume: 35016600
+    FrenzyExitVolume: 35007000

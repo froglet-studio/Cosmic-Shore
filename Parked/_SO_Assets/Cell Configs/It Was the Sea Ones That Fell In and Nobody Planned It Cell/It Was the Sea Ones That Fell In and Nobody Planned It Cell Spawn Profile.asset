@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Was the Sea Ones That Fell In and Nobody Planned It Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 8e24603a82540338c6c98f9c04d5eb90, type: 2}
+  - {fileID: 11400000, guid: f4603d76ecb483b4cc9759b16b95b00a, type: 2}
+  - {fileID: 11400000, guid: 4e962224874057c3609972723cf27676, type: 2}
+  - {fileID: 11400000, guid: a91d6bd79eac3617ba5b9de57d50d1ae, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: cbfd9766f4b5b55fb562e4a0d8f7cdcf, type: 2}
+  - {fileID: 11400000, guid: 97e756f6f120c907dc7e7468aebc6d56, type: 2}
+  - {fileID: 11400000, guid: 1f86f9f4bc097ee1149356dbd99bb3c6, type: 2}
+  - {fileID: 11400000, guid: e94caead23fe56159109eea4083b6150, type: 2}
+  - {fileID: 11400000, guid: ec55d52ae49429084409d6dd9edfe347, type: 2}

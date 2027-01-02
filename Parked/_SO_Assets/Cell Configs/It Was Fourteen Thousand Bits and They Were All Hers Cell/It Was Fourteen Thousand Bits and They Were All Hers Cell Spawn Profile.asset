@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Was Fourteen Thousand Bits and They Were All Hers Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 718a4b597366dea324883e62d1e69181, type: 2}
+  - {fileID: 11400000, guid: 59fc79bf245e7a5f10ae6710eb65da48, type: 2}
+  - {fileID: 11400000, guid: c66993003656ea749bd01bd365694478, type: 2}
+  - {fileID: 11400000, guid: 1cf321883647758bfd0f8afead6e433d, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 16953aafe2e78bd2956617a7b6ead084, type: 2}
+  - {fileID: 11400000, guid: 2b48c19d0857219d2059376f3ea3beb1, type: 2}
+  - {fileID: 11400000, guid: 34612b4f2a09c5bfa95746cf5c244953, type: 2}
+  - {fileID: 11400000, guid: 408fb684e9596903bc50c204ed298ee6, type: 2}
+  - {fileID: 11400000, guid: 0129ac8955dca2d1272af4ece830b566, type: 2}

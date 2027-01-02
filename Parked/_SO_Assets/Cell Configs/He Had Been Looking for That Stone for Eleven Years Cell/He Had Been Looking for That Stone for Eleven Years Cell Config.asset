@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Been Looking for That Stone for Eleven Years Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Been Looking for That Stone for Eleven Years
+  Description: It is a stone, and it is running on the water, and it has done nine and it is still going. And there is an island and it was all made of slate, and they dug it up for people's roofs, and then one night the sea came in and it filled up the hole. And now it is a very deep, very flat pond, with walls all round. And somebody threw a stone in it. And now it is the world championship. And you get three goes. And the stone must be from there, and it has got to go through a ring so that it is not too big. And you have to go down low, and it has to spin. And there is a man at the other end, and he has got a rope with marks on it, and a hat. And there is a lady, and she had one stone, and she had it in her pocket, and she would not throw it. She had been saving it. And then she did. And it went all the way across, and it hit the back wall, and it went tink. And everybody went mad. And she was not happy. And she said, that was my stone.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a6bd2a86b597b809bd06665fb01ae3eb, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c53bf153740d4020fed6ba841b2a3624, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f7433e4cd74742bce69c222e5a6d3534, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 17500
+    FrenzyExit: 16900
+    RestlessEnterVolume: 34730200
+    RestlessExitVolume: 34727000
+    FrenzyEnterVolume: 34787600
+    FrenzyExitVolume: 34778000

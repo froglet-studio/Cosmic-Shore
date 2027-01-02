@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: And the Sheepdog Had Not Got One at All So He Was Rich Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 5c322f05b6562392715b8b78115d37f0, type: 2}
+  - {fileID: 11400000, guid: df0f39a2c17fa6d8f303265c639f9e59, type: 2}
+  - {fileID: 11400000, guid: 28802286b1b244d913def21dbfbb9d9a, type: 2}
+  - {fileID: 11400000, guid: a49925365eda1722bb53599c7b430131, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 8c52c7f65d7e3509cb4fcf3a547f0fac, type: 2}
+  - {fileID: 11400000, guid: 8693626e96608b8e044ca60b7989af40, type: 2}
+  - {fileID: 11400000, guid: b61302b79a650263252c06fd03c01dd0, type: 2}
+  - {fileID: 11400000, guid: 5442dc9f2154f2a2daac8d2d72efd84a, type: 2}
+  - {fileID: 11400000, guid: 27ed4169009ccfadfdac4cdddb47f8de, type: 2}

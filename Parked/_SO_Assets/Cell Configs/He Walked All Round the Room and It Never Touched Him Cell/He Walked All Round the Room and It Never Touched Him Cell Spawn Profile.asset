@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: He Walked All Round the Room and It Never Touched Him Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: c36977dabc3e06df723860af217fabf2, type: 2}
+  - {fileID: 11400000, guid: ad50a14c5c92b6be25b5949434c64f45, type: 2}
+  - {fileID: 11400000, guid: 5d44c269731fcc20b37469d676ebb5ea, type: 2}
+  - {fileID: 11400000, guid: 3c54fca9da16175c37e7f677cf9ab8cf, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 9bfe338891b0d24f7784cee76b7db8c8, type: 2}
+  - {fileID: 11400000, guid: cd7e02bc626f1a5f7323275c665b0e23, type: 2}
+  - {fileID: 11400000, guid: e019a84da7fffe51cfa5c079cf919588, type: 2}
+  - {fileID: 11400000, guid: 4ff311813ed38894f2bd7d3d65dc0a26, type: 2}
+  - {fileID: 11400000, guid: 59dc2da2aa5186b2ef5cb70a3fb83196, type: 2}

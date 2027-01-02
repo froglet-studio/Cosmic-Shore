@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Been Doing It Since He Was Four and He Is Ninety Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Been Doing It Since He Was Four and He Is Ninety
+  Description: It is a ring and it is on the ground and there is sand in it, and there are forty-nine marbles, and there are some very old men on their knees. And it is outside a pub, and it is on Good Friday, and it is the world one. And a long time ago there were two men and they both liked the same milkmaid, and her name was Joan. And they did archery, and it was a draw. And they did wrestling, and it was a draw, and they did running. And she was getting fed up. And so they did marbles. And that was in the days of the first Queen Elizabeth, and nobody wrote down who got her. And they have done it ever since. And you have six in a team, and you flick it with your thumb, and it has to stay on the ground, your knuckle does, and if you move your hand then somebody shouts, fudging. And there are Germans and they are ever so good. And there was a man called Jim and he wore a hat with marbles in, and he kept his thumb in a warm bottle the night before. And a baby ate one, and he is all right, and they waited for it. And at twelve o'clock everybody has to stop, because it is Good Friday. And they have a pie.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fc7efb050b88b921aa7cc4ac88055abc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bc575219f88d27651f287b7cd6c6f3fa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 44d02e35beabfd7277be354e98bf09bf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 18800
+    FrenzyExit: 18200
+    RestlessEnterVolume: 33246200
+    RestlessExitVolume: 33243000
+    FrenzyEnterVolume: 33297600
+    FrenzyExitVolume: 33288000

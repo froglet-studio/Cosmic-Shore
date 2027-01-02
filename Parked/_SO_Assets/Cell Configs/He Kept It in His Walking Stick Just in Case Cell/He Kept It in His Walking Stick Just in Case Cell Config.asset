@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Kept It in His Walking Stick Just in Case Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Kept It in His Walking Stick Just in Case
+  Description: And it was windy, and the pond had got waves on, and he had a spoon. And he was a very important man from America with no wig on. And he went round to the side where the wind was coming from. And he poured it in, and it was only oil, and it was only a teaspoon. And it ran. It ran out over the water faster than he could walk, and wherever it went it was flat. And it went on and on, until it was as big as a field with a house on, and it was like a looking glass. And the ducks stopped. And all the rest of the wind went over the top and could not get hold of it. And everybody had their hats on in their hands. And he was so pleased. And after that he had a stick made, and the top came off, and there was oil in it. And if he was going for a walk with somebody and there was a stream, he waved his stick over it three times and he said some words. And it went flat! And they thought he was a wizard. And he let them think so till after dinner.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 03eb6c39b680545a52442b4314d279d2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c0a02ce2176590008103c64e3cccdf05, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 18100
+    FrenzyExit: 17500
+    RestlessEnterVolume: 39502200
+    RestlessExitVolume: 39499000
+    FrenzyEnterVolume: 39555600
+    FrenzyExitVolume: 39546000

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: He Took His Hat Off Because They All Took Their Hats Off Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 63d703d944d009b68e5e19f0ae48fd53, type: 2}
+  - {fileID: 11400000, guid: 9b8901c4d59b04618e1af3689383aaf3, type: 2}
+  - {fileID: 11400000, guid: 7318f46da0b9314581974861e16b33a1, type: 2}
+  - {fileID: 11400000, guid: eecd0c859b5147d8dd1a8ff54bf79629, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: f1c2466f64823a4c7eae2c02041896a7, type: 2}
+  - {fileID: 11400000, guid: 39f05c0f6e7d655b68856a9ccb518f59, type: 2}
+  - {fileID: 11400000, guid: 0b4cd8190725eccd609e0f9361761cc2, type: 2}
+  - {fileID: 11400000, guid: a8b3e03ce08004a1df7282de4a5451d2, type: 2}
+  - {fileID: 11400000, guid: c15de70e1919183de966432bbb0290ac, type: 2}

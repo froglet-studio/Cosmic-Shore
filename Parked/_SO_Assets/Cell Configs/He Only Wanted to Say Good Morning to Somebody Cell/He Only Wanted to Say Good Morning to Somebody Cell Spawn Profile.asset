@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: He Only Wanted to Say Good Morning to Somebody Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: d4f2dcca64ca10225e2096f0c2517ebe, type: 2}
+  - {fileID: 11400000, guid: b628e6fcf33642ec47a202735fbfb536, type: 2}
+  - {fileID: 11400000, guid: c2fc23d9e6bc66f9786759fe3d803517, type: 2}
+  - {fileID: 11400000, guid: 1cc62be73b661d772f7fcf7cd8e19848, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 63ea8448197154931a11446224f6e9d6, type: 2}
+  - {fileID: 11400000, guid: b7cfb320af60afbd3f07261075e44f35, type: 2}
+  - {fileID: 11400000, guid: 36554deead46fba99d8ef4ca26aeaba2, type: 2}
+  - {fileID: 11400000, guid: 320b836dc68cfcde5fb992767c42043d, type: 2}
+  - {fileID: 11400000, guid: 20aec2377465efa500e4ba425853f07b, type: 2}

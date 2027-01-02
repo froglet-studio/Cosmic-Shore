@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Taps Were Still On It and So Was the Plug Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Taps Were Still On It and So Was the Plug
+  Description: It is a bath and there is a man in it and he is rowing, and it is the sea. And he had a bath, it was a proper one, it was copper, and it had got a plug, and he said, I am going to row this to France. And everybody said, you can not. And he had a lot of barrels tied on to the sides. And he had two oars. And he went and it was wavy, and the French navy came, and they said, you can not be in a bath. And they towed him in. And he went back and he did it again, and he had a shower in it with a curtain, and it took him nine hours. And he took it to London. And he rowed it up the river. And there were very big ships, and they had to ask who had to get out of the way, and there was a rule, and it was him, it was the bath. And somebody waved from the bridge. And he had got a duck. And when he got home his wife said, where have you been? And he said, I have been in the bath. And she said, you have been a long time. And that is a joke and everybody says it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a6bd2a86b597b809bd06665fb01ae3eb, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 446754eaa4f725d3ea75437580ba946f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 56ec16d200343e591c85945ea9c77e78, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7200
+    RestlessExit: 7000
+    FrenzyEnter: 17400
+    FrenzyExit: 16800
+    RestlessEnterVolume: 33753200
+    RestlessExitVolume: 33750000
+    FrenzyEnterVolume: 33806600
+    FrenzyExitVolume: 33797000

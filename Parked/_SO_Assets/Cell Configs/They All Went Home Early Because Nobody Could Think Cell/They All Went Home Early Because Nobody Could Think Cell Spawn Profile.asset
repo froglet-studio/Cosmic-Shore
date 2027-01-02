@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: They All Went Home Early Because Nobody Could Think Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 63f76503087741c974dc5a344631204a, type: 2}
+  - {fileID: 11400000, guid: 5188ecf0a4b94814b15e2adf818a7a8a, type: 2}
+  - {fileID: 11400000, guid: 88c283a91722ecb219458bc5e203b25f, type: 2}
+  - {fileID: 11400000, guid: ca0e7acf44c4799830937605ca5ade35, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 53fb10d6c479327c0073c38710115863, type: 2}
+  - {fileID: 11400000, guid: 7750fadd8d96271bceaf6655c959c14b, type: 2}
+  - {fileID: 11400000, guid: 60ab8d64db2e2d2de1b67d3a6b6de9cd, type: 2}
+  - {fileID: 11400000, guid: cf647abfacb4ade7550d24940258e747, type: 2}
+  - {fileID: 11400000, guid: 02e7c62e5f4b7ccaa0105fadcae9b399, type: 2}

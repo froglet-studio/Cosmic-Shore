@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Before That You Did It With a Rag and Some Soot Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 21aafb29daa58b3e84faeee2aa1fb920, type: 2}
+  - {fileID: 11400000, guid: b59aae4263cbbb500d1f3b211c8822d3, type: 2}
+  - {fileID: 11400000, guid: 72d58abe707d6e2c0326c355fe49c91b, type: 2}
+  - {fileID: 11400000, guid: 0c1277f964da9aa301d139caa54d61f3, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 5442dc9f2154f2a2daac8d2d72efd84a, type: 2}
+  - {fileID: 11400000, guid: 7748e506de41b9f62c6b20848bc24323, type: 2}
+  - {fileID: 11400000, guid: 9181503bc8c41ef67201b119320b0f86, type: 2}
+  - {fileID: 11400000, guid: 1c8eacbf882de88f02cda9f9cb328737, type: 2}
+  - {fileID: 11400000, guid: d8ce06be16da088c39dbe260c5e62a4b, type: 2}

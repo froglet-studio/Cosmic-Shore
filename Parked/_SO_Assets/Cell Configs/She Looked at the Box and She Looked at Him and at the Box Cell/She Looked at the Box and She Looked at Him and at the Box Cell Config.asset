@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Looked at the Box and She Looked at Him and at the Box Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Looked at the Box and She Looked at Him and at the Box
+  Description: And there was a box with a lid and there was dry spaghetti in it, and goats like that best of anything. And they learned it. You push the lid with your nose and it comes off, and you have it. And they did it lots of times. And then he stuck the lid down! And he went and stood there, and he put his hands behind his back and he looked at the wall. And the goat came in and she pushed it. And she pushed it again. And she did it with her horn. And then she stopped. And she looked at him. And she looked at the box, and then she looked right in his face, and it was with those sideways eyes. And she waited. And he was not allowed to say anything. And she went up closer. And some of the time he had to turn his back, and then she did not look so long, because what is the use of that. And they had only ever thought that dogs did it. And they wrote it down, that she was asking. And he was not supposed to, but he had got a bit in his pocket.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ea24ffe3b2528661ff02c530a31131e4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9df6253ce374d7c6a030a1e2fb386fc3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 16200
+    FrenzyExit: 15600
+    RestlessEnterVolume: 34500200
+    RestlessExitVolume: 34497000
+    FrenzyEnterVolume: 34556600
+    FrenzyExitVolume: 34547000

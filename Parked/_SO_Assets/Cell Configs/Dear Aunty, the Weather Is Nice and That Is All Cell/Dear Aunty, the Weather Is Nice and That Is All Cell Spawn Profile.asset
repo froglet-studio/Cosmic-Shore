@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Dear Aunty, the Weather Is Nice and That Is All Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 930c6b4e75ce101f01b247959c64e74c, type: 2}
+  - {fileID: 11400000, guid: 5f329122bc461d8eae3f36c3ef3c4677, type: 2}
+  - {fileID: 11400000, guid: 9576046bc446d21e220ef7d88e9c3fd5, type: 2}
+  - {fileID: 11400000, guid: 4a2cf09c10c1d858f31202d363c858e2, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: eb47640bf86cd72abbe50bddbf4e9468, type: 2}
+  - {fileID: 11400000, guid: b5d6afe4c3305db6943f82649a5ecced, type: 2}
+  - {fileID: 11400000, guid: 00542a573ecdc868de5f916d9d9f6d27, type: 2}
+  - {fileID: 11400000, guid: 540ed58b7b308bc55a08378e25ed5e27, type: 2}
+  - {fileID: 11400000, guid: 20257697316547bdcca4e5e4024e2b95, type: 2}

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Did Not Need Them That Long and That Was the Point Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Did Not Need Them That Long and That Was the Point
+  Description: It is a shoe and it goes on, and on, and on, and the end of it is in another room. And it was for boys. And they were from Poland, the shoes were, or they said that they were, and so they were called poulaines. And if you had a long one it meant that you did not have to do any work, because you could not. And you stuffed it with moss, to keep it up. And if it was ever so long, you had a little gold chain, from the toe to your knee. And you could not go up the stairs forwards. And you could not kneel down in church, and the vicar said, that is why the devil made them. And there was a battle, and the knights got off their horses, and they had to cut the ends off before they could run, and there was a big heap of toes. And then there was a law. And if you were a lord you could have two feet, and if you were rich it was one foot, and if you were ordinary it was only half a foot. And the king said, no more than two inches. And the next year they went the other way, they were wide, they were like a duck's. And they looked at their bones, and they had all got sore toes. And they would have done it again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4780475129f17d4f62dc3a659957c1af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8de8f1521a7c69ea745fa697d3904d87, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 370a4c1b6646eb0bd7bfce9b1236ac01, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 17300
+    FrenzyExit: 16700
+    RestlessEnterVolume: 48317200
+    RestlessExitVolume: 48314000
+    FrenzyEnterVolume: 48369600
+    FrenzyExitVolume: 48360000

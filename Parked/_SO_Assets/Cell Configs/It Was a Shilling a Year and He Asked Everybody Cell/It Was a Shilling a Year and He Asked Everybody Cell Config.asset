@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was a Shilling a Year and He Asked Everybody Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was a Shilling a Year and He Asked Everybody
+  Description: It is a church door and there is a long line of ladies in white, and there is one man and he is running, and behind him there is another man with a big book. And there was a king and he had got a war, and he had not got any money. And somebody clever said, who has not got a wife? And so if you were not married, and you were twenty-five, you had to pay a shilling every year. And if you were a duke it was twelve pounds. And you had to pay if you had a baby too, and if you got married, and if you were buried. And so it was dear to do it and it was dear not to. And there was a man and he had got a big nose, and he asked the baker's girl, and he asked the lady with the geese, and he asked the lady who pulled teeth. And they said, no, no, and ouch. And in another country, a long time after, they had one too, and there was a lady who worked for the government, and she wrote, dear sir, you can stop paying if I say no to you. And she said no to hundreds of men, and it was a job, and they were ever so grateful. And the man with the nose, he paid his shilling. And he put on the paper, it is cheaper than hats.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8622c42fe2a5b5b9c2b980ebd5e01589, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ca53dec0f58d59c4ded9343af622cc23, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 20700
+    FrenzyExit: 20100
+    RestlessEnterVolume: 44896200
+    RestlessExitVolume: 44893000
+    FrenzyEnterVolume: 44953600
+    FrenzyExitVolume: 44944000

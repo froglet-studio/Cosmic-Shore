@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Has Got One and Nobody Knows Where It Is Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Has Got One and Nobody Knows Where It Is
+  Description: You know when you get an umbrella, and it has got a little sleeve on, and you take it off, and you put it down, and that is the last time anybody sees it. She has got them. She was tidying up and she had seven, and she thought, why have I got seven. And then there was one in a shop on the floor with no umbrella, and she took it, and that was the start. And now she has got two thousand of them, and they are from seventy countries, and they are all hanging up on the wall. And it is on an island and you have to go on a boat. And there is a stripy one, and one with ducks on, and one for a doll's umbrella and it is as big as your finger. And when you go in she plays the accordion and she sings you a song about umbrellas. And you have to sing as well. And if it is raining, then she has not got an umbrella. She has not got one. She has only got the bags.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1a1889e105320272082a9f43ab87efbc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e114fa213de214a90d2428c02509938c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 21100
+    FrenzyExit: 20500
+    RestlessEnterVolume: 57040200
+    RestlessExitVolume: 57037000
+    FrenzyEnterVolume: 57094600
+    FrenzyExitVolume: 57085000

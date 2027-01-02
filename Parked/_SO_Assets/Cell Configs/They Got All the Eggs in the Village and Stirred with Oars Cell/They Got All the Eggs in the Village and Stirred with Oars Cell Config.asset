@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Got All the Eggs in the Village and Stirred with Oars Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Got All the Eggs in the Village and Stirred with Oars
+  Description: There was a very famous soldier and he had a hat on sideways. And he was going past with all his army, and it was late, and he stopped at an inn. And the man made him an omelette. And he ate it. And he put his fork down. And he said, all the eggs in the village, please, tomorrow, for everybody. And they did it. And there were eggs coming in hats. And now they do it every year at Easter, and it is fifteen thousand eggs, and there is a frying pan as big as a bandstand, and it comes on a lorry. And the men have got white hats on and they have got wooden oars, from a boat, and they stir it all together, and they sing. And there is a fire underneath and it is a whole bonfire. And there is a special gang, and they are knights, and they are the knights of the giant omelette, and they have got a medal. And they have got friends in other countries who do it as well. And you get yours on a bit of bread. And it is free. And there is a boy who got egg shell, and you can say who it was. And one year it went round a bit too fast. And it nearly turned over. And two thousand people went, ooooh. And they all took a step back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7a66941e1c49b2638c5ff714e81c5f3c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0e945b7ffb273670d9172a5708480e14, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7b6478963fab3ffd4f3d1fe08954501d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 19800
+    FrenzyExit: 19200
+    RestlessEnterVolume: 45086200
+    RestlessExitVolume: 45083000
+    FrenzyEnterVolume: 45140600
+    FrenzyExitVolume: 45131000

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: The Fisherman Pulled Up the Net and It Was All Birds Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: fe531eee569038b6f9e1b00e65c8fb7d, type: 2}
+  - {fileID: 11400000, guid: 0423994fc10aa9cad66cc05a5d3f3a5e, type: 2}
+  - {fileID: 11400000, guid: cb0da4fb2b06b1006b5f4ad4c9328d3a, type: 2}
+  - {fileID: 11400000, guid: fb2649a4de8633648a85eef3532942a8, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: cb60ccec72a2a868a9e2993625516737, type: 2}
+  - {fileID: 11400000, guid: f54ebaa16f0d2bbe5288546433d8627b, type: 2}
+  - {fileID: 11400000, guid: 41048780fc781a0394dde314d1e0af8d, type: 2}
+  - {fileID: 11400000, guid: 1ca285949be55fe8ea318a5cc9ddf562, type: 2}
+  - {fileID: 11400000, guid: 9d925149d7ac857b31c29412cff274dc, type: 2}

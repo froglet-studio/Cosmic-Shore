@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: He Did It in Two Minutes and He Got a Cup Full of Lettuce Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 9c0f9b08c3befd49ff6178d44f6b62c6, type: 2}
+  - {fileID: 11400000, guid: 4e26fe783f8288fb99b38e7afdffdfc6, type: 2}
+  - {fileID: 11400000, guid: 5889f1a26e3a5ca41f793492c836495c, type: 2}
+  - {fileID: 11400000, guid: a5b9511f31af833df8bceea7c48b5b42, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 357294896aeb78c0311609af4f7db7db, type: 2}
+  - {fileID: 11400000, guid: 034eea55df65515ae6f29b9d400eeee4, type: 2}
+  - {fileID: 11400000, guid: acad9ce4663c2ef219d959cf67260818, type: 2}
+  - {fileID: 11400000, guid: ad809f4e16c52ab62e63171cfbb8b676, type: 2}
+  - {fileID: 11400000, guid: a97dc6ed6054835d3e2092f424ced38e, type: 2}

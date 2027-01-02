@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: She Stroked It With a Brush and He Said That Is Mine Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 2622e672d692eb7f16aab0aeb1f84a0a, type: 2}
+  - {fileID: 11400000, guid: dc6ac7e37ca0b2bbf4ffc9b75b3d921c, type: 2}
+  - {fileID: 11400000, guid: 94e3a46f1d13d9f29c8c3303388d2298, type: 2}
+  - {fileID: 11400000, guid: ec27ea3ca3cc1bf23c76122c5f341619, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: b9df0b02ae869b3d4c58eea1201f3ae9, type: 2}
+  - {fileID: 11400000, guid: ad45df8bab9508994e6309a6c28c1d6c, type: 2}
+  - {fileID: 11400000, guid: f54478e039dff4d8705c79605eb6302d, type: 2}
+  - {fileID: 11400000, guid: 3db1d42bf2e2fc7bf98a88bdeeac5eb9, type: 2}
+  - {fileID: 11400000, guid: cdba3a426b16c934184e86a99941ea63, type: 2}

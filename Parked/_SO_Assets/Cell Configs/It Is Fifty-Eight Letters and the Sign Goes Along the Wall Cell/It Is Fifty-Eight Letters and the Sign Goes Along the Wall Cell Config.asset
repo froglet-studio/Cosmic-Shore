@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Fifty-Eight Letters and the Sign Goes Along the Wall Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Fifty-Eight Letters and the Sign Goes Along the Wall
+  Description: It is a sign and it is at a railway station and it goes on, and on, and on, and it is as long as the train. And it was a little village and nobody ever got off there. And there was a man, he was a tailor or a cobbler, and he said, I know, we will have the longest name in the whole country, and then they will all want to look. And so they stuck some more bits on the end of it. And it says, it is a church, and it is in a dip, and there is a white hazel, and it is near a whirlpool that goes fast, and there is another church, and he had a red cave. And that is all the name. And the train stopped. And everybody got off and they had a photograph by the sign. And then they had a cup of tea. And the ticket was so long that they had to make a special one, and you could use it for a bookmark. And the man on the platform could say it without breathing. And everybody who lives there only says the first bit. And the next train is in an hour.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 72c09090b78c67776fb39fa6b0b89801, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d667a59aa1432e1d6abab8ec32f9fb8f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 302899315966a6509a70369280018676, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7100
+    RestlessExit: 6900
+    FrenzyEnter: 17400
+    FrenzyExit: 16800
+    RestlessEnterVolume: 33453200
+    RestlessExitVolume: 33450000
+    FrenzyEnterVolume: 33514600
+    FrenzyExitVolume: 33505000

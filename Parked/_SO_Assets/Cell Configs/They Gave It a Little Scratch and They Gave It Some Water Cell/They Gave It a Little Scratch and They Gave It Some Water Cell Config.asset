@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Gave It a Little Scratch and They Gave It Some Water Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Gave It a Little Scratch and They Gave It Some Water
+  Description: There was a lake and it dried up, and then it was a field. And that was when there were still emperors. And a long way down in the mud there was a seed. And it was from a lotus, and it was as hard as a marble, and nobody had told it anything. And a king died and it did not know. And there was a big war, and there was another one, and they invented the bicycle. And it was all right. And then there was a farmer with a spade. And a lady got it, in a laboratory in America, and it had come in an envelope. And she tried it with a file, just a tiny scratch on its coat, so that it could have a drink. And she put it in a saucer. And she said, well, you must not expect anything. And she did the washing up. And it was four days. And there was a green nose. And she sat down on the floor. And it was one thousand three hundred years old, and it was coming up as if it was Tuesday. And it had a leaf, and the leaf was all curled up like a letter. And it opened it, and it looked at the light, and it was an electric light. And then there was a flower one day, and it was pink, and it was the last one of its friends. And nobody had smelled that one since there was an emperor. And there was a man with a brush, he was only sweeping up. And he took off his cap to it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b22cdfd85b912092a41fe5a61358c6a0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 016542668c16fcced57320017fbe73a2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 17600
+    FrenzyExit: 17000
+    RestlessEnterVolume: 31707200
+    RestlessExitVolume: 31704000
+    FrenzyEnterVolume: 31759600
+    FrenzyExitVolume: 31750000

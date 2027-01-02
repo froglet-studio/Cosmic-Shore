@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: She Went From Side to Side and It Did Not Make a Sound Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: eeac338737ed2b108c43128f5656352d, type: 2}
+  - {fileID: 11400000, guid: 7c45dbd2b0679fc76b5d1cfe5ecb9a97, type: 2}
+  - {fileID: 11400000, guid: 1ac2641870f529e8c0f7cbb484018ef3, type: 2}
+  - {fileID: 11400000, guid: 698ae8faf4326d3d2d1ad2689e676683, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 6468c2a96dfbc0c8712772072cc2f1ff, type: 2}
+  - {fileID: 11400000, guid: 16953aafe2e78bd2956617a7b6ead084, type: 2}
+  - {fileID: 11400000, guid: f1c2466f64823a4c7eae2c02041896a7, type: 2}
+  - {fileID: 11400000, guid: 74db27dfaf9d497a714f3a00d0d49878, type: 2}
+  - {fileID: 11400000, guid: e82dd65d40755ce265893e9865aaa07c, type: 2}

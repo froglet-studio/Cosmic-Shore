@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Not Allowed to Fly and Nobody Has Told Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Not Allowed to Fly and Nobody Has Told Them
+  Description: It is a race and it is for hens, and it is the world one. And there is a lane drawn on the car park of a pub, and it is twenty yards, and the hens go at one end, and everybody shouts at the other end. And one of the hens has gone to talk to a lady. And one of them has found a chip. And one of them is asleep. And you are not allowed to touch them, and you are not allowed to push them, and you can shake a box of corn, and you can sing. And there was a boy and he had trained his for a whole year, she had a little weight on each leg, and she went the wrong way. And there was an old man and he had brought his in a hat. And he did not do anything. And he sat down at the end with a cup of tea. And she looked at him, and she came running, with her skirt up, as fast as anything. And everybody said, how did you do it? And he said, it is her tea time. And there was a cup, and she sat in it. And she laid an egg.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7a66941e1c49b2638c5ff714e81c5f3c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4780475129f17d4f62dc3a659957c1af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 300d5f098ac10cd1a9fd470cdc6fea61, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4905c8b1524eab38c3df34f8ada9ca88, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 24200
+    FrenzyExit: 23600
+    RestlessEnterVolume: 23109200
+    RestlessExitVolume: 23106000
+    FrenzyEnterVolume: 23162600
+    FrenzyExitVolume: 23153000

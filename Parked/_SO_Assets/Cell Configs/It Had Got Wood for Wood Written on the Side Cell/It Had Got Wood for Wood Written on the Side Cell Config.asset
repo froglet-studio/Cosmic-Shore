@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Got Wood for Wood Written on the Side Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Got Wood for Wood Written on the Side
+  Description: It is an aeroplane and it is made of wood, and it is not a wooden one, it is a pretend one. And there was a war, and they wanted the other side to waste their bombs, and so they built an airfield that was not real. And it had wooden aeroplanes, and it had wooden lorries, and there were wooden men and there was a wooden tank for the petrol. And it took them ages. And they painted it. And they worked ever so hard, and they had a man who moved the lorries a bit every day. And there was somebody up in a real aeroplane, and he took a picture every week, and he watched them do it. And he did not say anything. And they finished it. And they were very proud. And the next day one aeroplane came over, all by itself, and it went round in a circle, very low. And it dropped one bomb. And everybody lay down. And it did not go bang, it went bonk. And they went to look. And it was made of wood. And I do not know if it is true, and a man wrote a book about it, and he asked everybody, and three different people said that they had seen it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1ed147fbda644b00eadc3f6f6f485f77, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2048553ca0ac0de72b338c41c8378687, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 16000
+    FrenzyExit: 15400
+    RestlessEnterVolume: 53015200
+    RestlessExitVolume: 53012000
+    FrenzyEnterVolume: 53065600
+    FrenzyExitVolume: 53056000

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: She Did It in the Corridor and They Had to Open the Doors Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 565d7c020ce4d9d053ff98c594f245d5, type: 2}
+  - {fileID: 11400000, guid: d54abe1fea17ab87d347ead1a3c63c61, type: 2}
+  - {fileID: 11400000, guid: 1cbcf446e57f15bf741ed71075d0b7fb, type: 2}
+  - {fileID: 11400000, guid: 6e87183ca03e0699d8ca2d3f30861623, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: bceaf361667e5c814340e9a8e83172d7, type: 2}
+  - {fileID: 11400000, guid: c15de70e1919183de966432bbb0290ac, type: 2}
+  - {fileID: 11400000, guid: 1b7bc7af9534acb608a0e7a39b488e86, type: 2}
+  - {fileID: 11400000, guid: 39f05c0f6e7d655b68856a9ccb518f59, type: 2}
+  - {fileID: 11400000, guid: 0b4cd8190725eccd609e0f9361761cc2, type: 2}

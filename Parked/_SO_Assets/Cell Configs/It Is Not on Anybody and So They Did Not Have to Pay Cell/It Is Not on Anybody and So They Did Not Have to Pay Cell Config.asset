@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not on Anybody and So They Did Not Have to Pay Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not on Anybody and So They Did Not Have to Pay
+  Description: It is a house and it is on a bridge, and it is a tiny one, it has got one room, and it has got one room on top of that, and there is a river going underneath it. And there was a family and they had a lot of apples, and the apples were on the other side. And they built it to keep the apples in. And because it was not on the land, nobody could say that they had to pay for the land. And then a man lived in it, and he mended chairs, and he had a wife and he had six children. And that is eight. And they all slept in the top bit, in a row, and you had to turn over all together. And it has been a tea shop, and it has been a weaving shop, and a cobbler had it. And then it was falling down, and there was a lady who wrote about rabbits, and she and some other people all put some money in, and they bought it. And they gave it to everybody. And you can go in. And if you jump, the river can hear you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 345e3b8ee3fb3f101d621060c19f2edd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fee3d9b2a8d7067eb76a942fbb791be, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 22d1d382ca295bf219ae6e3a986ae736, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 33084cda893ed21db80bb392d7bd64c6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 21100
+    FrenzyExit: 20500
+    RestlessEnterVolume: 67025200
+    RestlessExitVolume: 67022000
+    FrenzyEnterVolume: 67077600
+    FrenzyExitVolume: 67068000

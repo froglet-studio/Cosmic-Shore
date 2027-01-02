@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Flies Were Very Cross and They Sat on the Roof of It Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Flies Were Very Cross and They Sat on the Roof of It
+  Description: If you leave a bit of meat then it turns into maggots. And everybody said so. And they said that if you leave a shirt then it turns into mice, and if you leave some mud then it turns into frogs, and nobody has to have a mummy frog at all. And there was a doctor and he was called Francesco, and he wrote poems about wine. And he got some jars. And he put in a fish, and a bit of veal, and an eel, and there was a snake because he had one. And half of them were open. And half of them had got a cloth on, and it was a very thin one, a lady's one, and it was tied with a bow. And then he waited and you would not want to live next door. And there were flies. And they went in the open ones and they had a lovely time. And they went to the other ones. And they went, bonk. And they walked up and down on the cloth. And they could smell it. And they looked in, with all of those eyes, and there it was. And one of them laid an egg on the roof. And in the open ones there were maggots, and they were dancing. And in the other ones there was just some very old fish. And he said, it is flies. It was always flies. And he put his hat on and he went to tell everybody, and nobody would stand near him. And he went to see the Duke. And there was one on his shoulder.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7a66941e1c49b2638c5ff714e81c5f3c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cfd14a258871a413b42d96bd0d3146df, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 63baf58d2be4b29df8d53ec56eb4ae6c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11200
+    RestlessExit: 11000
+    FrenzyEnter: 23000
+    FrenzyExit: 22400
+    RestlessEnterVolume: 45175200
+    RestlessExitVolume: 45172000
+    FrenzyEnterVolume: 45226600
+    FrenzyExitVolume: 45217000

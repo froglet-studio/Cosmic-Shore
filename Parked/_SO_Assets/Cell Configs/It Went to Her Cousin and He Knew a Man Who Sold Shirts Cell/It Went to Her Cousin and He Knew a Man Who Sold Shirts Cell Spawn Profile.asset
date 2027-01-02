@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Went to Her Cousin and He Knew a Man Who Sold Shirts Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 6bb9f6df2f6830ede11854db219f2280, type: 2}
+  - {fileID: 11400000, guid: 4b58a4e795d78ecfd54ef86d7751266e, type: 2}
+  - {fileID: 11400000, guid: 998bbdc6beb8a8dac49179e304f39c0c, type: 2}
+  - {fileID: 11400000, guid: 0494326dabb89dbe4dd76b4f5f30f384, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: a478992cce6afe3b3844561601efef62, type: 2}
+  - {fileID: 11400000, guid: 11441591c853b5d5a68757de9d6398d2, type: 2}
+  - {fileID: 11400000, guid: cf647abfacb4ade7550d24940258e747, type: 2}
+  - {fileID: 11400000, guid: 874d7936e00b82a56c708825025341a6, type: 2}
+  - {fileID: 11400000, guid: b3bb8211b60d26d0ceaf50febe84d105, type: 2}

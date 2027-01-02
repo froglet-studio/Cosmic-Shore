@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Fifteen Minutes and Then the Bell Went Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Fifteen Minutes and Then the Bell Went
+  Description: It is a dance and nobody is enjoying it, and it has been going on since August. And there was no money, and nobody had got a job, and there was a prize, and you got it if you were the last ones to stop. And you got your dinner too, and that was why. And they danced in the day, and they danced in the night, and it was only walking about, really, and holding on. And one of you could go to sleep if the other one held you up. And there was a lady and she tied her hands round his neck with a hanky. And there was a man and he had a shave when he was dancing, and he read the newspaper on somebody's back. And your knees must not touch the floor. And people paid to come and watch, and they brought their knitting, and they had a favourite. And a man with a trumpet played a fast one, just to be mean. And one couple got married in the middle of it, and they had to keep going. And at the end there were only two, and they did not notice that they had won. They went on a bit. And somebody turned the music off, ever so gently, and put a coat on them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4780475129f17d4f62dc3a659957c1af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 158efe42ebf8750a4272e6476617ebdb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 447ebcdb7b9a5d0f49a98f2a70756f91, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 16900
+    FrenzyExit: 16300
+    RestlessEnterVolume: 55196200
+    RestlessExitVolume: 55193000
+    FrenzyEnterVolume: 55260600
+    FrenzyExitVolume: 55251000

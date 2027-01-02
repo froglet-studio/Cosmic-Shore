@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Has to Be Cold and It Has to Shake and So We Went Up Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: eca40a1d3c38b2ab5764cef92ce68ba2, type: 2}
+  - {fileID: 11400000, guid: ccc1da4a110d74650775c53a7401b674, type: 2}
+  - {fileID: 11400000, guid: d99a2c7c36b24143be8868e1130556de, type: 2}
+  - {fileID: 11400000, guid: 3e16d3104e963132b1bd7d142c8d931b, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: b64a59feb1fa23941f4b487cd79a9c9d, type: 2}
+  - {fileID: 11400000, guid: 223363c2b45b90a06635af02262ae1de, type: 2}
+  - {fileID: 11400000, guid: d1955f2a1516fd7a726446c051e26b7d, type: 2}
+  - {fileID: 11400000, guid: 78d911e72625eed35d46a1bea6fd29f9, type: 2}
+  - {fileID: 11400000, guid: ceffe52679ada6c0474bf040194e58fd, type: 2}

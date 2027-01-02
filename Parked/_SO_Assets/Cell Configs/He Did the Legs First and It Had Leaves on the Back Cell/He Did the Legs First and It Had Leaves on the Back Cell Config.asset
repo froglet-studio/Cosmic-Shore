@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did the Legs First and It Had Leaves on the Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did the Legs First and It Had Leaves on the Back
+  Description: And he was a farmer, and he had a bank as well. And somebody showed him a chair that they had made and they were very pleased with themselves. And he said, I will grow one. And I will grow one that is better than any chair that you have got, and it will never come undone. And he planted thirty two little trees in the snow with nobody looking. And he waited until they were as tall as him. And then he bent them! He did it slowly, a bit every week, and he tied them with string, and he did the seat, and he did the arms. And where they crossed over they grew into each other. And it was seven years, and then it was a chair, and it was alive. And it had a leaf on it. And then he let it get fat, and that was four more years. And he cut it off at the feet, and he dried it. And it went on a train to a great big fair, and people came to look at it, and a man offered him a lot of money. And he said no, thank you, I am sitting on it. And it has not got one nail in it, and it has not got any glue. And there are eleven trees in it. And it does creak. But I think that is only it talking.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fc7efb050b88b921aa7cc4ac88055abc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b919caf0e76380828e19e4eb21e3965a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a212417cc82249db2d3a8240c4ec9e63, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 32323200
+    RestlessExitVolume: 32320000
+    FrenzyEnterVolume: 32374600
+    FrenzyExitVolume: 32365000

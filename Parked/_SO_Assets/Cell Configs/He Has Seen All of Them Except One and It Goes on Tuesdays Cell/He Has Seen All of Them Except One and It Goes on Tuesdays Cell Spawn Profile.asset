@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: He Has Seen All of Them Except One and It Goes on Tuesdays Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 30b1425cf4b17c483698ea6f6bc9dc1a, type: 2}
+  - {fileID: 11400000, guid: f84b99eb4e1da86e88f97ce0cd580581, type: 2}
+  - {fileID: 11400000, guid: 4cfd28a7549d38cee91645327f2ec6aa, type: 2}
+  - {fileID: 11400000, guid: dd767c50f859402874baaa6a342495de, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: fb2ec3adcdea7215c91f7a9b05247f03, type: 2}
+  - {fileID: 11400000, guid: d3505dc3669eaaa969c1c3c78f485775, type: 2}
+  - {fileID: 11400000, guid: a0d08e1dce701a5c00f9a33f53ec05cb, type: 2}
+  - {fileID: 11400000, guid: 77b9cb66f03404708e0a87d75449f302, type: 2}
+  - {fileID: 11400000, guid: 7512006ccb902b3cdb6814fb5a5ed2c5, type: 2}

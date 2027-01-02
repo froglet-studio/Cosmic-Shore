@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Got a Clipboard and His Trunks On and He Is Working Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Got a Clipboard and His Trunks On and He Is Working
+  Description: He has got a job and it is going down the slides. And he goes to a hotel in the sun, and he has got a clipboard in a plastic bag, and he puts his trunks on, and he goes to the top, and he looks very serious, and he goes WAAAAH. And then he writes it down. And he puts how big was the splash, and was it fast, and did your bottom go squeak. And there is a pink one that goes round and round, and a black one with no lights in, and one that goes straight down and you leave your tummy behind. And he did it in lots of countries and he went as far as from here to the shop a hundred times, but down. And there were two thousand people who wanted to have a go at being him. And he has to do it when he has got a cold. And he has to do it when it is raining, but that does not matter. And his mummy says, when are you going to get a proper job. And he says, I have got a meeting. And it is with the big one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fee3d9b2a8d7067eb76a942fbb791be, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 64d6b190061621e1a25a5d7bd8a49c08, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f99f82950ae8b2c42b476dddd63006ae, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 15200
+    FrenzyExit: 14600
+    RestlessEnterVolume: 47595200
+    RestlessExitVolume: 47592000
+    FrenzyEnterVolume: 47648600
+    FrenzyExitVolume: 47639000

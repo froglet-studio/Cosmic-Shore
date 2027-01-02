@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Went From Side to Side and It Did Not Make a Sound Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Went From Side to Side and It Did Not Make a Sound
+  Description: It is a bell and it is very big and there is a girl holding on to the inside of it, on the dangly bit. And there was a war, and there was a young man in prison, and he was going to be in very bad trouble when the bell rang for bedtime. And there was somebody riding with a letter, to say let him off, and he was late. And she went to the man who rang the bell, and she said, please do not ring it tonight. And he was very old and he could not hear, and he said, I have always rung it and I always will. And so she ran up all of the stairs, it was dark, there were bats, and she got hold of the clapper with both arms. And he pulled the rope. And the bell swung out over the whole town, and she swung with it, and it banged her on one side and it banged her on the other. And there was not any noise. And he thought that it had rung, because he could not hear it anyway. And then the letter came. And everybody learned it at school and they did it with actions. And you had to say it very loud.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e8fcdb20bb3593025720d8680a879c9a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6f45a9f027ddee326de84600752f088c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 15200
+    FrenzyExit: 14600
+    RestlessEnterVolume: 94661200
+    RestlessExitVolume: 94658000
+    FrenzyEnterVolume: 94717600
+    FrenzyExitVolume: 94708000

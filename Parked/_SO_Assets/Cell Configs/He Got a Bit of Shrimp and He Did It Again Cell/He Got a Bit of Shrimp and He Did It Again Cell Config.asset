@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Got a Bit of Shrimp and He Did It Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Got a Bit of Shrimp and He Did It Again
+  Description: And there is a fish who spits. And it is so that he can get flies, he spits them off a leaf and they fall in his mouth, and he does it from under the water and he does not miss. And so they put a television over his tank. And they showed him two ladies. And if he spat at this lady he got something to eat. And if he spat at that lady then he did not. And they were both of them ordinary. And he is a fish! He has not got any friends like that. He has not got the bit of brain that you do it with. And he had a look and he spat, and he got it wrong. And he did it again. And then he had got it. And then they showed him her with forty four other people, one after another. And he spat at her and he did not spit at them. And they made them all grey and they made their heads all the same shape, and he looked for a bit longer. And he spat. And it went right in her eye. And the man was wiping the glass all day. And then the man leaned over to see how he was getting on. And he knew him, as well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 506b66cbd26aae67b14b77189aef4ac8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a17d59a6d8b5f9f8d9207e9e5f90b37e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 17600
+    FrenzyExit: 17000
+    RestlessEnterVolume: 31808200
+    RestlessExitVolume: 31805000
+    FrenzyEnterVolume: 31860600
+    FrenzyExitVolume: 31851000

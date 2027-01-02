@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Liked It Until She Saw What the Other One Had Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Liked It Until She Saw What the Other One Had
+  Description: And there were two monkeys and they lived next to each other and they could see. And there was a lady, and if you give her a stone then she gives you a bit of cucumber. And it is a good job. And they did it twenty five times and nobody minded. And then the lady gave the other one a GRAPE. For the same stone! And this one saw. And she looked at the stone, and she knocked it on the wall, to see if it was a bad stone. And she gave it to the lady. And she got cucumber. And she looked at it. And she put her arm out of the hole, and she threw it at her! She threw it right at the lady. And she banged on the table and she shook the window. And it was the same cucumber as before. There was nothing wrong with it. And the other one was eating her grape, and she was looking the other way. And a man showed it to some people in suits and they laughed and laughed and then they stopped laughing. And there was one monkey, once, who would not eat her grape, until the other one had got one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce994cda4555ce67a0fba40b58421a05, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 889a02cde610022a2d4e5fabf5b4850c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1d875fa09d19997a9378ee91a67c2724, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e81482cd9bb0deb41a2bd20f8fd99723, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 19700
+    FrenzyExit: 19100
+    RestlessEnterVolume: 49940200
+    RestlessExitVolume: 49937000
+    FrenzyEnterVolume: 49992600
+    FrenzyExitVolume: 49983000

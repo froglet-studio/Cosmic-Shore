@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: She Blew Her Nose and They Had Been Waiting for It Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: e5c6546fe7a86833c9695846563c1f43, type: 2}
+  - {fileID: 11400000, guid: 8bec815266fb086b858a25ece283e9c4, type: 2}
+  - {fileID: 11400000, guid: 31d8cc6265788be2d74ca0e319c648e0, type: 2}
+  - {fileID: 11400000, guid: 999a7d3c741e6ef72c9ab0ae75e562ee, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: e6013f4dd236d87b30bb4813d04a4a4f, type: 2}
+  - {fileID: 11400000, guid: aebdbc912cdc82ff430de2f77104eac4, type: 2}
+  - {fileID: 11400000, guid: 541be4da1cdca361fb0f78741e6b13a8, type: 2}
+  - {fileID: 11400000, guid: cbfd9766f4b5b55fb562e4a0d8f7cdcf, type: 2}
+  - {fileID: 11400000, guid: f7404f645f552ecd8268bcd5f617c10b, type: 2}

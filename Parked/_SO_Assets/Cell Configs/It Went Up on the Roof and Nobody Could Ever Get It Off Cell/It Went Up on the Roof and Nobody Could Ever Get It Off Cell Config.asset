@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Went Up on the Roof and Nobody Could Ever Get It Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Went Up on the Roof and Nobody Could Ever Get It Off
+  Description: It is a tin of fish, and it is round like a ball, and it should be flat. And it is from Sweden, and it is herring, and it is sour, and they put it in when it is not ready, and it goes on, inside the tin, for a year, and it makes gas, and the lid goes up like a hat. And you have to open it outside. And you put it under the water in a bucket, or it squirts. And it is the worst smell that there is, some people in Japan measured it, and it won. And the birds go. And there was a man in Germany and he opened one on the stairs where he lived, and he tipped the juice down, and the landlord said, get out. And they went to a judge, and the judge said, that is not a good reason. And so the landlord brought a tin and he opened it in the court. And the judge said, oh. Oh, I see. And he could go. And they are not allowed on an aeroplane, because they might go off. And somebody found one in the roof of his hut and it had been there for twenty-five years, and it was as round as a football, and it was pushing the roof up, and a special man came from Sweden with a long stick. And they stood behind a wall. And you have it with a potato. And some people say, mmm.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 53acf1aa38bdd60593bb359ea1242203, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 72c3294e564a042ec18508d7847d9103, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 17100
+    FrenzyExit: 16500
+    RestlessEnterVolume: 65198200
+    RestlessExitVolume: 65195000
+    FrenzyEnterVolume: 65250600
+    FrenzyExitVolume: 65241000

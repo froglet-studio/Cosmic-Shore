@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Them on a Minute Ago and Then He Jumped Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Them on a Minute Ago and Then He Jumped Off
+  Description: It is a washing line and there are some trousers on it, and they are going off. And it is a farm in New Zealand, and there was a yellow flower that the cows would not eat, and it was all over. And a man from the government said, put this on it, it will kill it. And it was a powder, and it did, it was ever so good. And it got on their trousers. And they did not know, but when it dries on something woolly it is a bomb. And there was a farmer and he hung his up in front of the fire, and he had a cup of tea, and they went, bang, with a big flame, and he picked them up and he threw them on the grass, and they went on going off, bang, bang, bang. And his friend was on a horse, and he was riding along, and it is bumpy, and he noticed it was warm. And one was at a dance. And one was on the line, and it was only the sun, and there was a row of them, and they went one after another. And they wrote it in the newspaper, wash your trousers. And the flower is still there, it is called ragwort, and it has got caterpillars with stripes on, like a football team, and they eat it, for nothing. And his wife made him some new ones. And he would not sit near the stove.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c2ec52d87b8cb902e399b7700c557b5d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: eed8a548619174f05885a2c48038133a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a8174df5a253e75d2bbbaa89653836a8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 22500
+    FrenzyExit: 21900
+    RestlessEnterVolume: 63676200
+    RestlessExitVolume: 63673000
+    FrenzyEnterVolume: 63732600
+    FrenzyExitVolume: 63723000

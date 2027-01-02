@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Dreamed About a Mountain and It Said Dig Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Dreamed About a Mountain and It Said Dig Here
+  Description: It is a bath and it is hot, and it has been hot for thirteen hundred years, and there is an old man, and he is bringing you a towel. And there was a monk, and he was asleep, and a mountain came to him in a dream, and it said, there is hot water under the village, go and tell them. And they dug and there was. And he said to a boy, you look after it. And he did. And then it was his boy. And then it was his. And every one of them has got the same name, they change it when it is their turn. And it is fifty-two of them. And if there was only a girl then she found a husband and he had to be called it too. And there have been floods, and there was a big fire, and an earthquake, and they have built it again and again, but the bath is in the same place. And samurais have been in it. And they had to leave their swords by the door. And there is a red tree and the garden was made by somebody very famous. And the old man says that he is not the owner, he is only holding it. And there are some slippers and they are quite small. And you must wash first.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 889a02cde610022a2d4e5fabf5b4850c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f913cdd3c6c1e710e768ba58343f7c7d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 251acf31a7ccddf30a03311065f750d1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 20300
+    FrenzyExit: 19700
+    RestlessEnterVolume: 52507200
+    RestlessExitVolume: 52504000
+    FrenzyEnterVolume: 52565600
+    FrenzyExitVolume: 52556000

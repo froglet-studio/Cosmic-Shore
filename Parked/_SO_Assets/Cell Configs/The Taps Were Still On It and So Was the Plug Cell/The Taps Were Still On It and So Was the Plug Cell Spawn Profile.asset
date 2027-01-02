@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: The Taps Were Still On It and So Was the Plug Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 8ba51523f2f128775e6c2be0b8e9b8a0, type: 2}
+  - {fileID: 11400000, guid: 59fc70b478ffc0a5b599379a6d7d7c87, type: 2}
+  - {fileID: 11400000, guid: 2c36c6e1f2ffd1d246da1862b44b6f2c, type: 2}
+  - {fileID: 11400000, guid: a07cfe6434f3f9fb00e75cb15d648633, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: bda24e9a87034daae9e0935199bf35b8, type: 2}
+  - {fileID: 11400000, guid: 59dc2da2aa5186b2ef5cb70a3fb83196, type: 2}
+  - {fileID: 11400000, guid: 41a0f57d4f1b4f91c0e2a2ad2b841d4c, type: 2}
+  - {fileID: 11400000, guid: b87837c72e97fdf2559307d7d9b498ba, type: 2}
+  - {fileID: 11400000, guid: ca6b77689b3c1e38c7ef8c54e386ccea, type: 2}

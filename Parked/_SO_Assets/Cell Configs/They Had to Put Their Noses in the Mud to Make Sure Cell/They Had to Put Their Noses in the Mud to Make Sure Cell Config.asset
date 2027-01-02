@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had to Put Their Noses in the Mud to Make Sure Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had to Put Their Noses in the Mud to Make Sure
+  Description: It is twelve men and they are standing in a row in a field, and they are crying. And they had been fishing, and some of them went in the water, and on the way home one of them said, I hope that nobody is drowned. And so he counted. And there were eleven. And he said, there were twelve of us, somebody is drowned. And the next one said, let me do it. And he got eleven too. And they all had a go, and they all got eleven, because nobody had counted himself. And they went back to the river and they looked all up and down it, and they said, oh, our poor brother. And a man came by on a horse. And he said, what is the matter? And they told him. And he said, what will you give me if I find him? And they said, all of our money. And so he got his whip and he went along the row, and he gave each one a little tap, and he said, one. And ouch, two. And ouch, three. And there were twelve. And they said, thank you, thank you, you have found him. And they were from Gotham, and they had been doing it on purpose, some people say, so that the king would not come.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99f77f1b25fb7727ec00dea93cebeb48, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b5fe207b333033be0f48101c26469641, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d068145b88f0f5a77bd26ba0d2e00d6f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 46000200
+    RestlessExitVolume: 45997000
+    FrenzyEnterVolume: 46053600
+    FrenzyExitVolume: 46044000

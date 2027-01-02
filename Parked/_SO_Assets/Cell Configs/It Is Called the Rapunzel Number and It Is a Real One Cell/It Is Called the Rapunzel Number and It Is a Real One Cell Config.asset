@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Called the Rapunzel Number and It Is a Real One Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Called the Rapunzel Number and It Is a Real One
+  Description: And nobody knew why it is that shape. And it is all hairs, and there are a hundred thousand of them, and every one of them is going its own way and they are all a bit bent. And together they make a tail! And it goes out and then it goes down and then it goes in to a point. And a man in the olden days wondered about it, and he drew one next to some water. And then it was five hundred years. And then there was a shampoo shop who wanted to know, and they asked some professors. And they got a box of ponytails. And they hung them all up in a row, and they cut a bit off, and they measured, and they cut a bit more off. And it is the weight, and it is the bending, and it is all the hairs saying move up. And they wrote it in one line. And there is a number in it for how long it has to be before it gives in, and it is called after the lady in the tower. And they got a prize, and somebody sang at them. And there was a girl in the front row with a ponytail, and she did not know what she was sitting under.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4f29d7a73c1b73266038fb4ec6c42743, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3118f8282d8ccaea87a3c648bec92b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f71b37f448173de34d5ea39094698c2c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2a8071c42e68b6f17470c63e648077aa, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 21700
+    FrenzyExit: 21100
+    RestlessEnterVolume: 37965200
+    RestlessExitVolume: 37962000
+    FrenzyEnterVolume: 38017600
+    FrenzyExitVolume: 38008000

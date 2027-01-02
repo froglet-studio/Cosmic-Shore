@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Nobody Had Thought of a Tin Opener for Another Fifty Years Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: a1118521310b7b0c179bf841ccf696ac, type: 2}
+  - {fileID: 11400000, guid: ca956b0ed005229a4c02e5117177f08e, type: 2}
+  - {fileID: 11400000, guid: 9df7e8c6dffbe2ebcb382dc579266a6b, type: 2}
+  - {fileID: 11400000, guid: 6d78be9117754ce68fc91d9aa7de20c8, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 91ba7528cc7b98c9baf4d441ea48d86f, type: 2}
+  - {fileID: 11400000, guid: 157dcbe4607a4959cb82606d514214d6, type: 2}
+  - {fileID: 11400000, guid: c72d5128fe91a4ec61fa990654f25b0d, type: 2}
+  - {fileID: 11400000, guid: 27ed4169009ccfadfdac4cdddb47f8de, type: 2}
+  - {fileID: 11400000, guid: 960cba8fae191c3991e20016fea9e520, type: 2}

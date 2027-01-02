@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: They Only Had the One Bit of Cardboard Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 271544c37695da9d1c4049b7831aba9e, type: 2}
+  - {fileID: 11400000, guid: cbdce19cf44dacbb6685fce5bec6af5e, type: 2}
+  - {fileID: 11400000, guid: 268d6fbde65c568377e3815727821aad, type: 2}
+  - {fileID: 11400000, guid: 040103e467a4ff80a8f0036c1f4b4863, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 21173348b2ad212075a529eaf16a960f, type: 2}
+  - {fileID: 11400000, guid: b7cfb320af60afbd3f07261075e44f35, type: 2}
+  - {fileID: 11400000, guid: 3ec21f28f2fdc1a718869eb287eb9ca8, type: 2}
+  - {fileID: 11400000, guid: 36554deead46fba99d8ef4ca26aeaba2, type: 2}
+  - {fileID: 11400000, guid: d683775b727defdb13c6312376812830, type: 2}

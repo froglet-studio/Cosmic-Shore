@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Sent a Bill and It Was for Six Hundred Thousand Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Sent a Bill and It Was for Six Hundred Thousand
+  Description: It is a cake shop and somebody has been in it, and there is cream on the ceiling. And there was a baker and he was French, and he had a shop in Mexico, and he made very nice pastries. And some soldiers came in, and they had a party, and they ate them all, and they broke the plates, and they locked him in the back. And they did not pay. And he asked, and the president said no. And he asked the next president. And after ten years he wrote to his king, all the way in France. And the king was in a bad mood. And the king said, that was sixty thousand of cakes, and I am going to ask for six hundred thousand. And they said, how many cakes did he HAVE? And he sent a lot of ships, and they stopped anybody from going in or out, and they shot at a castle. And there was a general with a wooden leg, and he did not have a wooden leg before, it was because of the cakes. And he had a funeral for the leg. And in the end they paid it. And nobody knows if the baker got any of it. And he had to sweep up. And there was one bun and it was under the counter, and it was all right.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 889a02cde610022a2d4e5fabf5b4850c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57422aefa0a5359f044ce96b450dd36e, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 51922713bd4e8a2d62b1e590cce6299d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8baa0b1ea655222e3eea5ac1a69539b2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 18200
+    FrenzyExit: 17600
+    RestlessEnterVolume: 54304200
+    RestlessExitVolume: 54301000
+    FrenzyEnterVolume: 54368600
+    FrenzyExitVolume: 54359000

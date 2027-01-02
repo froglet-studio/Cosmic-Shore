@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said It Was His and She Had Brought Her Diary Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said It Was His and She Had Brought Her Diary
+  Description: All the bags were like envelopes and they fell over. And you put in an apple and it lay down. And she worked where they made them, and she was called Mattie, and she did not like dolls when she was little, she liked a jack knife and some wood. And she watched. And thirty people were folding them with their hands. And she went home and she drew it, and she drew it at night, and she made one out of wood, and it was wobbly, and you turned the handle. And it went, clack, clack, and it pushed, and it folded, and it stuck, and out came a bag, and it had got a bottom. And it stood up all by itself. And she did a thousand. And then she wanted a proper one, in iron, and a man came to look. And he was ever so interested. And when she went to the office, they said, somebody has had that already. And it was him. And there was a judge. And he said, it is my machine, and everybody knows that a woman could never understand a machine. And she opened her bag. And there was a drawing. And there was another drawing, and there was the wooden one, and there was her diary, and there was Tuesday, and there was Wednesday. And it took sixteen days. And he went smaller and smaller. And she won. And now there is a bag, and it is on the table, and it has got the shopping in, and it is standing up, and there is an apple looking out of the top.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1dbcf6cf3dc3cd02062a891a237cc847, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f0f83c8a975234e37f3697645a9b474a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 21100
+    FrenzyExit: 20500
+    RestlessEnterVolume: 54430200
+    RestlessExitVolume: 54427000
+    FrenzyEnterVolume: 54487600
+    FrenzyExitVolume: 54478000

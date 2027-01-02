@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: She Had Not Seen Her for Two Years and She Said Baa Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: ad6445781d83856438e9e6d7682bad98, type: 2}
+  - {fileID: 11400000, guid: 4c525f649af40f5253d86adb4c202467, type: 2}
+  - {fileID: 11400000, guid: 0122ab4b7d462dac5a81c6863ab68cc3, type: 2}
+  - {fileID: 11400000, guid: 5933e9b4fa1c6fa3c904abb2f0e78a38, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 3949b2f3a28fd22aeb84f0621e9cc483, type: 2}
+  - {fileID: 11400000, guid: 7abfcd79068788a97a0c7ddd4b549a54, type: 2}
+  - {fileID: 11400000, guid: ad93bc476a72dcd6c6a6df67fe1e3dfb, type: 2}
+  - {fileID: 11400000, guid: d5112ad599944d3781e334bdcc5d2442, type: 2}
+  - {fileID: 11400000, guid: a45e4d342b88a102f87c868d17f5f094, type: 2}

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Went Three Colours and Granny Got the Sewing Box Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Went Three Colours and Granny Got the Sewing Box
+  Description: He had got new skates and he had got very big ears. And it was so cold that the pond had gone hard, and he went round it one time, and his ears went red. And then they went blue. And then they went white, and that is the worst one. And he could not have a woolly hat because it was wool, and it made him itch. And he went home, and he was fifteen, and he said, Granny, I want my ears in something. And she was good, she did not laugh. And he bent a bit of wire over the top. And she got some beaver, and she got some velvet, and she sewed two little round beds. And he went back. And everybody laughed. And he had got two bears on his head. And they went round, and they went round, and one by one they went in, with their hands on their ears. And he stayed out. And he was all on his own on the whole pond, and there was a moon. And the next day there were four boys at Granny's door. And then there was a factory, and it was the whole town, and he made a hundred thousand and they went to the soldiers. And there is a day for him, and it is in December, and the policeman has got them on, and the dog has got them on, and the police car has got them on. And there is a parade, and nobody can hear the band.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 345e3b8ee3fb3f101d621060c19f2edd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0c67bf642388ecaa40735deadf3fbe87, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 969270b26b14d4800cb4e44c3ebf9d2d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 18600
+    FrenzyExit: 18000
+    RestlessEnterVolume: 22262200
+    RestlessExitVolume: 22259000
+    FrenzyEnterVolume: 22319600
+    FrenzyExitVolume: 22310000

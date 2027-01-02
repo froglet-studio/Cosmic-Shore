@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only a Joke and They Had All Got Good at It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only a Joke and They Had All Got Good at It
+  Description: It is a haggis and it is flying, and a man in a skirt has thrown it, and he is standing on a barrel. And you have to throw it as far as you can, but it must not burst. Because somebody has got to eat it. And it says that a very long time ago all the men were digging, and the ladies had cooked the dinner, and there was a river, and they did not want to go all the way round to the bridge. And so they stood on a rock and threw it. And the men caught it in their skirts. And that is where it comes from. And it is not. There was a man and he made it up, for a joke, and he put it in the paper to see. And everybody believed him. And they all got barrels. And they had it in Scotland, and in Canada, and in Australia. And they got ever so good at it, and there is a record, and it is as long as two swimming pools. And he told them, after, he said, it was me, I made it up. And they said, never mind, whose turn is it? And there was a dog, and he was the best at waiting.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9f547a5abaf65051cc153dae4ff3f416, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e57b81aae10586cb0107c4a1e5529846, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7200
+    RestlessExit: 7000
+    FrenzyEnter: 17300
+    FrenzyExit: 16700
+    RestlessEnterVolume: 29667200
+    RestlessExitVolume: 29664000
+    FrenzyEnterVolume: 29720600
+    FrenzyExitVolume: 29711000

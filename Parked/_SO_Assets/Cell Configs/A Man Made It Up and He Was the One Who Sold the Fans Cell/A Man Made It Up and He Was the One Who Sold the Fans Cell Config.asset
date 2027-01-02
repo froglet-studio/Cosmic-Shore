@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: A Man Made It Up and He Was the One Who Sold the Fans Cell Config
+  m_EditorClassIdentifier:
+  CellName: A Man Made It Up and He Was the One Who Sold the Fans
+  Description: It is a fan and it is as big as a house and it is open. And ladies were not allowed to say what they thought, and so they said it with a fan. And if you put it on your right cheek it was yes. And if you put it on your left cheek it was no. And if you dropped it, it was, we will be friends. And if you shut it very slowly it was, I am married. And if you drew it across your eyes it was, I am sorry. And everybody had a card to look it up. And there was a lady at a dance and she was only hot. And she fanned herself very fast, and a man came over and he said, do you really? And she said, do I really what? And there was another one and she had an itch. And it was so hard to remember, and the men had not read the card, and so nobody ever knew what anybody was saying. And there was a man in Paris and he had a shop, and the card was from his shop. And he sold a lot of fans. And I have got one, it is paper, and it says, please may I have a biscuit. And you do that by pointing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7530190734b339db01e0f9aaa4486a7f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1a7cb9bc19f59d7899f1e1cc82b46825, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 15200
+    FrenzyExit: 14600
+    RestlessEnterVolume: 46005200
+    RestlessExitVolume: 46002000
+    FrenzyEnterVolume: 46058600
+    FrenzyExitVolume: 46049000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Sent Two Ships and a Helicopter Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Sent Two Ships and a Helicopter
+  Description: It was the middle of the night. And there was a man with ear phones on, and he was listening to the sea, because there might be a submarine. And there was. It went tick tick tick prrrrp. And he put his hand up. And the captain came and he had a listen, and he had gone white. And they sent two ships, and they sent a helicopter. And they went round and round. And there were not any bubbles and there was not any oil. And the prime minister wrote a very cross letter to another country. And it did it again. And it did it for ten years! And they asked two men who knew about noises. And they had to sign a bit of paper, and they went down a corridor and into a room, and there was a man with medals and he played it to them. And they looked at each other. And one of them went to the shop. And he bought a herring, and he gave it a squeeze. And it went prrrrp. And it was that! They do it with their bottoms. And there were ten thousand million of them, and they only do it in the dark, and it is how they say, I am here, where are you, stay close. And nobody wanted to be the one who told the prime minister. And down at the bottom there is a herring, and he has done ever such a big one, and they have sent a helicopter.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c2ec52d87b8cb902e399b7700c557b5d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8ff026ea0d18b712ef6ed26d511c4e7a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 41e90874bf4f61ff7d49dc34869cc0ea, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 16700
+    FrenzyExit: 16100
+    RestlessEnterVolume: 34476200
+    RestlessExitVolume: 34473000
+    FrenzyEnterVolume: 34532600
+    FrenzyExitVolume: 34523000

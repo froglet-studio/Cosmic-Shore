@@ -212,3 +212,20 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **A spiral that carries letters or steps round the core passes the front only above and below it**, at y +420 or more and -420 or less. One and three quarter turns from y +600 to -800 read very well.
 - **Somebody who stands behind a rim is hidden by it**: bring them in front of it, near z -770, or hang them clear below it (`shehungontothebellsothatitdidnotring`, in the batch after this one).
 - **One huge ordinary thing with its people small in front of it reads at first sight** (a pie, a coffee pot, a horseshoe, a bath): the core sits in the middle of the thing, and the joke happens on the floor.
+- **A big shell round everything must be left open at the front** (nothing where the angle's sine is under -0.3): a dome, a jar or a wall at radius 1050 otherwise fills the first view, and nobody sees what is inside.
+- **A thing as big as a house with a window cut in it for the core reads best of all** (a tin with a jagged hole, a bath, a kettle). Cut the window clearly larger than the core.
+- **A flat frame in the subject's own outline** (a coin, a star, a coffin's lid) standing round the core reads at once, from both sides, and costs few prisms.
+- **Forty small figures of four plates each on a spiral road** beat six well-made people: the eye follows the road, then finds the joke at its end.
+- **Keep the head in the clear** (found by the cell parts thread as well, with a rhinoceros that was a barrel on legs): an animal reads by its head and the one feature that names it, so nobody stands in front of those. Crowd the tail end instead.
+- **Writing a person is meant to read is built from squares about 60 wide, at least three across a letter, on plain dark** (`theydancedforfivemonthsandoneofthemwasasleep`, DAY 150). Three to six signs, above the core; more than that is a pattern, not a word.
+- **A creature with a big round body needs its head outside that round** when seen from the front: a snail whose shell reached radius 860 had no head at all until the shell shrank to 720 and the head moved out to 900.
+- **A road, slide or snake that winds round the core** may cross the front only high up or low down; between y -400 and 400 leave the front piece out, and the eye joins the two ends by itself.
+- **Draw the body of a standing animal along one curve** (rump, back, neck, head as one tube whose width changes), then hang the legs from it. Separate balls for body, neck and head read as a pile of balls.
+- **A giant may stand over the core with one leg each side** (`theyputstrawdowntheirtrousersandtheykicked`): the legs frame the first view, the core hangs between the knees, and there is nothing in front of it to clear away.
+- **Test drafts one at a time while a long check runs.** The draft folder is shared: one file with a syntax error stops every other cell's check until it is mended.
+- **Features on a face need another team than what is behind them** (`shewasthebridesmaidanditwasherjobandshedidnotknowher`, in the batch after this one): gold eyes on gold hair were drawn and could not be seen; the same eyes on ruby hair read from far away.
+- **A whole face as a mask round the core reads at once**, and it is in the picture from where a pilot starts; a head behind or above the core is not. Lay plates about 48 across
+  and 24 thick in rings from radius 450 to about 850, in the plane of the core, coming towards the pilot in the middle (300 in front) and falling back to about 100 at the rim.
+  The core is the nose, the mouth or a mark on the forehead. Eyes are discs of radius 120 to 145, about 400 to 500 to each side and 300 up. Markings are blocks of colour chosen by
+  x and y, never stripes plate by plate. What surrounds the face (a hoop, a hedge) goes level with it or in front, or it disappears behind. A long face works in rows of its own width.
+  Found by the animal cells (tigerhoop.py, horsehedge.py); the same cow drawn 300 behind the core could not be read at all.

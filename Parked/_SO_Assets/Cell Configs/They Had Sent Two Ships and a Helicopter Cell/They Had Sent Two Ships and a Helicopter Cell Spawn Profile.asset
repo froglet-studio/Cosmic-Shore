@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: They Had Sent Two Ships and a Helicopter Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 36da019bcc6046b81119bd9a7a521eba, type: 2}
+  - {fileID: 11400000, guid: 92c2d709b738cef8fafb5224d4d5a262, type: 2}
+  - {fileID: 11400000, guid: 317c89c9b50bd0e28d3022400f95c7a1, type: 2}
+  - {fileID: 11400000, guid: 5488290989abdfc43dd0fc555c8fc594, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: fd34d8ec0e48a0794da7f8efa16c67e8, type: 2}
+  - {fileID: 11400000, guid: ba522c4a90798c8a071d3b29a56bac8c, type: 2}
+  - {fileID: 11400000, guid: 82f64b06dd7c9f2ebf13a078415258b8, type: 2}
+  - {fileID: 11400000, guid: 67671687e5e51e9ade31c5a4f10f620d, type: 2}
+  - {fileID: 11400000, guid: e5c704e4efc3228f137022235dffd688, type: 2}

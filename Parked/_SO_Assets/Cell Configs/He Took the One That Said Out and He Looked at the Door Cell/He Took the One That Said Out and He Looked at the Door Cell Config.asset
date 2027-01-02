@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Took the One That Said Out and He Looked at the Door Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Took the One That Said Out and He Looked at the Door
+  Description: There was a black poodle and his name was Van. And his master was a very busy man, and he knew all about ants. And he thought, that dog would like to talk to me, and he has not got the mouth for it. And so he got some cards, and he wrote on them, and it was quite big. And one said food and one said bone and one said water and one said out. And there were some and they did not have anything on. And if Van wanted his dinner he had to bring the card. And at first he brought them all. And at first he brought a slipper. And he got it after ten days! He went along the row and he sniffed, and he put his foot on it, and he picked up the one that said food, and he came and he laid it on his master's knee. And he got some food. And they moved them round. And he still got it. He did it a hundred and seventeen times. And there was one that said tea, and he brought that at four o'clock, and nobody had told him about four o'clock. And when he had been for a long walk he went straight to water. And he never brought the wrong one if he was hungry. And one night there was a card on his master's pillow. And it said out. And there was a puddle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1bc6b72a563992bb7b34f5c3ce287cb1, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: aeba2984dba2c4b9639da3bb4e20488d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b198e10cbb8b554fb51a2ea628313e9d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 24400
+    FrenzyExit: 23800
+    RestlessEnterVolume: 31710200
+    RestlessExitVolume: 31707000
+    FrenzyEnterVolume: 31763600
+    FrenzyExitVolume: 31754000

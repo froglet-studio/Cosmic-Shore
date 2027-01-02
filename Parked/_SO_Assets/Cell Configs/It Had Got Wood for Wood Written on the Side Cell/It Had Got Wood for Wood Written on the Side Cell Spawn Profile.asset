@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Had Got Wood for Wood Written on the Side Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: d6bc64e21244d11e0e83111f66fb9623, type: 2}
+  - {fileID: 11400000, guid: 731ded7751605cf6e89ad9fd29e70bf7, type: 2}
+  - {fileID: 11400000, guid: c0cd68230463709e2c2d29428376fb16, type: 2}
+  - {fileID: 11400000, guid: ce243f1acce42ca563f3e4800c6c3187, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: dff747617d3c26aab5359c8006773b42, type: 2}
+  - {fileID: 11400000, guid: d3505dc3669eaaa969c1c3c78f485775, type: 2}
+  - {fileID: 11400000, guid: da7d92258ba43bb22cd5231c6f29ed41, type: 2}
+  - {fileID: 11400000, guid: f31cc7d460969220e5fd7d05dc3b675a, type: 2}
+  - {fileID: 11400000, guid: 67671687e5e51e9ade31c5a4f10f620d, type: 2}

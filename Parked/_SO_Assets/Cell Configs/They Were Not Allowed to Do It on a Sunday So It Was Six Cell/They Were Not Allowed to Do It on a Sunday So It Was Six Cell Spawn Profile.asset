@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: They Were Not Allowed to Do It on a Sunday So It Was Six Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 5d9983a502b7b0aa7f8d75d35614d7c1, type: 2}
+  - {fileID: 11400000, guid: 9aa6896c8657131656b32200aa176af9, type: 2}
+  - {fileID: 11400000, guid: fe495bdb31460b2536a9e782a0bfb6f7, type: 2}
+  - {fileID: 11400000, guid: b46b53fc8f2d39a75d53bc27c07d33e3, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 46b882c2171b786d9bdfc46ddf3568d5, type: 2}
+  - {fileID: 11400000, guid: a1850f4c8bae962eca4925c48f7fdc82, type: 2}
+  - {fileID: 11400000, guid: 6a42fd3c9ac122494a7081bb3c36a0f7, type: 2}
+  - {fileID: 11400000, guid: 3a921d0e0907d48cbd78cbc4a5712e36, type: 2}
+  - {fileID: 11400000, guid: 8ceebcf9f0f0b910463accb9236a1d46, type: 2}

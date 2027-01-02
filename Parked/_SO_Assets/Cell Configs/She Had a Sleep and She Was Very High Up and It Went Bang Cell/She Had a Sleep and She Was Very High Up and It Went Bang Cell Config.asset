@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had a Sleep and She Was Very High Up and It Went Bang Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had a Sleep and She Was Very High Up and It Went Bang
+  Description: There was a new aeroplane and it was so fast that if you jumped out of it you would come apart. And so they made you a little egg, with a door, and it shut round you, and it had a rocket on. And they did not know if it worked. And nobody put their hand up. And so they asked a bear. And she was two, and she was from the woods, and she was called Yogi. And they gave her something so that she would nod off, and they did up her belts, and there was a bit of fur sticking out. And they went up to thirty five thousand feet. And it said, clunk, and the lid shut. And it went, BANG. And there was a bear in the sky, and she was going faster than anybody had ever gone, any bear, any person. And then there was a parachute, and it was orange and white, and it was very big. And it took her nearly eight minutes to come down. And she could see three counties. And there were men with a lorry, running, and they opened the egg. And she looked at them. And she sniffed. And she had been sick, a bit, and there was a biscuit. And they wrote down, bear fine. And there is a cow in the field and it did not stop chewing. And she never told the other bears. Because who would you tell.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 195f9266573572caa4515ce08950072f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2510e9c406a21a822abc4a64af2228d7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 62081200
+    RestlessExitVolume: 62078000
+    FrenzyEnterVolume: 62132600
+    FrenzyExitVolume: 62123000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Not Quiet in There, It Was Never Quiet in There Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Not Quiet in There, It Was Never Quiet in There
+  Description: And a pond does not say anything. And everybody knows that, and you go there if you have got a headache. And a man had got a microphone that can swim. And he let it down on a string. And he put his headphones on. And he fell over backwards! Because it was like a kitchen. There was somebody frying something. And there was a clock, and there was a very small motorbike. And there was somebody with a comb. And the fizzing was the weeds, and it is when the sun is on them and they let the bubbles go, tick, tick, tick, and every plant has got its own tick. And the motorbike was a beetle as big as a full stop, and he does it by rubbing his bottom half, and that is true, and he is the loudest anybody there is for how big he is. And when a cloud went over they all slowed down. And at night it was the bugs and in the day it was the plants, and they took it in turns. And there is one by the bus stop with a trolley in it. And he did that one as well. And it was singing round the trolley.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a558714647aa2dd3c83f5667199e71d7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c4d55b8d15dccb6d9040bbe9c75a58f1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 984d49354701a6d9d7c6e067c50c4ddb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 31b9f136de2ee4ef5f9a3ac8f8c873b1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 20500
+    FrenzyExit: 19900
+    RestlessEnterVolume: 30013200
+    RestlessExitVolume: 30010000
+    FrenzyEnterVolume: 30061600
+    FrenzyExitVolume: 30052000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Opened It on the Bridge and He Took the Vicar Across Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Opened It on the Bridge and He Took the Vicar Across
+  Description: It is an umbrella, and it is on a bridge, and there is a very big fight all round it, and it is not raining. And there was a major, and he could never remember the password. And he thought, only a silly Englishman would have an umbrella in a battle, and so they will know that it is me. And he jumped out of an aeroplane with it. And he had a bowler hat too. And the soldiers were in a town, and there was a bridge, and there were not enough of them. And a tank came. And he put his umbrella through the little hole and he poked the driver in the eye with it. And the tank had to stop. And there was a vicar who wanted to get across the road, and there were bombs coming down, and he said, do not worry about it, I have got an umbrella. And he put it up, and he took his arm, and they went over. And his friend said, that will not do you any good. And he said, but what if it rains? And he got caught, and he climbed out of the hospital window, and he painted houses, and he pretended that he could not hear, and he rode home on a bicycle. And they made a film, and they said, nobody would believe that bit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ef9c6dbeec3e0022086799f801e03e63, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 743eaf460e6df4be68d31ce2dfd161a2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 22200
+    FrenzyExit: 21600
+    RestlessEnterVolume: 43016200
+    RestlessExitVolume: 43013000
+    FrenzyEnterVolume: 43071600
+    FrenzyExitVolume: 43062000

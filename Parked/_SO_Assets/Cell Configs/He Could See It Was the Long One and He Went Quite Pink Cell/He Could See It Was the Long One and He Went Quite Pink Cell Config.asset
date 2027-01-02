@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Could See It Was the Long One and He Went Quite Pink Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Could See It Was the Long One and He Went Quite Pink
+  Description: There were some lines on a card. And there was a line on another card, and you had to say which one was the same. And it was easy. It was so easy that you would think that it was a trick. And there were eight men at a table, and seven of them were in on it. And he was number seven and he did not know. And the first man said, two. And it was two. And everybody said two. And he thought, this is a bit boring. And then there was another card, and it was three, anybody could see that it was three. And the first man said, one. And he laughed. And the next man said, one. And the next man said, one. And he stopped laughing. And he leaned over the table. And he shut one eye. And he took his glasses off and gave them a wipe. And they said, one, one, one. And it was his turn. And they were all looking at him, and nobody was being horrible. And it was ever so quiet. And he said, one. And then they told him. And he said, oh, thank goodness. And there was another man, and he was sitting there all by himself, and he said, no, it is three. And his voice went all high. And if there is just one other person who says three then you can say it as well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f2b398ec0954472645bec547b0b5db68, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5a646c39cd2850900f4eaa01ebe179fd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 18200
+    FrenzyExit: 17600
+    RestlessEnterVolume: 47711200
+    RestlessExitVolume: 47708000
+    FrenzyEnterVolume: 47763600
+    FrenzyExitVolume: 47754000

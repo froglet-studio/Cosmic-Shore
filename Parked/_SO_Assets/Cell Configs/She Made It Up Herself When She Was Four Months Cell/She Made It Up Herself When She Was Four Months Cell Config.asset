@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Made It Up Herself When She Was Four Months Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Made It Up Herself When She Was Four Months
+  Description: And you did not choose yours. But a dolphin does. When she is very small she lies next to her mum, and there are whistles all over the place. And she tries one, and she tries another one. And then she has got one! And it goes up and down like a hill with a hut on it. And nobody else has got it. And she says it all the time, it is me, it is me, it is me. And if she is lost then her mum says it. And she comes! And some people in a boat had a speaker under the water, and they recorded everybody's, and they played one of them. And nobody looked up. Only one of them. And she turned right round and she said it back. And that is only you and me and her in the whole world who have got names. And there was one who had not seen her friend for twenty years, and they had been in a different pool. And they played it. And she came all the way over, and she put her face on the speaker. And she stopped there. And she would not go away for her fish.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a318a3ed6b97788141c4e8dbbf6a2e45, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0e3bd6c34db5d8765c789e546cc3e3e3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6100
+    RestlessExit: 5900
+    FrenzyEnter: 16100
+    FrenzyExit: 15500
+    RestlessEnterVolume: 33600200
+    RestlessExitVolume: 33597000
+    FrenzyEnterVolume: 33658600
+    FrenzyExitVolume: 33649000
