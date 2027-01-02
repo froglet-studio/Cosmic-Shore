@@ -34,13 +34,16 @@ SCRIPT_PATHS = {
     "HotseatControllerCourse": f"{ARCADE}/Hotseat/HotseatController.Course.cs",
     "HotseatFlight":        f"{ARCADE}/Hotseat/HotseatFlight.cs",
     "HotseatControllerAI":  f"{ARCADE}/Hotseat/HotseatController.AI.cs",
+    "HotseatScenery":       f"{ARCADE}/Hotseat/HotseatScenery.cs",
+    "HotseatPreview":       f"{ARCADE}/Hotseat/HotseatPreview.cs",
+    "IModePreviewStage":    f"{ARCADE}/Preview/IModePreviewStage.cs",
     "HotseatFlightTests":   "Assets/_Scripts/Tests/Editor/HotseatFlightTests.cs",
     "HotseatCourseTests":   "Assets/_Scripts/Tests/Editor/HotseatCourseTests.cs",
 }
 G_SCRIPT = {k: guid(f"script/{k}") for k in SCRIPT_PATHS}
 G_ASSET = {k: guid(f"asset/{k}") for k in (
     "ArcadeGameHotseat", "HotseatScoringRule", "HotseatSettings", "GameToastConfigHotseat", "ModePreviewHotseat",
-    "MinigameHotseat.unity", "HotseatCellConfig")}
+    "MinigameHotseat.unity", "HotseatCellConfig", "HotseatPreview.prefab")}
 
 EXISTING = dict(lib.SCRIPT_GUIDS)
 EXISTING.update(lib.CARD_ART)
@@ -114,7 +117,7 @@ g.emit_asset("Assets/_SO_Assets/Games/HotseatSettings.asset", G_ASSET["HotseatSe
   cactusRim: 0.8
   cactusFace: 0.2
   startSpeed: 50
-  topSpeed: 200
+  topSpeed: 160
   secondsToTopSpeed: 180
   pathReach: 1800
   obstaclePrefab: {{fileID: 4563009547826722997, guid: ed9defc56162b4b4588e61c20984b6d9, type: 3}}
@@ -207,12 +210,70 @@ g.emit_asset("Assets/_SO_Assets/Game Toasts/GameToastConfig_Hotseat.asset", G_AS
              lib.toast(30, "Comeback system is on", domain_names=0, alpha=0.9))
 g.register_toast_config(G_ASSET["GameToastConfigHotseat"])
 
+# The card's preview: the match in small, then the real nucleus once it is tapped (HotseatPreview.cs).
+def ref(path, file_id, kind):
+    return f"{{fileID: {file_id}, guid: {lib.existing_guid(path)}, type: {kind}}}"
+
+
+g.emit_prefab("Assets/_Prefabs/Environment/HotseatPreview.prefab", G_ASSET["HotseatPreview.prefab"], f"""%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1300000000000000001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {{fileID: 0}}
+  m_PrefabInstance: {{fileID: 0}}
+  m_PrefabAsset: {{fileID: 0}}
+  serializedVersion: 6
+  m_Component:
+  - component: {{fileID: 1300000000000000002}}
+  - component: {{fileID: 1300000000000000003}}
+  m_Layer: 0
+  m_Name: HotseatPreview
+  m_TagString: Untagged
+  m_Icon: {{fileID: 0}}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1300000000000000002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {{fileID: 0}}
+  m_PrefabInstance: {{fileID: 0}}
+  m_PrefabAsset: {{fileID: 0}}
+  m_GameObject: {{fileID: 1300000000000000001}}
+  serializedVersion: 2
+  m_LocalRotation: {{x: 0, y: 0, z: 0, w: 1}}
+  m_LocalPosition: {{x: 0, y: 0, z: 0}}
+  m_LocalScale: {{x: 1, y: 1, z: 1}}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {{fileID: 0}}
+  m_LocalEulerAnglesHint: {{x: 0, y: 0, z: 0}}
+--- !u!114 &1300000000000000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {{fileID: 0}}
+  m_PrefabInstance: {{fileID: 0}}
+  m_PrefabAsset: {{fileID: 0}}
+  m_GameObject: {{fileID: 1300000000000000001}}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {{fileID: 11500000, guid: {G_SCRIPT['HotseatPreview']}, type: 3}}
+  m_Name:
+  m_EditorClassIdentifier:
+  settings: {{fileID: 11400000, guid: {G_ASSET['HotseatSettings']}, type: 2}}
+  gameData: {ref('Assets/_SO_Assets/Game Data/Runtime GameData.asset', 11400000, 2)}
+  vessels: {ref('Assets/_SO_Assets/Vessel Prefab Container.asset', 11400000, 2)}
+  nucleusPrefab: {ref('Assets/_Prefabs/Environment/Nucleus.prefab', 7555898194514117247, 3)}
+  trailMaterial: {ref('Assets/Resources/BallTrail.mat', 2100000, 2)}
+""")
+
 g.emit_asset("Assets/_SO_Assets/Mode Previews/ModePreview_Hotseat.asset", G_ASSET["ModePreviewHotseat"],
              lib.header_for(EXISTING["ModePreviewDefinitionSO"], "ModePreview_Hotseat") + f"""  Mode: {MODE_ID}
-  Notes: 'OPEN-ENDED: a solo preview has no rival to push out, so it shows the arena and the nucleus.'
+  Notes: 'OPEN-ENDED: the card plays the match in small; tapped, the player scores a point a second inside the nucleus.'
   PreviewCell: {{fileID: 11400000, guid: {G_ASSET['HotseatCellConfig']}, type: 2}}
   PreviewCellsByIntensity: []
-  StructurePrefab: {{fileID: 0}}
+  StructurePrefab: {{fileID: 1300000000000000001, guid: {G_ASSET['HotseatPreview.prefab']}, type: 3}}
   TrackSpawnablesByIntensity: []
   Vessel: -1
   ObjectiveText: Stay closest to the center of the nucleus.

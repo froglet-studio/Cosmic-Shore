@@ -35604,6 +35604,380 @@ MonoBehaviour:
       flashes:
       - at: 0
         duration: 0.12
+  - name: Hotseat intro
+    designedFor: 130
+    shots:
+    - name: 1 reveal on Nucleus
+      kind: 1
+      duration: 2.2
+      ease: 2
+      from:
+        anchor: 0
+        index: 0
+        offset: {x: 0, y: 0, z: 0}
+        space: 0
+      to:
+        anchor: 0
+        index: 0
+        offset: {x: 0, y: 0, z: 0}
+        space: 0
+      lookFrom:
+        anchor: 0
+        index: 0
+        offset: {x: 0, y: 0, z: 0}
+        space: 0
+      lookTo:
+        anchor: 0
+        index: 0
+        offset: {x: 0, y: 0, z: 0}
+        space: 0
+      orbitCenter:
+        anchor: 0
+        index: 0
+        offset: {x: 0, y: 0, z: 0}
+        space: 0
+      radius0: 230
+      radius1: 180
+      height0: 90
+      height1: 40
+      angle0: 20
+      angle1: 80
+      path: 0
+      pathStart: 0
+      pathEnd: 0
+      pathOffset: {x: 0, y: 0, z: 0}
+      pathAhead: 0.03
+      pathLookUp: 0.6
+      bank: 0
+      ringRadius: 150
+      ringHeight: 0
+      vertigoTarget:
+        anchor: 0
+        index: 0
+        offset: {x: 0, y: 0, z: 0}
+        space: 0
+      vertigoDirection: {x: 0, y: 0, z: -1}
+      distance0: 0
+      distance1: 0
+      cutAnchor: 0
+      cutCount: 5
+      cutDistance: 30
+      cutPush: 6
+      cutZoom: 4
+      distanceSpace: 0
+      fov0: 64
+      fov1: 56
+      roll0: 0
+      roll1: 0
+      spin: 0
+      fovWaveAmplitude: 0
+      fovWaveFrequency: 0
+      shake: 0
+      shakeDecay: 0
+      cues:
+      - slot: 0
+        at: 0.15
+        duration: 1.6
+        text: 
+      - slot: 3
+        at: 0.45
+        duration: 1.6
+        text: One moving nucleus. Three pilots. No teams
+      flashes: []
+    - name: 2 push-in on Nucleus
+      kind: 0
+      duration: 2.2
+      ease: 2
+      from:
+        anchor: 0
+        index: 0
+        offset: {x: 0, y: 30, z: -110}
+        space: 0
+      to:
+        anchor: 0
+        index: 0
+        offset: {x: 0, y: 8, z: -34}
+        space: 0
+      lookFrom:
+        anchor: 0
+        index: 0
+        offset: {x: 0, y: 0, z: 0}
+        space: 0
+      lookTo:
+        anchor: 0
+        index: 0
+        offset: {x: 0, y: 0, z: 0}
+        space: 0
+      orbitCenter:
+        anchor: 0
+        index: 0
+        offset: {x: 0, y: 0, z: 0}
+        space: 0
+      radius0: 0
+      radius1: 0
+      height0: 0
+      height1: 0
+      angle0: 0
+      angle1: 0
+      path: 0
+      pathStart: 0
+      pathEnd: 0
+      pathOffset: {x: 0, y: 0, z: 0}
+      pathAhead: 0.03
+      pathLookUp: 0.6
+      bank: 0
+      ringRadius: 150
+      ringHeight: 0
+      vertigoTarget:
+        anchor: 0
+        index: 0
+        offset: {x: 0, y: 0, z: 0}
+        space: 0
+      vertigoDirection: {x: 0, y: 0, z: -1}
+      distance0: 0
+      distance1: 0
+      cutAnchor: 0
+      cutCount: 5
+      cutDistance: 30
+      cutPush: 6
+      cutZoom: 4
+      distanceSpace: 0
+      fov0: 60
+      fov1: 46
+      roll0: 0
+      roll1: 0
+      spin: 0
+      fovWaveAmplitude: 0
+      fovWaveFrequency: 0
+      shake: 0
+      shakeDecay: 0
+      cues:
+      - slot: 3
+        at: 0.15
+        duration: 1.9
+        text: Get inside the nucleus
+      flashes: []
+    - name: 3 orbit on Nucleus
+      kind: 1
+      duration: 2.8
+      ease: 2
+      from:
+        anchor: 0
+        index: 0
+        offset: {x: 0, y: 0, z: 0}
+        space: 0
+      to:
+        anchor: 0
+        index: 0
+        offset: {x: 0, y: 0, z: 0}
+        space: 0
+      lookFrom:
+        anchor: 0
+        index: 0
+        offset: {x: 0, y: 0, z: 0}
+        space: 0
+      lookTo:
+        anchor: 0
+        index: 0
+        offset: {x: 0, y: 0, z: 0}
+        space: 0
+      orbitCenter:
+        anchor: 0
+        index: 0
+        offset: {x: 0, y: 0, z: 0}
+        space: 0
+      radius0: 70
+      radius1: 48
+      height0: 24
+      height1: 12
+      angle0: 30
+      angle1: 160
+      path: 0
+      pathStart: 0
+      pathEnd: 0
+      pathOffset: {x: 0, y: 0, z: 0}
+      pathAhead: 0.03
+      pathLookUp: 0.6
+      bank: 0
+      ringRadius: 150
+      ringHeight: 0
+      vertigoTarget:
+        anchor: 0
+        index: 0
+        offset: {x: 0, y: 0, z: 0}
+        space: 0
+      vertigoDirection: {x: 0, y: 0, z: -1}
+      distance0: 0
+      distance1: 0
+      cutAnchor: 0
+      cutCount: 5
+      cutDistance: 30
+      cutPush: 6
+      cutZoom: 4
+      distanceSpace: 0
+      fov0: 56
+      fov1: 56
+      roll0: 0
+      roll1: 0
+      spin: 0
+      fovWaveAmplitude: 0
+      fovWaveFrequency: 0
+      shake: 0
+      shakeDecay: 0
+      cues:
+      - slot: 3
+        at: 0.15
+        duration: 2.5
+        text: Closest to the white plant scores 1 point a second
+      flashes: []
+    - name: 4 crane on Nucleus
+      kind: 0
+      duration: 2.4
+      ease: 2
+      from:
+        anchor: 0
+        index: 0
+        offset: {x: 0, y: 20, z: -70}
+        space: 0
+      to:
+        anchor: 0
+        index: 0
+        offset: {x: 0, y: 170, z: -130}
+        space: 0
+      lookFrom:
+        anchor: 0
+        index: 0
+        offset: {x: 0, y: 0, z: 0}
+        space: 0
+      lookTo:
+        anchor: 0
+        index: 0
+        offset: {x: 0, y: 0, z: 0}
+        space: 0
+      orbitCenter:
+        anchor: 0
+        index: 0
+        offset: {x: 0, y: 0, z: 0}
+        space: 0
+      radius0: 0
+      radius1: 0
+      height0: 0
+      height1: 0
+      angle0: 0
+      angle1: 0
+      path: 0
+      pathStart: 0
+      pathEnd: 0
+      pathOffset: {x: 0, y: 0, z: 0}
+      pathAhead: 0.03
+      pathLookUp: 0.6
+      bank: 0
+      ringRadius: 150
+      ringHeight: 0
+      vertigoTarget:
+        anchor: 0
+        index: 0
+        offset: {x: 0, y: 0, z: 0}
+        space: 0
+      vertigoDirection: {x: 0, y: 0, z: -1}
+      distance0: 0
+      distance1: 0
+      cutAnchor: 0
+      cutCount: 5
+      cutDistance: 30
+      cutPush: 6
+      cutZoom: 4
+      distanceSpace: 0
+      fov0: 54
+      fov1: 70
+      roll0: 0
+      roll1: 0
+      spin: 0
+      fovWaveAmplitude: 0
+      fovWaveFrequency: 0
+      shake: 0
+      shakeDecay: 0
+      cues:
+      - slot: 3
+        at: 0.15
+        duration: 2.1
+        text: It moves and speeds up. Chase it past the walls
+      flashes: []
+    - name: 5 hero on Player
+      kind: 0
+      duration: 2.3
+      ease: 3
+      from:
+        anchor: 1
+        index: 0
+        offset: {x: -14, y: -3, z: 30}
+        space: 3
+      to:
+        anchor: 1
+        index: 0
+        offset: {x: -6, y: 1, z: 12}
+        space: 3
+      lookFrom:
+        anchor: 1
+        index: 0
+        offset: {x: 0, y: 0, z: 0}
+        space: 3
+      lookTo:
+        anchor: 1
+        index: 0
+        offset: {x: 0, y: 0, z: 0}
+        space: 3
+      orbitCenter:
+        anchor: 0
+        index: 0
+        offset: {x: 0, y: 0, z: 0}
+        space: 0
+      radius0: 0
+      radius1: 0
+      height0: 0
+      height1: 0
+      angle0: 0
+      angle1: 0
+      path: 0
+      pathStart: 0
+      pathEnd: 0
+      pathOffset: {x: 0, y: 0, z: 0}
+      pathAhead: 0.03
+      pathLookUp: 0.6
+      bank: 0
+      ringRadius: 150
+      ringHeight: 0
+      vertigoTarget:
+        anchor: 0
+        index: 0
+        offset: {x: 0, y: 0, z: 0}
+        space: 0
+      vertigoDirection: {x: 0, y: 0, z: -1}
+      distance0: 0
+      distance1: 0
+      cutAnchor: 0
+      cutCount: 5
+      cutDistance: 30
+      cutPush: 6
+      cutZoom: 4
+      distanceSpace: 0
+      fov0: 40
+      fov1: 34
+      roll0: -4
+      roll1: 0
+      spin: 0
+      fovWaveAmplitude: 0
+      fovWaveFrequency: 0
+      shake: 0
+      shakeDecay: 0
+      cues:
+      - slot: 3
+        at: 0.15
+        duration: 2
+        text: Most points after 3 minutes wins
+      flashes:
+      - at: 0
+        duration: 0.12
   modeWords:
   - mode: 33
     title: Skim Race
@@ -36055,6 +36429,11 @@ MonoBehaviour:
     tagline: 
     objective: Space adds shots. First to 150
     pilots: Honeyguide
+  - mode: 130
+    title: Hotseat
+    tagline: 
+    objective: Most points after 3 minutes wins
+    pilots: Grizzly, Sparrow, Scarab, Orca, Jewel Wasp
   referenceRadius: 240
   scaleMultiplier: 1
   minimumSeconds: 5

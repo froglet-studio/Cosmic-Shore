@@ -33,7 +33,7 @@ loop, with obstacles that slow whoever hits them, so nobody can sit still and ho
   same loop and obstacles (walls, pillars, triangles, rocks) from it and carries the nucleus along it with
   `Cell.MoveNucleus` (`HotseatController.Course.cs`); the server's distance corrects a peer that drifts. The loop starts at
   the arena's centre, so the three start at an equal distance, and it waits there until the countdown ends. It sets off at 50
-  and gains speed steadily to 200 over three minutes (`HotseatRules.SpeedAfter`), so late on ships have to cut across the
+  and gains speed steadily to 160 over three minutes (`HotseatRules.SpeedAfter`), so late on ships have to cut across the
   loop to meet it, which is what the AI does.
 - The look (`Cell.ShowControlAsGoal`): the nucleus glows white while it is empty, and
   brighter in the colour of whoever is scoring. It can change twice a second at most, so it never strobes. A
@@ -99,7 +99,17 @@ The five ships on the card now (2027-01-02, same setup):
 
 In the first table two or more were inside 83 to 98% of the time. Median distance from the centre while inside, over the non-Rhino hulls:
 about 235 units on Easy, 165 on Medium, 110 on Hard, 90 on Legendary. Swordfish, Serpent and Brittle Star cannot hold the
-nucleus's top speed (200) and fall out of it more in the last minute. Never measured against a person.
+nucleus's top speed (200 when these were flown; 160 since 2027-01-02) and fall out of it more in the last minute. Never measured against a person.
+
+## Card, preview and opening
+
+- **Preview** (`HotseatPreview.cs`, `IModePreviewStage`): the card plays the match in small. It follows the nucleus past the
+  walls while three ships take turns at the white Cacti, and the nucleus wears the closest one's colour. Tapped, the player
+  flies the real moving nucleus and scores a point a second inside.
+- **Banner**: shot from that preview, with a rim glow added (`HAND_CAPTURED` in `render_card_backgrounds.py`).
+- **Opening**: five shots with one rule each, in `Docs/IntroCameras/intro_scripts.json`.
+- CageGraph bends a nucleus by its distance from `_mutonPosition`, the world's origin by default, so anything that moves or
+  previews a nucleus has to tell it the centre (`NucleusControlTint.TellCentre`; `Cell.MoveNucleus` does).
 
 ## Verification
 

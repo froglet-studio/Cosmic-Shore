@@ -24,6 +24,7 @@ namespace CosmicShore.Gameplay
     {
         static readonly int EdgeColorId = Shader.PropertyToID("_Edge_Color");
         static readonly int StraightColorId = Shader.PropertyToID("_Straight_Color");
+        static readonly int CentreId = Shader.PropertyToID("_mutonPosition");
         const float SampleSeconds = 0.25f;
 
         Cell _cell;
@@ -216,6 +217,36 @@ namespace CosmicShore.Gameplay
                 r.SetPropertyBlock(_block);
             }
             _overriding = true;
+        }
+
+        /// <summary>
+        /// Tells the cage's shader where its nucleus is. CageGraph moves every vertex by its distance from this point, which
+        /// is the world's origin unless somebody says so: a nucleus far from it is drawn smaller than it is, and one as far as
+        /// a card's preview (120,000 units) is drawn inside out round the camera.
+        /// </summary>
+        public static void TellCentre(Renderer nucleus, MaterialPropertyBlock block, Vector3 centre)
+        {
+            nucleus.GetPropertyBlock(block);
+            block.SetVector(CentreId, centre);
+            nucleus.SetPropertyBlock(block);
+        }
+
+        /// <summary>The same look on a nucleus with no cell (a card's model): <paramref name="hue"/> at the material's own
+        /// brightness, times <paramref name="gain"/>.</summary>
+        public static void Wear(Renderer nucleus, MaterialPropertyBlock block, Color hue, float gain)
+        {
+            var material = nucleus.sharedMaterial;
+            if (!material || !material.HasProperty(EdgeColorId) || !material.HasProperty(StraightColorId)) return;
+            Color edge = material.GetColor(EdgeColorId), straight = material.GetColor(StraightColorId);
+            hue.a = 1f;
+            var e = Paint(edge, hue) * gain;
+            var s = Paint(straight, hue) * gain;
+            e.a = edge.a;
+            s.a = straight.a;
+            nucleus.GetPropertyBlock(block);
+            block.SetColor(EdgeColorId, e);
+            block.SetColor(StraightColorId, s);
+            nucleus.SetPropertyBlock(block);
         }
 
         /// <summary>The authored colour's brightness in <paramref name="hue"/>'s hue, blended from the authored colour by hue.a.</summary>

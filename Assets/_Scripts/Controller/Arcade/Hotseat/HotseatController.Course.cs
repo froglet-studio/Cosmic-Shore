@@ -12,26 +12,25 @@ namespace CosmicShore.Gameplay
     /// </summary>
     public partial class HotseatController
     {
-        const string ObstacleOwnerId = "HotseatObstacle";
+        const string ObstacleOwnerId = HotseatScenery.ObstacleOwnerId;
         const float TravelSendStep = 40f;      // units between two of the server's corrections
         const float TravelDriftLimit = 30f;    // a peer farther off than this snaps to the server's
 
         readonly NetworkVariable<int> n_CourseSeed = new(0);
         readonly NetworkVariable<float> n_Travelled = new(0f);
 
-        readonly List<Prism> _obstacles = new();
         readonly Dictionary<Prism, Vector3> _obstacleCentres = new();   // world, for the AI to fly round
-        Transform _obstacleRoot;
+        HotseatScenery _scenery;
         HotseatCourse _course;
         float _travelled;
         bool _travelling;
-        Material _cactusBlockLook, _cactusStalkLook;
-        Transform _cactus;                     // marks the centre; look only, ships fly through it
 
         void OpenCourse()
         {
             _travelled = 0f;
             _travelling = false;
+            _scenery = new HotseatScenery(settings);
+            _scenery.PlantCactus();
             n_CourseSeed.OnValueChanged += HandleCourseSeed;
             n_Travelled.OnValueChanged += HandleTravelled;
             if (IsServer)
@@ -54,69 +53,14 @@ namespace CosmicShore.Gameplay
             if (seed == 0 || _course != null) return;
             _course = new HotseatCourse(seed, settings.pathReach, settings.obstacleCount, settings.obstacleNearPath,
                 settings.obstacleScatter, settings.startClearRadius);
-            if (!settings.obstaclePrefab) return;
-
-            _obstacleRoot = new GameObject("HotseatObstacles").transform;
-            _obstacleRoot.position = arenaCell.transform.position;
-            var trail = new Trail();
-            foreach (var block in _course.Blocks)
-            {
-                var prism = PrismTrailBuilder.LayOne(settings.obstaclePrefab,
-                    new PrismLay(new SpawnPoint(block.Position, block.Rotation, block.Scale), Domains.Blue, settings.obstacleKind),
-                    _obstacleRoot, trail, ObstacleOwnerId, admitAuthoredScale: true);
-                _obstacles.Add(prism);
-                _obstacleCentres[prism] = _obstacleRoot.position + block.Centre;
-            }
-        }
-
-        /// <summary>A white Cacti at the nucleus's centre: the spot everyone is fighting for. The game's own plant, drawn part
-        /// by part with its own meshes and materials, but with nothing to hit, so ships fly through it.</summary>
-        void ShowCactus()
-        {
-            if (!_cactus)
-            {
-                if (!settings.cactusShape || !settings.cactusStalk) return;
-                _cactus = new GameObject("HotseatCactus").transform;
-                _cactus.localScale = Vector3.one * settings.cactusScale;
-                _cactusBlockLook = White(settings.cactusBlockMaterial, "_DarkColor");
-                _cactusStalkLook = White(settings.cactusStalk.GetComponent<Renderer>().sharedMaterial, "_DullColor");
-                foreach (var part in settings.cactusShape.blocks) AddPart(part, settings.cactusBlock, _cactusBlockLook);
-                foreach (var part in settings.cactusShape.stalks) AddPart(part, settings.cactusStalk.sharedMesh, _cactusStalkLook);
-            }
-            _cactus.position = arenaCell.NucleusCentre;
-        }
-
-        Material White(Material plant, string face)
-        {
-            var white = new Material(plant);
-            white.SetColor("_BrightColor", Color.white * settings.cactusRim);
-            white.SetColor(face, Color.white * settings.cactusFace);
-            return white;
-        }
-
-        void AddPart(SpawnPoint at, Mesh mesh, Material look)
-        {
-            var part = new GameObject("Part", typeof(MeshFilter), typeof(MeshRenderer));
-            part.transform.SetParent(_cactus, false);
-            part.transform.SetLocalPositionAndRotation(at.Position, at.Rotation);
-            part.transform.localScale = at.Scale;
-            part.GetComponent<MeshFilter>().sharedMesh = mesh;
-            var renderer = part.GetComponent<MeshRenderer>();
-            renderer.sharedMaterial = look;
-            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-        }
-
-        void FellCactus()
-        {
-            if (!_cactus) return;
-            Destroy(_cactus.gameObject);
-            Destroy(_cactusBlockLook);
-            Destroy(_cactusStalkLook);
+            _scenery.LayObstacles(_course, arenaCell.transform.position);
+            for (int i = 0; i < _scenery.Obstacles.Count; i++)
+                _obstacleCentres[_scenery.Obstacles[i]] = arenaCell.transform.position + _course.Blocks[i].Centre;
         }
 
         void TickCourse(float dt)
         {
-            ShowCactus();
+            if (_scenery?.Cactus) _scenery.Cactus.position = arenaCell.NucleusCentre;
             if (_course == null || !_travelling) return;
             _travelled += NucleusSpeed * dt;
             arenaCell.MoveNucleus(NucleusCentreIn(0f));
@@ -141,13 +85,9 @@ namespace CosmicShore.Gameplay
             n_Travelled.OnValueChanged -= HandleTravelled;
             _travelling = false;
             _course = null;
-            FellCactus();
-            foreach (var prism in _obstacles)
-                if (prism && prism.ownerID == ObstacleOwnerId && !EnvironmentPrismPool.TryRelease(prism)) Destroy(prism.gameObject);
-            _obstacles.Clear();
+            _scenery?.Clear();
+            _scenery = null;
             _obstacleCentres.Clear();
-            if (_obstacleRoot) Destroy(_obstacleRoot.gameObject);
-            _obstacleRoot = null;
         }
     }
 }

@@ -38,7 +38,7 @@ namespace CosmicShore.Gameplay
         [Tooltip("How fast the nucleus sets off, units a second. Most ships cruise at about 60.")]
         [Min(0f)] public float startSpeed = 50f;
         [Tooltip("The fastest it gets. Past a ship's own speed, that ship can only cut across the loop and meet it.")]
-        [Min(0f)] public float topSpeed = 200f;
+        [Min(0f)] public float topSpeed = 160f;
         [Tooltip("Seconds it takes to get from the first to the second.")]
         [Min(1f)] public float secondsToTopSpeed = 180f;
         [Tooltip("How far from the start the loop's farthest point is.")]

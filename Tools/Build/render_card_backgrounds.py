@@ -71,9 +71,9 @@ COLOR_SET = "Assets/_SO_Assets/Color Palettes/PhoticColorSetSO.asset"
 END_CONDITIONS = "Assets/Resources/EndConditionOverrides.asset"
 INTENSITY = 2
 # Cards that deliberately ship a HAND capture instead of a render (author_card_backgrounds.py still
-# imports and wires them). Empty today; adding a stem here is the only sanctioned opt-out, so a
+# imports and wires them). Adding a stem here is the only sanctioned opt-out, so a
 # hand capture is never silently overwritten by the next render.
-HAND_CAPTURED = set()
+HAND_CAPTURED = {"Hotseat"}   # shot from its own live preview (HotseatPreview.cs), with the real ships
 WIDTH, HEIGHT, SUPERSAMPLE = 768, 510, 3
 
 JADE, RUBY, BLUE, GOLD = 1, 2, 3, 4
@@ -771,8 +771,6 @@ CAMERAS = {
     "Tollway": (40, 24, 0.8, 42), "Headlong": (35, 34, 0.88, 42), "Breakwater": (20, 24, 0.75, 44),
     "Skein": (60, 22, 0.85, 42), "Bloomrush": (200, 6, 0.6, 48), "Redline": (35, 34, 0.88, 42),
     "WreckingBall": (300, 22, 1.1, 40), "Undertow": (205, -14, 0.7, 46), "AstroLeague": (30, 28, 0.9, 42),
-    # Hotseat is Brood Rush's cell with the nucleus as the one seat: closer, from the other side.
-    "Hotseat": (205, 16, 0.95, 44),
     "BroodRush": (25, 20, 1.0, 42), "Regatta": (60, 55, 1.1, 42), "Broadside": (250, 8, 0.58, 48),
     # The Butterfly's four element games. Dustup shares the Boneyard with Dog Fight / Salvo /
     # Broadside and Sirocco the forest with Rampage / Bends / Bloomrush, so each gets its own angle.
@@ -1362,17 +1360,6 @@ def recipe(stem, card_path, pal, ends):
                        "rim": [1.4, 1.4, 1.5], "emissive": [0.3, 0.3, 0.35]})
         stage = {"seed": stable_seed(s), "centre": [0, 0, 0], "radius": L * 0.7,
                  "vessels": vessels([(JADE, 0.9, 10, 20, 70), (JADE, 0.6, -20, 200, 60), (RUBY, 0.8, 5, 110, 70), (RUBY, 0.5, 25, 300, 60)])}
-    elif s == "Hotseat":
-        # The seat: HotseatSettings' radius, held by one pilot with two diving in to contest it.
-        tier = "MODEL"
-        m = re.search(r"^  nucleusRadius: ([0-9.]+)", open(os.path.join(ROOT, "Assets/_SO_Assets/Games/HotseatSettings.asset"), encoding="utf-8").read(), re.M)
-        seat = float(m.group(1))
-        nucleus(r=seat, strength=3.0)
-        layers.append({"kind": "shell", "c": [0, 0, 0], "r": seat * 0.98, "color": domain_signal(pal, GOLD, 0.5), "strength": 0.5})
-        cam["radius"] = seat * 2.0
-        stage["radius"] = seat * 1.5
-        stage["centre"] = [0, 0, 0]
-        stage["vessels"] = vessels([(GOLD, 0.3, 12, 40, 200), (JADE, 1.05, -25, 150, 60), (RUBY, 1.1, 30, 280, 60)])
     elif s == "BroodRush":
         tier = "MODEL"
         rng = Rng(stable_seed(s))

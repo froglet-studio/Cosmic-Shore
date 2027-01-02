@@ -83,6 +83,8 @@ namespace CosmicShore.Gameplay
         }
 
         Vector3? _movedNucleusCentre;
+        Renderer _movedNucleusLook;
+        MaterialPropertyBlock _nucleusBlock;
 
         /// <summary>The nucleus's world centre: the cell's own, unless a mode moved it (<see cref="MoveNucleus"/>).</summary>
         public Vector3 NucleusCentre => _movedNucleusCentre ?? transform.position;
@@ -94,7 +96,11 @@ namespace CosmicShore.Gameplay
         public void MoveNucleus(Vector3 worldCentre)
         {
             _movedNucleusCentre = worldCentre;
-            if (nucleus) nucleus.transform.position = worldCentre;
+            if (!nucleus) return;
+            nucleus.transform.position = worldCentre;
+            _nucleusBlock ??= new MaterialPropertyBlock();
+            if (!_movedNucleusLook) _movedNucleusLook = nucleus.GetComponentInChildren<Renderer>();
+            if (_movedNucleusLook) NucleusControlTint.TellCentre(_movedNucleusLook, _nucleusBlock, worldCentre);
         }
 
         /// <summary>
