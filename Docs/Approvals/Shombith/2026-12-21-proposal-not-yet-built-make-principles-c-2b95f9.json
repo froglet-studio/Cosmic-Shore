@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-21-proposal-not-yet-built-make-principles-c-2b95f9",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-21T16:10:52+00:00",
+  "area": "tooling: Tools/Build/principles.py, Tools/Build/ship_gates.py",
+  "summary": "Proposal, not yet built: make principles --check self-healing. It regrew from 1 to 58 failures in 12 days (third cleanup since 11-23), because nothing runs it between cleanups. Proposed: (a) --check searches the whole file for an entry's words, the way --fix-lines does, so a moved line is a hint, not a failure; it fails only on words gone or a LOCKED heading with no entry, and its message names --fix-lines / --seed-locked; (b) then add it to ship_gates.py STATIC. Alternative: a weekly --fix-lines step in the skill loop, which keeps the gate red between runs. Before (b), P-ui-36 (your phone scale, queued 11-23) needs striking or re-pointing, or every ship goes red. Approve to have a session build (a)+(b), or discuss.",
+  "why": "A gate that is always red is read by nobody; three hand cleanups have not held.",
+  "branch": "claude/project-thread-itkxrx",
+  "commit": "47e46c118",
+  "paths": [
+    "Docs/claude/principles.json",
+    "Tools/Build/principles.py",
+    "Tools/Build/ship_gates.py"
+  ]
+}
