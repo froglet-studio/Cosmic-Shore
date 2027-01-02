@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: The Fluffy Ones Are on Two Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: ca24638cbe608f03890849962b949e59, type: 2}
+  - {fileID: 11400000, guid: 8df3cacf047057227b3f476715a0317f, type: 2}
+  - {fileID: 11400000, guid: bc944d7618f8dd7eb20f06eb4dac1a90, type: 2}
+  - {fileID: 11400000, guid: 0dccc678e967f4c1203dc15f585bb812, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 0a52a55b6628e4218f93a3d9a6deb4f7, type: 2}
+  - {fileID: 11400000, guid: b584569a605534ed4ccd78a038880a65, type: 2}
+  - {fileID: 11400000, guid: 20aec2377465efa500e4ba425853f07b, type: 2}
+  - {fileID: 11400000, guid: 02e7c62e5f4b7ccaa0105fadcae9b399, type: 2}
+  - {fileID: 11400000, guid: 468be583c462f73bde25b5e96e3fe1a1, type: 2}

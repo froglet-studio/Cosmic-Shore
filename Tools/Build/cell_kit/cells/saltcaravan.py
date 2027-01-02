@@ -320,10 +320,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Camels", "membrane": "Ripples", "cytoplasm": ("Saltroad", "even"), "sky": "Justtheonemore"}
 FLORA = [
-    {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
-    {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
-    {"species": "SeaHolly", "element": "Mass", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.26},
+    {"species": "DesertRose", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Baobab", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.9},
+    {"species": "CenturyPlant", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.7},
+    {"species": "Stapelia", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.46},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
-    ("Silkmoth", "Charge", 4), ("Swallow", "Space", 4), ("Hare", "Time", 3), ("Beetle", "Mass", 3))]
+    ("Heloderma", "Charge", 4), ("Solifuge", "Space", 4), ("Orycteropus", "Time", 4), ("DesertLocust", "Mass", 4), ("Oryx", "Space", 2))]
 HIVES = []

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Do Not Walk on That One in the Morning Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: afa1324f78af9512b22f5483d5369de8, type: 2}
+  - {fileID: 11400000, guid: 1e1665aec6f8f651162e7820a61b8df2, type: 2}
+  - {fileID: 11400000, guid: 2dff480167e92890f7a638f1beeed35f, type: 2}
+  - {fileID: 11400000, guid: d7e16ce0c0f0483f189ef8718c325192, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 2183f09ee4a4a236b1ffd8c3737b39be, type: 2}
+  - {fileID: 11400000, guid: 4e3f9f00f7c6c2b49ae34ee745f24c2d, type: 2}
+  - {fileID: 11400000, guid: edfa7f1a49106f557a6a1cbd3127c04d, type: 2}
+  - {fileID: 11400000, guid: 30e8eb136ab0afe1f22f0fa86ec46d83, type: 2}
+  - {fileID: 11400000, guid: 87800a6ed2e1d4181dad7dd413d6ab1c, type: 2}

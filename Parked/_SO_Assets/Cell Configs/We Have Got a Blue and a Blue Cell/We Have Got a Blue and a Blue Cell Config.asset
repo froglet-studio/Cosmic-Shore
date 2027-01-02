@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: We Have Got a Blue and a Blue Cell Config
+  m_EditorClassIdentifier:
+  CellName: We Have Got a Blue and a Blue
+  Description: They roll the sea up in October. The rolls are stood on their ends round the shop, and there is a man who will undo one a bit so that you can feel it. That one has got a boat in it, and it is an end of roll, so it is cheap. A lady has come about a small sea for a hall. Do not lean on them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2f8a02ca2a42fd8149a9bea802738d30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a00ac58712c0d507188c4207f0cd5666, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 47e5d2f12f946af3d55f83ddafd8b86c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 294b65f971504c8b22fb154b1fda0df7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 18100
+    FrenzyExit: 17500
+    RestlessEnterVolume: 88593200
+    RestlessExitVolume: 88590000
+    FrenzyEnterVolume: 88646600
+    FrenzyExitVolume: 88637000

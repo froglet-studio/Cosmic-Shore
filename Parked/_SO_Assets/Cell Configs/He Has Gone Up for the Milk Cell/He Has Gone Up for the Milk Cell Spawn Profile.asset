@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: He Has Gone Up for the Milk Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: a69f1d1052aece32c795bf1c5c4b72dc, type: 2}
+  - {fileID: 11400000, guid: 53fa2d022a357e9f64fb061d89850712, type: 2}
+  - {fileID: 11400000, guid: acad9aa1c391cba608f8db6f4895369a, type: 2}
+  - {fileID: 11400000, guid: 11bab09dc737733f1d02abafc15f98ab, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: e66c178f17d9f0b5c3cf197158fb4a94, type: 2}
+  - {fileID: 11400000, guid: 94b7f63793d7820818c5e44c5c6a06be, type: 2}
+  - {fileID: 11400000, guid: 1d7b157c60291b5723c4d7be3fef1e00, type: 2}
+  - {fileID: 11400000, guid: 8c52c7f65d7e3509cb4fcf3a547f0fac, type: 2}
+  - {fileID: 11400000, guid: c39d24b956ba92f1ee52bf07169874c6, type: 2}

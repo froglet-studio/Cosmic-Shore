@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Has Anybody Seen the Big Pole Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 6821994066b2e6bd9e145852778e32c2, type: 2}
+  - {fileID: 11400000, guid: c6249e43260d9c153c3d8b3f02427383, type: 2}
+  - {fileID: 11400000, guid: eef66ac5d7c5b852ae2dd3e0a9e96e29, type: 2}
+  - {fileID: 11400000, guid: 01e773418464e6cf4a26704926e3eace, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: e972e838ad67efa9f3cdd20f8b0fc720, type: 2}
+  - {fileID: 11400000, guid: 4ad5e8cc16d4c647168b71a24ebef963, type: 2}
+  - {fileID: 11400000, guid: 98445f02107ab8ffef6db4fb1975109e, type: 2}
+  - {fileID: 11400000, guid: 0683b5bb31b08065ad49b0f51b29225f, type: 2}
+  - {fileID: 11400000, guid: 874d7936e00b82a56c708825025341a6, type: 2}

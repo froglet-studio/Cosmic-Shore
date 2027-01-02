@@ -6,6 +6,7 @@ import numpy as np
 
 import land
 import room
+import terrain
 import world as W
 
 KEY = "sixesandsevens"
@@ -17,7 +18,7 @@ ORIGIN = {
     "today": "one side of sixes, one side of sevens, and a letter for eight",
     "needs": "an eight, he'd settle for a three",
 }
-G0 = 456.0
+G0 = 440.0
 H = W.frame([0.24, 0.92, 0.32], [0.92, 0.18, 0.36])
 X, Z, Y = H[:, 0], H[:, 1], H[:, 2]
 A, B, C = W.TEAMS
@@ -195,18 +196,6 @@ def home(w, d, f, hue, tile, k, floors=1, glass=A):
         w.plate(c + (f * g * 23 + d * (high + 15)) * k, W.unit(d + f * g * 0.7), s, (56 * k, 9 * k, 100 * k), tile)
 
 
-def spread(w, n, clear, put):
-    # the rest of the world, evenly, keeping out of the way
-    k = 0
-    for v in W.fibonacci(n):
-        d = W.unit(X * v[0] + Y * v[1] + Z * v[2])
-        x, z = math.atan2(d @ F, d @ UP) * R, math.asin(max(-1.0, min(1.0, d @ S))) * R
-        if clear(d, x, z):
-            continue
-        k += 1
-        put(k, d, x, z)
-
-
 def flat(d):
     return math.atan2(d @ F, d @ UP) * R, math.asin(max(-1.0, min(1.0, d @ S))) * R
 
@@ -365,8 +354,11 @@ def look_out(w, c, u, f, r, k, hue, brow=0.35, glance=(0.0, 0.0)):
         w.plate(c + g * (r - 2) + u * 29 * k, g, W.unit(s * q + u * brow), (10 * k, 14, 37 * k), hue)
 
 
+GROUND = terrain.Ground("streets", "flag", "cottage", SEED, UP, (A, B, C))
+
+
 def rise(d):
-    return R + 12
+    return GROUND.rise(d)
 
 
 def rest(w):
@@ -670,22 +662,8 @@ def rest(w):
                 L(P(0, 0, 56), f, v, 7, 7, 78, W.BLUE)
             L(P(0, 0, 56), f, u, 19, 24, 19, h2)
 
-    def clear(d1, x, z):
-        return True
-
-    def put(k, d1, x, z):
-        f1 = turned(d1, UP + S * 0.4 * (-1) ** k)
-        c1 = d1 * rise(d1)
-        d, f, c = d1, f1, c1
-        if k % 5 < 2:
-            hs(w, c1 + d1 * 2, d1, f1, (W.BLUE, B, A)[k // 2 % 3], (C, C, B)[k // 2 % 3], 1 + k // 2 % 2, 1.05, C)
-        else:
-            for h, r in ((0, 38), (1, 31), (2, 19)):
-                w.part = "tree"
-                hoop(w, c + d * (42 + 33 * h), d, f, r, 9 - h, 35, 11, ((A, A, W.BLUE), (B, B, W.BLUE))[k % 2], tilt=0.5, off=h % 2)
-            w.part = "tree"
-            w.plate(c + d * 14, f, d, (13, 13, 28), W.BLUE)
-    spread(w, 100, clear, put)
+    clear_of = lambda p, r: all(np.linalg.norm(p - np.asarray(q["pos"])) > r for q in SHOTS.values())
+    GROUND.scatter(w, clear_of)
     def near(c):                                                  # keep the street out of every picture's way
         for q in SHOTS.values():
             v = c - np.asarray(q["pos"])
@@ -707,7 +685,7 @@ def rest(w):
             hs(w, c1 + d * 6, d, turned(d, F), (A, W.BLUE, B)[m // 2 % 3], (C, B, A)[m // 2 % 3], 1 + m % 2, 1.0)
         else:
             prop("numbers" if m % 2 else "letterbox", c1, d, turned(d, AX), m, 1.1 + 0.12 * (m % 3))
-    ground(w, rise, 48, lambda d1, i, h: ("land", (A, W.BLUE, B, W.BLUE)[(i + int(3 * math.sin(h * 0.5))) // 2 % 4], (i + h) % 2 == 0, 0), S)
+    ground(w, rise, 48, GROUND.paint, S)
 
 
 def core(w):
@@ -755,10 +733,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Peel", "membrane": "Telegraph", "cytoplasm": ("Parade", "streams"), "sky": "Neighbour"}
 FLORA = [
-    {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
-    {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
-    {"species": "SeaHolly", "element": "Mass", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.26},
+    {"species": "Hydrangea", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.5},
+    {"species": "StranglerFig", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "Ginkgo", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
+    {"species": "Hollyhock", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
-    ("Silkmoth", "Charge", 4), ("Swallow", "Space", 4), ("Hare", "Time", 3), ("Beetle", "Mass", 3))]
+    ("Dachshund", "Charge", 4), ("Corgi", "Space", 4), ("Cockroach", "Time", 4), ("Harvestman", "Mass", 4), ("Poodle", "Charge", 4))]
 HIVES = []

@@ -34,7 +34,7 @@ THEMES = {
             "CombJelly Cotylorhiza Cowfish Cucumaria Cyanea Delphinapterus EagleRay Enhydra Eunice Euprymna FanWorm FeatherStar Firefish "
             "Flounder Fregata Guitarfish Gurnard Haliclystus Hammerhead Hapalochlaena Harlequin Heterocentrotus HorseshoeCrab Hymenocera "
             "Lybia MantisShrimp Megaptera Mola Murex Octopus Pagurus Parthenope Physalia Porpita Puffer Remora SandDollar Scallop "
-            "SeaDragon Shark SlipperLobster Solaster SpanishDancer SpiderCrab SpinyLobster Thunnus Torpedo Tridacna Tursiops Uca "
+            "SeaDragon Shark SlipperLobster Solaster SpiderCrab SpinyLobster Thunnus Torpedo Tridacna Tursiops Uca "
             "WhaleShark Wobbegong Zalophus Zanclus"),
     "water": ("river|lake|pond|stream|bridge|waterfall|flood|puddle|canal|well\\b|bath|boat|ferry|drown|splash|dam\\b|marsh|swamp",
               "Lotus WaterHyacinth Reed Cattail Papyrus GiantPad Salvinia Iris Willow Frogspawn Liverwort Calla WaterNet Spirogyra Horsetail",
