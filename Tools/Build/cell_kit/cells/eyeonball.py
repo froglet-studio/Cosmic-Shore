@@ -544,7 +544,7 @@ SHOTS = {
     "grass": look(-F * 160 + UP * 760 - S * 60, F * 560 + UP * 560 - S * 240, 104, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ivy", "cytoplasm": ("Hedgerow", "even"), "sky": "River"}
+PARTS = {"nucleus": "Peel", "membrane": "Prisonbreak", "cytoplasm": ("Hedgerow", "even"), "sky": "River"}
 FLORA = [
     {"species": "Daffodil", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Clematis", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

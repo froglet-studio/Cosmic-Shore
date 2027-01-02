@@ -17,7 +17,7 @@ SEED = 2072
 NAME = "She Had Only Stopped to Look at the View"
 DESCRIPTION = "A horse eating the hat off somebody's head, over the core. She'd only stopped to look at the view. She was leaning on the gate with her back to it. And there's been a bit of breathing. And then there's been a bit of a noise, like somebody having cereal. And she's put her hand up. And there's half of it. It's a straw hat, it had cherries on. It was for the wedding. The wedding's at two. And she's turned round, and it's looked at her, with a bit of ribbon hanging down, and it's still going. And it's a horse, it's not being rude. It's straw. You can't put straw on a gate and not mean it."
 SUBJECT = "A horse eating the straw hat a person is wearing."
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Grain", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Comebye", "membrane": "Veins", "cytoplasm": ("Grain", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "a living horse who's found some straw",
     "today": "somebody on her way to a wedding",

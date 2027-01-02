@@ -563,7 +563,7 @@ SHOTS = {
     "mat": look(-S * 560 + UP * 740 + F * 520, UP * 600, 112, UP),
     "under": look(-F * 760 + UP * 780, UP * 660, 114, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Filings", "cytoplasm": ("Meadow", "streams"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Peel", "membrane": "Filings", "cytoplasm": ("Meadow", "streams"), "sky": "Hewasageneral"}
 FLORA = [
     {"species": "Bottlebrush", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Hogweed", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

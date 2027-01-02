@@ -757,7 +757,7 @@ SHOTS = {
     "chalk": look(F * 640 + UP * 620 + S * 330, F * 130 + UP * 660 - S * 60, 98, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Script", "cytoplasm": ("Workbench", "layers"), "sky": "Veil"}
+PARTS = {"nucleus": "Peel", "membrane": "Script", "cytoplasm": ("Workbench", "layers"), "sky": "Notthesofathistime"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

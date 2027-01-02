@@ -519,7 +519,7 @@ SHOTS = {
     "wall": look(F * 140 + UP * 860 - S * 170, F * 560 + UP * 330 - S * 120, 100, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Lampions", "cytoplasm": ("Midnight", "layers"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Peel", "membrane": "Isthatyours", "cytoplasm": ("Midnight", "layers"), "sky": "Moonrise"}
 FLORA = [
     {"species": "WaterNet", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.49},
     {"species": "Salvinia", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.46},

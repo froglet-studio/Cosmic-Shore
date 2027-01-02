@@ -17,7 +17,7 @@ SEED = 2067
 NAME = "They Had Been Told to Keep a Hundred Yards Off"
 DESCRIPTION = "A humpback whale come up underneath a canoe, and it's got it on its back, over the core. They'd been told a hundred yards. They'd kept a hundred yards. They'd stopped paddling, they'd sat there like they were told. And the sea's gone a different colour. And then it's gone up. It's all gone up, and them with it, and it's quite dry. And there's a back, it's got no end, it's like a road. And the one at the front's said Malcolm. And it's held them there for as long as it takes to say all of it. And it's let them down again, on the level. And they'd not even dropped a paddle."
 SUBJECT = "A humpback whale surfacing underneath a canoe and lifting two paddlers on its back."
-PARTS = {"nucleus": "Orrery", "membrane": "Cilia", "cytoplasm": ("Bubbles", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Orrery", "membrane": "Othersideoftheglass", "cytoplasm": ("Bubbles", "even"), "sky": "Moonrise"}
 ORIGIN = {
     "maker": "a living whale who's only come up",
     "today": "two people in a canoe, one called Malcolm",

@@ -236,7 +236,7 @@ SHOTS = {
     "professor": eye([-100, -250, -1900], [150, -560, -500], 50),
     "badge": eye([900, 700, -1500], [100, 150, 0], 60),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Compasses", "cytoplasm": ("Pip", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Compasses", "cytoplasm": ("Pip", "even"), "sky": "Thatisthelastplate"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

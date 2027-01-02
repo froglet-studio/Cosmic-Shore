@@ -237,7 +237,7 @@ SHOTS = {
     "queen": eye([200, -150, -1650], [-520, -340, -480], 52),
     "turkey": eye([350, -50, -1550], [650, -420, -430], 46),
 }
-PARTS = {"nucleus": "Fruitbowl", "membrane": "Tracery", "cytoplasm": ("Fork", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Thatwasout", "membrane": "Tracery", "cytoplasm": ("Fork", "even"), "sky": "Itistheonlysize"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

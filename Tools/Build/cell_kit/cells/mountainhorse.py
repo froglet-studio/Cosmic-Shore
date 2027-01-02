@@ -578,7 +578,7 @@ SHOTS = {
     "queue": look(F * 620 + UP * 560 - S * 420, UP * 600, 110, UP),
     "under": look(-S * 940 + UP * 800 + F * 420, UP * 640, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ivy", "cytoplasm": ("Birdsong", "clumps"), "sky": "Neighbour"}
+PARTS = {"nucleus": "Peel", "membrane": "Trojanhorse", "cytoplasm": ("Birdsong", "clumps"), "sky": "Neighbour"}
 FLORA = [
     {"species": "Cooksonia", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.48},
     {"species": "Houseleek", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

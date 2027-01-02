@@ -556,7 +556,7 @@ SHOTS = {
     "stuck": look(F * 520 + UP * 940 + S * 420, UP * 780, 108, UP),
     "under": look(-S * 860 + UP * 700 + F * 520, UP * 700, 108, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Brambles", "cytoplasm": ("Midnight", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Peel", "membrane": "Toyshop", "cytoplasm": ("Midnight", "even"), "sky": "Horizon"}
 FLORA = [
     {"species": "InkCap", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "MorningGlory", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.51},

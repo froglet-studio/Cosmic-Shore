@@ -559,7 +559,7 @@ SHOTS = {
     "found": look(F * 640 + UP * 560 + S * 60, UP * 540, 108, UP),
     "under": look(-S * 660 + UP * 760 + F * 160, UP * 620, 112, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Dig", "clumps"), "sky": "Coal"}
+PARTS = {"nucleus": "Peel", "membrane": "Lastcaravan", "cytoplasm": ("Dig", "clumps"), "sky": "Coal"}
 FLORA = [
     {"species": "OldManCactus", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Saguaro", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.6},

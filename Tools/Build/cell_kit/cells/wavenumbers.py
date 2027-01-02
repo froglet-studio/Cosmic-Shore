@@ -527,7 +527,7 @@ SHOTS = {
     "window": look(F * 760 + UP * 640 + S * 330, F * 230 + UP * 560 - S * 160, 100, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Bulrushes", "cytoplasm": ("Tideline", "even"), "sky": "Beacon"}
+PARTS = {"nucleus": "Peel", "membrane": "Toytheatre", "cytoplasm": ("Tideline", "even"), "sky": "Beacon"}
 FLORA = [
     {"species": "Cherry", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.49},
     {"species": "MushroomCoral", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

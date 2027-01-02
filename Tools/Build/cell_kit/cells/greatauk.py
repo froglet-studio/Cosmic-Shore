@@ -17,7 +17,7 @@ SEED = 1329
 NAME = "They Took It in Turns"
 DESCRIPTION = "There were millions of them once. They stood up straight like people at a bus stop, and couldn't fly, and weren't afraid of anybody, which was the trouble. By the end there was one rock, off Iceland, too steep to land on. It's June in 1844 and there are two of them and an egg. Every egg had its own scribble on it, no two the same, so that you'd know it was yours. She has just come back from the sea to do her turn. We don't know what they said. So here they have got it back, and it is still warm, and nobody else can land."
 SUBJECT = "The last pair of great auks, extinct in 1844, on Eldey rock in Iceland with their single scribbled egg."
-PARTS = {"nucleus": "Satonawall", "membrane": "Penguins", "cytoplasm": ("Quayside", "even"), "sky": "Whichnumber"}
+PARTS = {"nucleus": "Twostepsback", "membrane": "Penguins", "cytoplasm": ("Quayside", "even"), "sky": "Whichnumber"}
 ORIGIN = {
     "maker": "living auks, which there are not any of",
     "today": "a creature that shares one job between two and never leaves it alone",

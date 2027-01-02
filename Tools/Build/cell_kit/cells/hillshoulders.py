@@ -551,7 +551,7 @@ SHOTS = {
     "colin": look(-F * 360 + UP * 1040 + S * 100, UP * 620 + F * 420, 110, UP),
     "under": look(-S * 900 + UP * 760 + F * 520, UP * 660, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Constellation", "cytoplasm": ("Seafront", "clumps"), "sky": "Pleats"}
+PARTS = {"nucleus": "Peel", "membrane": "Constellation", "cytoplasm": ("Seafront", "clumps"), "sky": "Theycantseeme"}
 FLORA = [
     {"species": "MonkeyPuzzle", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Cooksonia", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.48},

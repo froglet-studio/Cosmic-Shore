@@ -572,7 +572,7 @@ SHOTS = {
     "carpet": look(-F * 40 + UP * 1100 + S * 330, UP * 640 + F * 60, 108, F),
     "under": look(-S * 860 + UP * 780 + F * 520, UP * 680, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Constellation", "cytoplasm": ("Midnight", "clumps"), "sky": "Beacon"}
+PARTS = {"nucleus": "Peel", "membrane": "Onemorechapter", "cytoplasm": ("Midnight", "clumps"), "sky": "Beacon"}
 FLORA = [
     {"species": "Teasel", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.55},
     {"species": "Milkweed", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.44},

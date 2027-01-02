@@ -534,7 +534,7 @@ SHOTS = {
     "peas": look(F * 660 + UP * 640 - S * 200, F * 330 + UP * 600, 104, UP),
     "under": look(-F * 720 + UP * 740 + S * 100, UP * 700, 112, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ivy", "cytoplasm": ("Birdsong", "even"), "sky": "Gauze"}
+PARTS = {"nucleus": "Peel", "membrane": "Ivy", "cytoplasm": ("Birdsong", "even"), "sky": "Heknowstheway"}
 FLORA = [
     {"species": "Bottlebrush", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Hydrangea", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.5},

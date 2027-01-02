@@ -17,7 +17,7 @@ SEED = 1976
 NAME = "It Is January and Somebody Has Left the Hot Tap On"
 DESCRIPTION = "There's a power station in Florida and it makes electricity, and it gets hot. So there's a pipe, and the warm water comes out in the river. And that's all it was. It was just a pipe. And it's got cold, and there's a manatee come past. They can't be doing with cold. And she's gone, hello. And she's told somebody. And there's six hundred come. They're all in, they're side by side, like loaves. There's not one of them doing anything. And there's one trying to get to the front, and he's saying excuse me, but he's not got any elbows. And now they want to shut the power station. And somebody's put their hand up and said, what about them. So there's a man, and it's his job, and he's got a big heater. And he's been told, just leave it on."
 SUBJECT = "Florida manatees gathering in winter at the warm water outflow of a power plant."
-PARTS = {"nucleus": "Suds", "membrane": "Fiveminutesmore", "cytoplasm": ("Bubbles", "even"), "sky": "Donotletgo"}
+PARTS = {"nucleus": "Heathasgonein", "membrane": "Fiveminutesmore", "cytoplasm": ("Bubbles", "even"), "sky": "Donotletgo"}
 ORIGIN = {
     "maker": "nine living manatees",
     "today": "a man with a heater",

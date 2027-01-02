@@ -17,7 +17,7 @@ SEED = 2038
 NAME = "It Lives Over There and That Is All There Is to It"
 DESCRIPTION = "A chicken crossing the road in a high visibility jacket, with the core for its front. She'd made it out of an old one of his. There'd been a near thing with a tractor. And it's got the stripes that light up, and it's got STAFF on the back because she couldn't get it off. And it goes over at eight, and it comes back at four. And cars stop. And they wind their windows down, and it knows what's coming, it's heard it, it was old when its mother was asked. And it lives over there. The food's over here. That's all there is to it."
 SUBJECT = "A chicken in a high visibility jacket crossing the road."
-PARTS = {"nucleus": "Orrery", "membrane": "Cilia", "cytoplasm": ("Feather", "even"), "sky": "Streetlamps"}
+PARTS = {"nucleus": "Orrery", "membrane": "Cilia", "cytoplasm": ("Feather", "even"), "sky": "Afteryouandyou"}
 ORIGIN = {
     "maker": "a living chicken, going home",
     "today": "a lady with a needle and an old jacket",

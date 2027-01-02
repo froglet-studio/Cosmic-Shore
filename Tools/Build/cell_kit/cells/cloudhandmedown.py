@@ -521,7 +521,7 @@ SHOTS = {
     "hem": look(-F * 330 + UP * 760 + S * 90, F * 160 + UP * 500, 110, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Beads", "cytoplasm": ("Puddle", "streams"), "sky": "Gauze"}
+PARTS = {"nucleus": "Peel", "membrane": "Beads", "cytoplasm": ("Puddle", "streams"), "sky": "Brisk"}
 FLORA = [
     {"species": "GlobeThistle", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Hogweed", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

@@ -549,7 +549,7 @@ SHOTS = {
     "fish": look(F * 60 + UP * 920 - S * 180, F * 420 + UP * 720, 112, UP),
     "under": look(-S * 700 + UP * 700 + F * 460, UP * 420 + F * 100, 112, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Cilia", "cytoplasm": ("Plankton", "layers"), "sky": "Hush"}
+PARTS = {"nucleus": "Peel", "membrane": "Fathoms", "cytoplasm": ("Plankton", "layers"), "sky": "Hush"}
 FLORA = [
     {"species": "GhostOrchid", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.41},
     {"species": "Moonwort", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

@@ -17,7 +17,7 @@ SEED = 2046
 NAME = "It Has Left Him the Umbrella"
 DESCRIPTION = "Looking down on a coconut crab going off with a man's golf club, round the core. He'd come a long way for a game on that island. And there's fifty of them, and it's three hours between each one, they come out for the barbecue. And he's got up, and there's a rattling. And there's one of them in the bag. It's as big as a dustbin. And it's gone through them, it's had a look at the woods. And it's settled on an iron. And he's got hold of the one end, in his pants. And it's got hold of the other. And it can open a coconut with that hand. He's let it have it."
 SUBJECT = "A coconut robber crab stealing a golf club with its claws from a golfer's tent"
-PARTS = {"nucleus": "Shields", "membrane": "Roots", "cytoplasm": ("Sherd", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Holditverygently", "membrane": "Roots", "cytoplasm": ("Sherd", "even"), "sky": "Starfield"}
 ORIGIN = {
     "maker": "a living coconut crab, as big as a dustbin",
     "today": "a man in his pants",

@@ -542,7 +542,7 @@ SHOTS = {
     "street": look(F * 480 + UP * 620 + S * 20, UP * 760 - F * 60, 108, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Clockwork", "cytoplasm": ("Puddle", "streams"), "sky": "Pleats"}
+PARTS = {"nucleus": "Peel", "membrane": "Longdog", "cytoplasm": ("Puddle", "streams"), "sky": "Pleats"}
 FLORA = [
     {"species": "Pitaya", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.41},
     {"species": "Fig", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

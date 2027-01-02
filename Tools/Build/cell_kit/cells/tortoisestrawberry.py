@@ -17,7 +17,7 @@ SEED = 2029
 NAME = "It Would Like to Know Who Has Been at Them as Well"
 DESCRIPTION = "A tortoise in the strawberries with the core in its mouth, and it's all down its chin. He'd got nets on. He'd got a tin with a string for the blackbirds. He'd sat up two nights with a torch, for the slugs. And there was a row went, and there was another row went. And he'd be stood there with his hands on his hips, and the tortoise'd be stood there next to him, looking at the row. It did shake its head. He'd said to it, it's a disgrace. And then it's come up to be picked up, and it's red from here to here."
 SUBJECT = "A pet tortoise eating strawberries in an allotment."
-PARTS = {"nucleus": "SeedHead", "membrane": "Roots", "cytoplasm": ("Petal", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Stillorsparkling", "membrane": "Roots", "cytoplasm": ("Petal", "even"), "sky": "Afterglow"}
 ORIGIN = {
     "maker": "a living tortoise, aged seventy or so",
     "today": "a man who enters things",

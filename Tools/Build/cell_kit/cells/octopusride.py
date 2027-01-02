@@ -17,7 +17,7 @@ SEED = 2052
 NAME = "It Gets On at the Same Place Every Day"
 DESCRIPTION = "An octopus riding on a shark, and the core's the top of the octopus. They saw it from a boat. They thought the shark'd got a buoy caught on it. And it's orange, and it's got its arms tucked in, and it's sat up there like somebody on an elephant. And the shark's eleven foot long. It could eat that. It does eat that. It can do forty miles an hour and it's doing about four. And nobody knows how it got up there. And nobody's said anything to it. And it's looking all round, at everything. It's never been this far out."
 SUBJECT = "An octopus riding on the back of a mako shark in open ocean"
-PARTS = {"nucleus": "Pumice", "membrane": "Cilia", "cytoplasm": ("Bubbles", "even"), "sky": "Upwelling"}
+PARTS = {"nucleus": "Pumice", "membrane": "Othersideoftheglass", "cytoplasm": ("Bubbles", "even"), "sky": "Upwelling"}
 ORIGIN = {
     "maker": "a living octopus a long way from home",
     "today": "a shark who hasn't mentioned it",

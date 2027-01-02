@@ -537,7 +537,7 @@ SHOTS = {
     "anchor": look(F * 960 + UP * 130 + S * 330, F * 620 - UP * 240, 100, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ammonites", "cytoplasm": ("Tideline", "clumps"), "sky": "Horizon"}
+PARTS = {"nucleus": "Peel", "membrane": "Moonshot", "cytoplasm": ("Tideline", "clumps"), "sky": "Horizon"}
 FLORA = [
     {"species": "InkCap", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "BleedingHeart", "element": "Mass", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

@@ -17,7 +17,7 @@ SEED = 2098
 NAME = "They Had Lost One, but It Goes in Straight Lines"
 DESCRIPTION = "A rook stood on a chess board in the corner where the castle goes, and the core's the middle of it. They'd lost the proper one. It's Arthur and Ken, it's the bench by the bandstand, it's every day since they stopped working. And the one from the corner's gone down a drain. And they've used a cork, and they've used a mint. And this has come down off the bandstand, and it's walked up, and it's stood on the square. It's looked at the both of them. And Ken's said, well, it is one. And it goes in straight lines. It's took a bishop. It's took it off up a tree. And Arthur's said he's not sure that's in the rules."
 SUBJECT = "A rook, the bird, standing on a chess board in place of the castle"
-PARTS = {"nucleus": "Basalt", "membrane": "Veins", "cytoplasm": ("Sherd", "even"), "sky": "Rookery"}
+PARTS = {"nucleus": "Ithasbeensometime", "membrane": "Veins", "cytoplasm": ("Sherd", "even"), "sky": "Rookery"}
 ORIGIN = {
     "maker": "a living rook, standing in",
     "today": "Arthur and Ken, and a cork",

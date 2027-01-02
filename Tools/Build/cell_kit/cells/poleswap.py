@@ -549,7 +549,7 @@ SHOTS = {
     "bear": look(F * 640 - UP * 860 + S * 110, -UP * 740, 104, -UP),
     "under": look(-F * 420 - S * 330 - UP * 760, -UP * 760, 110, -UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Pinwheels", "cytoplasm": ("Pinewood", "even"), "sky": "Gauze"}
+PARTS = {"nucleus": "Peel", "membrane": "Pleasedonottouchhim", "cytoplasm": ("Pinewood", "even"), "sky": "Gauze"}
 FLORA = [
     {"species": "Bramble", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Cherry", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.49},

@@ -579,7 +579,7 @@ SHOTS = {
     "rack": look(S * 640 + UP * 640 + F * 560, UP * 520 + S * 260, 104, UP),
     "under": look(-S * 760 + UP * 820 + F * 520, UP * 640, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Brambles", "cytoplasm": ("Kitchen", "streams"), "sky": "Trench"}
+PARTS = {"nucleus": "Peel", "membrane": "Airport", "cytoplasm": ("Kitchen", "streams"), "sky": "Trench"}
 FLORA = [
     {"species": "GarlicScape", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Cocoa", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

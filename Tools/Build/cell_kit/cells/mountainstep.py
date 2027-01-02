@@ -559,7 +559,7 @@ SHOTS = {
     "thesign": look(F * 480 + UP * 660 + S * 400, UP * 600 + S * 60, 108, UP),
     "under": look(-S * 860 + UP * 840 + F * 480, UP * 620, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ivy", "cytoplasm": ("Cavern", "clumps"), "sky": "Shallows"}
+PARTS = {"nucleus": "Peel", "membrane": "Viaductpass", "cytoplasm": ("Cavern", "clumps"), "sky": "Shallows"}
 FLORA = [
     {"species": "SolomonsSeal", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "WindPine", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

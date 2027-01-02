@@ -551,7 +551,7 @@ SHOTS = {
     "man": look(-F * 330 + UP * 660 - S * 500, F * 160 + UP * 560 + S * 60, 104, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "CityLights", "cytoplasm": ("Midnight", "layers"), "sky": "Colony"}
+PARTS = {"nucleus": "Peel", "membrane": "Waterpark", "cytoplasm": ("Midnight", "layers"), "sky": "Colony"}
 FLORA = [
     {"species": "Coneflower", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.46},
     {"species": "Chestnut", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

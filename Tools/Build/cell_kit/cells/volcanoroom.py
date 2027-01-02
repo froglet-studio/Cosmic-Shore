@@ -572,7 +572,7 @@ SHOTS = {
     "slam": look(F * 210 + UP * 800 + S * 240, UP * 640 - S * 160 - F * 80, 112, UP),
     "under": look(-S * 860 + UP * 820 + F * 480, UP * 610, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ivy", "cytoplasm": ("Cinders", "clumps"), "sky": "Beacon"}
+PARTS = {"nucleus": "Peel", "membrane": "Ferncountry", "cytoplasm": ("Cinders", "clumps"), "sky": "Beacon"}
 FLORA = [
     {"species": "ScaleTree", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Cherry", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.49},

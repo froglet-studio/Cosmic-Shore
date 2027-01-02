@@ -545,7 +545,7 @@ SHOTS = {
     "picture": look(F * 60 + UP * 880 + S * 380, -F * 330 + UP * 760 - S * 160, 106, UP),
     "under": look(F * 330 - S * 760 + UP * 60, -S * 420 - UP * 300, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Lilypads", "cytoplasm": ("Pond", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Peel", "membrane": "Lilypads", "cytoplasm": ("Pond", "even"), "sky": "Loweryet"}
 FLORA = [
     {"species": "Teasel", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.55},
     {"species": "QuakingGrass", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

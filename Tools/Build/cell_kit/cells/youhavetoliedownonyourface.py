@@ -225,7 +225,7 @@ SHOTS = {
     "chimney": eye([1060, 260, -1120], [200, 0, 0], 82),
     "above": eye([420, 860, -1220], [-60, 160, 0], 80),
 }
-PARTS = {"nucleus": "Wolfpack", "membrane": "Baretrees", "cytoplasm": ("Ash", "streams"), "sky": "Eclipse"}
+PARTS = {"nucleus": "Wolfpack", "membrane": "Chimneypots", "cytoplasm": ("Ash", "streams"), "sky": "Eclipse"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

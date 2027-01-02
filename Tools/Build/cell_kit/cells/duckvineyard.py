@@ -17,7 +17,7 @@ SEED = 1912
 NAME = "They Clock On at Ten and They Do Not Stop for Lunch"
 DESCRIPTION = "There's a farm in South Africa and it's got grapes on it, and it's got snails on the grapes. And there's a shed. And at ten o'clock there's a man opens the door. And they come out. They're ducks, but they're the ones that stand up, they look like bottles that have had a fright. There's nine hundred. And they've gone past his feet and they've gone down the hill, and they've all turned left. And they go up one row and down the next one. And you can't hear anything for feet. And at four o'clock he's stood at the bottom and he's shouted. And they've all come back. And he counts them. There's always one's brought a friend."
 SUBJECT = "Indian runner ducks sent into a vineyard every day to eat the snails"
-PARTS = {"nucleus": "Allofyou", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Laidthismorning"}
+PARTS = {"nucleus": "Allofyou", "membrane": "Shutthedoorplease", "cytoplasm": ("Leaf", "even"), "sky": "Laidthismorning"}
 ORIGIN = {
     "maker": "a living duck who takes it seriously",
     "today": "a man who has to count them",

@@ -542,7 +542,7 @@ SHOTS = {
     "field": look(-F * 60 + UP * 540 + S * 60, -F * 800 + UP * 300, 110, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Constellation", "cytoplasm": ("Midnight", "streams"), "sky": "Vigil"}
+PARTS = {"nucleus": "Peel", "membrane": "Constellation", "cytoplasm": ("Midnight", "streams"), "sky": "Peacocks"}
 FLORA = [
     {"species": "Magnolia", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Pumpkin", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

@@ -546,7 +546,7 @@ SHOTS = {
     "gate": look(F * 290 + UP * 720 - S * 40, UP * 650 - F * 60, 104, UP),
     "under": look(F * 440 - UP * 570 + S * 50, F * 10 - UP * 610, 110, F - UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ivy", "cytoplasm": ("Hedgerow", "even"), "sky": "Twilight"}
+PARTS = {"nucleus": "Peel", "membrane": "Giveitabang", "cytoplasm": ("Hedgerow", "even"), "sky": "Twilight"}
 FLORA = [
     {"species": "GlobeThistle", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Strawberry", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

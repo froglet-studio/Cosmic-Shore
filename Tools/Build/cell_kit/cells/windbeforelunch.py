@@ -552,7 +552,7 @@ SHOTS = {
     "arms": look(F * 420 + UP * 690 - S * 260, UP * 760, 110, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Wicker", "cytoplasm": ("Feather", "streams"), "sky": "Twilight"}
+PARTS = {"nucleus": "Peel", "membrane": "Northwind", "cytoplasm": ("Feather", "streams"), "sky": "Twilight"}
 FLORA = [
     {"species": "Cotton", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.46},
     {"species": "PowderPuff", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

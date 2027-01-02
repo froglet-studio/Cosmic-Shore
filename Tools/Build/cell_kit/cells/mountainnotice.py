@@ -535,7 +535,7 @@ SHOTS = {
     "cake": look(F * 660 + UP * 700 + S * 260, F * 270 + UP * 480 + S * 100, 98, UP),
     "under": look(F * 620 + UP * 640 - S * 420, F * 100 + UP * 520 - S * 160, 108, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Lightning", "cytoplasm": ("Puddle", "layers"), "sky": "Hush"}
+PARTS = {"nucleus": "Peel", "membrane": "Viaductpass", "cytoplasm": ("Puddle", "layers"), "sky": "Hush"}
 FLORA = [
     {"species": "Carrot", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Columbine", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

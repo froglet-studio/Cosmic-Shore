@@ -562,7 +562,7 @@ SHOTS = {
     "cake": look(F * 560 + UP * 720 - S * 420, F * 160 + UP * 560 - S * 130, 108, UP),
     "under": look(-S * 540 + UP * 640 + F * 300, UP * 640, 112, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "PaperChains", "cytoplasm": ("Parade", "even"), "sky": "Coal"}
+PARTS = {"nucleus": "Peel", "membrane": "Skimountain", "cytoplasm": ("Parade", "even"), "sky": "Coal"}
 FLORA = [
     {"species": "Chilli", "element": "Charge", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.45},
     {"species": "Artichoke", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

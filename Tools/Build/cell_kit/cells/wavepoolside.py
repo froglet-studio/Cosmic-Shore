@@ -569,7 +569,7 @@ SHOTS = {
     "whistle": look(-S * 520 + UP * 760 + F * 160, UP * 720, 112, UP),
     "under": look(F * 460 + UP * 940, UP * 480 + F * 60, 112, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Plumage", "cytoplasm": ("Tideline", "clumps"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Peel", "membrane": "Plumage", "cytoplasm": ("Tideline", "clumps"), "sky": "Heknowstheway"}
 FLORA = [
     {"species": "TableCoral", "element": "Charge", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "MermaidCup", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

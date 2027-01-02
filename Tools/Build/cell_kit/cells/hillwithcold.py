@@ -543,7 +543,7 @@ SHOTS = {
     "doctor": look(S * 760 + UP * 700 + F * 330, UP * 560 + F * 100, 104, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Steam", "cytoplasm": ("Midnight", "streams"), "sky": "Frost"}
+PARTS = {"nucleus": "Peel", "membrane": "Steam", "cytoplasm": ("Midnight", "streams"), "sky": "Geysers"}
 FLORA = [
     {"species": "Llareta", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.8},
     {"species": "Columbine", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

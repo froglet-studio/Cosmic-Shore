@@ -554,7 +554,7 @@ SHOTS = {
     "vest": look(F * 300 + UP * 1090 - S * 200, UP * 870, 104, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Meadow", "clumps"), "sky": "Edge"}
+PARTS = {"nucleus": "Peel", "membrane": "Whatkeptyou", "cytoplasm": ("Meadow", "clumps"), "sky": "Edge"}
 FLORA = [
     {"species": "Columbine", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "MonkeyPuzzle", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

@@ -540,7 +540,7 @@ SHOTS = {
     "ship": look(S * 330 + UP * 860 - F * 60, S * 760 + UP * 480 + F * 230, 104, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Zellige", "cytoplasm": ("Seafront", "even"), "sky": "Beacon"}
+PARTS = {"nucleus": "Peel", "membrane": "Thebottomline", "cytoplasm": ("Seafront", "even"), "sky": "Beacon"}
 FLORA = [
     {"species": "SeaSquirt", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.49},
     {"species": "TableCoral", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

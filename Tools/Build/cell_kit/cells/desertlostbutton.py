@@ -557,7 +557,7 @@ SHOTS = {
     "button": look(-F * 860 - UP * 60 - S * 60, -F * 520 - UP * 270 + S * 210, 104, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Fangs", "cytoplasm": ("Dig", "even"), "sky": "Twilight"}
+PARTS = {"nucleus": "Peel", "membrane": "Lastcaravan", "cytoplasm": ("Dig", "even"), "sky": "Twilight"}
 FLORA = [
     {"species": "OldManCactus", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.51},
     {"species": "TortoisePlant", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.54},

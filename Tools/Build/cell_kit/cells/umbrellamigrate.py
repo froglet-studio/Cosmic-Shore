@@ -502,7 +502,7 @@ SHOTS = {
     "lake": look(-F * 820 + UP * 330 + S * 200, -F * 420 - UP * 40, 104, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Geese", "cytoplasm": ("Puddle", "streams"), "sky": "Hush"}
+PARTS = {"nucleus": "Peel", "membrane": "Geese", "cytoplasm": ("Puddle", "streams"), "sky": "Rookery"}
 FLORA = [
     {"species": "SolomonsSeal", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "GiantPad", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

@@ -559,7 +559,7 @@ SHOTS = {
     "switch": look(S * 480 + UP * 720 + F * 300, S * 200 + UP * 640 - F * 280, 112, UP),
     "under": look(S * 640 + UP * 840 + F * 420, UP * 660 - F * 100, 114, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Mudflat", "cytoplasm": ("Pockets", "even"), "sky": "Twilight"}
+PARTS = {"nucleus": "Peel", "membrane": "Mudflat", "cytoplasm": ("Pockets", "even"), "sky": "Pyramids"}
 FLORA = [
     {"species": "SolomonsSeal", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Maidenhair", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

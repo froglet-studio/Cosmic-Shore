@@ -537,7 +537,7 @@ SHOTS = {
     "train": look(F * 380 + UP * 900 + S * 300, F * 60 + UP * 640, 106, UP),
     "under": look(F * 440 - UP * 660 + S * 50, F * 10 - UP * 700, 110, F - UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Fronds", "cytoplasm": ("Hedgerow", "streams"), "sky": "Smoke"}
+PARTS = {"nucleus": "Peel", "membrane": "Fronds", "cytoplasm": ("Hedgerow", "streams"), "sky": "Pagodas"}
 FLORA = [
     {"species": "Columbine", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "PowderPuff", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

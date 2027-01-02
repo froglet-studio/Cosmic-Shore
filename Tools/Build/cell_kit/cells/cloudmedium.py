@@ -533,7 +533,7 @@ SHOTS = {
     "man": look(F * 860 + UP * 260 - S * 160, F * 400 + UP * 640 + S * 80, 108, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Telegraph", "cytoplasm": ("Puddle", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Peel", "membrane": "Skimountain", "cytoplasm": ("Puddle", "even"), "sky": "Nursery"}
 FLORA = [
     {"species": "Hydrangea", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.5},
     {"species": "SpiderPlant", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

@@ -528,7 +528,7 @@ SHOTS = {
     "hotcakes": look(F * 560 + UP * 480 - S * 560, UP * 640 - S * 420, 104, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Rigging", "cytoplasm": ("Puddle", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Peel", "membrane": "Rigging", "cytoplasm": ("Puddle", "clumps"), "sky": "Howmuchisthebigone"}
 FLORA = [
     {"species": "Rambutan", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.5},
     {"species": "OldManCactus", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

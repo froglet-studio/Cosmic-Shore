@@ -559,7 +559,7 @@ SHOTS = {
     "careful": look(-S * 640 + UP * 780 + F * 420, UP * 680, 114, UP),
     "under": look(-F * 760 + UP * 760, UP * 660, 114, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Crazing", "cytoplasm": ("Workbench", "even"), "sky": "Window"}
+PARTS = {"nucleus": "Peel", "membrane": "Hecametostay", "cytoplasm": ("Workbench", "even"), "sky": "Window"}
 FLORA = [
     {"species": "Bottlebrush", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "SpiderLily", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

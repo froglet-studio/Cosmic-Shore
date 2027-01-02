@@ -248,7 +248,7 @@ SHOTS = {
     "oven": eye([-500, -400, -1700], [-480, -720, -440], 44),
     "face": eye([200, 100, -1750], [0, 60, -100], 66),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Rainclouds", "cytoplasm": ("Drop", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Rainclouds", "cytoplasm": ("Drop", "even"), "sky": "Notthesofathistime"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

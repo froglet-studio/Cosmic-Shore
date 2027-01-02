@@ -554,7 +554,7 @@ SHOTS = {
     "clock": look(F * 460 + UP * 760 + S * 60, UP * 860, 104, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Telegraph", "cytoplasm": ("Midnight", "even"), "sky": "Spiral"}
+PARTS = {"nucleus": "Peel", "membrane": "Tentomidnight", "cytoplasm": ("Midnight", "even"), "sky": "Spiral"}
 FLORA = [
     {"species": "Maize", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Pomegranate", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.58},

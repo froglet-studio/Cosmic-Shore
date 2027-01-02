@@ -222,7 +222,7 @@ SHOTS = {
     "cart": eye([420, -360, -1300], [320, -480, -100], 78),
     "crown": eye([620, 760, -980], [0, 60, 0], 88),
 }
-PARTS = {"nucleus": "Torchlady", "membrane": "Bigdipper", "cytoplasm": ("Stiffbreeze", "even"), "sky": "Moonroad"}
+PARTS = {"nucleus": "Thereisonepieceover", "membrane": "Bigdipper", "cytoplasm": ("Stiffbreeze", "even"), "sky": "Moonroad"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

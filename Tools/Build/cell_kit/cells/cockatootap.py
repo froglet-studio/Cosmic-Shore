@@ -17,7 +17,7 @@ SEED = 2008
 NAME = "There Is a Queue and It Is Mostly Them"
 DESCRIPTION = "A cockatoo stood on one leg at a drinking fountain with the other foot on the tap, and the water goes right over the core. It's in a park in Sydney. You've got to twist it, and you've got to lean on it, and you've got to keep leaning. It's took them two years. And it isn't as if there's no water. There's a creek, there's a pond. But there's one of them worked it out, and now they all come, at half past five, and they queue up on the fence. And they don't push in. And there's a man with a dog waiting. And he's been there since ten past."
 SUBJECT = "Sulphur-crested cockatoos in western Sydney that learned to turn on drinking fountains and queue for them."
-PARTS = {"nucleus": "Splash", "membrane": "Fiveminutesmore", "cytoplasm": ("Drop", "even"), "sky": "Saysitagain"}
+PARTS = {"nucleus": "Allofyouacross", "membrane": "Fiveminutesmore", "cytoplasm": ("Drop", "even"), "sky": "Saysitagain"}
 ORIGIN = {
     "maker": "a living cockatoo who can work a tap",
     "today": "a man waiting for a drink",

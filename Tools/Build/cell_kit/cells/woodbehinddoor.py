@@ -554,7 +554,7 @@ SHOTS = {
     "eye": look(F * 300 + UP * 760, UP * 710 - F * 100, 96, UP),
     "under": look(-F * 660 + UP * 760 - S * 200, UP * 640, 112, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Woodgrain", "cytoplasm": ("Understorey", "streams"), "sky": "Vigil"}
+PARTS = {"nucleus": "Peel", "membrane": "Woodgrain", "cytoplasm": ("Understorey", "streams"), "sky": "Readyornotthen"}
 FLORA = [
     {"species": "SpiderPlant", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Houseleek", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

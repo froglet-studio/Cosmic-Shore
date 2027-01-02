@@ -484,7 +484,7 @@ SHOTS = {
     "street": look(-F * 420 - S * 330 + UP * 380, -F * 60 - S * 760 + UP * 300, 108, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Lace", "cytoplasm": ("Pockets", "even"), "sky": "Veil"}
+PARTS = {"nucleus": "Peel", "membrane": "Lace", "cytoplasm": ("Pockets", "even"), "sky": "Thepoolisclosed"}
 FLORA = [
     {"species": "Maidenhair", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "PassionFlower", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

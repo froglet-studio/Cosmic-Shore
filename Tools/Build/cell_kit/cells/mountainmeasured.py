@@ -537,7 +537,7 @@ SHOTS = {
     "mirror": look(F * 540 + UP * 760 + S * 400, UP * 640 - S * 60, 108, UP),
     "under": look(-F * 700 + UP * 720 + S * 240, UP * 660, 112, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Netting", "cytoplasm": ("Workbench", "even"), "sky": "Pencil"}
+PARTS = {"nucleus": "Peel", "membrane": "Viaductpass", "cytoplasm": ("Workbench", "even"), "sky": "Pencil"}
 FLORA = [
     {"species": "Houseleek", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Cooksonia", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.48},

@@ -562,7 +562,7 @@ SHOTS = {
     "card": look(S * 330 + UP * 960 + F * 330, UP * 560 + S * 190 + F * 160, 108, UP),
     "under": look(-S * 860 + UP * 760 + F * 520, UP * 680 - S * 80, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Parade", "clumps"), "sky": "Neighbour"}
+PARTS = {"nucleus": "Peel", "membrane": "Tentomidnight", "cytoplasm": ("Parade", "clumps"), "sky": "Neighbour"}
 FLORA = [
     {"species": "KangarooPaw", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Flytrap", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.35},

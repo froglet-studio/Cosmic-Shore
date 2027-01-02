@@ -530,7 +530,7 @@ SHOTS = {
     "tins": look(-F * 420 + UP * 430 + S * 160, F * 300 + UP * 640, 112, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Pinwheels", "cytoplasm": ("Pockets", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Peel", "membrane": "Isthatyours", "cytoplasm": ("Pockets", "even"), "sky": "Horizon"}
 FLORA = [
     {"species": "Bramble", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "SpiderPlant", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

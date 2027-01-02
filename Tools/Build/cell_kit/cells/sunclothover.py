@@ -550,7 +550,7 @@ SHOTS = {
     "corner": look(S * 560 + UP * 1010 + F * 400, UP * 720, 106, UP),
     "under": look(-S * 900 + UP * 700 + F * 480, UP * 680, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Brambles", "cytoplasm": ("Midnight", "even"), "sky": "Smoke"}
+PARTS = {"nucleus": "Peel", "membrane": "Brambles", "cytoplasm": ("Midnight", "even"), "sky": "Gondolas"}
 FLORA = [
     {"species": "QuiverTree", "element": "Charge", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "SpiralAloe", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

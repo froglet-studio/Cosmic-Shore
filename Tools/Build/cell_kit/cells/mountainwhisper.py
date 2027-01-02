@@ -546,7 +546,7 @@ SHOTS = {
     "plumber": look(S * 640 + UP * 430 + F * 720, UP * 330 + S * 500, 104, UP),
     "under": look(-S * 900 + UP * 520 + F * 420, UP * 480 - S * 60, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Spillikins", "cytoplasm": ("Birdsong", "streams"), "sky": "Hush"}
+PARTS = {"nucleus": "Peel", "membrane": "Filmstudio", "cytoplasm": ("Birdsong", "streams"), "sky": "Hush"}
 FLORA = [
     {"species": "SolomonsSeal", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Fritillary", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

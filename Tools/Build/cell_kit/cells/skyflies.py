@@ -572,7 +572,7 @@ SHOTS = {
     "vicar": look(F * 380 + UP * 590 - S * 150, UP * 640 + S * 20 - F * 80, 112, UP),
     "under": look(-S * 760 + UP * 800 + F * 640, UP * 640 - F * 200, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Brambles", "cytoplasm": ("Birdsong", "clumps"), "sky": "Beacon"}
+PARTS = {"nucleus": "Peel", "membrane": "Comesundone", "cytoplasm": ("Birdsong", "clumps"), "sky": "Beacon"}
 FLORA = [
     {"species": "Pollen", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Cotton", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.46},

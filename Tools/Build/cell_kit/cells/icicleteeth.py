@@ -554,7 +554,7 @@ SHOTS = {
     "tongue": look(-F * 640 + UP * 420 + S * 60, UP * 600 + F * 160, 108, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Fangs", "cytoplasm": ("Cavern", "even"), "sky": "Frost"}
+PARTS = {"nucleus": "Peel", "membrane": "Fangs", "cytoplasm": ("Cavern", "even"), "sky": "Wideopen"}
 FLORA = [
     {"species": "SpiderPlant", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Clematis", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

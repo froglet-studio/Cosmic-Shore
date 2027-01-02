@@ -229,7 +229,7 @@ SHOTS = {
     "fireworks": eye([760, 420, -1450], [140, 160, 0], 74),
     "him": eye([-680, -60, -1500], [-160, -100, -120], 70),
 }
-PARTS = {"nucleus": "Allthecreases", "membrane": "Rooftops", "cytoplasm": ("Match", "even"), "sky": "Cloudtops"}
+PARTS = {"nucleus": "Holdstillsir", "membrane": "Rooftops", "cytoplasm": ("Match", "even"), "sky": "Cloudtops"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

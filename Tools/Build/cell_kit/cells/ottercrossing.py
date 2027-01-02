@@ -17,7 +17,7 @@ SEED = 2091
 NAME = "The Number Fourteen Will Have to Wait for the Little One"
 DESCRIPTION = "A family of otters crossing a road in the middle of a city, in a ring round the core, which is the green light. There's a hotel on one side. There's a very good fountain on the other. And they've come up the steps from the river, wet, all five, holding on to each other more or less. And there's a man in a suit who's never done anything like this. He's got his briefcase up. He's got one hand out flat, and there's a number fourteen, and a cement lorry. And nobody's beeped. And they're going over. They're squeaking. And the little one's stopped in the middle because there's a drain, and it goes down."
 SUBJECT = "A family of smooth-coated otters crossing a city road in Singapore while a man stops the traffic."
-PARTS = {"nucleus": "Linked", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Streetlamps"}
+PARTS = {"nucleus": "Linked", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Afteryouandyou"}
 ORIGIN = {
     "maker": "living otters on their way to breakfast",
     "today": "a man in a suit, and a number fourteen",

@@ -239,7 +239,7 @@ SHOTS = {
     "runner": eye([-500, -250, -1950], [-250, -480, -720], 44),
     "maypole": eye([600, 900, -1550], [0, 640, -100], 56),
 }
-PARTS = {"nucleus": "Heartbeat", "membrane": "Climbers", "cytoplasm": ("Ash", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Hehasalabelon", "membrane": "Climbers", "cytoplasm": ("Ash", "streams"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

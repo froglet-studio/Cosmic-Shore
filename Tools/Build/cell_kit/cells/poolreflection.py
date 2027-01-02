@@ -537,7 +537,7 @@ SHOTS = {
     "waterline": look(-F * 420 + UP * 160 + S * 620, -F * 860 - S * 60 + UP * 40, 112, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Cilia", "cytoplasm": ("Pond", "even"), "sky": "Gauze"}
+PARTS = {"nucleus": "Peel", "membrane": "Starbear", "cytoplasm": ("Pond", "even"), "sky": "Gauze"}
 FLORA = [
     {"species": "Houseleek", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Clubmoss", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

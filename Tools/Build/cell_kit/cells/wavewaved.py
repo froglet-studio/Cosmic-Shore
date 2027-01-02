@@ -562,7 +562,7 @@ SHOTS = {
     "hiswife": look(F * 500 + UP * 600 - S * 470, UP * 620, 108, UP),
     "under": look(-S * 860 + UP * 820 + F * 480, UP * 600, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Shoal", "cytoplasm": ("Seafront", "clumps"), "sky": "Neighbour"}
+PARTS = {"nucleus": "Peel", "membrane": "Shoal", "cytoplasm": ("Seafront", "clumps"), "sky": "Inthecurl"}
 FLORA = [
     {"species": "SeaGrapes", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.46},
     {"species": "TubeSponge", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

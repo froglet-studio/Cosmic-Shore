@@ -556,7 +556,7 @@ SHOTS = {
     "lake": look(-S * 460 + UP * 760 + F * 420, UP * 700, 112, UP),
     "under": look(F * 760 + UP * 760, UP * 420 + F * 200, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ivy", "cytoplasm": ("Pinewood", "streams"), "sky": "Smoke"}
+PARTS = {"nucleus": "Peel", "membrane": "Firemountain", "cytoplasm": ("Pinewood", "streams"), "sky": "Smoke"}
 FLORA = [
     {"species": "Pomegranate", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.58},
     {"species": "Fig", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

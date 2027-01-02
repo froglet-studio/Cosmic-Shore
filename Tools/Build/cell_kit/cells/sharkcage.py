@@ -17,7 +17,7 @@ SEED = 2048
 NAME = "They Come Out Every Day at About This Time"
 DESCRIPTION = "A great white shark going slowly round a cage, and the core's in there with two men. They come every day. They come out at half past nine and they get lowered in, and they don't do anything. They hang there. One of them's got a camera. And it's been past twice, and it's looked at one and it's looked at the other, and it's put its nose on the bars, very gently, to see if it's shut. And it is shut. And it doesn't know what they did. But it brings the young ones to have a look. And at dinner time somebody pulls them up and it's quiet again."
 SUBJECT = "A great white shark swimming round a shark diving cage with two divers and a camera inside"
-PARTS = {"nucleus": "Armillary", "membrane": "Cilia", "cytoplasm": ("Bubbles", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Armillary", "membrane": "Othersideoftheglass", "cytoplasm": ("Bubbles", "even"), "sky": "Shallows"}
 ORIGIN = {
     "maker": "a living shark on its usual way round",
     "today": "two men, a camera and a cage",

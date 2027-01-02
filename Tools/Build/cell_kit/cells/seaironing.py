@@ -587,7 +587,7 @@ SHOTS = {
     "moon": look(F * 420 + UP * 940 - S * 260, UP * 800 - F * 120, 108, UP),
     "under": look(-S * 940 + UP * 760 + F * 440, UP * 620, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Constellation", "cytoplasm": ("Tideline", "streams"), "sky": "Gauze"}
+PARTS = {"nucleus": "Peel", "membrane": "Constellation", "cytoplasm": ("Tideline", "streams"), "sky": "Comeforsomebody"}
 FLORA = [
     {"species": "SeaPalm", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "SeaGrapes", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.46},

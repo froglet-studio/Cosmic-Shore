@@ -554,7 +554,7 @@ SHOTS = {
     "foot": look(F * 200 + UP * 540 + S * 80, -F * 560 + UP * 620 + S * 60, 112, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Kelp", "cytoplasm": ("Tideline", "streams"), "sky": "Twilight"}
+PARTS = {"nucleus": "Peel", "membrane": "Kelp", "cytoplasm": ("Tideline", "streams"), "sky": "Backwards"}
 FLORA = [
     {"species": "Liverwort", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.46},
     {"species": "Salvinia", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.46},

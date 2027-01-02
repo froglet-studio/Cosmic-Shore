@@ -581,7 +581,7 @@ SHOTS = {
     "belt": look(S * 620 + UP * 170 + F * 720, F * 300 + UP * 40 - S * 160, 112, UP),
     "under": look(-S * 760 + UP * 760 + F * 500, UP * 640, 108, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Shoal", "cytoplasm": ("Pond", "streams"), "sky": "Coal"}
+PARTS = {"nucleus": "Peel", "membrane": "Airport", "cytoplasm": ("Pond", "streams"), "sky": "Coal"}
 FLORA = [
     {"species": "TableCoral", "element": "Charge", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "SeaSquirt", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

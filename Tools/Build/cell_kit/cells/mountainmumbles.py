@@ -550,7 +550,7 @@ SHOTS = {
     "asleep": look(-S * 600 + UP * 800 + F * 440, UP * 640, 114, UP),
     "under": look(-F * 700 + UP * 760, UP * 660, 114, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Labyrinths", "cytoplasm": ("Midnight", "streams"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Peel", "membrane": "Labyrinths", "cytoplasm": ("Midnight", "streams"), "sky": "Fancorals"}
 FLORA = [
     {"species": "WindPine", "element": "Time", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Holly", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

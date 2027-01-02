@@ -547,7 +547,7 @@ SHOTS = {
     "prints": look(F * 420 + UP * 900 + S * 60, -F * 200 + UP * 620, 110, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Tracery", "cytoplasm": ("Pinewood", "even"), "sky": "Coal"}
+PARTS = {"nucleus": "Peel", "membrane": "Bigtent", "cytoplasm": ("Pinewood", "even"), "sky": "Coal"}
 FLORA = [
     {"species": "MossCampion", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.7},
     {"species": "Holly", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

@@ -568,7 +568,7 @@ SHOTS = {
     "shed": look(F * 520 + UP * 660 - S * 420, UP * 720, 112, UP),
     "under": look(-F * 640 + UP * 720 + S * 260, UP * 700, 112, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Shoal", "cytoplasm": ("Wreck", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Toytheatre", "cytoplasm": ("Wreck", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "Maidenhair", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Fritillary", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

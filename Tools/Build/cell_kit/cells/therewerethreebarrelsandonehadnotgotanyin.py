@@ -238,7 +238,7 @@ SHOTS = {
     "scrum": eye([0, 250, -1950], [0, -620, -560], 54),
     "pie": eye([-800, 700, -1650], [-200, 500, -500], 50),
 }
-PARTS = {"nucleus": "Cauldron", "membrane": "Birdcages", "cytoplasm": ("Leaf", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Cauldron", "membrane": "Birdcages", "cytoplasm": ("Leaf", "even"), "sky": "Askmein"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

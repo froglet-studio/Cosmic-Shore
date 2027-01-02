@@ -546,7 +546,7 @@ SHOTS = {
     "salt": look(-F * 460 + UP * 780 + S * 260, -F * 480 + UP * 330 - S * 60, 104, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Netting", "cytoplasm": ("Tideline", "layers"), "sky": "Aurora"}
+PARTS = {"nucleus": "Peel", "membrane": "Seacliff", "cytoplasm": ("Tideline", "layers"), "sky": "Aurora"}
 FLORA = [
     {"species": "PipeCoral", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.8},
     {"species": "Mangrove", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

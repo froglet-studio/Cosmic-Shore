@@ -553,7 +553,7 @@ SHOTS = {
     "tonight": look(-F * 800 + UP * 660 + S * 420, -F * 120 + UP * 420 - S * 40, 104, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "CityLights", "cytoplasm": ("Midnight", "even"), "sky": "Leadlight"}
+PARTS = {"nucleus": "Peel", "membrane": "CityLights", "cytoplasm": ("Midnight", "even"), "sky": "Fancorals"}
 FLORA = [
     {"species": "AngelTrumpet", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},
     {"species": "Rambutan", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.5},

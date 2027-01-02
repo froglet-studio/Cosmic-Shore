@@ -560,7 +560,7 @@ SHOTS = {
     "there": look(F * 460 + UP * 560 - S * 260, UP * 640, 108, UP),
     "under": look(-S * 780 + UP * 840 + F * 460, UP * 680, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Seafront", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Seafront", "streams"), "sky": "Moai"}
 FLORA = [
     {"species": "QuiverTree", "element": "Charge", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Boojum", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

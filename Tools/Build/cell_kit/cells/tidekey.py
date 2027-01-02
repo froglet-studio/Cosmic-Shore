@@ -550,7 +550,7 @@ SHOTS = {
     "tide": look(-F * 660 + UP * 760 + S * 420, -F * 160 + UP * 640, 104, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Steam", "cytoplasm": ("Tideline", "clumps"), "sky": "Well"}
+PARTS = {"nucleus": "Peel", "membrane": "Moonshot", "cytoplasm": ("Tideline", "clumps"), "sky": "Well"}
 FLORA = [
     {"species": "Bottlebrush", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Elkhorn", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

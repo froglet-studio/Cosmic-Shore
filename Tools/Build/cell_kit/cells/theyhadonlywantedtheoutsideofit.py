@@ -248,7 +248,7 @@ SHOTS = {
     "cow": eye([650, -300, -1650], [520, -520, -480], 42),
     "cat": eye([0, 700, -1650], [0, 500, -300], 62),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Knotwork", "cytoplasm": ("Leaf", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Paidinfull", "membrane": "Knotwork", "cytoplasm": ("Leaf", "even"), "sky": "Wasburied"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

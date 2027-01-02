@@ -232,7 +232,7 @@ SHOTS = {
     "driver": eye([300, 1000, -1450], [0, 700, 60], 46),
     "barrow": eye([-600, -350, -1950], [-420, -640, -700], 34),
 }
-PARTS = {"nucleus": "Waterwheel", "membrane": "Signals", "cytoplasm": ("Leaf", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Waterwheel", "membrane": "Signals", "cytoplasm": ("Leaf", "streams"), "sky": "Onlybit"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

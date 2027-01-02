@@ -531,7 +531,7 @@ SHOTS = {
     "goingback": look(-F * 90 + UP * 620 - S * 90, -F * 760 + UP * 330 - S * 60, 110, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ammonites", "cytoplasm": ("Feather", "streams"), "sky": "Hush"}
+PARTS = {"nucleus": "Peel", "membrane": "Weatherworks", "cytoplasm": ("Feather", "streams"), "sky": "Hush"}
 FLORA = [
     {"species": "PussyWillow", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Holly", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

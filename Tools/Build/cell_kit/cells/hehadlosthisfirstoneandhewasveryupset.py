@@ -237,7 +237,7 @@ SHOTS = {
     "cottage": eye([-900, -100, -1500], [-680, -380, 20], 46),
     "london": eye([900, 0, -1600], [700, -260, 200], 48),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Climbers", "cytoplasm": ("Leaf", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Justoutforair", "membrane": "Climbers", "cytoplasm": ("Leaf", "even"), "sky": "Marbling"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

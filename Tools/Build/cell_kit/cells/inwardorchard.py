@@ -736,7 +736,7 @@ SHOTS = {
     "gate": look(-F * 200 - UP * 560 + S * 330, F * 480 - UP * 780 - S * 280, 108, UP),
     "street": look(-S * 640 + UP * 60 + F * 260, -S * 480 - F * 560 + UP * 100, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Blossom", "cytoplasm": ("Orchard", "layers"), "sky": "Marbling"}
+PARTS = {"nucleus": "Peel", "membrane": "Blossom", "cytoplasm": ("Orchard", "layers"), "sky": "Hewasupitatthetime"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -540,7 +540,7 @@ SHOTS = {
     "plane": look(-F * 720 + UP * 660 - S * 330, UP * 640, 106, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Plumage", "cytoplasm": ("Feather", "streams"), "sky": "Twilight"}
+PARTS = {"nucleus": "Peel", "membrane": "Plumage", "cytoplasm": ("Feather", "streams"), "sky": "Theyhadbeenasleep"}
 FLORA = [
     {"species": "Teasel", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.55},
     {"species": "Cotton", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.46},

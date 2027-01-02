@@ -535,7 +535,7 @@ SHOTS = {
     "blush": look(F * 320 + UP * 620 - S * 160, UP * 850, 104, UP),
     "under": look(F * 640 + UP * 520 - S * 560, UP * 600, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Steam", "cytoplasm": ("Puddle", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Peel", "membrane": "Bodyworks", "cytoplasm": ("Puddle", "even"), "sky": "Moonrise"}
 FLORA = [
     {"species": "Hyacinth", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Columbine", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

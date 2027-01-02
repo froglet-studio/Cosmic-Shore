@@ -544,7 +544,7 @@ SHOTS = {
     "barge": look(F * 520 + UP * 560 + S * 380, F * 260 + UP * 660 - S * 40, 104, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Scales", "cytoplasm": ("Meadow", "streams"), "sky": "Vigil"}
+PARTS = {"nucleus": "Peel", "membrane": "Airport", "cytoplasm": ("Meadow", "streams"), "sky": "Vigil"}
 FLORA = [
     {"species": "Columbine", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Hogweed", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

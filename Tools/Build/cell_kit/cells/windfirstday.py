@@ -560,7 +560,7 @@ SHOTS = {
     "pagenine": look(-F * 60 + UP * 900 + S * 420, UP * 560 - F * 40 + S * 90, 108, UP),
     "under": look(-S * 860 + UP * 760 + F * 420, UP * 620, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Spillikins", "cytoplasm": ("Meadow", "streams"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Peel", "membrane": "Tapestry", "cytoplasm": ("Meadow", "streams"), "sky": "Lanterns"}
 FLORA = [
     {"species": "Cotton", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.46},
     {"species": "PowderPuff", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

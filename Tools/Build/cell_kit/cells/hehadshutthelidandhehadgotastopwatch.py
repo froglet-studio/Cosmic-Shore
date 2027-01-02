@@ -230,7 +230,7 @@ SHOTS = {
     "piano": eye([260, -60, -1700], [-160, -330, -300], 60),
     "wood": eye([-700, 560, 1700], [0, -40, 0], 76),
 }
-PARTS = {"nucleus": "Snowglobe", "membrane": "Rainclouds", "cytoplasm": ("Drop", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Snowglobe", "membrane": "Rainclouds", "cytoplasm": ("Drop", "streams"), "sky": "Playsomethingsoft"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

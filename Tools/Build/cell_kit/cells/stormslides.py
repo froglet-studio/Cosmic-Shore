@@ -566,7 +566,7 @@ SHOTS = {
     "sixtyone": look(F * 330 + UP * 700 + S * 330, UP * 700 - F * 200 - S * 20, 110, UP),
     "under": look(-S * 860 + UP * 900 + F * 480, UP * 620, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Trellis", "cytoplasm": ("Kitchen", "clumps"), "sky": "Trench"}
+PARTS = {"nucleus": "Peel", "membrane": "Cactushotel", "cytoplasm": ("Kitchen", "clumps"), "sky": "Trench"}
 FLORA = [
     {"species": "Bramble", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Hydrangea", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.5},

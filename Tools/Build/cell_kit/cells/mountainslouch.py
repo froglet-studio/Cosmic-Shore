@@ -546,7 +546,7 @@ SHOTS = {
     "camera": look(-F * 60 + UP * 830 + S * 330, F * 460 + UP * 480, 104, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Blossom", "cytoplasm": ("Pinewood", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Peel", "membrane": "Viaductpass", "cytoplasm": ("Pinewood", "even"), "sky": "Moonrise"}
 FLORA = [
     {"species": "Cooksonia", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Clubmoss", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

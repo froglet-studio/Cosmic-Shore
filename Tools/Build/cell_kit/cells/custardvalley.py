@@ -560,7 +560,7 @@ SHOTS = {
     "church": look(-F * 330 + UP * 640 + S * 160, F * 330 + UP * 520, 104, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Tussock", "cytoplasm": ("Kitchen", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Peel", "membrane": "Tussock", "cytoplasm": ("Kitchen", "even"), "sky": "Cupcakes"}
 FLORA = [
     {"species": "Houseleek", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Columbine", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

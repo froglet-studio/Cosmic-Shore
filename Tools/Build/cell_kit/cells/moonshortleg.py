@@ -546,7 +546,7 @@ SHOTS = {
     "tabletop": look(-S * 330 + UP * 1060 + F * 480, UP * 830 - S * 90, 108, UP),
     "under": look(-S * 1040 + UP * 520 + F * 240, UP * 560, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Constellation", "cytoplasm": ("Workbench", "even"), "sky": "Window"}
+PARTS = {"nucleus": "Peel", "membrane": "Constellation", "cytoplasm": ("Workbench", "even"), "sky": "Onlybit"}
 FLORA = [
     {"species": "MonkeyPuzzle", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "PaperLantern", "element": "Charge", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

@@ -543,7 +543,7 @@ SHOTS = {
     "sheep": look(-S * 640 + UP * 700 + F * 300, UP * 660, 114, UP),
     "under": look(-F * 720 + UP * 760 + S * 160, UP * 680, 114, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Fangs", "cytoplasm": ("Meadow", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Peel", "membrane": "Viaductpass", "cytoplasm": ("Meadow", "even"), "sky": "Horizon"}
 FLORA = [
     {"species": "WaterNet", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.49},
     {"species": "TorchLily", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

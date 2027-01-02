@@ -553,7 +553,7 @@ SHOTS = {
     "toes": look(F * 960 + UP * 330 + S * 330, F * 330 + UP * 700, 106, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ammonites", "cytoplasm": ("Tideline", "streams"), "sky": "Dawn"}
+PARTS = {"nucleus": "Peel", "membrane": "Sandcastles", "cytoplasm": ("Tideline", "streams"), "sky": "Dawn"}
 FLORA = [
     {"species": "Banana", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Pineapple", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.35},

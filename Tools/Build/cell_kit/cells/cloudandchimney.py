@@ -553,7 +553,7 @@ SHOTS = {
     "news": look(-S * 700 + UP * 860 + F * 460, UP * 720 + S * 40, 106, UP),
     "under": look(-F * 760 + UP * 860 + S * 340, UP * 680, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ivy", "cytoplasm": ("Birdsong", "clumps"), "sky": "Leadlight"}
+PARTS = {"nucleus": "Peel", "membrane": "Ivy", "cytoplasm": ("Birdsong", "clumps"), "sky": "Loweryet"}
 FLORA = [
     {"species": "Milkweed", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.44},
     {"species": "KangarooPaw", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

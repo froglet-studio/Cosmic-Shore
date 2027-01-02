@@ -546,7 +546,7 @@ SHOTS = {
     "stool": look(F * 420 + UP * 660 + S * 260, UP * 610 + S * 60, 110, UP),
     "under": look(-F * 760 + UP * 720, UP * 700, 114, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Brambles", "cytoplasm": ("Midnight", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Brambles", "cytoplasm": ("Midnight", "even"), "sky": "Maybejustholdhands"}
 FLORA = [
     {"species": "InkCap", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "SeaPalm", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.42},

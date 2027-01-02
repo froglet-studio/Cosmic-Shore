@@ -244,7 +244,7 @@ SHOTS = {
     "oxen": eye([-900, 300, -1500], [-600, 160, -100], 48),
     "top": eye([500, 800, -1600], [150, 250, 0], 62),
 }
-PARTS = {"nucleus": "Dice", "membrane": "Tracery", "cytoplasm": ("Grain", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Dice", "membrane": "Tracery", "cytoplasm": ("Grain", "even"), "sky": "Campsitewithaview"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

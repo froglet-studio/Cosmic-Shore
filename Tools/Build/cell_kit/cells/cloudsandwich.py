@@ -580,7 +580,7 @@ SHOTS = {
     "bus": look(F * 520 + UP * 660 - S * 60, UP * 560 - S * 60, 104, UP),
     "under": look(-S * 780 + UP * 760 + F * 420, UP * 600, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Plumage", "cytoplasm": ("Meadow", "clumps"), "sky": "Gauze"}
+PARTS = {"nucleus": "Peel", "membrane": "Deeptime", "cytoplasm": ("Meadow", "clumps"), "sky": "Gauze"}
 FLORA = [
     {"species": "Carrot", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Chestnut", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

@@ -570,7 +570,7 @@ SHOTS = {
     "bored": look(F * 760 + UP * 620 - S * 360, UP * 560 - S * 260, 104, UP),
     "under": look(-S * 900 + UP * 760 + F * 520, UP * 640, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Constellation", "cytoplasm": ("Workbench", "clumps"), "sky": "Pencil"}
+PARTS = {"nucleus": "Peel", "membrane": "Whatkeptyou", "cytoplasm": ("Workbench", "clumps"), "sky": "Pencil"}
 FLORA = [
     {"species": "WindPine", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "PussyWillow", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

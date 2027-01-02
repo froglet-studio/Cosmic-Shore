@@ -556,7 +556,7 @@ SHOTS = {
     "picture": look(F * 160 + UP * 700, UP * 810 - F * 310, 110, UP),
     "under": look(-S * 660 + UP * 840 + F * 460, UP * 620, 114, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Shoal", "cytoplasm": ("Dig", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Peel", "membrane": "Shoal", "cytoplasm": ("Dig", "even"), "sky": "Knockingoff"}
 FLORA = [
     {"species": "DevilsClaw", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Saguaro", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.6},

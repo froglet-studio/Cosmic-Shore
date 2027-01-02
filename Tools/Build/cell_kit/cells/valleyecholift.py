@@ -537,7 +537,7 @@ SHOTS = {
     "salt": look(-F * 420 + UP * 900 - S * 160, UP * 640 + S * 200, 110, UP),
     "under": look(F * 900 + UP * 200 - S * 100, UP * 560, 112, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Fronds", "cytoplasm": ("Kitchen", "even"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Viaductpass", "cytoplasm": ("Kitchen", "even"), "sky": "Abyss"}
 FLORA = [
     {"species": "MossCampion", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "WindPine", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

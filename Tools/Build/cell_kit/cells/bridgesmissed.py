@@ -530,7 +530,7 @@ SHOTS = {
     "plan": look(F * 860 + UP * 560 - S * 100, F * 340 + UP * 480, 100, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Tendrils", "cytoplasm": ("Seafront", "streams"), "sky": "Coal"}
+PARTS = {"nucleus": "Peel", "membrane": "Tendrils", "cytoplasm": ("Seafront", "streams"), "sky": "Blueprint"}
 FLORA = [
     {"species": "Clematis", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Cyclamen", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

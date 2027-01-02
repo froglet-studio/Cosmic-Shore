@@ -17,7 +17,7 @@ SEED = 2073
 NAME = "It Can See Him Perfectly Well From There"
 DESCRIPTION = "A goshawk on the top of a church, and the core's the clock. It isn't coming down. He's got the glove on. He's got half a quail in it, he's holding it up as high as it goes, and he's whistling. It was going to be the display. There's forty people on folding chairs. And it went up, it was beautiful, and it went round the once. And it's sat there. It's looking at him. It's got a bell on, you can hear it when it scratches. And the vicar's said is it a Tuesday thing. And he's said no, he's said it's just seeing what it's like. And it's gone two. And the glove's getting heavy."
 SUBJECT = "A falconer's goshawk refusing to come down from a church tower at a falconry display."
-PARTS = {"nucleus": "Armillary", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Vigil"}
+PARTS = {"nucleus": "Armillary", "membrane": "Tentomidnight", "cytoplasm": ("Feather", "even"), "sky": "Vigil"}
 ORIGIN = {
     "maker": "a living goshawk with a nice view",
     "today": "a falconer with his arm up",

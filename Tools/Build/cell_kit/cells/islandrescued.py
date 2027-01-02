@@ -558,7 +558,7 @@ SHOTS = {
     "goa": look(-F * 640 + UP * 860 - S * 260, UP * 620, 108, UP),
     "under": look(-S * 860 + UP * 780 + F * 560, UP * 600, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Seafront", "streams"), "sky": "Frost"}
+PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Seafront", "streams"), "sky": "Comeforsomebody"}
 FLORA = [
     {"species": "SeaPalm", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "GooseBarnacle", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.49},

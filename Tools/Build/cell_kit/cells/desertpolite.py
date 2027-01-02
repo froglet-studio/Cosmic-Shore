@@ -524,7 +524,7 @@ SHOTS = {
     "leaning": look(F * 200 + UP * 1070 + S * 200, UP * 760 - F * 160 - S * 60, 104, UP),
     "under": look(-S * 640 + UP * 640 + F * 330, UP * 700, 112, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Tendrils", "cytoplasm": ("Dig", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Peel", "membrane": "Tendrils", "cytoplasm": ("Dig", "even"), "sky": "Leadlight"}
 FLORA = [
     {"species": "OrganPipe", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.49},
     {"species": "DevilsClaw", "element": "Charge", "count": 3, "cap": 6, "sites": W.CLIMB, "scale": 0.35},

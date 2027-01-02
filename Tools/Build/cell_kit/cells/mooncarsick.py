@@ -549,7 +549,7 @@ SHOTS = {
     "backseat": look(-S * 660 + UP * 840 + F * 360, UP * 660, 96, UP),
     "under": look(-F * 700 + UP * 800 + S * 260, UP * 620, 100, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Midnight", "streams"), "sky": "Twilight"}
+PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Midnight", "streams"), "sky": "Sittinginfront"}
 FLORA = [
     {"species": "PassionFlower", "element": "Mass", "count": 4, "cap": 5, "sites": W.CLIMB, "scale": 0.35},
     {"species": "AngelTrumpet", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

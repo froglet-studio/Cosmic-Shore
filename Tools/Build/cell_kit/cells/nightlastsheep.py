@@ -543,7 +543,7 @@ SHOTS = {
     "leeds": look(S * 300 + UP * 900 + F * 300, UP * 750 - S * 60, 112, UP),
     "under": look(-S * 960 + UP * 680 + F * 420, UP * 560, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Fangs", "cytoplasm": ("Midnight", "even"), "sky": "Vigil"}
+PARTS = {"nucleus": "Peel", "membrane": "Fangs", "cytoplasm": ("Midnight", "even"), "sky": "Hundredandfour"}
 FLORA = [
     {"species": "Strawberry", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Maize", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},

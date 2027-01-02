@@ -548,7 +548,7 @@ SHOTS = {
     "pool": look(-S * 600 + UP * 760 + F * 460, UP * 640, 114, UP),
     "under": look(-F * 760 + UP * 760, UP * 680, 114, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Constellation", "cytoplasm": ("Tideline", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Peel", "membrane": "Constellation", "cytoplasm": ("Tideline", "even"), "sky": "Twentytofive"}
 FLORA = [
     {"species": "SolomonsSeal", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Holly", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

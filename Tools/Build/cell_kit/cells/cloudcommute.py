@@ -565,7 +565,7 @@ SHOTS = {
     "clock": look((UP * 0.814 + F * 0.581) * 700 + S * 60, (UP * 0.989 + F * 0.149) * 740 + S * 140, 106, (UP * 0.921 + F * 0.389)),
     "under": look((UP * -0.978 + F * -0.207) * 690 - S * 60, (UP * -0.691 + F * -0.723) * 690 + S * 30, 108, (UP * -0.897 + F * -0.443)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Girders", "cytoplasm": ("Puddle", "streams"), "sky": "Vigil"}
+PARTS = {"nucleus": "Peel", "membrane": "Skydragon", "cytoplasm": ("Puddle", "streams"), "sky": "Vigil"}
 FLORA = [
     {"species": "Milkweed", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.44},
     {"species": "Aurora", "element": "Space", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.2},

@@ -574,7 +574,7 @@ SHOTS = {
     "goodbye": look(-S * 760 + UP * 760 + F * 420, UP * 660, 108, UP),
     "under": look(-S * 760 + UP * 720 - F * 460, UP * 660, 108, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Spillikins", "cytoplasm": ("Birdsong", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Peel", "membrane": "Spillikins", "cytoplasm": ("Birdsong", "even"), "sky": "Howmuchisthebigone"}
 FLORA = [
     {"species": "ScaleTree", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Clubmoss", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

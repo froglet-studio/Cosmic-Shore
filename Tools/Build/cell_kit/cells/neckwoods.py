@@ -537,7 +537,7 @@ SHOTS = {
     "chin": look(-F * 420 + UP * 610 - S * 360, F * 200 + UP * 890, 106, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ivy", "cytoplasm": ("Birdsong", "even"), "sky": "Pencil"}
+PARTS = {"nucleus": "Peel", "membrane": "Ivy", "cytoplasm": ("Birdsong", "even"), "sky": "Longnecks"}
 FLORA = [
     {"species": "Nigella", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.5},
     {"species": "Hogweed", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

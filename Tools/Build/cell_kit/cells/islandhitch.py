@@ -550,7 +550,7 @@ SHOTS = {
     "ship": look(F * 560 + UP * 620 - S * 330, S * 420 + UP * 480 + F * 160, 108, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Telegraph", "cytoplasm": ("Seafront", "streams"), "sky": "Smoke"}
+PARTS = {"nucleus": "Peel", "membrane": "Telegraph", "cytoplasm": ("Seafront", "streams"), "sky": "Nothingtoday"}
 FLORA = [
     {"species": "MushroomCoral", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.28},
     {"species": "SeaPalm", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

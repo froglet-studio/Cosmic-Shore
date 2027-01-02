@@ -565,7 +565,7 @@ SHOTS = {
     "umpire": look(-F * 560 + UP * 900 + S * 30, UP * 660 + F * 120, 114, UP),
     "under": look(-S * 960 + UP * 760 + F * 460, UP * 600, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Meadow", "clumps"), "sky": "Tissue"}
+PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Meadow", "clumps"), "sky": "Hehasseenyou"}
 FLORA = [
     {"species": "Rafflesia", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.7},
     {"species": "SpiderLily", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},

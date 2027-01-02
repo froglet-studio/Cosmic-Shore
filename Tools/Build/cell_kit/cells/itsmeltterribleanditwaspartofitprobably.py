@@ -249,7 +249,7 @@ SHOTS = {
     "garlic": eye([-500, 800, -1400], [-100, 420, -300], 46),
     "germs": eye([100, -420, -1750], [0, -800, -200], 46),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Compasses", "cytoplasm": ("Spore", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Compasses", "cytoplasm": ("Spore", "even"), "sky": "Skyrockets"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

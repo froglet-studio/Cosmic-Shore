@@ -240,7 +240,7 @@ SHOTS = {
     "pig": eye([-150, -350, -1950], [0, -600, -760], 40),
     "jury": eye([1300, 300, -1200], [0, -400, 300], 58),
 }
-PARTS = {"nucleus": "Heartbeat", "membrane": "Bunting", "cytoplasm": ("Button", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Heartbeat", "membrane": "Bunting", "cytoplasm": ("Button", "streams"), "sky": "Notthesofathistime"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

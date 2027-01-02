@@ -496,7 +496,7 @@ SHOTS = {
     "tail": look(P(-190, 130, 470), P(230, 40, 420), 108, UP),
     "sheep": look(P(470, -190, 560), P(240, 60, 520), 108, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Lethimoutabit", "cytoplasm": ("Meadow", "streams"), "sky": "Brisk"}
+PARTS = {"nucleus": "Peel", "membrane": "Lethimoutabit", "cytoplasm": ("Meadow", "comets"), "sky": "Brisk"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

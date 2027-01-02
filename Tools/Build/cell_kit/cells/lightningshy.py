@@ -546,7 +546,7 @@ SHOTS = {
     "backs": look(-F * 480 + UP * 460 + S * 60, F * 200 + UP * 560, 104, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Brambles", "cytoplasm": ("Midnight", "layers"), "sky": "Hush"}
+PARTS = {"nucleus": "Peel", "membrane": "Giveitabang", "cytoplasm": ("Midnight", "layers"), "sky": "Hush"}
 FLORA = [
     {"species": "Fritillary", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Chestnut", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

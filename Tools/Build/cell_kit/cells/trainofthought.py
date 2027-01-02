@@ -559,7 +559,7 @@ SHOTS = {
     "idea": look(F * 309 - S * 349 + UP * 867, -F * 311 - S * 413 + UP * 759, 96, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Telegraph", "cytoplasm": ("Midnight", "streams"), "sky": "Leadlight"}
+PARTS = {"nucleus": "Peel", "membrane": "Telegraph", "cytoplasm": ("Midnight", "streams"), "sky": "Nighttrain"}
 FLORA = [
     {"species": "Dahlia", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.59},
     {"species": "Ginkgo", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

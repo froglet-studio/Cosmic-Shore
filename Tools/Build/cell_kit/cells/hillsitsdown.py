@@ -554,7 +554,7 @@ SHOTS = {
     "already": look(F * 660 + UP * 430 - S * 160, F * 860 + UP * 100 - S * 210, 108, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Seafront", "even"), "sky": "Gauze"}
+PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Seafront", "even"), "sky": "Highboard"}
 FLORA = [
     {"species": "Padina", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "SeaSquirt", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.49},

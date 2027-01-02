@@ -552,7 +552,7 @@ SHOTS = {
     "line": look(F * 520 + UP * 560 + S * 420, UP * 560 - S * 200, 114, UP),
     "under": look(-F * 760 + UP * 640 + S * 160, UP * 640, 114, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Wicker", "cytoplasm": ("Puddle", "streams"), "sky": "Frost"}
+PARTS = {"nucleus": "Peel", "membrane": "Viaductpass", "cytoplasm": ("Puddle", "streams"), "sky": "Frost"}
 FLORA = [
     {"species": "Llareta", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.8},
     {"species": "WindPine", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

@@ -495,7 +495,7 @@ SHOTS = {
     "wedding": look(at_(0.62, 420, 200)[0], at_(0.10, 240, 100)[0], 106, at_(0.3)[1]),
     "back": look(at_(-1.28, -90, 250)[0], P(-60, 30, 330), 106, at_(-0.9)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Drizzle", "cytoplasm": ("Puddle", "even"), "sky": "Gauze"}
+PARTS = {"nucleus": "Peel", "membrane": "Onestickplease", "cytoplasm": ("Puddle", "even"), "sky": "Gauze"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -551,7 +551,7 @@ SHOTS = {
     "mother": look(-F * 260 + UP * 730 + S * 200, -F * 640 + UP * 330, 106, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Spillikins", "cytoplasm": ("Pockets", "even"), "sky": "Vigil"}
+PARTS = {"nucleus": "Peel", "membrane": "Snakesladders", "cytoplasm": ("Pockets", "even"), "sky": "Vigil"}
 FLORA = [
     {"species": "Rafflesia", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.7},
     {"species": "Flytrap", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.35},

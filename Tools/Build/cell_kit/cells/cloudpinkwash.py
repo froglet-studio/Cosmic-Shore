@@ -530,7 +530,7 @@ SHOTS = {
     "sock": look(-F * 520 + UP * 700 - S * 120, UP * 720 - F * 60, 108, UP),
     "under": look(-S * 480 + UP * 1000 + F * 160, UP * 600, 114, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Bulrushes", "cytoplasm": ("Meadow", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Peel", "membrane": "Bulrushes", "cytoplasm": ("Meadow", "even"), "sky": "Theyhadbeenasleep"}
 FLORA = [
     {"species": "JadeVine", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.51},
     {"species": "PowderPuff", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

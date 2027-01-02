@@ -17,7 +17,7 @@ SEED = 2058
 NAME = "She Counted the Feet and There Were Too Many"
 DESCRIPTION = "Looking down on a leopard asleep in somebody's bed, right round the core, under the mosquito net. It was raining. It'd found the door. And she's got up at half past five to do the fire, and she's come back in to do the net, and there's the two boys, and there's something else. It's between them. It's got its chin on the pillow. And she didn't shout. She thought about it. And she's lifted the net up, and she's lifted one boy, and she's lifted the other, and she's put the net down again, and she's shut the door. And then she shouted. It slept till ten."
 SUBJECT = "A leopard asleep in a bed with children under a mosquito net in a village house"
-PARTS = {"nucleus": "Knot", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Window"}
+PARTS = {"nucleus": "Justrestinghiseyes", "membrane": "Onlyasfarasthewall", "cytoplasm": ("Drop", "even"), "sky": "Window"}
 ORIGIN = {
     "maker": "a living leopard who came in out of the rain",
     "today": "a woman who does not shout",

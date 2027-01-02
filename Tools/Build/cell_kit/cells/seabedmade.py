@@ -543,7 +543,7 @@ SHOTS = {
     "whale": look(-F * 960 + UP * 330 - S * 60, -F * 520 + UP * 380 - S * 230, 108, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Rails", "cytoplasm": ("Reef", "even"), "sky": "Edge"}
+PARTS = {"nucleus": "Peel", "membrane": "Hospital", "cytoplasm": ("Reef", "even"), "sky": "Edge"}
 FLORA = [
     {"species": "MushroomCoral", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.28},
     {"species": "GooseBarnacle", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

@@ -575,7 +575,7 @@ SHOTS = {
     "underneath": look(F * 460 + UP * 390 + S * 160, UP * 700 - S * 60, 112, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Shoal", "cytoplasm": ("Pond", "layers"), "sky": "Gauze"}
+PARTS = {"nucleus": "Peel", "membrane": "Millpond", "cytoplasm": ("Pond", "layers"), "sky": "Gauze"}
 FLORA = [
     {"species": "Peanut", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "GarlicScape", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},

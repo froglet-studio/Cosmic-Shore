@@ -562,7 +562,7 @@ SHOTS = {
     "cupboard": look(-F * 480 + UP * 790 - S * 190, UP * 720 - F * 60, 104, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ivy", "cytoplasm": ("Workbench", "clumps"), "sky": "Coal"}
+PARTS = {"nucleus": "Peel", "membrane": "Longdog", "cytoplasm": ("Workbench", "clumps"), "sky": "Coal"}
 FLORA = [
     {"species": "Hollyhock", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "PaperLantern", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.35},

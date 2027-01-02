@@ -17,7 +17,7 @@ SEED = 2064
 NAME = "It Does It When It Is Nearly Dinner Time"
 DESCRIPTION = "An otter on its back in the river, juggling, and the core's one of the stones. It's got nine. It does them from one paw to the other and up over its chest and round the back of its neck, and it's never looked. And there's people at a university who've sat there with a stopwatch. They thought it was practice. For getting shellfish out. And the ones who can juggle aren't any better at shellfish. And they do it more when they're hungry. And they do it more when they're old. And it's dropped one, and it's looked at them as if somebody else did."
 SUBJECT = "An Asian short-clawed otter juggling a pebble on its back."
-PARTS = {"nucleus": "Agate", "membrane": "Cilia", "cytoplasm": ("Bubbles", "even"), "sky": "River"}
+PARTS = {"nucleus": "Alreadyprovided", "membrane": "Onelongone", "cytoplasm": ("Bubbles", "even"), "sky": "River"}
 ORIGIN = {
     "maker": "a living otter with nine stones",
     "today": "two people with a stopwatch",

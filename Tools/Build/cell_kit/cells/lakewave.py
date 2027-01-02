@@ -589,7 +589,7 @@ SHOTS = {
     "mirror": look(F * 420 + UP * 580 - S * 100, UP * 520 + S * 60, 110, UP),
     "under": look(-S * 900 + UP * 820 + F * 420, UP * 650, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Spillikins", "cytoplasm": ("Pond", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Peel", "membrane": "Toytheatre", "cytoplasm": ("Pond", "streams"), "sky": "River"}
 FLORA = [
     {"species": "Mangrove", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Padina", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.48},
