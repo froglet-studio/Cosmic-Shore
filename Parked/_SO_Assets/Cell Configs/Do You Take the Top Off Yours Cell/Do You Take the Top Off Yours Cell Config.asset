@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do You Take the Top Off Yours Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do You Take the Top Off Yours
+  Description: They have put the hills in cups so that they do not roll. Each one has got a little hat. If you take the hat off then there is a village, and it says shut the door. He takes the top off his with one go. She taps hers all the way round. There is one that is upside down and it is only a joke. Every year somebody falls for it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4348f823b02aa4aac0bcb7afc319c330, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2236d4b65c79d873b28e015b07fc8f59, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 46ecddd264b0f3501e51d4456a4a8f42, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13100
+    RestlessExit: 12900
+    FrenzyEnter: 23900
+    FrenzyExit: 23300
+    RestlessEnterVolume: 51688200
+    RestlessExitVolume: 51685000
+    FrenzyEnterVolume: 51747600
+    FrenzyExitVolume: 51738000

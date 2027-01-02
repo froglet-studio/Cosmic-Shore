@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Said That There Was a Fork in the Road Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Said That There Was a Fork in the Road
+  Description: It is on the sign. It is a fork, and somebody has put it in the road and turned it. The road goes round and round it and so do the cars. There is a bus that has been going round since dinner. You can smell cheese. The man says take the left one, but there are four. If they lift it up then we are all going.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4348f823b02aa4aac0bcb7afc319c330, type: 3}
+  Sky: {fileID: 2100000, guid: 6b415a39143a6efb7562bc36d3cb6a4a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b0bd7d4e4eb56b612d6749bc80ceb28a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 98575a1820cdfd5da311447ed7ae7d06, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 21100
+    FrenzyExit: 20500
+    RestlessEnterVolume: 59035200
+    RestlessExitVolume: 59032000
+    FrenzyEnterVolume: 59093600
+    FrenzyExitVolume: 59084000

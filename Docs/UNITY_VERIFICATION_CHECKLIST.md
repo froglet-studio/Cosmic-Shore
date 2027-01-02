@@ -9526,6 +9526,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Said That There Was a Fork in the Road, Do You Take the Top Off Yours, Nobody Slam a Door, Hold the Rail, Please, This One Will Need to Come Out, That Is Today Gone (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Said That There Was a Fork in the Road, Do You Take the Top Off Yours, Nobody Slam a Door, Hold the Rail, Please, This One Will Need to Come Out, That Is Today Gone". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Said That There Was a Fork in the Road**: Follow the white line round and round to the bottom, then up between the prongs
+2. **Do You Take the Top Off Yours**: Round a cup, under its hat, and across to the one with a spoon
+3. **Nobody Slam a Door**: Between the cards one floor at a time, sideways, and up over the hills
+4. **Hold the Rail, Please**: Down the stairs behind the waves, stopping on the landing
+5. **This One Will Need to Come Out**: In past the lips and round behind the stars to the one with the string on
+6. **That Is Today Gone**: In behind the page as it comes away, and down to the man with the balls
+7. Frame rate in each with the plants grown.
+
 ## 🔴 They Go Soft If You Lay Them Down, Be Careful, That Side Is Hot, Stand on the Right, Move Along One, That One Is for Visitors, Do Not Walk on That One in the Morning (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Go Soft If You Lay Them Down, Be Careful, That Side Is Hot, Stand on the Right, Move Along One, That One Is for Visitors, Do Not Walk on That One in the Morning". Never run in Unity. Toy Box, Cell Selector.

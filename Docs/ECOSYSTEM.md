@@ -14195,6 +14195,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Said That There Was a Fork in the Road, Do You Take the Top Off Yours, Nobody Slam a Door, Hold the Rail, Please, This One Will Need to Come Out, That Is Today Gone** (2026-12-25), six cells:
+
+- **It Said That There Was a Fork in the Road**: A fork in the road that is really a fork, stood in the world with the whole road wound round it like spaghetti, cars and a bus still going.
+- **Do You Take the Top Off Yours**: Seventeen hills in egg cups with knitted hats on, three with the top off and a village inside, and one that is only a joke.
+- **Nobody Slam a Door**: A country built on three floors of playing cards leaning on each other, hills on the top, and everybody holding their breath.
+- **Hold the Rail, Please**: Stairs going down round the world with a carpet and two rails, and thirteen waves that have been taught to use them one at a time.
+- **This One Will Need to Come Out**: The night with its mouth open right round the world, thirty stars for teeth, one of them a planet and one that will need to come out.
+- **That Is Today Gone**: The day half torn off a pad that goes round the world, tomorrow underneath it, and yesterday on the floor in a ball.
+
 **They Go Soft If You Lay Them Down, Be Careful, That Side Is Hot, Stand on the Right, Move Along One, That One Is for Visitors, Do Not Walk on That One in the Morning** (2026-12-25), six cells:
 
 - **They Go Soft If You Lay Them Down**: Twelve hills stood on their sides in a toast rack round the world, grass on one side and brown on the other, with a bite out of one.
