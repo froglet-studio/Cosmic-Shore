@@ -2,13 +2,9 @@
 # Edit here; Tools/Build/loop_atlas.py build rebuilds model.json and the page.
 label: Grizzly
 identity:
-  playerPitch: A flying siege tank - big, slow, and explosive. Charge devastating shots, dig in to reload, rush and ride your
-    own shockwaves, and set whole areas on fire. Best at deleting big clusters of enemy prisms in one blast.
-  controls:
-  - one-stick
-  - one-mouse
-  - keyboard
-  - one-thumb
+  playerPitch: A flying siege tank - big, slow, and explosive. Charge devastating shots, dig in to reload, rush and ride
+    your own shockwaves, and set whole areas on fire. Best at deleting big clusters of enemy prisms in one blast.
+  controls: [one-stick, one-mouse, keyboard, one-thumb]
 verbs:
   Time:
     ability: Rush
@@ -40,10 +36,12 @@ verbs:
     t: [5, 30]
   Space:
     ability: Trigger Bombs
-    does: In Explosives, LT and RT each own a bomb. Pull and release to fire it, sized by how hard you squeezed; pull again
-      to freeze it; let go to set it off. Sit in your own blast and it throws you away from the bomb, so leave it behind
-      you and blow it to be thrown forward.
-    trigger: Hold, release to fire
+    does: In Explosives, LT and RT each own a bomb. Tap to plant it at your nose and tap again to pop it, or hold and let
+      go to throw it, sized by how hard you squeezed, then pull to freeze it and let go to set it off. Sit in your own blast
+      and it throws you away from the bomb, so fly over a planted bomb and pop it behind you to be thrown forward. A pop
+      from close behind gives powder back, and a blast taken mid-Rush throws you along your nose (plant and pop, Yash's
+      pick from the bomb lab, 2026-12-30; not flown in the game).
+    trigger: Tap to plant and pop, hold to throw
     scales: More Space throws your bombs harder, so they get further out before you freeze them, and widens your skimmer.
     source: Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_TRIGGER_BOMBS.md
     arch: hold_release

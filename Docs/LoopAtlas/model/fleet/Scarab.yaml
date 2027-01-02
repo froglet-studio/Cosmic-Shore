@@ -2,18 +2,19 @@
 # Edit here; Tools/Build/loop_atlas.py build rebuilds model.json and the page.
 label: Scarab
 identity:
-  playerPitch: Roll a ball you made yourself. Analog throttle and drift, a side-bump juke, and crystal-funded switch rings - the
-    Rocket League vessel, tuned for Astro League.
-  controls:
-  - one-stick
-  - one-mouse
-  - keyboard
-  - one-thumb
+  playerPitch: Roll a ball you made yourself. Analog throttle and drift, a side-bump juke, and crystal-funded switch rings
+    - the Rocket League vessel, tuned for Astro League.
+  controls: [one-stick, one-mouse, keyboard, one-thumb]
 verbs:
   Time:
     ability: Throttle
-    does: 'Thrust along your nose: the deeper you press, the harder you keep accelerating. Letting go is your only brake.'
-    trigger: Hold, deeper pushes harder
+    does: 'The right trigger rolls the hull forward and every roll pushes it along its nose: hold it to keep rolling, or
+      tap as each roll lands to link up to five rolls, each worth 6% more top speed. The left trigger rolls it backward:
+      it brakes, turns the nose faster and stores the speed it shed as wind, which the next forward roll throws along the
+      new nose. Held past a stop it flies backward; both triggers together turn the hull round. Level 5, Snap Dash: a launch
+      from a full wind is a 500 u/s dash, and the double tap is gone (the Tumble, Yash, 2026-12-31, commit 3b5df70dc; not
+      flown in Unity).'
+    trigger: Hold or tap the right trigger to roll forward, the left to roll back
     scales: 'More Time raises the throttle''s top speed and recharges the shove faster: 4.25 s at rest, 2.125 s at Time
       10.'
     source: Assets/_Scripts/Controller/Vessel/R_VesselActions/SCARAB.md
@@ -151,17 +152,18 @@ combos:
 - in: x
   name: Throttle line
   t: [5, 15]
-  src: 'Proposed 2026-11-21 from the kit text: one combo per genome (combo genes)'
-  is: Throttle deep on the straight, let go before the turn, dash the gate clear.
+  src: 'Proposed 2026-11-21 from the kit text: one combo per genome (combo genes). Steps rewritten 2027-01-02 from SCARAB.md
+    section 3.12 (the Tumble); the gene and its search in genes-out are from the old throttle and need a fresh search'
+  is: Link rolls down the straight, roll back into the corner to store the speed you shed, and launch it along the new heading.
   chain:
   - - Time
-    - Throttle deep on the straight
+    - Link rolls down the straight
   - - Time
-    - 'Let go before the turn: the only brake'
-  - - Charge
-    - 'Dash at the gate: the shove clears it'
+    - 'Back roll into the turn: brake, turn, store the wind'
+  - - Time
+    - 'Forward roll: the wind goes along the new nose'
   drivers: [joy, mastery]
-  feel: Knowing when to lift.
+  feel: Winding up, then letting go.
   gene:
     genome: Time
     cue: [straight_ahead, gate_next]
