@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Ring the Bell, We're Going Under Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 1bbb38fd5f932867f0c91677063f5ffa, type: 2}
+  - {fileID: 11400000, guid: b59880f4eaa98ca0e76ebbb291415012, type: 2}
+  - {fileID: 11400000, guid: a05d24134e63c1a0e3877f307cf6ba3c, type: 2}
+  - {fileID: 11400000, guid: 817d7d2d99bff5565d739e3ed4480fc4, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 618a8e7c8d9b5b190d993a4157e465bb, type: 2}
+  - {fileID: 11400000, guid: 990ec2ff7ca9408f2d6cf274f207b81c, type: 2}
+  - {fileID: 11400000, guid: d20da3afebb77a5c9393b6a6e11daf5f, type: 2}
+  - {fileID: 11400000, guid: 2619f489ef3258de19fc34543ae145de, type: 2}
+  - {fileID: 11400000, guid: ea1e4540c91e3d41bdabc7c9f0536dbf, type: 2}

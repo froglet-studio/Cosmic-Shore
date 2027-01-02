@@ -9526,6 +9526,66 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Can See What We Are Having, You Wanted the Green One, It Was Coming Off the Bed, Can You Do It a Bit More, They Have Sent for a Bun, It Is a Nice Day, I Can See Some of It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Can See What We Are Having, You Wanted the Green One, It Was Coming Off the Bed, Can You Do It a Bit More, They Have Sent for a Bun, It Is a Nice Day, I Can See Some of It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Can See What We Are Having**: Round the street between the two edges, then into a half and out again
+2. **You Wanted the Green One**: Up one loop and down the next until you're back at the first
+3. **It Was Coming Off the Bed**: Over the fat of it from button to button, then up underneath the hem
+4. **Can You Do It a Bit More**: Round between two fields from the open side to the shut one
+5. **They Have Sent for a Bun**: Along the beam, down the chains and once round the town
+6. **It Is a Nice Day, I Can See Some of It**: Up the inside past every shelf and out of the top
+7. Frame rate in each with the plants grown.
+
+## 🔴 Has It Stopped, You Were Told to Bend Your Knees, We Were a Dozen, Not All on the One Leaf, It Went Quite Well, Considering, Mind Your Fingers (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Has It Stopped, You Were Told to Bend Your Knees, We Were a Dozen, Not All on the One Leaf, It Went Quite Well, Considering, Mind Your Fingers". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Has It Stopped**: Down one face, round the edge, and up the other
+2. **You Were Told to Bend Your Knees**: Between the ropes, under an island, and up through the ring of them
+3. **We Were a Dozen**: Down into one cup and over the rim into the next
+4. **Not All on the One Leaf**: Under the leaves between the stalks, then up past the flower
+5. **It Went Quite Well, Considering**: Along the fold from the tail to the nose
+6. **Mind Your Fingers**: In with the hills, between the rollers, and out over the flat
+7. Frame rate in each with the plants grown.
+
+## 🔴 It Has Got a Loop at the Back, Do Not Take One from the Bottom, Ring the Bell, We're Going Under, What Is That One Standing On, You've Got It, No, I've Got It, It Is Only the One Peg (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has Got a Loop at the Back, Do Not Take One from the Bottom, Ring the Bell, We're Going Under, What Is That One Standing On, You've Got It, No, I've Got It, It Is Only the One Peg". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has Got a Loop at the Back**: Up inside the mountain from the hem and round the core
+2. **Do Not Take One from the Bottom**: Over the edge of the top one, and down a sea at a time
+3. **Ring the Bell, We're Going Under**: Through the spokes, round the rim, and hold your breath at the river
+4. **What Is That One Standing On**: Between the bridges from one end to the other, then under the brothers' arms
+5. **You've Got It, No, I've Got It**: Along under the river between the two lines of them
+6. **It Is Only the One Peg**: Round the pole, and out where the peg has come loose
+7. Frame rate in each with the plants grown.
+
+## 🔴 You Can Hear the Boats Going Over, Do You Want the End Piece, It Is Uphill Both Ways, The Fluffy Ones Are on Two, This Is Half, Yours Is the Next One Up, Mind Your Heads (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "You Can Hear the Boats Going Over, Do You Want the End Piece, It Is Uphill Both Ways, The Fluffy Ones Are on Two, This Is Half, Yours Is the Next One Up, Mind Your Heads". Never run in Unity. Toy Box, Cell Selector.
+
+1. **You Can Hear the Boats Going Over**: Down through the washing, out between the legs, and up over the bank
+2. **Do You Want the End Piece**: Down one gap and back up the next, minding the planks
+3. **It Is Uphill Both Ways**: Up the inside lane from the bottom and off the top
+4. **The Fluffy Ones Are on Two**: Once round each floor, and up by the moving stairs
+5. **This Is Half, Yours Is the Next One Up**: Up the stairs from the thin one to the full one
+6. **Mind Your Heads**: Along the fold, then up one page and down the other
+7. Frame rate in each with the plants grown.
+
+## 🔴 They Are Very Quiet Up There, It Is Gone Eight, Mind the Edge, It Is Only a Table, I Know It Is in Here Somewhere, It Has Got a Little One in It, Did We Not Just Pass Us (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Are Very Quiet Up There, It Is Gone Eight, Mind the Edge, It Is Only a Table, I Know It Is in Here Somewhere, It Has Got a Little One in It, Did We Not Just Pass Us". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Are Very Quiet Up There**: Up a basket rope, then flat along under their roofs
+2. **It Is Gone Eight**: Along behind the pleats, and out through the gap at the sun
+3. **Mind the Edge, It Is Only a Table**: Up round a leg, over the edge, and once round the church
+4. **I Know It Is in Here Somewhere**: Round inside the drawers a layer at a time, down to the bottom one
+5. **It Has Got a Little One in It**: In at the cut, and round between the outside hill and the next
+6. **Did We Not Just Pass Us**: Follow the white line until you meet yourself
+7. Frame rate in each with the plants grown.
+
 ## 🔴 He Was Waving at His Wife, Are You Still On, It Will All Come Out at Once, And That Is the Hotel From the Back, He Did Ask When He Moved In, It Is Doing the Limit (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "He Was Waving at His Wife, Are You Still On, It Will All Come Out at Once, And That Is the Hotel From the Back, He Did Ask When He Moved In, It Is Doing the Limit". Never run in Unity. Toy Box, Cell Selector.
