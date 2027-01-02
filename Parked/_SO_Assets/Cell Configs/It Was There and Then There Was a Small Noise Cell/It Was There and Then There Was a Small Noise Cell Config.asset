@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was There and Then There Was a Small Noise Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was There and Then There Was a Small Noise
+  Description: There was a leaf and there was one on it, and it was as long as a grain of rice and it was red and green and blue all in stripes. And nobody had asked it to be. And there was a boy came with his face right up. And it had gone round the back. It goes sideways, it is like somebody getting along a row at the pictures. And he had looked round the back. And it had gone round the front. And they had done that for a bit. And he had got a jar and he had put it ever so slowly. And there it was. And it had looked at him, it had an eye on each corner. And its knees were cocked. It had them folded up under it like a deck chair, and it had been wound up since the morning. And he had breathed in. And there was a tick. And that was all that there was, there was a tick. And it was not there. And he had looked in the jar. And he looked at the leaf and there was a bit of a wobble on it. And there was a lady in the next garden and she had said ow. And there was a dog had sat down. And the boy had put on the lid. And he had gone in for his tea. And his mother had said, there is something on your hat, and it is very smart. Fly in at the face, down the stripes, round the core, and do not breathe in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5a59ee847cdf09484c929e75b179d133, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 53a9be223f6c17869232ca9f24ca4cc7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2300
+    RestlessExit: 2100
+    FrenzyEnter: 6700
+    FrenzyExit: 6100
+    RestlessEnterVolume: 16190200
+    RestlessExitVolume: 16187000
+    FrenzyEnterVolume: 16237600
+    FrenzyExitVolume: 16228000

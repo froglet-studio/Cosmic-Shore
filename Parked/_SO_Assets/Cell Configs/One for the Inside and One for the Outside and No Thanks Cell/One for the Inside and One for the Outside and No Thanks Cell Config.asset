@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One for the Inside and One for the Outside and No Thanks Cell Config
+  m_EditorClassIdentifier:
+  CellName: One for the Inside and One for the Outside and No Thanks
+  Description: There was a tree and it was a big one, it was four hundred years. And nearly all of that was asleep. It was only stood there. And there was one bit that was not, and it was as thin as the skin on some milk, and it was in under the bark and it went all the way round. And it did one for the inside, and that was wood. And it did one for the outside. And it did one for the inside. And it had been at it since it was a stick. And nobody had said thank you. The wood said that it held the whole thing up. And the bark had said, who is it that gets rained on. And the leaves were on about the view. And it had said nothing. One for the inside. And there was a man had come with a rope and a saw, and he had cut a branch off, and there was a big round hole. And the wood did not know what to do about it. And the bark had looked. And there was a bit of a lip on the edge of it, all the way round. And it was ever so slowly rolling in. It took it eleven years. And there was a wren came and sat. And there was nothing there at all then, you would never have known. And she had said, that is lovely work. And there was a stop. It was only for a second. One for the outside. Fly in between the wood and the bark, all the way round, round the core, and one for the inside.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 35185a1c2725eefc10647e53f7efcac3, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2807d0e9b4f47d5c0d282cbfb0f863be, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 39639176a7b120444b4a0ab656c465ec, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8000
+    FrenzyExit: 7400
+    RestlessEnterVolume: 69029200
+    RestlessExitVolume: 69026000
+    FrenzyEnterVolume: 69076600
+    FrenzyExitVolume: 69067000

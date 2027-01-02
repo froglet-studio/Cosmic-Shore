@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They All Hung Their Heads on the One Side to Hear Better Cell Config
+  m_EditorClassIdentifier:
+  CellName: They All Hung Their Heads on the One Side to Hear Better
+  Description: There was a wood on the clay and it was wet, and there was a flower came up in it in the April. And there was a bunch of them on the one stalk. And they all hung over to the one side. And a cowslip does not do that, he will hang about anywhere. And there was a man had come from the university, and he had thought that it was the wind. And he had thought that it was the sun, and he had gone round and he had looked at some more. They were all leaning a different way. But they were all doing it together. And he had written that down. And he had stood his stool there and he had got out his bread. And there was a very small noise. It was down in the wet and it was about an inch long. And it was a mole and he was singing. He had thought that there was nobody about. He had a good voice. It was a bit of a hymn and it was a bit about worms. And the man had stopped with his bread half way. And he had leaned over. And there was a deer by the hazel, and she had her head on one side. And there was an ox at the gate. And nobody had let on. And when it was done there was a sort of a rustle. And the man had crossed out the bit about the wind. Fly in under the bells, up in the one of them, round the core, and sh.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cfda6f04f340c7880823fb776dea5004, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2f5b5155fae8ffaeb03efa5b365d431e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 6900
+    FrenzyExit: 6300
+    RestlessEnterVolume: 16096200
+    RestlessExitVolume: 16093000
+    FrenzyEnterVolume: 16143600
+    FrenzyExitVolume: 16134000

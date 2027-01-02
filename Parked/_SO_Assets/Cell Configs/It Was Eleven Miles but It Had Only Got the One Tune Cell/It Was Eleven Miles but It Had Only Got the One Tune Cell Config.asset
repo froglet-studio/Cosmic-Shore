@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Eleven Miles but It Had Only Got the One Tune Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Eleven Miles but It Had Only Got the One Tune
+  Description: There was a board and there was a hole in it, and there were tongues on it that somebody had hammered out of a bicycle. And there was one long one in the middle and that was the low one, and they went up on both sides. And there was a boy and he had to go to his aunt's. And it was eleven miles. And he had put his thumbs on it. And it goes round, you know, it does not have an end on it, it goes round like your feet do. And he had gone along with it. And there was a goat had come out and it had gone with him a bit. And there was a man with a bed on his head. And there was some rain and it had come across the field, and it had got the time of it wrong and then it had got it right. And there were two girls with a can each. And there was an old dog. And he had not looked up. And the thumbs had gone round and round, and the road had gone round under him. And there was his aunt. And she was stood at the gate and she had her arms folded. And she had looked at him. And she had looked over the top of him. And there was all of the road coming. There was the man with the bed. And she had gone in to put on some more rice. Fly in at the hole, down between the tongues, round the core, and walk.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 35185a1c2725eefc10647e53f7efcac3, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4f2e72dd9b395c1c9a11be49c81dfded, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1f158cbc98c836ba7acb82712e1f8952, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 8000
+    FrenzyExit: 7400
+    RestlessEnterVolume: 37550200
+    RestlessExitVolume: 37547000
+    FrenzyEnterVolume: 37596600
+    FrenzyExitVolume: 37587000

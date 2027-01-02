@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The River Had Only Wanted to Know What Was Down There Cell Config
+  m_EditorClassIdentifier:
+  CellName: The River Had Only Wanted to Know What Was Down There
+  Description: There was a door and it was elm, and it was in the river. And it was shut. And the river had come down off the hill in the usual way, and it had come round the corner, and there it was. And the river had looked at it. And it had sat down. And there were ducks on it. And there was a man and he had a handle, and he would give it four turns for barley and he would give it six for wheat. And there would be a bit of a gap at the bottom. And the river had got down with its cheek on the mud and it had looked. And there was a wheel, and there was some washing. And there was a lane with a chapel. It was not a big gap. And there was a night, and it had rained since Sunday. And the river had come up a good deal, and it had brought a shed. It had stood there. And it had said through the crack that it only wanted to see. And he was there in his nightshirt with the lamp. And there were all the people in the village with their mattresses upstairs. And he had put both hands on it. He had given it the one turn. And it had come out ever so thin and it was as wide as a street. And it had gone along by the chapel on its tiptoes. And it had looked in at every window. And there was not so much as a cup had moved. Fly in under the gate, out with the water, round the core, and wipe your feet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 31e64ef62f035f46cf84104a51594e47, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 412dab523e426365fab8091e319b0a88, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 561a5dcf8e569525aa7e977e1c667dbf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8100
+    FrenzyExit: 7500
+    RestlessEnterVolume: 32942200
+    RestlessExitVolume: 32939000
+    FrenzyEnterVolume: 32990600
+    FrenzyExitVolume: 32981000

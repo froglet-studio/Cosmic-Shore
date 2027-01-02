@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Always Said That It Did Not Grow on Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Always Said That It Did Not Grow on Them
+  Description: There was a father and he had a thing that he said. He said it when they wanted shoes and he said it when they had left a light on. And there was a boy, he was six, and he had put ten pence in the ground behind the garage. He had watered it. And he had not said anything to anybody. And it had come up. And it was a tree, and it had coins on. They were very small ones at the start, they were green. And they got ripe. And you could hear it from the road when there was a wind. And there were notes, they came out in the spring in a roll and then they went flat. And it was the autumn, and it was coming down on the garage. And the father had gone out to see what that was. And he had stood there. And he had his mouth open to say it. And there was a fiver came down and it had sat on his head. And he had gone all the way round the tree. He looked up it. And there was his whole life. He had got nothing to say. He had gone in and he put all the lights on. And there was the boy at the window. And the father had said, you had better have some shoes. And there was the mother in the door, she had a hat on that nobody had seen. She said, do they do them in a bush. Fly in under the boughs, through the coins, round the core, and put a light on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 14541d786bed598786ae6f4fa7904fb5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 38f7dc66bfc54c9f3d0c87c1da20709c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 7800
+    FrenzyExit: 7200
+    RestlessEnterVolume: 26432200
+    RestlessExitVolume: 26429000
+    FrenzyEnterVolume: 26479600
+    FrenzyExitVolume: 26470000

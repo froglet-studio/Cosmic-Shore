@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Took the Butter the Long Way and Most of It Got There Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Took the Butter the Long Way and Most of It Got There
+  Description: There was a river and there were leaves by it. And they were as big as a table and they were grey and soft on the under side like the ear of a dog. And there was a girl had a pound of butter to take to her gran. And it was hot. And she had pulled a leaf and she had wrapped it up, and she had pulled another one and she had put that on her head. And she was to go straight there. And there was a place to jump. And there was a man who had a boat, and there was a stoat. And there was a storm had come up from behind the hill, all at once, and she had gone in under. And there was a calf in there. And there was a hen with her eleven, and there was the vicar. He had been fishing. And they had stood there and listened to it. It was like peas on a drum. And it was all green in there and nobody had got wet. And somebody had said, has anybody got anything to eat. And they had looked at her. And there was a bit of bread in his basket. And it had stopped after an hour, and they had gone home. And she had come up the path. And her gran had undone the leaf. And she had looked at what was in it for some time. And she said, there was weather then. Fly in under the big leaf, round by the stalks, round the core, and save a bit for gran.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0c1e043c2172cb7b8d97a8cd8734cdb2, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b0459ad20a7ce4b160a3562aba9754b9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f4e06e63b592f8fc81c73adc9cbee3e9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 7500
+    FrenzyExit: 6900
+    RestlessEnterVolume: 31841200
+    RestlessExitVolume: 31838000
+    FrenzyEnterVolume: 31889600
+    FrenzyExitVolume: 31880000

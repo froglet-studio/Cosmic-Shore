@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Ducks Had Not Cared for It and They Had Told the Heron Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Ducks Had Not Cared for It and They Had Told the Heron
+  Description: There was a pond and there was a man who had been elected. And he had bought it a house. It had a door like a church and it had a cupola, and there was a ramp so that you could walk up. It was one thousand six hundred and forty five pounds. And there were six ducks. And they had been standing about in the reeds with their feet in it since the ice went. And there it was in the morning. And they had gone round it. And one of them had put a foot on the ramp. And she had taken it off again. She said, it is very dry. And they had all said that it was very dry. And there was a question asked in the house, it was in the other one. And there were men with cameras in the lilies. And the ducks were in the paper, they were on the front of it and they were looking the wrong way. And the man had gone. And there was nobody came to do the hinges. And there was moss on it then, and it had let the rain in at one corner. And there was a hole. And it smelt of pond. And there was a night in the November and it was blowing. And there was a foot on the ramp. She had her head in at the door. And she had said over her shoulder, they have done it up. Fly in over the ramp, in at the door, round the core, and wipe your feet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e49515e8ac9f9df630fbafd8cf96daea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5608f8d2425e800cda14d4d51a51ecf4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 60f5da4bdf0005affb2bbbea9f7834a1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 7500
+    FrenzyExit: 6900
+    RestlessEnterVolume: 30944200
+    RestlessExitVolume: 30941000
+    FrenzyEnterVolume: 30992600
+    FrenzyExitVolume: 30983000

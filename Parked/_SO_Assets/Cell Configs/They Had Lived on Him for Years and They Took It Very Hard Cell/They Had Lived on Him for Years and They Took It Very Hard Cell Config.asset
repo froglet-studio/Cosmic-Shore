@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Lived on Him for Years and They Took It Very Hard Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Lived on Him for Years and They Took It Very Hard
+  Description: There was a dog and he was a town. There were four hundred of them on him, they had a high street. It went down his back. And the good end was behind the ears. And there were some old families that had been there since he was a pup. And they were quite happy, and he scratched, they called that the weather. And there was a lady had come in from the ditch with a bunch of something. It was mint, or it was mint that had fallen out with somebody. It lay down all along the floor and it had pompoms. And she had put it in his bed. And the dog got in and he had turned round, he had turned round again. And he sat. And it was very quiet on the high street. And somebody had put their head out. They said, can you smell that. And they were packed in ten minutes. There were fleas with a clock. There was a flea with his mother on his back. And they had stood on the edge of the dog. And the oldest one had looked back at it, it was all brown and it was all theirs. He said, it was a good dog. And they went. And there was the dog. He had his chin on his paws. And there was nothing biting him, not anywhere. And he did not like it. It was like when they have all gone home. And he had put his nose out of the door. There was a cat. She had begun to scratch. Fly in along the pompoms, down the high street, round the core, and mind the luggage.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f6af806d3440e70f8eee062c7b3a0de9, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1cc58b67c684a7b4151e0ace8973ed77, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9c38e01141e581c69202de9701efcf9e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2400
+    RestlessExit: 2200
+    FrenzyEnter: 6200
+    FrenzyExit: 5600
+    RestlessEnterVolume: 28685200
+    RestlessExitVolume: 28682000
+    FrenzyEnterVolume: 28732600
+    FrenzyExitVolume: 28723000

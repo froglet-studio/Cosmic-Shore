@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Said He Would Be Five Minutes in There Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Said He Would Be Five Minutes in There
+  Description: There was a wood and it was February, and it was all the one colour, and it was the colour of a wet dog. And there was a red cup. It was as red as a post box and it was stood in the moss. And it had got rain in it. And there was a small person had come by with no clothes on and a loofah. And he had put his toe in. And he had gone, ooh. And he was in. And he had begun to sing. And there was another one had come along the twig, he had a towel over his arm. He had said good morning. And he had sat down. And the song had got a good many verses, it was about a miller. And there was a lady with a sponge bag. And there was somebody's father. And they were all along the twig, they had their arms folded, and there was steam. And one of them had looked at a dandelion. And he had said, are you going to be long. And there was a splash. And the cup had been very proud up to then. It had only ever wanted to be the one red thing. And there had been a frost. And it had heard a sort of a tick. And it was a small one, down by the stalk. And it did not like to say. And the water was going down. And he had stopped singing. He said, has somebody got the plug. Fly in over the rim, down the red, round the core, and pass him his towel.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f60986b5e7c4c9c1aa218c2ba76055b6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 61f94e07d15d718b9a1f6e003abeb799, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8200
+    FrenzyExit: 7600
+    RestlessEnterVolume: 45556200
+    RestlessExitVolume: 45553000
+    FrenzyEnterVolume: 45603600
+    FrenzyExitVolume: 45594000

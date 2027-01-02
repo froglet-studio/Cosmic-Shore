@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Cut You a Big Bit and She Is Going to Watch Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Cut You a Big Bit and She Is Going to Watch
+  Description: There is a tin, and it has got a picture of a coach on it. And it comes out when you come. And she says, you will have a bit of seed cake. And it is not a question. And you say, just a little one. And there is a knife, and she looks at you, and she moves it over. And there it is on a plate with a doily. And it has got the seeds in. They are like little brown claws. They get in the back of your teeth and they are there until the Thursday. And there is a plant in that window. It is a very big one, for the size of the pot. It has been there since the first of the nephews. And it has never said a word. It gets it a bit at a time, when she goes out to see to the kettle. And it did not care for it. It did not care for it for eleven years. And then there was a winter that nobody came. And it had looked at the tin. And there was a day it had got the sun on it, and it had a sort of a funny feeling, right down by the roots. And there is a flower on it now. It is white, and it is like a lot of little umbrellas. And she has got her glasses on. She says, well I never sowed that. Fly in at the slice, up between the seeds, round the core, and say that it was lovely.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 16d7a1e55f152f2a5207abc1a453daa7, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 143676005237c13eb99cf588ea4d9e90, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6f9f5186855d7ec03927986126c3706f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 16580200
+    RestlessExitVolume: 16577000
+    FrenzyEnterVolume: 16626600
+    FrenzyExitVolume: 16617000

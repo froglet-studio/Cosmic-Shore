@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was a Hole in It the Exact Size of a Rabbit Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was a Hole in It the Exact Size of a Rabbit
+  Description: There was a basket and it was made of seven thin boards bent round like a boat, and there was a hoop went right over. And it had feet. And there was a queen had walked home with one from London because she would not have it sent. And there was a lady who had it now and she went down the garden with it on her arm. And there were beans in it and there were carrots with the hair on. And it was hot, and she had sat down on the wall. And she had shut her eyes. And it was put down there in the shade of the rhubarb. And there was a nose. And there was another nose. And there was one had got in, and there was one had passed things. There was a line of them by then, it went from the basket and in under the gooseberries. And she had opened one eye. There was a carrot going by. And it was held up like when they carry a king. And she had not said one word. She had pulled her hat down. And after a bit she had got up. And it was ever so light. And there was just one thing in it. It was a radish. And it had been put right in the middle, it had been washed. And there was a leaf under it. Fly in under the handle, along the boards, round the core, and leave a radish.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 304bbc0cccad85b693cb091282100be5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 667111a1d24ba07ac133b60684ba2f56, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e31138793e4a9df9fb073a49d95cece0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a819ac92e63a89c06f03200a27d4da42, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 7800
+    FrenzyExit: 7200
+    RestlessEnterVolume: 33202200
+    RestlessExitVolume: 33199000
+    FrenzyEnterVolume: 33249600
+    FrenzyExitVolume: 33240000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Lost One Earring and So They Had to Do It Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Lost One Earring and So They Had to Do It Again
+  Description: There was a field and it was cut, and it lay down in lines. And it was hot, there was a blue sort of a hill. And there were eleven of them in a row, they had all got rakes, they were ash and they had a bow at the end and there were pegs in it. And they went along. They did it all together, it was like a sort of a slow dance, and you did not look at your feet. And it had come up behind them in a long roll. It smelt of being about six. And there was one of them had put her hand up to her ear. And it was not there. It was only a small one, it was a bit of blue glass, somebody had given it to her at a fair. She did not say who. And they had all of them stopped. And they had looked at that field, it was nine acres. And the old man had turned round. He had put his rake down in the grass and he had started back the way they came. And they had all done it again. They did it slower. They had done it until there were bats. And there was not any earring. And it was a good winter, and there was a cow. She had been chewing for a long time and she had stopped. She had a very odd look. It was blue. And she had put it down on the side of the trough. Fly in along the row, over the pegs, round the core, and look where you are treading.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1b9ac59f561aca0ca6013129f35c286, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cae9ceb60dcbb236622eaacdac9633e0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 72a693f9708ed31971d84e892fbb1670, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 1900
+    RestlessExit: 1700
+    FrenzyEnter: 5800
+    FrenzyExit: 5200
+    RestlessEnterVolume: 15048200
+    RestlessExitVolume: 15045000
+    FrenzyEnterVolume: 15094600
+    FrenzyExitVolume: 15085000

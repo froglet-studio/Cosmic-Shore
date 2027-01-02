@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Four Hundred Years Old and They Had It Out Before Lunch Cell Config
+  m_EditorClassIdentifier:
+  CellName: Four Hundred Years Old and They Had It Out Before Lunch
+  Description: There had been a tree and they had had it down in the spring. And there was the stump, it was as wide as a table for ten. And they had put a plant pot on it. And the lady had said that it looked at her. And so there was a man. He came with a machine on a trailer, it had a wheel on it, and there were teeth on the wheel. And he had put his ear muffs on, and he pulled the string. And it went from this side to that side. And there were chips going up like a fountain, they were over the fence, they were in a pond. And it went down through the war, and it had gone down through a queen. There was a very hot summer. And he was a bit past the plague when he had stopped for a sandwich. And it was quiet. And he had looked in. And there was a bit in the middle, it was no bigger than a button. It was the first year. It was when it was a stick, and there had been a deer that had looked at it, and had gone by. And he sat there. He had egg and cress. And he put his flask down, and he started it up again. He had left that bit. He had gone all the way round it. He said that it was a stone. And in the April there was a leaf on it. And the lady had come out with her tea. It looked at her. Fly in over the teeth, down through the rings, round the core, and it is a stone.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26e4d89ddf064c3b865375f1e20fe8c2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 64c31a9c11b3de49b1e93d9766863229, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 49410a3ac3ea4a324dfe5d97bdfb2889, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2500
+    RestlessExit: 2300
+    FrenzyEnter: 6600
+    FrenzyExit: 6000
+    RestlessEnterVolume: 15936200
+    RestlessExitVolume: 15933000
+    FrenzyEnterVolume: 15984600
+    FrenzyExitVolume: 15975000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Painted It Yellow so That He Could Not Miss It Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Painted It Yellow so That He Could Not Miss It
+  Description: There was a house and it was made of boards, and every one of them sat a bit over the one under it. And it was so the rain would go to the bottom without coming in. And there was a rail on the top. And there was a lady who had gone up there with a glass, and she had looked at the sea. He had said that he would be two years. And there was salt in the paint, and she had painted it. She had painted it white and then she had painted it grey, and there was a year that she had painted it red. And there was a gale had took the chimney, and there was a whale on the roof that told you the wind. It was tin. And it was eleven years. And they had said to her in the shop, and they had been very nice about it. And she had bought all of the yellow that they had got. And she had done it herself on a ladder. You could see it from the next town and you could see it from the sea. It was the colour of an egg. And there was a man on a bit of a raft, off the point, and he had a bird on him. And he was asleep. And the bird had said, two years. It had said that every day. And he had opened his eye, and there was a yellow house. And he had thought, what will I say. Fly in at the front, up through the roof, round the core, and wipe your feet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 86a26791e49d1c937538bd386b5e45c7, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9338d8777e530811ab1c7c741cd2bc54, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5a560e3d65b385aeafed9c6d70234da7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 53094200
+    RestlessExitVolume: 53091000
+    FrenzyEnterVolume: 53141600
+    FrenzyExitVolume: 53132000

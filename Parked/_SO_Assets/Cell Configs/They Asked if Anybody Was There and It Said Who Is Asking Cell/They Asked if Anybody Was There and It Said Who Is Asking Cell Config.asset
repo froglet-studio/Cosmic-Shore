@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Asked if Anybody Was There and It Said Who Is Asking Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Asked if Anybody Was There and It Said Who Is Asking
+  Description: There were four of them round a table and the light was down. And there was an aunt, she had a shawl on for it. And there was a board on the table with all the letters on it, and it had a yes and it had a no. And there was a little wooden heart on three feet. And they had all put a finger on. And she had said in a voice, is there anybody there. And nothing. And the nephew was trying not to. And it moved. It had gone right over the board to the W. And it went to the H. It did the whole thing. It said, who is asking. And nobody was laughing. And they had said, it is us. And it said, oh. And the aunt had asked it for her husband. She said, is Arthur there. And it had gone about a bit, like a man looking in a cupboard. It said, he has just gone out. And she had said, he would have. And they asked it where was the key to the shed. And it told them. And they asked it what is it like. And it did not go anywhere for a long time. And there was only the clock. And then it had gone, very slow, it was a long word and it could not spell. And they had put the light up. And they had a look at each other. And there were three of them. There had been four fingers. Fly in over the letters, past the no, round the core, and do say goodbye.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 27bb463c7d77ffbb264e6959b87da954, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 78d30d656464ffdff731517c4c70e50c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 8100
+    FrenzyExit: 7500
+    RestlessEnterVolume: 27216200
+    RestlessExitVolume: 27213000
+    FrenzyEnterVolume: 27263600
+    FrenzyExitVolume: 27254000

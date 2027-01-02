@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Walked to Rome and Back Without Leaving the Barn Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Walked to Rome and Back Without Leaving the Barn
+  Description: There was a barn, and it had a screw in it. It was cut out of a walnut, it was one tree. It was as thick as a man and it went right up into the roof. And there was a tub under that with gaps between the planks. And they had come in with the grapes on their backs. They had purple legs. And in they went. And there was a beam that stuck out of the screw, and there was a man on the end of the beam. And he walked. He walked round and it came down, it was only as much as a finger. And it creaked. It said, eeeh. And there was one drop, and there were two drops, and there it ran, it was in a stone trough, it was as black as anything. And he had walked round in there all night. He had worked it out once, he had been to Rome and back. He had not seen it. And there was a grape. It was at the bottom, it was in the corner. And it had all come down on it, there were tons. And all the rest had said, oh well. And that one had not. It was very small, it was hard. And the man leaned on it. He had put his hat on the beam. And it had said, eeeh. And there was a small noise. It went, pip. And the whole barn had smelt of a Sunday in June. And they had put a year on it. They still talk about that year. Fly in between the planks, up round the screw, round the core, and one more turn.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cd9791f14403846753dd0e93b31a1e50, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5d3a8859c895b579a9725886d593aefc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2800
+    RestlessExit: 2600
+    FrenzyEnter: 7400
+    FrenzyExit: 6800
+    RestlessEnterVolume: 60987200
+    RestlessExitVolume: 60984000
+    FrenzyEnterVolume: 61033600
+    FrenzyExitVolume: 61024000

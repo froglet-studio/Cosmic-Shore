@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Had Thought to Try the Handle Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Had Thought to Try the Handle
+  Description: There was a castle, and they had shut it. And there were a great many people stood outside in the wet. And they had cut down an oak. It was the best one, it was three hundred years old, there had been a swing on it. And they had put a ram on the end of it made of iron, it had got the horns. And they said, on three. And it did not want to. It had never hit anybody. It had had owls. And it went back, and it was up in the air, it could see the whole of the valley from there. And it came down. And there was a boom. And everybody fell over. And the door was oak as well. And it had said, ow. And it said, hang on, do I know you. And they had been on the same hill. They were from the same tree, very likely, they had got the one mother. And they had gone back for another go. And there was forty of them pulling. And it said, mind out. And the door said, what are you doing with a sheep on. And it had begun to laugh. It is a thing that gets hold of you if you are hollow. And they had let it go. And it went a bit to the left. And there was a man in there with a candle, he was in his socks. And he had come down to see. He said, it is not locked. Fly in along the trunk, under the ropes, round the core, and try the handle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 37267d2f8e806c0aa872ed16d9332b36, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 141fd815b1fa1126b4b9a4420a9fb521, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 35765200
+    RestlessExitVolume: 35762000
+    FrenzyEnterVolume: 35811600
+    FrenzyExitVolume: 35802000

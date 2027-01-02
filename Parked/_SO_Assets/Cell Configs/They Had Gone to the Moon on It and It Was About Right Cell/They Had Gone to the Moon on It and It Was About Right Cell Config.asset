@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Gone to the Moon on It and It Was About Right Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Gone to the Moon on It and It Was About Right
+  Description: There was a stick and it had numbers on it, and there was another stick that went up and down inside of it. And there was a little window. And you would push it along and you would look, and there was the answer. It was about right. It would say, call it four. And there was a man who had one in his shirt. He had four pens in there as well. And they had come to him, they wanted to go to the moon. And he had got it out. He had slid it along a bit. He had his tongue out at the side. And he said, that way. And there was a machine as big as a house that did the same thing, there were ladies fed it with cards. And it had said the same as the stick but it took until Thursday, and it was to nine places. And so off they went, there were three of them. And he had sat there with his stick. And there was a light going on and off. And he did it again. It was off by a hair. And he did not say anything to anybody. He had blown on it. And there was the whole of the sky, and a tin can in it with some men in. And they had all got their mothers. And then there was a voice, it was very crackly. It said, we are down. It said, there is a rock here. And he had looked in the little window. He said, call it four. Fly in at the window, along the numbers, round the core, and it is about right.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3631420a37d7f8cf5e2bf3a91ecaf510, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b6f896504871969e74469956b35ddb78, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0709dd1ff17b7542aecc9dc3f672c9f3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2200
+    RestlessExit: 2000
+    FrenzyEnter: 6300
+    FrenzyExit: 5700
+    RestlessEnterVolume: 18334200
+    RestlessExitVolume: 18331000
+    FrenzyEnterVolume: 18380600
+    FrenzyExitVolume: 18371000

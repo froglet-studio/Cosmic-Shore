@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Book on the Willow Had Come out in Leaf by the Window Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Book on the Willow Had Come out in Leaf by the Window
+  Description: There was a man who had a wood, and he had wanted to write down all of it. And he had cut a bit from each, and he had made it in a box like a book. And the back was the bark with the moss on. And you open it, and there is the leaf and there is the seed and there is the flower done in wax, and there is a small bit burnt so you would know the smoke. And there were two hundred of them on the shelf and they were all different heights. And the oak would not shut. And there was nobody came. It was up some stairs. And there was a girl who had come in to get out of the rain, and she could not read. And there was the man, and he had said nothing. He had just gone on with his dusting. And she had took one down. And she had smelt it. And she had got her thumb on the bark. And she said, that is the one by our gate. And he had stopped. And she had gone all down the row, she did every one of them with her eyes shut, she had not got one of them wrong. And it was dark. And she had come to one at the end and it was warm, and there was a bud on. She said, this one is not finished. And he had said no. He had got a cup and he had put it in water. Fly in along the shelves, over the open one, round the core, and shut your eyes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 40aa6adbb866abe16cc9e2f73f92ac39, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d5e53479aab809c806de7a3e0c7b35af, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 63496200
+    RestlessExitVolume: 63493000
+    FrenzyEnterVolume: 63544600
+    FrenzyExitVolume: 63535000

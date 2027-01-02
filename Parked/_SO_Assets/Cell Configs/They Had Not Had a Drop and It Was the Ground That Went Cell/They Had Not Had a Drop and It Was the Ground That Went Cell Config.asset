@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Not Had a Drop and It Was the Ground That Went Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Not Had a Drop and It Was the Ground That Went
+  Description: There had been a complaint. And he had come out on the snow machine, it was eleven miles. And there they were. There was one had got his arm round another one. There was one flat on his back, he was looking at the stars. And there was a great long one that was going over, and he was doing it very slowly, and he thought that nobody had noticed. And the policeman got out his book. And he said, now then. And nobody said a word. And he said, how many have you had, and there was a very old spruce, she was at about the angle of a ladder. She said, officer, I have not had a thing. She said, I have been stood here for two hundred and six years with my knees together. And she said, it is the floor. And he looked at the floor. And there was a noise. It was a little noise, it was like somebody pouring something out, and it was a long way down. And there was a crack, and there was blue in it. And he could smell it, it was like the inside of a very old fridge. And there was a bit of a mammoth. And he felt his boots go. It was only the one side. And he put his hand out, and there was a branch, and it had got him. And he stood there. And he was leaning. And he shut the book. Fly in between the trunks, over the ice, round the core, and walk in a straight line.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 83a13870a4a446a01d35d6b8c8329b72, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f7cca7bf15bfc9d5e861be634c2d238c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 29034200
+    RestlessExitVolume: 29031000
+    FrenzyEnterVolume: 29082600
+    FrenzyExitVolume: 29073000

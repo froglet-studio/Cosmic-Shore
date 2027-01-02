@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Been Listening to the Ground With Its Hat Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Been Listening to the Ground With Its Hat Off
+  Description: There was a wood on a hill and it was dark in there. And there was a stalk, and it had leaves on it in rings like the spokes of a wheel. And it had got its head down. The other lilies are all up at the sky, they are showing you what they have got. There is one that has had its picture done with an angel. And it did not do that. It hung, and it had put all six of them back out of the way, right back behind its head, and they were met at the top. And there was a sultan had gone by on a horse. And he said, that is my hat. And there was a man with a book. He said, it is a shy one. And it was not shy. It was listening. There is a great deal goes on in the ground if you put your mind to it. There were some worms, and there was a mole who had asthma. There was water a long way off. And there was a thing that it had heard once, and it had been trying to get it again. It was very low. It was like somebody turning over in bed. And the moths came of an evening. They said, what is it, what can you hear. And it did not lift its head. It said, shush. And they had all of them hung there, in the dark, with their hats off. Fly in from below, up between the hammers, round the core, and shush.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a3fdf79ea77b93cc1bd028b6c62bf7f2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b8bae503d023283ec4a71cc16ee1f97b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 7600
+    FrenzyExit: 7000
+    RestlessEnterVolume: 21229200
+    RestlessExitVolume: 21226000
+    FrenzyEnterVolume: 21276600
+    FrenzyExitVolume: 21267000

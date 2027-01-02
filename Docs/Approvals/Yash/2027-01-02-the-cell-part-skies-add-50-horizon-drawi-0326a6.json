@@ -1,0 +1,10 @@
+{
+  "id": "2027-01-02-the-cell-part-skies-add-50-horizon-drawi-0326a6",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2027-01-02T17:41:33+00:00",
+  "area": "HyperSeaSkybox.shader, one drawing a variant",
+  "summary": "The cell-part skies add 50 horizon drawings (kinds 314 to 363) to your one-drawing-a-variant table: part 19 now ends at 317 and parts 20 to 23 are new, each with its keyword in both places. check_sky_shader.py passes and all 50 variants compile in d3dcompiler_47, the slowest in 8.1 s. Nothing of your design changed.",
+  "branch": "claude/cell-parts-153",
+  "commit": "2d16e2d91"
+}

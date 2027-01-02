@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Were Fifty Thousand Holes and It Did Not Fit One Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Were Fifty Thousand Holes and It Did Not Fit One
+  Description: It had been going on for a hundred years. There was always one of them on the tree. He had a red hat, and they all had, and he had got a white face as if somebody had just told him what it cost. And he knew every hole. He knew who had made it. There was a very deep one, that was his great aunt, she had had a temper. And he had come with an acorn. And it was a good one. It was fat, and it had got a point on it. And he tried it. It was too tight. And he tried it, and it was too loose, and you can not have it loose, there is a squirrel. And he went up and he went down. And he went round. And it was getting on for four. And his wife put her head out. She said, can you not just make one. And he did not say anything. He went on. And there was one, it was low down, on the north side. It was old, it had gone grey, and there was a bit of web. And nobody had ever put anything in it. He had always wondered. And he put it in and he gave it a tap. And it went in like a word. There was somebody, a long time ago, and she had stood here, and she had made that. She had not got the acorn. She had only thought that there was going to be one. Fly in at the split, up the holes, round the core, and see if it fits.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 49bbf4ba7fad548ffe23c1fd8006a1dc, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 80cc1171b0edffea9638e5667b96cd83, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 03f40433adb004578c3505c85b1e8686, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 42840200
+    RestlessExitVolume: 42837000
+    FrenzyEnterVolume: 42887600
+    FrenzyExitVolume: 42878000

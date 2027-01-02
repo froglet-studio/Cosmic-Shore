@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Good for Everything and You Had to Get It Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Good for Everything and You Had to Get It Down
+  Description: There was a tree by the sea and it had a fruit on it. It was a pale sort of a lump, it was all over eyes. And they had each of them had a flower in it once and then a flower in the next one. And it was good for your back. It was good for your teeth and it was good for your grandmother. And it had only the one thing wrong with it. And you could tell where it was from the boat. And they had called it a name that you would not say to a fruit. And there was a lady, and she had a bad knee and a bad ear, and she had a sister. And she had come a long way. She had a peg on. She had stood in front of it and she had taken one step and then she had taken one back. And it was looking at her. It had about sixty of them. And there were some ants on it, they lived there. They thought nothing of it. And she said, is it true about knees. And it did not say. It was used to people talking to it with their heads on one side. And there was nobody that had ever come up close. And she had got her eyes shut and she had put it in her mouth. And it was not that bad. It was like a cheese that is sorry. And she took the peg off. And it was very surprised. It had shut a few of its eyes. Fly in by the ants, between the eyes, round the core, and breathe through your mouth.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c5b9b4dcdf9c66d30c0b4170653d2c7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 056993f39b4c30b2d8d0ecd056c5651d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b871838b9bcc63b711b648f2646acc5b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 20930200
+    RestlessExitVolume: 20927000
+    FrenzyEnterVolume: 20977600
+    FrenzyExitVolume: 20968000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Goals Were Two Miles Apart and One Was a Hill Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Goals Were Two Miles Apart and One Was a Hill
+  Description: There was a stick and it was hickory, and they had steamed it and bent the end over like a finger, and there was a bit of net in it made of deer. And it was for a game. And there were a thousand on this side and there were a thousand on that. And they had said that the goal was that hill. And the other one was a rock, it was past the river. And it was to please somebody, he was up in the sky and he was not very well. And it had started when the sun came up. And there was a ball, and nobody had seen it since. And they were all running. And they went through the corn. And they went through somebody's dinner. And there was an old man who could not run, and he was sat outside with his stick. And there was a great noise a long way off and it was going over from the left to the right. And it had stopped. And there was a thing dropped out of the sky, and it was in his net. It was only small. And he had looked at it. And he had looked over there and there were two thousand of them coming. And he got up. He had not got up since the spring. And he had gone. He went like a deer. And there was somebody in the sky, he had sat up on his elbow. Fly in at the bend, down in the net, round the core, and run.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1b9ac59f561aca0ca6013129f35c286, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 49908a94698f24a62b5d95716b9e520e, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1f43ffd5ef4a556b7b448b41a5aa25fb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 85de453fc0b1ae5e99b7a6a40f551211, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 22395200
+    RestlessExitVolume: 22392000
+    FrenzyEnterVolume: 22442600
+    FrenzyExitVolume: 22433000

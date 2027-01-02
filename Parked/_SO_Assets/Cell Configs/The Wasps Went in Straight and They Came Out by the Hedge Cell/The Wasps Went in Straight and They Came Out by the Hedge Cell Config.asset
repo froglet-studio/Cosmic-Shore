@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Wasps Went in Straight and They Came Out by the Hedge Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Wasps Went in Straight and They Came Out by the Hedge
+  Description: There was a wood with beech in it and it was dark. And there was a flower stood by the path, and it was green and a bit of brown and a bit of pink like the inside of a purse. And it had got a cup. And there was a sort of a honey in the cup, and it had been there in the warm since Tuesday. And there was a wasp who had stopped in for a quick one. And he was a busy wasp. And he had things to do and there were people to see. And he had put his head in. And it was a good while. And there was another one had come and there was one that he used to work with. And there was some singing. And they had each got a pair of yellow things stuck on their foreheads and nobody had liked to mention it. And one of them was telling everybody about his mother. She was a queen. And he had gone to go, and he had gone up and he had come down again. And he had walked. He had gone along a twig with great care. And there was a spider sat in her door, and he had said good evening. And she had let him go by. And the wood was all gold and it was going round a bit. And he had stopped, and he had looked at it. He had never looked at it before. Fly in between the petals, down to the cup, round the core, and he is quite all right.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dc0218e8c54fa4d972669e4718bf770b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: df3a1b7d030099ab3162e6cbe96324e9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2600
+    RestlessExit: 2400
+    FrenzyEnter: 6800
+    FrenzyExit: 6200
+    RestlessEnterVolume: 34568200
+    RestlessExitVolume: 34565000
+    FrenzyEnterVolume: 34614600
+    FrenzyExitVolume: 34605000

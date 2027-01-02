@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Been a Tree and a Raft and an Island and a Stag Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Been a Tree and a Raft and an Island and a Stag
+  Description: There was a tree and it had stood by a river, and there was a night and it had gone in. And it was the sea in the morning. And it had thought, well this is flat. And it had gone along. And there was a bird had sat on it for a week, and she had told it all of her troubles. And there were barnacles, and there was a small crab who kept the accounts. And there was somebody on a raft who had waved. And it had gone by the ice. It had gone by the hot part where there are fish that fly. And its leaves had gone and its bark had gone, and it had been rubbed on every beach there is, and there was nothing left of it but the idea. And there was a night with a big sea, and it was put down. It was at the very top of the sand. And there was a dog. And the dog had barked at it. And there was a girl and she had come over the stones and she had stood there. She had said, it is a stag. And there was an old man had said that it was a hand. And it had thought about it. It had not been a stag. And there was the sun come up behind it. And there it was all along the sand for a hundred feet, and it had got antlers. Fly in at the root, up through the arms, round the core, and it is a whale from this side.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3c74e917fee5a4d884f7cbccd42fe895, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3213cb67325897ff42168a229ba02e6d, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 747a5247c9b3196a3d988f4367d374ab, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 172389f205a8896630f6ef3fe5b3bd05, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 8500
+    FrenzyExit: 7900
+    RestlessEnterVolume: 30133200
+    RestlessExitVolume: 30130000
+    FrenzyEnterVolume: 30179600
+    FrenzyExitVolume: 30170000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Stone Did All the Work and Nobody Ever Said So Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Stone Did All the Work and Nobody Ever Said So
+  Description: There was a bucket, and everybody loved the bucket. They looked out for it. It came up out of the dark with its face all wet, and they all said, ah. And there were songs about it. And on the other end there was a stone. It was just a stone, it had been in the way of a plough. It was tied on with a bit of old net. And the bucket would go down, and the stone would go up. It had the view then, it could see right over to the hills. And then it had to put its back into it. It came down, and it came down slowly, it was very careful, and up came the whole of the bucket. And they ran past it. And it thought, well. It thought that somebody had to be heavy. And it had been doing it since before there were any numbers on the years. And there was a girl. She had come at noon and there was nobody about. And she drank. And she had a bit left over, in her hands. And she looked at it. And she walked all the way round to the other end, with her two hands like that, it was dripping out, and she reached up. And she poured it on the top of its head. It went dark, where it was wet, it was a sort of green. There were little bits in it that shone. And she said, there. Fly in under the pole, round the bucket, past the stone, and say thank you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 51c534df74795886f5c7b64035a7229e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 657c7b810be35cc957d52b2f8e2436c7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 32047200
+    RestlessExitVolume: 32044000
+    FrenzyEnterVolume: 32094600
+    FrenzyExitVolume: 32085000

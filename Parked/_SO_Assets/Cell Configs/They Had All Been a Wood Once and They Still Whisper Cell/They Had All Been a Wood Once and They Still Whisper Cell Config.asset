@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had All Been a Wood Once and They Still Whisper Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had All Been a Wood Once and They Still Whisper
+  Description: It was raining. And there was a boy, he had nowhere to be. And there was a big door. And it was warm in there, there were pipes. And there was a lady at a desk, and she looked at him over the top. And he said, is it all right if I. And she said, it is what it is for. And he went along. And they were all stood up on the shelf with their backs to him. And it was very quiet, but it was not a quiet with nothing in it. And there was one that had leaned over. And he put it up. And there was a sort of a rustle, it went all along the row. Because they had been a wood. They had been on a hill, and they had known one another. There had been a great deal of wind and they had talked about it. And then there was a noise. And they had been white for a bit. And now there was a whale in one, there was a murder. There was one that was only about drains. And they were back in a row. And it had got nobody there of a night but them. They told each other. And there was one that was sticking out, it was just by a finger. It had been sticking out since a quarter to three. And he took it. He sat down by the pipes. And the drains one said, oh, he will like that. Fly in along the row, over the one that fell, round the core, and bring it back by the ninth.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 30a31bad27aa058126099ed399aabf0e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 927f44f0dd82d8809b56d138276f6c92, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cc97557486173338a8e221cb3aa14cb8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 71233200
+    RestlessExitVolume: 71230000
+    FrenzyEnterVolume: 71280600
+    FrenzyExitVolume: 71271000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Been an Oak and It Was Told Things for a Living Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Been an Oak and It Was Told Things for a Living
+  Description: There was an oak and they had made it into a sort of a cupboard, and it was in a church. And there was a side for you and there was a side for him, and there was a little window with holes in it. And people would come in and they would kneel down on it. And they had told it. It was mostly the same four things. And it had never said anything, it was an oak. But there was nobody had told the oak that it was not him they were talking to. And it had been two hundred years, and it had taken it all to heart. And there was a man had said about the pig. And it had thought about that pig for the best part of a winter. And there was a lady came on Fridays and she had not done anything. She had liked the seat. And there was a boy and he had come in, and his feet did not reach. And there was a long wait. And he had said, I have got a woodlouse. And the oak had gone very still. And he had said, I had it out of the door. And there was the priest and he was going to say something. And there was a creak. It was a big one, it was from the top right down. And the priest said, I think that we had better let him have it back. And he put it in the hole. Fly in at the middle, past the window with holes in, round the core, and say it quietly.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 425feb7e0c724d43129a2f4a7f4a2037, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3915994014c86fb68887e487efd24330, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 8100
+    FrenzyExit: 7500
+    RestlessEnterVolume: 46266200
+    RestlessExitVolume: 46263000
+    FrenzyEnterVolume: 46313600
+    FrenzyExitVolume: 46304000

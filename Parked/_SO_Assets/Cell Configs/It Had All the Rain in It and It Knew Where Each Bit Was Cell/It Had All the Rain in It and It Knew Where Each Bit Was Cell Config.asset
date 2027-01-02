@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had All the Rain in It and It Knew Where Each Bit Was Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had All the Rain in It and It Knew Where Each Bit Was
+  Description: There was a barrel and it had been a sherry barrel, and then it had been nothing, and then they had put it under the pipe. And it rained. And it had thought that it was a mistake, it had shut its mouth. And it went on. And it was not bad. It had come off the roof and it tasted of slate, and it tasted of a pigeon. And by the June it was up to the second hoop. And it was all in there. There was the storm, that was at the bottom, it was still a bit cross. And there was a very soft one that came on a Sunday. And there was the night of the party when everybody had stood under the tree. And there were wrigglers in it. They hung by their tails and they had looked at the light. And there was a lady with a can. She would bend down and she turned the tap, and out would come a bit of April. And it went on the beans. And it had not minded. It had thought, that is the one that had the rainbow. And there was a summer and there was not any. And there was only the storm left. And she had tipped it. And it went on the lettuces and they had gone up like rockets. And it was empty then. It had its mouth open. And there was one drop. It was a big one. Fly in at the rim, down past the hoops, round the core, and mind the wrigglers.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7ff0640a6150a916549e92729cc2ad96, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 602056c26e32308c989f20a950f40d40, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 10316152a96787c9cfd28e7de702ff46, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 7400
+    FrenzyExit: 6800
+    RestlessEnterVolume: 73183200
+    RestlessExitVolume: 73180000
+    FrenzyEnterVolume: 73230600
+    FrenzyExitVolume: 73221000

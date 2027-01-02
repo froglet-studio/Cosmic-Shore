@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only the Two of You and the Wall and the Wall Wins Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only the Two of You and the Wall and the Wall Wins
+  Description: There was a room and it had a red line round it, and that was all there was. And there was a floor and it was maple. It was nine hundred bits of maple and they were all lying down. And they had been told that it was a sort of a dance. And there were two men had come in and they shut the door. And they had shut it so that you could not see where it was. And there was a noise. And there it was again. And the floor had said, what have we done. And they had run on it. They ran to the front and they ran to the back, and one of them was called Keith. And there was a little ball, it was as soft as a plum, and they hit it. And it had hit the wall. And the wall had given it straight back. The wall had not wanted it. And they hit it again. And the maple had thought about it. It used to be on a hill, and there would be the wind, and that used to run about and go red in the face and hit things. And it did not want to know the score either. And there was Keith. He had lain down. And the floor had held him up. And he had his cheek on it. He was all hot. And it was cool, it was maple. And the ball had stopped by the wall. It said, is that it. Fly in at the back, along the red line, round the core, and it is your serve.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1b9ac59f561aca0ca6013129f35c286, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 49908a94698f24a62b5d95716b9e520e, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b436d466cc131966416c4a4388b17071, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cf119cffc7e25bd52c2bc0b049d67390, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8500
+    FrenzyExit: 7900
+    RestlessEnterVolume: 34189200
+    RestlessExitVolume: 34186000
+    FrenzyEnterVolume: 34236600
+    FrenzyExitVolume: 34227000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was a Wedding and a Funeral and Only the One Roof Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was a Wedding and a Funeral and Only the One Roof
+  Description: It was not anybody fault. It was in the book, there was one at two and there was one at a quarter to three. And the first lot were early and the second lot had got a slow horse. And it had come on to rain. It came straight down. And they all ran for it, from both sides. And there they were under the gate, there was a bride, and there was a man in a box. And it is not a big roof. And nobody knew where to look. There was a lady in a black hat and there was a lady in a yellow one and they had both gone to the same shop. And the rain was making a noise on the tiles. And the bride had got a very long bit at the back, and it was in the wet, and it was coming undone. And there was an old woman, she was the one who had been married to him. She had done it fifty one years ago, on a Saturday. It had been in there. And she bent down, and it took her a while. And she picked it up. She shook the wet off, and she did the hook, and she did it by feel. And the girl was holding her flowers, and she did not know what to say, and she pulled one out. And the gate had been there since they had the plague. It was only a lid on some posts. And it stopped raining. Fly in from the lane, under the oak, round the core, and out on the other side.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0c1e043c2172cb7b8d97a8cd8734cdb2, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0f4626211ff619906e944ad9da43e645, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 08dbf09c2aa4a27c819abded8da7f73f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 8100
+    FrenzyExit: 7500
+    RestlessEnterVolume: 17572200
+    RestlessExitVolume: 17569000
+    FrenzyEnterVolume: 17619600
+    FrenzyExitVolume: 17610000

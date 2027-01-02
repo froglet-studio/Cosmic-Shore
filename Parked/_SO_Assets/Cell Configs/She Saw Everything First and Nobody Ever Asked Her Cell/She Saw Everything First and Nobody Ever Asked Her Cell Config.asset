@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Saw Everything First and Nobody Ever Asked Her Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Saw Everything First and Nobody Ever Asked Her
+  Description: There was a yard by a river and there was a man in it with a very big bit of pine. And he had cut a lady out of it. She had her chin up, she had one hand on her chest as if she had only just heard. And he gave her blue eyes. And they put her on the front. And off she went. And she was the first one to get there every time. There was ice, she had seen that. There was a thing with a neck. There was an island with nobody on it, and it had one light. And she had seen the whole of the sea, she had it in the face. And there were sixty men and they were all of them behind her. They said, what is out there. They had a man up a pole for it. And it was a night with no moon. And there was something there. It was big and it was quiet and it was just ahead. And she could not say. She had a mouth but it was only paint. And she had leaned. She had never done that. She had leaned with all of her weight, she was a ton and a half. And the ship had gone over, it was only a very little to the left. And there was something had gone by in the dark, you could have touched it. And the man up the pole said, all is well. And she had got her chin up. There was a drop on the end of her nose. Fly in along the bow, past the lady, round the core, and she saw you first.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9de324e2a075136c95659b1a0ee3ccec, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 64d5e1a4ddd2e68feb699f9670c25f79, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 7600
+    FrenzyExit: 7000
+    RestlessEnterVolume: 52242200
+    RestlessExitVolume: 52239000
+    FrenzyEnterVolume: 52289600
+    FrenzyExitVolume: 52280000

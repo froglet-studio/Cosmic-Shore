@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Would Not Buy One Unless It Smelt Like a Long Way Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Would Not Buy One Unless It Smelt Like a Long Way Off
+  Description: There was a shawl, and it took a man two years. It was so thin that you could pull it through a ring. And it was folded up with some leaves in it to go on the ship. It was because of the moths. They were big leaves, they were a dark sort of a green and they smelt like the inside of a drum. And it was six months on the water. And it had got to Paris. And there was a lady, and she had put her face in it. She did not look at the pattern. She said, that is a real one. And there were some men in a town who had learned how to make them on a machine. And they were very good. And nobody had bought one. She would pick it up and she would put it down. And they had not known why. And there was a boy that had swept up, he had smelt his own hands. And so they sent for the leaves. And there was a moth. She had come over in the first box, she had been in there for the whole trip in a corner with a thing over her nose. She had not eaten. And there was wool in every direction. And she had got to rather like it. She had it on behind the ears now. And you could smell her coming. It was like somebody opening a door on a very hot country. And the others had said, who is she. Fly in under the fold, along the fringe, round the core, and put it through a ring.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1f2237c9e876017c89e0cd0d692b702c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b1fbf84530039ad8001bc0c62d1dde7d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 41998200
+    RestlessExitVolume: 41995000
+    FrenzyEnterVolume: 42046600
+    FrenzyExitVolume: 42037000

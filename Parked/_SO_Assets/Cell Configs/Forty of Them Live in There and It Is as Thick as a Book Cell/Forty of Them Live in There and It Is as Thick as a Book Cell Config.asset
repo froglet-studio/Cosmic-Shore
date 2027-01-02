@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Forty of Them Live in There and It Is as Thick as a Book Cell Config
+  m_EditorClassIdentifier:
+  CellName: Forty of Them Live in There and It Is as Thick as a Book
+  Description: There was a man who had made it on a Saturday. It had got a bit of a lean. And he had put it up a tree and he had looked at it every day, and there was nothing in it. And he said, well, there is no pleasing them. And he took his ladder in. And the box had got the wind in it. It had been a plank, and then it had been a house, and it did not see that it was a house if there was nobody in. And it did its best. It kept its slot open. And it got through a winter. And there was a night in May, it was getting on for morning, and there was a bit of a scratch. It was the size of a thumb. It had got a face like a glove. And it went in, and it had a walk about, and it hung itself up. And it did not say anything. And there was a scratch. And there was a scratch. And they went in one after the other, there was no end of them, they were folding up like umbrellas. And there was one said, move up. And there was one that had just the one baby, and it was holding on to her front. And they were all of them breathing. And it was as warm as a loaf. And the man was having a cup of tea. He said, there it is, it is still empty. And it did not tell him. They had only just gone off. Fly in at the bottom, up between the boards, round the core, and hang on by your feet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c76c4135f038019c61c4f95e2fcf6f36, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 65dc369a3c405d69fdb6c5e4a610378a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 23531d98906e6329eb185f93f3e178cb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 7500
+    FrenzyExit: 6900
+    RestlessEnterVolume: 45004200
+    RestlessExitVolume: 45001000
+    FrenzyEnterVolume: 45051600
+    FrenzyExitVolume: 45042000

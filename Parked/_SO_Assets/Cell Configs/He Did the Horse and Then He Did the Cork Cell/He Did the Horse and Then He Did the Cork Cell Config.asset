@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did the Horse and Then He Did the Cork Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did the Horse and Then He Did the Cork
+  Description: There was a pine wood in the snow, and it was not light yet. And there was somebody stood on a stump with his tail up. He was as black as a hat and he had red over his eyes like somebody at the theatre, and he had a beard. And he had put his chin up. And he had gone clip. He went clip, clop, clip, clop, and it got faster, and it was a horse. And then he had gone pop. That was the cork. And after that he did some knife sharpening. And that was the whole of it. And then he had looked about. And there was not anybody. And he had done it again. And there was a man with skis and he had stood behind a tree, and he had not been able to feel his feet since three. And there was a hen, and she was sat on a bough just over. She had been there all along. And there was one down there who had done two horses, and there was one who had fallen off. And she had looked at him. And he had shut his eyes. They can not hear a thing while they are at it, you could walk up with a brass band. And he had gone clip. And he had gone clop. And when he had opened them there she was. She had come down onto the stump. And he had forgotten the cork. Fly in under the tail, up over the feathers, round the core, and pop.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9dfe5f2e7c9587d0f1ff398de69451c6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1b329f07fb8c168e321a8a9e859ad73e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 34075200
+    RestlessExitVolume: 34072000
+    FrenzyEnterVolume: 34124600
+    FrenzyExitVolume: 34115000

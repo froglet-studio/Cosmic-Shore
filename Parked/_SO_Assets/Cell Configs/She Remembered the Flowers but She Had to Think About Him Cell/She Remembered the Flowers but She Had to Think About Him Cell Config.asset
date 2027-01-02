@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Remembered the Flowers but She Had to Think About Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Remembered the Flowers but She Had to Think About Him
+  Description: There was a knight and there was a lady, and there was a river. And it was a nice evening. And she said, look at those. They were on the other side of a lot of mud. They were very small and they were very blue. And he had got all of his armour on, he had wanted her to see it. And he said, leave it to me. And he had got one foot in. And he had got hold of the flowers. And he was a good bit shorter than he had been. She said, are you all right. He said, it is only the edge. And it was not. And he had gone in as far as the belt, and there was a clank. And he had thrown them, it was a good throw. And he had said it then, he had said it with his chin up. He had said, forget me not. And there were some bubbles. And she had caught them. And it had gone in all of the songs, they were in every garden, they were on plates. And she had been asked about it when she was old. She said, they were blue. She said, they had a little yellow eye, and it goes white when the bee has been. She had it all, she had the smell. They said, and him. And she had looked out of the window. She said, he was tall. And there was something else. She said, it was something to do with a river. Fly in between the petals, past the yellow ring, round the core, and tell it your name twice.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e71bf7172b31d431ede7f32f72c5d453, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8fbd58d08c3fda38c68574cc9a85a3c3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2400
+    RestlessExit: 2200
+    FrenzyEnter: 6700
+    FrenzyExit: 6100
+    RestlessEnterVolume: 20747200
+    RestlessExitVolume: 20744000
+    FrenzyEnterVolume: 20794600
+    FrenzyExitVolume: 20785000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said It Was Only Counting and He Picked Them All Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said It Was Only Counting and He Picked Them All Up
+  Description: There was a tree in the middle of a village, and there was a plank under it. And it had two rows of holes in it. And there was an old man, he sat on a tin. And there were some brown seeds. And a man had come from the government with a case, he had a degree in it. And he had sat down on the other tin. And the old man had said, it is only counting. And he had picked up the ones in that hole, and he put them down, one and one and one and one. They made a noise like somebody going downstairs in the dark. And the last of them had gone in where there were three. And so he took those. And the man had got a biro out. He had written on the back of his hand. And he did one. And the old man had looked up at the leaves. He went one, one, one, one, one. He was talking to somebody about a goat at the same time. And there was not one seed on that side. And the man had said, again. And he said, again. And it had got dark, and they were doing it by feel. And there was a boy sat by, he was six. And he had put his finger out, he only touched the one hole. And the old man had looked at it. And he did not say anything for a very long time. And then he had got up off the tin. He said, that is your tin. Fly in over the holes, one and one and one, round the core, and it is only counting.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 49bbf4ba7fad548ffe23c1fd8006a1dc, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e5deede051ce5efc69760a9e21c2e9c7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: eeee0927681cb1f70df9d18487d9ef71, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 22971200
+    RestlessExitVolume: 22968000
+    FrenzyEnterVolume: 23017600
+    FrenzyExitVolume: 23008000

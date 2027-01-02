@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Against the Law and It Had Been in the Custard Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Against the Law and It Had Been in the Custard
+  Description: There was a bean, and it was like the thumb of a very old man. And it had one pod to itself. And it did not look like anything. And you put it on a grater and you did it twice, only twice. And there was hay, and there was somebody baking in the next house, and there was a girl that you had not thought about for thirty years. And it was against the law. It was because of your liver. You would have had to eat a bucket. And there was a cook, and he kept one in a tin that said Buttons. And there was a custard on the menu and it did not say what was in it. And people had gone quiet over that. There was a man had cried and he was in cement. And it was a Thursday. And there were two policemen came in the back. They said, nobody move. And there was a spoon went down on the floor. And they had tins out. They had it all out. And the one of them had come to the custard. He said, what is this. And the cook had not said anything. He gave him a spoon. He said, you had better see. And he had put it in his mouth, he had his hat on. And there was the clock going. And he stood there. He was in a field and he was nine, and his dad was up on the cart. And the other one said, well. He said, it is just custard. Fly in at the pod, along the wrinkles, round the core, and say it is buttons.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 16d7a1e55f152f2a5207abc1a453daa7, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0ca880cf073adfea323439f10ebd416e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 094419fcac9c8dba3fa938f589aa13a6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 29269200
+    RestlessExitVolume: 29266000
+    FrenzyEnterVolume: 29317600
+    FrenzyExitVolume: 29308000

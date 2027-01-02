@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were All Facing the Same Way for the First Time Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were All Facing the Same Way for the First Time
+  Description: There was a yard, and it was on the edge of a town, and there were trees in it lying down. There were eleven hundred of them in heaps as high as a house. And you could see all of the ends. There was one who had started when there was a queen. And there was one that had a thin bit in the middle and that was the summer with no rain, and they had all got that one. They had all got it in the same place. And they had never met. They had been stood in their own woods, there was one from the north and there was one from up over the lake. And there was one had said, was that you, that dry one. And there was one said, I thought that it was only me. And they had gone back over it, in the dark, with the lamp on over the gate. They did the big wind. They did the year of the caterpillars. And there was a man had come at six with a chalk. And he had a list. And there was a thing with a claw. And he had stopped by the end one. He had looked at it, and he had put his finger on it. He went in from the edge. And he had got to a wide one, it was a good one, and he had counted it again. That was the year he was born. And he had put the chalk back in his pocket. Fly in between the heaps, along the rings, round the core, and which one is you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5fa76505f1438bc6eb12799c8c0e5a71, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 59e8ce80060bfd7f1151f43a5433ae1c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 7100
+    FrenzyExit: 6500
+    RestlessEnterVolume: 17018200
+    RestlessExitVolume: 17015000
+    FrenzyEnterVolume: 17066600
+    FrenzyExitVolume: 17057000

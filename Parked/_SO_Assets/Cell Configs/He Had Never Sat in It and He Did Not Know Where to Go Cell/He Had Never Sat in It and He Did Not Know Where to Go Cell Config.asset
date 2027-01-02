@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Never Sat in It and He Did Not Know Where to Go Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Never Sat in It and He Did Not Know Where to Go
+  Description: There was a rickshaw and it was made of ash and a bit of oak, and it had two wheels as high as your hat. And there was a man called Mister Ono and he was what went at the front. And he had pulled it for forty years. And he had pulled a bishop, and he had pulled a piano, and there was a lady had got in once and she had said, follow that man, and it was only her husband and he was going to the shops. And it had been up all the hills. And it had never seen his face. It had only seen the back of his hat. It had been going to say. And there was a night it was raining and there was nobody about. And he had put the poles down. And he had stood there, and he looked both ways, and he had got in. And there was the seat. And he had not known about the seat. It was very good, it was all buttons. And he put the lid up and he put the rug on. And the rain was on the lid. And the rickshaw had seen him then. He had a nice face, he had got a tooth out. And it had thought, where can I take you. And he had said, home. And there was a bit of a hill there. And it had let itself go very gently. Fly in between the wheels, under the hood, round the core, and pay the man.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f076bab45dec909f85bffb2c4c1a7b43, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1c33e77dd3129bfb51f5becd798312ad, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 30270200
+    RestlessExitVolume: 30267000
+    FrenzyEnterVolume: 30318600
+    FrenzyExitVolume: 30309000
