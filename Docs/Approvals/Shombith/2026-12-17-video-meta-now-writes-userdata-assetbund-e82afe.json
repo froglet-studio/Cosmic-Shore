@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-17-video-meta-now-writes-userdata-assetbund-e82afe",
+  "to": "Shombith",
+  "by": "Caleb",
+  "date": "2026-12-17T21:43:58+00:00",
+  "area": "Ark backdrop generator (author_ark_backdrop_assets.py) and the Ark video .meta files",
+  "summary": "video_meta() now writes 'userData: ', 'assetBundleName: ', 'assetBundleVariant: ' with Unity's trailing space, and the 7 Assets/_Graphics/Video/Ark/*.mp4.meta are updated to match. Unity on macOS re-saved all 7 on first import (Charles's Mac run, 2026-12-17), so every Mac checkout showed them modified. Whitespace only; importer settings unchanged; --check passes. Editor Churn tracker row 23.",
+  "branch": "claude/editor-churn-mac-run",
+  "commit": "d7f98e1c1"
+}
